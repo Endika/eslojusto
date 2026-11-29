@@ -75,6 +75,15 @@ describe('CPI flash estimates', () => {
     },
   );
 
+  it('include November 2026, whose definitive figure is not out yet', () => {
+    expect(IPC.pendingFlash).toEqual({
+      month: '2026-11',
+      rate: 4.1,
+      publishedOn: '2026-11-27',
+      url: 'https://www.ine.es/dyngs/Prensa/adIPC1126.htm',
+    });
+  });
+
   it('keep October 2026 with the definitive figure that followed it', () => {
     expect(IPC.values.find((v) => v.month === '2026-10')).toEqual({
       month: '2026-10',
