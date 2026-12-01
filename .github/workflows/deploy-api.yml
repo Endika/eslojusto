@@ -1,11 +1,10 @@
 name: Deploy API
 
-# Only after CI went green on a push to main, and only once a reviewer approves the protected
-# `production` environment: the AWS role trusts nothing but jobs running in that environment.
+# On a push to main (which only takes pull requests that passed CI), and only once a reviewer
+# approves the protected `production` environment: the AWS role trusts nothing but jobs running
+# in that environment.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -21,9 +20,7 @@ jobs:
   # A push that leaves the deployed API as it was since the last successful run asks for no
   # approval: its tests and docs never reach AWS.
   changes:
-    if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
-      || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -34,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - id: diff
@@ -66,7 +63,7 @@ jobs:
       # Pinned to commits: this job holds AWS credentials.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with: { node-version: 24, cache: npm, cache-dependency-path: api/package-lock.json }
