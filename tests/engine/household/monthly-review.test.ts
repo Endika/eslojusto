@@ -35,6 +35,7 @@ describe('household monthlyChecklist', () => {
     const items = monthlyChecklist(parseDate('2027-01-10'), {
       ...deps,
       review: reviewedAll('2027-01-05'),
+      minimumWage: MINIMUM_WAGE.filter((r) => r.year <= 2026),
     });
     expect(items.filter(blocksReview)).toEqual([{ kind: 'minimum_wage_missing', year: 2027 }]);
   });

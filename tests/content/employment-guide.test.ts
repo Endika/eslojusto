@@ -13,6 +13,8 @@ import type { NormTable } from '../../src/engine/employment/norms';
 import { FORBIDDEN } from '../support/forbidden';
 
 const CHECKED = '2026-10-08';
+// The decrees up to 2026, so that 2027 stays "not published" however many rows the real table gains.
+const TO_2026: MinimumWageTable = MINIMUM_WAGE.filter((r) => r.year <= 2026);
 const guide = (norms: NormTable = EMPLOYMENT_NORMS, checkedOn = CHECKED, table = MINIMUM_WAGE) =>
   employmentGuide('es', norms, { checkedOn, minimumWage: table });
 const text = (norms?: NormTable, checkedOn?: string, table?: MinimumWageTable) =>
@@ -117,10 +119,8 @@ describe('the employment guide', () => {
 
 describe('the minimum wage in the guide', () => {
   it('lists every year of the table, newest first, with the twelve-payment figure worked out', () => {
-    const { lines } = minimumWageSummary('es', MINIMUM_WAGE, EMPLOYMENT_NORMS, CHECKED);
-    expect(lines.map((l) => l.year)).toEqual(
-      MINIMUM_WAGE.map((r) => r.year).toSorted((a, b) => b - a),
-    );
+    const { lines } = minimumWageSummary('es', TO_2026, EMPLOYMENT_NORMS, CHECKED);
+    expect(lines.map((l) => l.year)).toEqual(TO_2026.map((r) => r.year).toSorted((a, b) => b - a));
     expect(lines[0]).toMatchObject({
       year: 2026,
       monthly: '1.221,00 €',
@@ -144,7 +144,7 @@ describe('the minimum wage in the guide', () => {
   });
 
   it('reads every figure from the table it is given', () => {
-    const raised: MinimumWageTable = MINIMUM_WAGE.map((r) =>
+    const raised: MinimumWageTable = TO_2026.map((r) =>
       r.year === 2026 ? { ...r, monthly: 1300, annual: 18200, temporaryPerDay: 61.5 } : r,
     );
     const all = text(EMPLOYMENT_NORMS, CHECKED, raised);
@@ -157,21 +157,21 @@ describe('the minimum wage in the guide', () => {
   });
 
   it('in 2027, before its decree, says the year is not out and names the reference year', () => {
-    const { current } = minimumWageSummary('es', MINIMUM_WAGE, EMPLOYMENT_NORMS, '2027-01-20');
+    const { current } = minimumWageSummary('es', TO_2026, EMPLOYMENT_NORMS, '2027-01-20');
     expect(current).toBe(
       'El SMI de 2027 aún no se ha publicado en el BOE. Hasta que salga, la revisión usa el de 2026 solo como referencia y no da diferencia para 2027.',
     );
-    const entries = faq({ checkedOn: '2027-01-20' });
+    const entries = faq({ checkedOn: '2027-01-20', table: TO_2026 });
     expect(entries[0]?.question).toBe('¿Cuál es el salario mínimo en 2027?');
     expect(entries[0]?.answer).toContain('El SMI de 2027 aún no se ha publicado en el BOE');
     expect(entries[0]?.answer).toContain('El último publicado es el de 2026');
   });
 
   it('takes a 2027 row as soon as it is in the table', () => {
-    const latest = MINIMUM_WAGE.at(-1);
+    const latest = TO_2026.at(-1);
     if (!latest) throw new Error('no table');
     const with2027: MinimumWageTable = [
-      ...MINIMUM_WAGE,
+      ...TO_2026,
       { ...latest, year: 2027, monthly: 1250, annual: 17500, publishedOn: '2027-02-10' },
     ];
     const { current, lines } = minimumWageSummary('es', with2027, EMPLOYMENT_NORMS, '2027-03-01');

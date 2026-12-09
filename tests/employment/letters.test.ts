@@ -28,6 +28,7 @@ import {
   malformed,
   shortDayRateDoubt,
   TABLES,
+  TABLES_TO_2026,
   TODAY,
   tr,
   workOrService,
@@ -151,14 +152,14 @@ describe('the salary block of the company letter', () => {
 
   it('never comes for 2027 while its minimum is unpublished', () => {
     const in2027 = f('2027-03-01');
-    const r = completed(lowPay({ startDate: f('2027-01-04') }), in2027);
-    expect(payShortfall(r, in2027, TABLES)).toBeNull();
-    expect(kindsOf(r, in2027).paid).toEqual([]);
+    const r = completed(lowPay({ startDate: f('2027-01-04') }), in2027, TABLES_TO_2026);
+    expect(payShortfall(r, in2027, TABLES_TO_2026)).toBeNull();
+    expect(kindsOf(r, in2027, TABLES_TO_2026).paid).toEqual([]);
     // Across the turn of the year, 2026 is named and 2027 is not.
-    const across = completed(lowPay(), in2027);
-    const shortfall = payShortfall(across, in2027, TABLES);
+    const across = completed(lowPay(), in2027, TABLES_TO_2026);
+    const shortfall = payShortfall(across, in2027, TABLES_TO_2026);
     expect(shortfall?.years.map((y) => y.year)).toEqual([2026]);
-    const all = text(companyLetter(across, 'full', in2027, TABLES, NO_DETAILS, tr));
+    const all = text(companyLetter(across, 'full', in2027, TABLES_TO_2026, NO_DETAILS, tr));
     expect(all).toContain('En 2026,');
     expect(all).not.toContain('2027');
   });

@@ -13,9 +13,18 @@ export { contract };
 export const TODAY = f('2026-10-08');
 export const tr: Translate = pageTranslator('employment');
 export const TABLES = { norms: EMPLOYMENT_NORMS, minimumWage: MINIMUM_WAGE };
+// The decrees up to 2026, so that 2027 stays "not published" however many rows the real table gains.
+export const TABLES_TO_2026 = {
+  norms: EMPLOYMENT_NORMS,
+  minimumWage: MINIMUM_WAGE.filter((r) => r.year <= 2026),
+};
 
-export const review = (input: EmploymentInput, today: CivilDate = TODAY): EmploymentReview => {
-  const r = reviewEmployment(input, today, TABLES);
+export const review = (
+  input: EmploymentInput,
+  today: CivilDate = TODAY,
+  tables = TABLES,
+): EmploymentReview => {
+  const r = reviewEmployment(input, today, tables);
   if (!r.ok) throw new Error(`invalid: ${JSON.stringify(r.errors)}`);
   return r.review;
 };

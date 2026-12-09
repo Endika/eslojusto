@@ -21,6 +21,7 @@ const LIVE = process.env['EMPLOYMENT_REVIEW'] === '1';
 const FETCH = LIVE && process.env['EMPLOYMENT_REVIEW_FETCH'] === '1';
 
 const row2026 = MINIMUM_WAGE.find((r) => r.year === 2026) as MinimumWageRow;
+const TO_2026: MinimumWageTable = MINIMUM_WAGE.filter((r) => r.year <= 2026);
 const deps: MonthlyReviewDeps = {
   norms: EMPLOYMENT_NORMS,
   review: NORM_REVIEW,
@@ -91,13 +92,14 @@ describe('monthlyChecklist', () => {
     const items = monthlyChecklist(parseDate('2027-01-10'), {
       ...deps,
       review: reviewedAll('2027-01-05'),
+      minimumWage: TO_2026,
     });
     expect(items.filter(blocksReview)).toEqual([{ kind: 'minimum_wage_missing', year: 2027 }]);
   });
 
   it('stops flagging the year once its decree is in the table', () => {
     const with2027: MinimumWageTable = [
-      ...MINIMUM_WAGE,
+      ...TO_2026,
       { ...row2026, year: 2027, effectsFrom: '2027-01-01', effectsUntil: '2027-12-31' },
     ];
     const items = monthlyChecklist(parseDate('2027-01-10'), {

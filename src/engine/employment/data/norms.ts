@@ -89,6 +89,14 @@ export const EMPLOYMENT_NORMS: NormTable = {
     ...inForce,
     inForceUntil: '2026-12-31',
   },
+  rd1013_2026: {
+    id: 'rd1013_2026',
+    citation: 'Real Decreto 1013/2026, de 18 de noviembre',
+    url: 'https://www.boe.es/eli/es/rd/2026/11/18/1013/con',
+    inForceSince: '2027-01-01',
+    ...inForce,
+    inForceUntil: '2027-12-31',
+  },
   rd723_2026: {
     id: 'rd723_2026',
     citation: 'Real Decreto 723/2026, de 9 de septiembre',
@@ -132,6 +140,7 @@ export const NORM_REVIEW: NormReview = {
   rd145_2024: '2026-12-09',
   rd87_2025: '2026-12-09',
   rd126_2026: '2026-12-09',
+  rd1013_2026: '2026-12-09',
   rd723_2026: '2026-12-09',
   rdl39_2026: '2026-12-09',
   rd1561_1995: '2026-12-09',
