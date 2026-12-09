@@ -28,6 +28,8 @@ import {
   contract,
   review,
   unknownComplement,
+  TABLES,
+  TABLES_TO_2026,
   workOrService,
 } from '../employment/fixtures';
 
@@ -35,9 +37,10 @@ const props = (
   input: EmploymentInput = belowMinimum,
   detail: 'locked' | 'unlocked' = 'unlocked',
   today = TODAY,
+  tables = TABLES,
 ) =>
   employmentReviewProps({
-    review: review(input, today),
+    review: review(input, today, tables),
     input,
     attempt: 1,
     seconds: 95,
@@ -255,6 +258,7 @@ describe('employment events', () => {
       contract({ startDate: f('2026-11-02'), signedOn: null }),
       'unlocked',
       f('2027-01-20'),
+      TABLES_TO_2026,
     );
     expect(p.smi_not_published).toBe(true);
     expect(isValidEvent('employment_review_completed', p)).toBe(true);

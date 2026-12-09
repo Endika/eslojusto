@@ -87,6 +87,14 @@ export const HOUSEHOLD_NORMS: NormTable = {
     ...inForce,
     inForceUntil: '2026-12-31',
   },
+  rd1013_2026: {
+    id: 'rd1013_2026',
+    citation: 'Real Decreto 1013/2026, de 18 de noviembre',
+    url: 'https://www.boe.es/eli/es/rd/2026/11/18/1013/con',
+    inForceSince: '2027-01-01',
+    ...inForce,
+    inForceUntil: '2027-12-31',
+  },
 };
 
 // Read again in the BOE open data API on 24-11-2026: RDL 39/2026 and RDL 31/2026 change the ET and
@@ -101,4 +109,5 @@ export const NORM_REVIEW: NormReview = {
   rd145_2024: '2026-11-24',
   rd87_2025: '2026-11-24',
   rd126_2026: '2026-11-24',
+  rd1013_2026: '2026-12-09',
 };

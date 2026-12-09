@@ -24,6 +24,9 @@ import { phrase } from '../../../src/engine/employment/calculation';
 import { contract } from './input';
 
 const DEPS: MinimumWageDeps = { norms: EMPLOYMENT_NORMS, minimumWage: MINIMUM_WAGE };
+// The decrees up to 2026, so that 2027 stays "not published" however many rows the real table gains.
+const TO_2026: MinimumWageTable = MINIMUM_WAGE.filter((r) => r.year <= 2026);
+const DEPS_TO_2026: MinimumWageDeps = { ...DEPS, minimumWage: TO_2026 };
 const day = parseDate;
 
 const salary = (change: Partial<Salary>): Salary => ({
@@ -66,7 +69,7 @@ const contractFinding = (input: EmploymentInput, today: string, deps = DEPS): Fi
 
 // A synthetic 2027 decree, injected to show the table is the only thing that changes.
 const ROW_2027: MinimumWageRow = {
-  ...(MINIMUM_WAGE.at(-1) as MinimumWageRow),
+  ...(TO_2026.at(-1) as MinimumWageRow),
   year: 2027,
   publishedOn: '2027-02-10',
   effectsFrom: '2027-01-01',
@@ -77,7 +80,7 @@ const ROW_2027: MinimumWageRow = {
   temporaryPerDay: 61.5,
 };
 
-const withRow = (row: MinimumWageRow): MinimumWageTable => [...MINIMUM_WAGE, row];
+const withRow = (row: MinimumWageRow): MinimumWageTable => [...TO_2026, row];
 const changeYear = (year: number, change: Partial<MinimumWageRow>): MinimumWageTable =>
   MINIMUM_WAGE.map((r) => (r.year === year ? { ...r, ...change } : r));
 
@@ -408,13 +411,13 @@ describe('a year whose minimum is not published yet', () => {
   const input = contract({ startDate: day('2026-01-01'), salary: salary({ amount: 1250 }) });
 
   it('gives no difference for 2027 and shows 2026 as a reference', () => {
-    const years = compareByYear(input, day('2027-03-01'), MINIMUM_WAGE);
+    const years = compareByYear(input, day('2027-03-01'), TO_2026);
     expect(years.at(-1)).toEqual({
       kind: 'not_published',
       year: 2027,
-      reference: MINIMUM_WAGE.at(-1),
+      reference: TO_2026.at(-1),
     });
-    const f = contractFinding(input, '2027-03-01');
+    const f = contractFinding(input, '2027-03-01', DEPS_TO_2026);
     expect(f).toMatchObject({ status: 'not_published', amount: null });
     expect(f.calculation).toContainEqual({
       key: 'minimum_wage.not_published',
@@ -624,9 +627,9 @@ describe('payslips', () => {
   it('gives no difference for a month whose year is not published', () => {
     const [c] = comparePayslips(
       withPayslips(payslip({ month: '2027-01', salaryInMoney: 900 })),
-      MINIMUM_WAGE,
+      TO_2026,
     );
-    expect(c).toMatchObject({ verdict: 'not_published', shortfall: 0, row: MINIMUM_WAGE.at(-1) });
+    expect(c).toMatchObject({ verdict: 'not_published', shortfall: 0, row: TO_2026.at(-1) });
   });
 
   it('a short month with hours of no known fraction is only to review', () => {
@@ -1228,7 +1231,7 @@ describe('payslip extra pays prorated, by what the contract says', () => {
 describe('the payslip finding, in words', () => {
   const monthly = (...payslips: Payslip[]) => contract({ startDate: day('2026-01-01'), payslips });
   const finding = (input: EmploymentInput, today = '2026-10-31') =>
-    single(byId(review(input, today), 'smi_monthly'));
+    single(byId(review(input, today, DEPS_TO_2026), 'smi_monthly'));
 
   it('says a month not published against the latest decree, in months or prorated', () => {
     const f = finding(
@@ -1433,6 +1436,7 @@ describe('the contract finding, in words', () => {
         salary: yearly(20000),
       }),
       '2027-03-01',
+      DEPS_TO_2026,
     );
     expect(f.status).toBe('not_published');
     expect(f.sources.map((s) => s.id)).toEqual(['smi_annual', 'rd126_2026']);

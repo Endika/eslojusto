@@ -14,7 +14,8 @@ export type HouseholdNormId =
   | 'rd99_2023'
   | 'rd145_2024'
   | 'rd87_2025'
-  | 'rd126_2026';
+  | 'rd126_2026'
+  | 'rd1013_2026';
 
 export type Norm = LawNorm<HouseholdNormId, EnactedStatus>;
 

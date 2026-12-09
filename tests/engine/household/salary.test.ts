@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { basePay } from '../../../src/engine/household/salary';
-import { DEPS, household } from './input';
+import { DEPS_TO_2026, household } from './input';
 
 const apart = (count: number, amount: number | null) => ({
   count,
@@ -9,7 +9,8 @@ const apart = (count: number, amount: number | null) => ({
   accrual: 'semiannual' as const,
 });
 
-const base = (change = {}) => basePay(household({ extraPays: null, ...change }), DEPS.minimumWage);
+const base = (change = {}) =>
+  basePay(household({ extraPays: null, ...change }), DEPS_TO_2026.minimumWage);
 
 describe('the year of pay', () => {
   it.each([

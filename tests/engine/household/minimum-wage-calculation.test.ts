@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { assessMinimumWage } from '../../../src/engine/household/minimum-wage';
 import { parseDate } from '../../../src/engine/date';
 import type { HouseholdInput } from '../../../src/engine/household/types';
-import { DEPS, household } from './input';
+import { DEPS_TO_2026, household } from './input';
 
 const apart = (count: number, amount: number | null) => ({
   count,
@@ -515,7 +515,7 @@ describe('what the minimum wage review shows for each case', () => {
   )('%s', (_name, change, today, start, expected) => {
     const items = assessMinimumWage(
       household({ startDate: parseDate(start ?? '2020-01-01'), ...change }),
-      DEPS,
+      DEPS_TO_2026,
       parseDate(today ?? '2026-12-31'),
     );
     const shown = Object.fromEntries(

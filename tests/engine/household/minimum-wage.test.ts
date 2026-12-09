@@ -4,16 +4,16 @@ import { assessMinimumWage } from '../../../src/engine/household/minimum-wage';
 import { round2 } from '../../../src/engine/money';
 import { parseDate } from '../../../src/engine/date';
 import { NORMS } from './norms-table';
-import { DEPS, TODAY, findingOf, household, single, statusOf } from './input';
+import { DEPS, DEPS_TO_2026, TODAY, findingOf, household, single, statusOf } from './input';
 
 // A whole pay year worked, so the shortfall counted is the year's.
-const run = (change: Parameters<typeof household>[0]) => {
+const run = (change: Parameters<typeof household>[0], deps = DEPS) => {
   const input = household({ startDate: parseDate('2020-01-01'), ...change });
-  return assessMinimumWage(input, DEPS, { y: input.payYear, m: 12, d: 31 });
+  return assessMinimumWage(input, deps, { y: input.payYear, m: 12, d: 31 });
 };
 
 // Art. 8.1 and 8.4: the pay in money, extra payments included, against the year's minimum wage.
-describe('the monthly minimum wage, 2023 to 2026', () => {
+describe('the monthly minimum wage, 2023 to 2027', () => {
   it.each(MINIMUM_WAGE.map((r) => [r.year, r.monthly, r.annual] as const))(
     '%s: 14 × %s = %s a year',
     (_year, monthly, annual) => {
@@ -77,12 +77,13 @@ describe('the monthly minimum wage, 2023 to 2026', () => {
   });
 });
 
-describe('the hourly minimum of an external worker, 2023 to 2026', () => {
+describe('the hourly minimum of an external worker, 2023 to 2027', () => {
   it.each([
     [2023, 8.45],
     [2024, 8.87],
     [2025, 9.26],
     [2026, 9.55],
+    [2027, 10.06],
   ])('%s: %s € an hour', (year, hourly) => {
     const base = { regime: 'hourly_external', payYear: year } as const;
     expect(statusOf(run({ ...base, hourlyRate: hourly }), 'smi_hourly_external')).toBe(
@@ -105,6 +106,7 @@ describe('the hourly minimum of an external worker, 2023 to 2026', () => {
       [2024, 8.87],
       [2025, 9.26],
       [2026, 9.55],
+      [2027, 10.06],
     ]);
   });
 
@@ -126,7 +128,7 @@ describe('the hourly minimum of an external worker, 2023 to 2026', () => {
     ).toBe('not_entered');
     expect(
       statusOf(
-        run({ regime: 'hourly_external', hourlyRate: 20, payYear: 2027 }),
+        run({ regime: 'hourly_external', hourlyRate: 20, payYear: 2027 }, DEPS_TO_2026),
         'smi_hourly_external',
       ),
     ).toBe('not_published');

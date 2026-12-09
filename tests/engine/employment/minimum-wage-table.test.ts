@@ -10,15 +10,17 @@ import {
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const row2026 = MINIMUM_WAGE.find((r) => r.year === 2026) as MinimumWageRow;
-const synthetic2027: MinimumWageRow = {
-  ...row2026,
-  year: 2027,
-  publishedOn: '2027-02-10',
-  effectsFrom: '2027-01-01',
-  effectsUntil: '2027-12-31',
-  monthly: 1300,
-  daily: 43.33,
-  annual: 18200,
+const last = MINIMUM_WAGE.at(-1) as MinimumWageRow;
+const nextYear = last.year + 1;
+const syntheticNext: MinimumWageRow = {
+  ...last,
+  year: nextYear,
+  publishedOn: `${nextYear}-02-10`,
+  effectsFrom: `${nextYear}-01-01`,
+  effectsUntil: `${nextYear}-12-31`,
+  monthly: last.monthly + 100,
+  daily: last.daily + 3,
+  annual: (last.monthly + 100) * 14,
 };
 
 describe('the minimum wage table', () => {
@@ -28,7 +30,7 @@ describe('the minimum wage table', () => {
     expect(r.effectsFrom).toBe(`${year}-01-01`);
     expect(r.effectsUntil).toBe(`${year}-12-31`);
     expect(r.publishedOn).toMatch(ISO);
-    expect(r.publishedOn.startsWith(`${year}-`)).toBe(true);
+    expect([`${year}`, `${year - 1}`]).toContain(r.publishedOn.slice(0, 4));
     expect(r.url.startsWith('https://www.boe.es/')).toBe(true);
     const norm = EMPLOYMENT_NORMS[r.norm];
     expect(norm.url).toBe(r.url);
@@ -38,7 +40,7 @@ describe('the minimum wage table', () => {
 
   it('runs over consecutive years without gaps', () => {
     const years = MINIMUM_WAGE.map((r) => r.year);
-    expect(years).toEqual([2023, 2024, 2025, 2026]);
+    expect(years).toEqual([2023, 2024, 2025, 2026, 2027]);
   });
 
   it('gives 2026 per fourteen and per twelve payments', () => {
@@ -60,11 +62,11 @@ describe('minimumWageFor', () => {
     });
   });
 
-  it('never invents a year after the last decree: 2026 is only a reference', () => {
-    expect(minimumWageFor(2027, MINIMUM_WAGE)).toEqual({
+  it('never invents a year after the last decree: the last one is only a reference', () => {
+    expect(minimumWageFor(nextYear, MINIMUM_WAGE)).toEqual({
       kind: 'not_published',
-      year: 2027,
-      reference: row2026,
+      year: nextYear,
+      reference: last,
     });
   });
 
@@ -72,12 +74,12 @@ describe('minimumWageFor', () => {
     expect(minimumWageFor(2022, MINIMUM_WAGE)).toEqual({ kind: 'not_loaded', year: 2022 });
   });
 
-  it('uses an injected 2027 once it is in the table', () => {
-    const table: MinimumWageTable = [...MINIMUM_WAGE, synthetic2027];
-    expect(minimumWageFor(2027, table)).toEqual({ kind: 'published', row: synthetic2027 });
-    expect(minimumWageFor(2028, table)).toMatchObject({
+  it('uses an injected next year once it is in the table', () => {
+    const table: MinimumWageTable = [...MINIMUM_WAGE, syntheticNext];
+    expect(minimumWageFor(nextYear, table)).toEqual({ kind: 'published', row: syntheticNext });
+    expect(minimumWageFor(nextYear + 1, table)).toMatchObject({
       kind: 'not_published',
-      reference: synthetic2027,
+      reference: syntheticNext,
     });
   });
 

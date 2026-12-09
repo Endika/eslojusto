@@ -1,6 +1,6 @@
 import type { MinimumWageTable } from '../minimum-wage';
 
-// Read in the BOE on 07-10-2026: amounts from arts. 1, 3.1, 4.1 and 4.2 of each decree, and its
+// Read in the BOE on 07-10-2026, and 2027 on 09-12-2026: amounts from arts. 1, 3.1, 4.1 and 4.2 of each decree, and its
 // disposición final 3.ª, which gives it effects from 1 January to 31 December of its year.
 // A new year is one more row once its decree is published; nothing else changes.
 export const MINIMUM_WAGE: MinimumWageTable = [
@@ -59,5 +59,19 @@ export const MINIMUM_WAGE: MinimumWageTable = [
     annual: 17094,
     temporaryPerDay: 57.82,
     householdPerHour: 9.55,
+  },
+  {
+    year: 2027,
+    norm: 'rd1013_2026',
+    url: 'https://www.boe.es/eli/es/rd/2026/11/18/1013/con',
+    publishedOn: '2026-11-19',
+    effectsFrom: '2027-01-01',
+    effectsUntil: '2027-12-31',
+    retroactiveVerified: true,
+    monthly: 1286,
+    daily: 42.87,
+    annual: 18004,
+    temporaryPerDay: 60.88,
+    householdPerHour: 10.06,
   },
 ];

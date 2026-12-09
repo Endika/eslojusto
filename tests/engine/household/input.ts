@@ -11,6 +11,11 @@ import type {
 
 export const TODAY = parseDate('2026-10-08');
 export const DEPS: HouseholdDeps = { norms: HOUSEHOLD_NORMS, minimumWage: MINIMUM_WAGE };
+// The decrees up to 2026, so that 2027 stays "not published" however many rows the real table gains.
+export const DEPS_TO_2026: HouseholdDeps = {
+  ...DEPS,
+  minimumWage: MINIMUM_WAGE.filter((r) => r.year <= 2026),
+};
 
 // A synthetic full-time live-out worker paid monthly, with nothing wrong; tests override what they
 // check. Two extra payments of a monthly pay each: 1.500 × 14 = 21.000 € a year.
