@@ -96,17 +96,17 @@ export const EMPLOYMENT_NORMS: NormTable = {
     inForceSince: '2026-10-05',
     ...inForce,
   },
-  // Rewrote arts. 4, 8, 12, 14, 15, 16, 17, 21, 28 and 59 ET and art. 2 RD 723/2026 from 19-11-2026;
-  // the Congreso has yet to validate it.
+  // Rewrote arts. 4, 8, 12, 14, 15, 16, 17, 21, 28 and 59 ET and art. 2 RD 723/2026 from 19-11-2026.
+  // Validated on 26-11-2026, published the 28th.
   rdl39_2026: {
     id: 'rdl39_2026',
     citation: 'Real Decreto-ley 39/2026, de 17 de noviembre',
     url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24121',
     inForceSince: '2026-11-19',
     inForceUntil: null,
-    status: 'pending_validation',
-    statusSince: null,
-    statusUrl: null,
+    status: 'in_force',
+    statusSince: '2026-11-28',
+    statusUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25022',
   },
   // Special working-time regimes under arts. 34.7, 36.1 and 37.1 ET: shorter rests between days
   // and split weekly rests for some activities and for shift changes.
@@ -132,6 +132,6 @@ export const NORM_REVIEW: NormReview = {
   rd87_2025: '2026-11-24',
   rd126_2026: '2026-11-24',
   rd723_2026: '2026-11-24',
-  rdl39_2026: '2026-11-24',
+  rdl39_2026: '2026-12-09',
   rd1561_1995: '2026-11-24',
 };
