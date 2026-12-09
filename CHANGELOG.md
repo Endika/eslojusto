@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.119.0](https://github.com/Endika/eslojusto/compare/v1.118.9...v1.119.0) (2026-12-09)
+
+
+### Features
+
+* **employment:** add the 2027 minimum wage (RD 1013/2026) ([229788f](https://github.com/Endika/eslojusto/commit/229788fafcc0e1bbeb353a6adb9f9b0f50e97224))
+
 ## [1.118.9](https://github.com/Endika/eslojusto/compare/v1.118.8...v1.118.9) (2026-12-09)
 
 
