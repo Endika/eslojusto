@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.118.9](https://github.com/Endika/eslojusto/compare/v1.118.8...v1.118.9) (2026-12-09)
+
+
+### Bug Fixes
+
+* **employment:** mark RDL 39/2026 as validated by the Congreso ([ccd7ea2](https://github.com/Endika/eslojusto/commit/ccd7ea2da1b71edbe055fcb4de4d27f55c21162c))
+
 ## [1.118.8](https://github.com/Endika/eslojusto/compare/v1.118.7...v1.118.8) (2026-11-29)
 
 
