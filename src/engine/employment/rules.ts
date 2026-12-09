@@ -104,7 +104,8 @@ const rule = (
 ): Rule => ({ id, norm, article, url, from, until: null, supersededBy: null });
 
 // The day each cited article of the Estatuto took the wording in force, per the BOE open data on
-// 13-10-2026. Art. 37's next wording, from 23-10-2026, changes only 37.6.
+// 13-10-2026. Art. 37's later wordings, from 23-10-2026 and 26-11-2026, change only 37.3 and 37.6, and
+// art. 34's, from 26-11-2026, only 34.8.
 const ET_WORDING = {
   a3: ET_SINCE,
   a6: ET_SINCE,
