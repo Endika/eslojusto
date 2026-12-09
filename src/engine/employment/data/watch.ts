@@ -12,10 +12,11 @@ const et = (block: string, versionInForceSince: string, lastAmendedBy: string): 
   lastAmendedBy,
 });
 
-// Versions as returned by the API on 07-10-2026, updated on 24-11-2026 after RDL 39/2026.
+// Versions as returned by the API on 07-10-2026, updated on 24-11-2026 after RDL 39/2026 and on
+// 09-12-2026 after RDL 42/2026, which rewrote 34.8, 37.3 and 37.6: no rule rests on them.
 export const ARTICLE_WATCH: ArticleWatch = {
   articles: [
-    et('a34', '2023-06-30', 'BOE-A-2023-15135'),
+    et('a34', '2026-11-26', 'BOE-A-2026-24700'),
     et('a15', '2026-11-19', 'BOE-A-2026-24121'),
     et('a14', '2026-11-19', 'BOE-A-2026-24121'),
     et('a12', '2026-11-19', 'BOE-A-2026-24121'),
@@ -34,7 +35,7 @@ export const ARTICLE_WATCH: ArticleWatch = {
     et('a29', '2015-11-13', ET_ID),
     et('a35', '2015-11-13', ET_ID),
     et('a36', '2015-11-13', ET_ID),
-    et('a37', '2026-10-23', 'BOE-A-2026-20528'),
+    et('a37', '2026-11-26', 'BOE-A-2026-24700'),
     et('a59', '2026-11-19', 'BOE-A-2026-24121'),
     et('a82', '2015-11-13', ET_ID),
     {
