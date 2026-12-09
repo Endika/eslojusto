@@ -1,8 +1,15 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { fitsScreen, nextSheet, noSideScroll } from '../support/sheets';
+import { MINIMUM_WAGE } from '../../src/engine/employment/data/minimum-wage';
 
 // Every case reads the minimum wage and the norms as loaded on this day, so the clock is fixed.
 const TODAY = new Date('2026-10-08T12:00:00');
+
+const LAST_WAGE = MINIMUM_WAGE.at(-1);
+if (!LAST_WAGE) throw new Error('no minimum wage table');
+const UNPUBLISHED_YEAR = LAST_WAGE.year + 1;
+const euros = (n: number) =>
+  n.toLocaleString('es-ES', { minimumFractionDigits: 2, useGrouping: 'always' });
 
 const SIZES = [
   { name: 'desktop', viewport: { width: 1280, height: 800 } },
@@ -324,13 +331,15 @@ for (const { name, viewport } of SIZES) {
       await expect(card).toContainText('Con 25 personas o más: depende de tu convenio');
     });
 
-    test('in 2027, before its decree, the minimum wage is not yet published', async ({ page }) => {
-      await open(page, viewport, new Date('2027-01-20T12:00:00'));
-      await fillCase(page, { start: '2026-11-02', salary: '1.500,00' });
+    test('in a year before its decree, the minimum wage is not yet published', async ({ page }) => {
+      await open(page, viewport, new Date(`${UNPUBLISHED_YEAR}-01-20T12:00:00`));
+      await fillCase(page, { start: `${UNPUBLISHED_YEAR - 1}-11-02`, salary: '1.500,00' });
       const card = page.getByRole('region', { name: 'Salario frente al SMI', exact: true });
       await expect(card.locator('.item__status')).toHaveText('SMI aún no publicado');
       await card.getByText('Cómo se calcula').click();
-      await expect(card).toContainText('El SMI de 2027 aún no se ha publicado en el BOE');
+      await expect(card).toContainText(
+        `El SMI de ${UNPUBLISHED_YEAR} aún no se ha publicado en el BOE`,
+      );
     });
   });
 }
@@ -427,7 +436,7 @@ test('the page has its title, description, heading, canonical, JSON-LD and revie
     'href',
     'https://expinterweb.mites.gob.es/regcon/',
   );
-  await expect(guide.locator('tr[data-year]').first()).toContainText('17.094,00');
+  await expect(guide.locator('tr[data-year]').first()).toContainText(euros(LAST_WAGE.annual));
   // The footer names the labour norms of this section, not the final pay's guide.
   const footer = page.locator('.footer__note');
   await expect(footer).toContainText('Real Decreto 723/2026');
