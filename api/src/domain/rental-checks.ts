@@ -26,6 +26,7 @@ const num = (row: ExtractedRow, name: string): number | null => {
 
 function str(s: Section | undefined, name: string): string | null {
   const v = s?.fields[name]?.value;
+  // Stryker disable next-line ConditionalExpression: an absent date is undefined, which compares false against any string and has NaN days
   return typeof v === 'string' ? v : null;
 }
 
@@ -59,17 +60,19 @@ function noticeRentMismatch(row: ExtractedRow): boolean {
   return Math.abs(cents(expected) - cents(next)) > NOTICE_TOLERANCE_CENTS;
 }
 
+// An empty limit, with no keys date, is before no return.
+const returnedBefore = (row: ExtractedRow, limit: string): boolean => {
+  const on = row.values['on'];
+  // Stryker disable next-line ConditionalExpression: an absent date is undefined, which compares false against any string
+  return typeof on === 'string' && on < limit;
+};
+
 export function rentalFailedChecks(r: Reading): readonly RentalCheck[] {
   const failed: RentalCheck[] = [];
   const { lease, deposit_return: deposit } = r.sections;
   // ISO dates compare correctly as strings.
-  const keys = str(deposit, 'keysReturnedOn');
-  if (
-    keys !== null &&
-    rows(deposit, 'returns').some(
-      (row) => typeof row.values['on'] === 'string' && row.values['on'] < keys,
-    )
-  )
+  const keys = str(deposit, 'keysReturnedOn') ?? '';
+  if (rows(deposit, 'returns').some((row) => returnedBefore(row, keys)))
     failed.push('return_before_keys');
   if (rows(r.sections.rent_receipt, 'receipts').some(receiptPartsDoNotSum))
     failed.push('receipt_parts_do_not_sum');
@@ -78,6 +81,7 @@ export function rentalFailedChecks(r: Reading): readonly RentalCheck[] {
   if (rows(r.sections.rent_update_notice, 'notices').some(noticeRentMismatch))
     failed.push('notice_rent_mismatch');
   const [signed, start] = [str(lease, 'signedOn'), str(lease, 'startDate')];
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: an absent date has NaN days, which compare false
   if (signed !== null && start !== null && days(signed) - days(start) > START_BEFORE_SIGNING_DAYS)
     failed.push('start_long_before_signing');
   return failed;

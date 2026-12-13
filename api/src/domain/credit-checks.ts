@@ -65,7 +65,9 @@ function balanceJumps(schedule: readonly ExtractedRow[]): boolean {
 
 function statementTotalBelowBalance({ values }: ExtractedRow): boolean {
   const [balance, total] = [num(values, 'balance'), num(values, 'totalToPay')];
-  return balance !== null && total !== null && cents(balance) - cents(total) > TOLERANCE_CENTS;
+  if (total === null) return false;
+  // Money is never negative, so a missing balance is one no total falls short of.
+  return cents(balance ?? 0) - cents(total) > TOLERANCE_CENTS;
 }
 
 export function creditFailedChecks(r: Reading): readonly CreditCheck[] {

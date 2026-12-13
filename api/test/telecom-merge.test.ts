@@ -95,6 +95,90 @@ describe('telecomFailedChecks', () => {
   });
 });
 
+describe('telecomFailedChecks at their limits', () => {
+  const bill = (document: number, total: number) =>
+    row({ document, periodFrom: '2026-08-01', periodTo: '2026-08-31', total });
+  const line = (document: number, kind: string, amount: number) => row({ document, kind, amount });
+
+  it('allows a euro of charges above the total and flags a cent more', () => {
+    const above = (amount: number) => ({
+      telecom_bill: { bills: [bill(2, 100)], lines: [line(2, 'fixed_fee', amount)] },
+    });
+    expect(checks(above(101))).toEqual([]);
+    expect(checks(above(101.01))).toEqual(['lines_above_total']);
+  });
+
+  it('takes a discount off the charges', () => {
+    expect(
+      checks({
+        telecom_bill: {
+          bills: [bill(2, 50)],
+          lines: [line(2, 'fixed_fee', 100), line(2, 'discount', 50)],
+        },
+      }),
+    ).toEqual([]);
+  });
+
+  it('counts only the lines of each bill’s own document', () => {
+    expect(
+      checks({
+        telecom_bill: {
+          bills: [bill(1, 100), bill(2, 100)],
+          lines: [line(1, 'fixed_fee', 100), line(2, 'fixed_fee', 100)],
+        },
+      }),
+    ).toEqual([]);
+  });
+
+  it('flags the one bill whose lines are above its total among several', () => {
+    expect(
+      checks({
+        telecom_bill: {
+          bills: [bill(1, 100), bill(2, 100)],
+          lines: [line(1, 'fixed_fee', 100), line(2, 'fixed_fee', 200)],
+        },
+      }),
+    ).toEqual(['lines_above_total']);
+  });
+
+  it('checks no bill without its total', () => {
+    expect(
+      checks({
+        telecom_bill: {
+          bills: [row({ document: 2 })],
+          lines: [line(2, 'fixed_fee', 100)],
+        },
+      }),
+    ).toEqual([]);
+  });
+
+  it('does not flag a period that ends the day it starts', () => {
+    expect(
+      checks({
+        telecom_bill: {
+          bills: [row({ document: 2, periodFrom: '2026-08-01', periodTo: '2026-08-01' })],
+          lines: [
+            row({ document: 2, kind: 'other', from: '2026-08-10', to: '2026-08-10', amount: 1 }),
+          ],
+        },
+      }),
+    ).toEqual([]);
+  });
+
+  it('flags the one bill whose period ends before it starts among several', () => {
+    expect(
+      checks({
+        telecom_bill: {
+          bills: [
+            row({ document: 1, periodFrom: '2026-07-01', periodTo: '2026-07-31' }),
+            row({ document: 2, periodFrom: '2026-08-31', periodTo: '2026-08-01' }),
+          ],
+        },
+      }),
+    ).toEqual(['period_end_before_start']);
+  });
+});
+
 describe('telecomIncomplete', () => {
   it('doubts a legible contract with no commitment, penalty or price clause', () => {
     const incomplete = (input: Record<string, unknown>) => {
@@ -104,6 +188,12 @@ describe('telecomIncomplete', () => {
     expect(incomplete({ telecom_contract: { commitmentMonths: f(18) }, telecom_bill: BILL })).toBe(
       false,
     );
+    expect(incomplete({ telecom_contract: { agreedPenalty: f(300) }, telecom_bill: BILL })).toBe(
+      false,
+    );
+    expect(
+      incomplete({ telecom_contract: { priceReviewIndex: f('ipc') }, telecom_bill: BILL }),
+    ).toBe(false);
     expect(
       incomplete({ telecom_contract: { signedOn: f('2025-03-01') }, telecom_bill: BILL }),
     ).toBe(true);

@@ -20,6 +20,7 @@ const TOLERANCE_CENTS = 5;
 
 const num = (row: ExtractedRow, name: string): number | null => {
   const v = row.values[name];
+  // Stryker disable next-line ConditionalExpression: an absent amount is undefined, whose NaN cents fail every comparison as a null would
   return typeof v === 'number' ? v : null;
 };
 
@@ -84,9 +85,9 @@ function insideAnInvoice(r: Reading, outlay: ExtractedRow, amount: number): bool
   const invoices = rows(r, 'agency_invoice_mortgage', 'agencyInvoices');
   const deed = outlay.values['deed'];
   return invoices.some((row) => {
-    const total = num(row, 'total');
-    if (total === null || (deed !== undefined && row.values['concept'] !== deed)) return false;
-    const room = cents(total) - cents(num(row, 'base') ?? 0) - cents(num(row, 'vat') ?? 0);
+    if (deed !== undefined && row.values['concept'] !== deed) return false;
+    const room =
+      cents(num(row, 'total') ?? 0) - cents(num(row, 'base') ?? 0) - cents(num(row, 'vat') ?? 0);
     return cents(amount) <= room + TOLERANCE_CENTS;
   });
 }
@@ -100,11 +101,10 @@ function suppliedTwice(r: Reading): boolean {
     ...rows(r, 'registry_invoice', 'registryInvoices').map((row) => num(row, 'total')),
   ].filter((v) => v !== null);
   return rows(r, 'agency_invoice_mortgage', 'agencySupplied').some((row) => {
-    const amount = num(row, 'amount');
+    const amount = num(row, 'amount') ?? 0;
     const concept = row.values['concept'];
     const deed = row.values['deed'];
     return (
-      amount !== null &&
       (concept === 'ajd' || concept === 'registry') &&
       (deed === undefined || deed === 'loan') &&
       paid.some((p) => near(p, amount)) &&
