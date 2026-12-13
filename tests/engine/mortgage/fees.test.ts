@@ -79,6 +79,15 @@ describe('art. 23.5 LCCI, variable rate', () => {
     expect(keys(f)).toEqual(['fees.lcci_variable', 'fees.after_period', 'fees.above_cap']);
   });
 
+  it('a fee of nothing after the period is within a cap of nothing, with no loss to bound', () => {
+    const f = only(
+      lcciVariable('b_025_3y', [operation('2025-06-01', 'partial_prepayment', 10_000, 0)]),
+    );
+    expect(brief(f)).toEqual(['within_cap', 0, 0, null]);
+    expect(keys(f)).toEqual(['fees.lcci_variable', 'fees.after_period', 'fees.within_cap']);
+    expect(sourceIds(f)).toEqual(['prepayment_lcci_variable']);
+  });
+
   it('an unknown option is worked out both ways; the total counts the higher cap', () => {
     const items = run(
       lcciVariable('unknown', [operation('2025-02-10', 'partial_prepayment', 10_000, 25)]),
@@ -175,14 +184,20 @@ describe('art. 23.7 LCCI, fixed rate', () => {
 });
 
 describe('art. 23.6 LCCI, a switch to a fixed rate, by the day of the switch', () => {
-  it('2021: 0,15 % in the first three years, 150 € on 100.000 €', () => {
-    const f = only(
-      lcciVariable(null, [operation('2021-05-10', 'fixed_rate_novation', 100_000, 300)]),
-    );
-    expect(brief(f)).toEqual(['above_cap', 0.15, 150, 150]);
-    expect(keys(f)).toEqual(['fees.conversion', 'fees.above_cap']);
-    expect(sourceIds(f)).toEqual(['conversion_cap_2019']);
-  });
+  it.each([
+    [300, 'above_cap', 150, ['fees.conversion', 'fees.above_cap']],
+    [100, 'within_cap', null, ['fees.conversion', 'fees.within_cap']],
+  ] as const)(
+    '2021: 0,15 % in the first three years, 150 € on 100.000 €; %d € charged is %s, with no loss bound',
+    (fee, status, amount, calculation) => {
+      const f = only(
+        lcciVariable(null, [operation('2021-05-10', 'fixed_rate_novation', 100_000, fee)]),
+      );
+      expect(brief(f)).toEqual([status, 0.15, 150, amount]);
+      expect(keys(f)).toEqual(calculation);
+      expect(sourceIds(f)).toEqual(['conversion_cap_2019']);
+    },
+  );
 
   it.each([
     ['2023-03-15', 'conversion_cap_2022'],
@@ -225,12 +240,13 @@ describe('art. 23.6 LCCI, a switch to a fixed rate, by the day of the switch', (
 
   it('under the 2019 wording a fee on a switch that repays nothing is not checkable', () => {
     const f = only(lcciVariable(null, [operation('2021-05-10', 'fixed_rate_novation', 0, 120)]));
-    expect([...brief(f), keys(f)]).toEqual([
+    expect([...brief(f), keys(f), sourceIds(f)]).toEqual([
       'not_checkable',
       null,
       null,
       null,
       ['fees.conversion_no_repayment_2019'],
+      ['conversion_cap_2019'],
     ]);
   });
 
@@ -366,13 +382,28 @@ describe('deeds the regime of their date leaves unchecked', () => {
       operations: [operation('2021-05-10', 'fixed_rate_novation', 90_000, 450)],
     });
     const [deedRegime, lcciReach] = feeFindings(items[0] as FeeItem);
-    expect(deedRegime && keys(deedRegime)).toEqual(['fees.earlier_deed_novation']);
+    expect(deedRegime && [deedRegime.status, ...keys(deedRegime)]).toEqual([
+      'not_checkable',
+      'fees.earlier_deed_novation',
+    ]);
     expect(lcciReach && [...brief(lcciReach), sourceIds(lcciReach)]).toEqual([
       'above_cap',
       0,
       0,
       450,
       ['conversion_cap_2019'],
+    ]);
+  });
+
+  it('a 2015 deed switched to fixed before the LCCI has no wording of art. 23.6: both readings agree', () => {
+    const f = only({
+      deedOn: d('2015-02-20'),
+      operations: [operation('2018-05-10', 'fixed_rate_novation', 90_000, 450)],
+    });
+    expect([f.status, keys(f), sourceIds(f)]).toEqual([
+      'not_checkable',
+      ['fees.earlier_deed_novation'],
+      [],
     ]);
   });
 
@@ -408,21 +439,65 @@ describe('what each cap says and cites', () => {
     return item?.kind === 'single' ? item.finding : undefined;
   };
 
+  const lcci2020 = {
+    deedOn: d('2020-03-01'),
+    rateType: 'variable' as const,
+    prepaymentOption: 'a_015_5y' as const,
+  };
   it.each([
     [
       'Ley 41/2007 pending',
       'law41_2007',
-      'review_it',
       ['prepayment_law41'],
       { deedOn: d('2010-04-20'), rateType: 'variable' as const },
       '2012-06-01',
+      'partial_prepayment',
     ],
-  ] as const)('a repayment with %s', (_, id, status, rules, input, on) => {
+    [
+      'the LCCI pending',
+      'lcci',
+      ['prepayment_lcci_variable'],
+      lcci2020,
+      '2021-05-10',
+      'partial_prepayment',
+    ],
+    [
+      'RDL 19/2022 pending, inside its window',
+      'rdl19_2022',
+      ['fee_free_window'],
+      lcci2020,
+      '2023-05-10',
+      'partial_prepayment',
+    ],
+    [
+      'RDL 8/2023 pending, on a switch',
+      'rdl8_2023',
+      ['conversion_cap_2023'],
+      lcci2020,
+      '2025-03-10',
+      'fixed_rate_novation',
+    ],
+  ] as const)('a repayment with %s is only to review', (_, id, rules, input, on, kind) => {
     const f = first(norm(id, pending), {
       ...input,
-      operations: [operation(on, 'partial_prepayment', 10_000, 0)],
+      operations: [operation(on, kind, 10_000, 0)],
     });
-    expect(view(f)).toEqual([status, ['fees.doubtful_norm'], rules]);
+    expect(view(f)).toEqual(['review_it', ['fees.doubtful_norm'], rules]);
+  });
+
+  it.each([
+    ['a full repayment with insurance', 'full_prepayment', true, '2020-03-01', true],
+    ['a partial repayment', 'partial_prepayment', true, '2020-03-01', false],
+    ['a full repayment without insurance', 'full_prepayment', false, '2020-03-01', false],
+    ['a full repayment of an earlier deed', 'full_prepayment', true, '2010-04-20', false],
+  ] as const)('%s: the unused premium is noted %s', (_, kind, hadInsurance, deedOn, noted) => {
+    const f = first(DEPS, {
+      ...lcci2020,
+      deedOn: d(deedOn),
+      operations: [operation('2021-05-10', kind, 10_000, 0, { hadInsurance })],
+    });
+    expect(keys(f as FeeFinding).includes('fees.unused_premium')).toBe(noted);
+    expect(sourceIds(f as FeeFinding).includes('unused_premium')).toBe(noted);
   });
 
   it.each([
@@ -477,5 +552,31 @@ describe('the readings an operation is worked out in', () => {
         operations: [operation('2023-05-10', 'partial_prepayment', 10_000, 0)],
       }),
     ).toEqual(['earlier_deed', ['variable.deed_regime', 'variable.lcci_reach']]);
+  });
+
+  it.each([
+    [
+      'a mixed rate splits only its variable reading by the revision',
+      {
+        ...old,
+        rateType: 'mixed' as const,
+        operations: [operation('2021-05-10', 'partial_prepayment', 10_000, 0)],
+      },
+      [
+        'rate_type_and_rate_revision',
+        ['fixed', 'variable.revised_yearly', 'variable.revised_less_often'],
+      ],
+    ],
+    [
+      'a switch is not split by the revision',
+      {
+        ...old,
+        rateType: 'variable' as const,
+        operations: [operation('2021-05-10', 'fixed_rate_novation', 10_000, 0)],
+      },
+      ['earlier_deed', ['variable.deed_regime', 'variable.lcci_reach']],
+    ],
+  ] as const)('%s', (_, change, expected) => {
+    expect(whens(change)).toEqual(expected);
   });
 });

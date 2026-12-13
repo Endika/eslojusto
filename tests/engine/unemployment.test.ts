@@ -4,10 +4,12 @@ import {
   fromOrdinal,
   daysInMonth,
   ordinal,
+  toIso,
   parseDate as f,
   type CivilDate,
 } from '../../src/engine/date';
 import {
+  durationForDays,
   estimateBenefit,
   BENEFIT_2026,
   type BenefitEstimate,
@@ -247,6 +249,89 @@ const withOtherContracts = (
   contracts: readonly ContributionPeriod[],
   benefitDrawnSince: boolean | null,
 ): OtherContracts => ({ contracts, benefitDrawnSince });
+
+describe('benefit: the thresholds of arts. 269 and 270 LGSS, to the day', () => {
+  const END = '2026-09-30';
+  const contractOf = (days: number) =>
+    input('objective_dismissal', toIso(fromOrdinal(ordinal(f(END)) - days + 1)), END, 2000, 14);
+  // A row of `days` days that ends a month before the contract starts.
+  const rowOf = (days: number, contract: FinalPayInput) => {
+    const end = ordinal(contract.startDate) - 30;
+    return period(toIso(fromOrdinal(end - days + 1)), toIso(fromOrdinal(end)));
+  };
+
+  it.each([
+    [2159, 660],
+    [2160, 720],
+    [1979, 600],
+    [1980, 660],
+    [1799, 540],
+    [1800, 600],
+    [1619, 480],
+    [1620, 540],
+    [1439, 420],
+    [1440, 480],
+    [1259, 360],
+    [1260, 420],
+    [1079, 300],
+    [1080, 360],
+    [899, 240],
+    [900, 300],
+    [719, 180],
+    [720, 240],
+    [539, 120],
+    [540, 180],
+    [359, 0],
+    [360, 120],
+  ])('%d days of contributions give %d days of benefit', (days, benefit) => {
+    expect(durationForDays(days)).toBe(benefit);
+  });
+
+  it.each([
+    [359, 'depends_on_work_history', 0],
+    [360, 'met_by_this_contract', 120],
+  ] as const)(
+    '%d days in this contract alone: %s, %d days of benefit',
+    (days, qualifying, benefit) => {
+      const r = entitled(contractOf(days), 0);
+      expect([r.contractDays, r.qualifying, r.duration]).toEqual([
+        days,
+        qualifying,
+        { kind: 'at_least', days: benefit },
+      ]);
+    },
+  );
+
+  it.each([
+    [179, 'short_contract'],
+    [180, null],
+  ] as const)('%d days in this contract: figures say %s', (days, reason) => {
+    const r = entitled(contractOf(days), 0);
+    expect(r.noFigures).toBe(reason);
+    expect(r.figures === null).toBe(reason !== null);
+  });
+
+  it.each([
+    [179, 'depends_on_work_history'],
+    [180, 'met_with_other_contracts'],
+  ] as const)('a row of %d days beside 180 with no benefit drawn since: %s', (days, qualifying) => {
+    const e = contractOf(180);
+    const r = entitled(e, 0, withOtherContracts([rowOf(days, e)], false));
+    expect([r.contributedDays, r.qualifying]).toEqual([180 + days, qualifying]);
+  });
+
+  it('a row of a single day counts', () => {
+    const e = contractOf(200);
+    const r = entitled(e, 0, withOtherContracts([rowOf(1, e)], false));
+    expect(r.contributedDays).toBe(201);
+  });
+
+  it('a resignation is not entitled, and cites art. 267', () => {
+    const r = estimateBenefit({ ...contractOf(400), cause: 'resignation' }, 0);
+    expect(r.entitled).toBe('no');
+    expect(r.sources.map((x) => x.id)).toEqual(['lgss267']);
+  });
+});
 
 describe('benefit: validateOtherContracts', () => {
   const e = input('objective_dismissal', '2025-01-01', '2026-06-30', 2000, 14);
