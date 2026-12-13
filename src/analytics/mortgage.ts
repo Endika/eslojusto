@@ -8,14 +8,13 @@ import type { Detail } from '../calculator/ports';
 import type { PassMode } from '../documents/ports';
 import type { CompletedMortgageReview, MortgageEvents, Step } from '../mortgage/ports';
 import {
-  MORTGAGE_EXPENSE_STATUSES,
-  MORTGAGE_FEE_STATUSES,
   attemptBucket,
   differenceBucket,
   reviewSecondsBucket,
   type Props,
   type Track,
 } from './events';
+import { MORTGAGE_EXPENSE_STATUSES, MORTGAGE_FEE_STATUSES } from './catalogue/mortgage';
 import { sectionAnalytics } from './section';
 import { soleStatus } from './status';
 

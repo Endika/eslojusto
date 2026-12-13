@@ -20,15 +20,14 @@ import type {
   Step as RenewalStep,
 } from '../bills/renewal/ports';
 import {
-  BILLS_STATUSES,
   attemptBucket,
   basketSizeBucket,
   differenceBucket,
   reviewSecondsBucket,
-  type BillsTrackedItemId,
   type Props,
   type Track,
 } from './events';
+import { BILLS_STATUSES, type BillsTrackedItemId } from './catalogue/bills';
 import { sectionAnalytics } from './section';
 import { soleStatus } from './status';
 

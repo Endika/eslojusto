@@ -2,13 +2,13 @@ import type { Assessed, Finding, HouseholdInput } from '../engine/household/type
 import { countedAmount, type HouseholdReview } from '../engine/household/review';
 import type { HouseholdEvents, Step } from '../household/ports';
 import {
-  HOUSEHOLD_STATUSES,
   attemptBucket,
   differenceBucket,
   reviewSecondsBucket,
   type Props,
   type Track,
 } from './events';
+import { HOUSEHOLD_STATUSES } from './catalogue/household';
 import { sectionAnalytics } from './section';
 
 type Completed = Props<'household_review_completed'>;
