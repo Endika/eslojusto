@@ -374,9 +374,14 @@ describe('global stack', () => {
       );
   });
 
-  it('budgets 10 USD a month with alerts at 50, 80 and 100%', () => {
+  it('budgets 10 USD a month of this account alone with alerts at 50, 80 and 100%', () => {
     globalTemplate.hasResourceProperties('AWS::Budgets::Budget', {
-      Budget: { BudgetLimit: { Amount: 10, Unit: 'USD' }, TimeUnit: 'MONTHLY', BudgetType: 'COST' },
+      Budget: {
+        BudgetLimit: { Amount: 10, Unit: 'USD' },
+        TimeUnit: 'MONTHLY',
+        BudgetType: 'COST',
+        CostFilters: { LinkedAccount: [{ Ref: 'AWS::AccountId' }] },
+      },
       NotificationsWithSubscribers: [50, 80, 100].map((threshold) => ({
         Notification: Match.objectLike({ Threshold: threshold, NotificationType: 'ACTUAL' }),
         Subscribers: [{ SubscriptionType: 'EMAIL', Address: 'alerts@example.com' }],
