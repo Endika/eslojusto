@@ -43,7 +43,7 @@ git diff --name-status -M --diff-filter=AMRD "$base"...HEAD -- src tests |
   while read -r f; do
     # Comments are dropped first: prose such as «… a document.» must not take a file out.
     sed -E -e '/^[[:space:]]*(\/\/|\/\*|\*)/d' -e 's#[[:space:]]//.*$##' "$f" |
-      grep -qE '(^|[^.[:alnum:]_$])(document|window)\.|querySelector|addEventListener' ||
+      grep -E '(^|[^.[:alnum:]_$])(document|window)\.|querySelector|addEventListener' >/dev/null ||
       echo "$f"
   done |
   sort -u | paste -sd, -
