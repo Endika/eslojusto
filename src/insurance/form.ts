@@ -1,6 +1,5 @@
-import { parseAmount } from '../calculator/number';
 import { pick, triState } from '../calculator/review-form';
-import { parseDate, type CivilDate } from '../engine/date';
+import type { CivilDate } from '../engine/date';
 import { scope } from '../engine/insurance/scope';
 import type {
   CarCover,
@@ -15,6 +14,8 @@ import {
   type ValidationCode,
   type ValidationError,
 } from '../engine/insurance/validate';
+import type { FieldError as AnswerError } from '../forms/answers';
+import { formAnswers } from '../forms/form-answers';
 import type { InsuranceFormField } from './ports';
 
 export type { InsuranceFormField } from './ports';
@@ -59,10 +60,7 @@ export const sheetOfField = (field: InsuranceFormField): Sheet =>
 export type FieldErrorCode = ValidationCode | 'missing_value' | 'missing_choice' | 'invalid_amount';
 
 // The UI words `code` through `client.insurance.error.<code>`.
-export interface FieldError {
-  readonly field: InsuranceFormField;
-  readonly code: FieldErrorCode;
-}
+export type FieldError = AnswerError<InsuranceFormField, FieldErrorCode>;
 
 // Where each of the engine's fields is asked.
 const FIELD_OF: Readonly<Record<InsuranceField, InsuranceFormField>> = {
@@ -88,68 +86,29 @@ interface Reading {
 // FormData leaves out disabled controls, so a question that does not apply never reaches the
 // engine.
 function read(form: HTMLFormElement): Reading {
-  const data = new FormData(form);
-  const errors: FieldError[] = [];
-  const text = (field: InsuranceFormField): string | null => {
-    const v = data.get(field);
-    return typeof v === 'string' ? v : null;
-  };
-  const asked = (field: InsuranceFormField) =>
-    form.querySelector(`[name="${field}"]:not(:disabled)`) !== null;
-  const fail = (field: InsuranceFormField, code: FieldErrorCode) => errors.push({ field, code });
-
-  const choice = <T extends string>(field: InsuranceFormField, options: readonly T[]): T | null => {
-    const v = pick(text(field), options);
-    if (v === null) fail(field, 'missing_choice');
-    return v;
-  };
-  // An answer that is not asked reads as «No lo sé», never as a choice the person did not make.
-  const answer = (field: InsuranceFormField): boolean | null => {
-    if (!asked(field)) return null;
-    const v = triState(text(field));
-    if (v === undefined) {
-      fail(field, 'missing_choice');
-      return null;
-    }
-    return v;
-  };
-  const date = (field: InsuranceFormField, required: boolean): CivilDate | null => {
-    if (!asked(field)) return null;
-    const t = text(field)?.trim() ?? '';
-    if (t === '') {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    try {
-      return parseDate(t);
-    } catch {
-      fail(field, 'invalid_date');
-      return null;
-    }
-  };
-  const premium = (field: InsuranceFormField): number | null => {
-    if (!asked(field)) return null;
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) return null;
-    if (Number.isNaN(n)) {
-      fail(field, 'invalid_amount');
-      return null;
-    }
-    return n;
-  };
-
-  const line = choice('line', LINES);
+  const { errors, fail, text, asked, choice, answer, number, date } = formAnswers<
+    InsuranceFormField,
+    FieldErrorCode
+  >(form, { onlyAsked: true });
+  // Unlike the other questions, the policy line is read even when it is not asked, so a form
+  // without it fails on it.
+  const line = pick(text('line'), LINES);
+  if (line === null) fail('line', 'missing_choice');
   if (line === null || !COVERED.includes(line))
     return { errors, line, expiresOn: null, input: null };
 
-  const carCover = asked('carCover') ? choice('carCover', CAR_COVERS) : null;
-  const mortgageRequired = answer('mortgageRequired');
-  const renews = answer('renews');
+  const premium = (field: InsuranceFormField) => number(field, false, 'invalid_amount');
+  // An answer that is not asked reads as «No lo sé», never as a choice the person did not make.
+  const yesNo = (field: InsuranceFormField) => answer(field) ?? null;
+
+  const carCover = choice('carCover', CAR_COVERS);
+  const mortgageRequired = yesNo('mortgageRequired');
+  const renews = yesNo('renews');
   const expiresOn = date('expiresOn', true);
 
-  const distance = answer('distance');
+  const distance = yesNo('distance');
   const concludedOn = date('concludedOn', distance === true);
-  const policyReceived = answer('policyReceived');
+  const policyReceived = yesNo('policyReceived');
   const policyReceivedOn = date('policyReceivedOn', false);
 
   let notice: RenewalNotice | null = null;
@@ -159,7 +118,7 @@ function read(form: HTMLFormElement): Reading {
     const receivedOn = date('noticeReceivedOn', true);
     const previousPremium = premium('previousPremium');
     const newPremium = premium('newPremium');
-    const changes = answer('changes');
+    const changes = yesNo('changes');
     if (receivedOn) notice = { receivedOn, previousPremium, newPremium, changes };
   }
 

@@ -1,5 +1,5 @@
 import { parseAmount } from '../calculator/number';
-import { pick, triState } from '../calculator/review-form';
+import { pick } from '../calculator/review-form';
 import { dateOf } from '../documents/read';
 import { compareDates, type CivilDate } from '../engine/date';
 import { MIN_PRINCIPAL, scope } from '../engine/credit/scope';
@@ -22,6 +22,8 @@ import {
   type ValidationCode,
   type ValidationError,
 } from '../engine/credit/validate';
+import type { FieldError as AnswerError } from '../forms/answers';
+import { formAnswers } from '../forms/form-answers';
 import type { CreditFormField } from './ports';
 
 export type { CreditFormField } from './ports';
@@ -93,24 +95,16 @@ export type FieldErrorCode =
   | 'invalid_count';
 
 // The UI words `code` through `client.credit.error.<code>`.
-export interface FieldError {
-  readonly field: CreditFormField;
-  readonly code: FieldErrorCode;
-}
+export type FieldError = AnswerError<CreditFormField, FieldErrorCode>;
 
 const LOANS: readonly ProductAnswer[] = ['personal_loan', 'car_loan'];
 // Any day: the scope reads it only once the earlier reasons are settled.
 const NO_DATE: CivilDate = { y: 1, m: 1, d: 1 };
 
-const textOf = (data: FormData, field: CreditFormField): string | null => {
-  const v = data.get(field);
-  return typeof v === 'string' ? v : null;
-};
-
 // The answers the door reads: what the credit is, what for, how much and when. Null until the
 // sheets before it have answers that read.
-function doorScope(data: FormData): Scope | null {
-  const product = pick(textOf(data, 'product'), PRODUCTS);
+function doorScope(text: (field: CreditFormField) => string | null): Scope | null {
+  const product = pick(text('product'), PRODUCTS);
   if (product === null) return null;
   const door = {
     product: 'personal_loan' as CreditProduct,
@@ -121,22 +115,21 @@ function doorScope(data: FormData): Scope | null {
     agreedOn: NO_DATE,
   };
   if (product === 'mortgage' || product === 'lease') return scope(door);
-  const purpose = pick(textOf(data, 'purpose'), PURPOSES);
+  const purpose = pick(text('purpose'), PURPOSES);
   if (purpose === null) return null;
   if (purpose === 'business') return scope({ ...door, purpose });
-  const principal = parseAmount(
-    textOf(data, product === 'revolving' ? 'cardLimit' : 'principal') ?? '',
-  );
+  const principal = parseAmount(text(product === 'revolving' ? 'cardLimit' : 'principal') ?? '');
   if (principal === null || Number.isNaN(principal) || principal <= 0) return null;
   if (principal < MIN_PRINCIPAL) return scope({ ...door, principal });
-  const agreedOn = dateOf(textOf(data, 'agreedOn')?.trim() ?? '');
+  const agreedOn = dateOf(text('agreedOn')?.trim() ?? '');
   if (agreedOn === null) return null;
   return scope({ ...door, product, principal, agreedOn });
 }
 
 // The reach of the review once the door's answers read: consumer credit under the 2011 law, or a
 // revolving card of any date for the indicator alone. Null until it can be told.
-export const formScope = (form: HTMLFormElement): Scope | null => doorScope(new FormData(form));
+export const formScope = (form: HTMLFormElement): Scope | null =>
+  doorScope(formAnswers<CreditFormField, FieldErrorCode>(form).text);
 
 interface Reading {
   readonly errors: FieldError[];
@@ -149,55 +142,20 @@ interface Reading {
 // engine. What depends on the door (a card concluded before the 2011 law is asked only what its
 // indicator needs) is decided here, since no single answer switches it.
 function read(form: HTMLFormElement, today: CivilDate): Reading {
-  const data = new FormData(form);
-  const errors: FieldError[] = [];
-  const text = (field: CreditFormField) => textOf(data, field);
-  const asked = (field: CreditFormField) =>
-    form.querySelector(`[name="${field}"]:not(:disabled)`) !== null;
-  const fail = (field: CreditFormField, code: FieldErrorCode) => errors.push({ field, code });
-
-  const choice = <T extends string>(field: CreditFormField, options: readonly T[]): T | null => {
-    if (!asked(field)) return null;
-    const v = pick(text(field), options);
-    if (v === null) fail(field, 'missing_choice');
-    return v;
-  };
-  // Undefined while not asked or unanswered; «No lo sé» reads as null.
-  const answer = (field: CreditFormField): boolean | null | undefined => {
-    if (!asked(field)) return undefined;
-    const v = triState(text(field));
-    if (v === undefined) fail(field, 'missing_choice');
-    return v;
-  };
+  const {
+    errors,
+    fail,
+    text,
+    choice,
+    answer,
+    number,
+    date: dateOn,
+  } = formAnswers<CreditFormField, FieldErrorCode>(form, { onlyAsked: true });
   // A day already gone: what the contract says happened.
   const date = (field: CreditFormField, required: boolean, past = false): CivilDate | null => {
-    if (!asked(field)) return null;
-    const t = text(field)?.trim() ?? '';
-    if (t === '') {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    const d = dateOf(t);
-    if (d === null) fail(field, 'invalid_date');
-    else if (past && compareDates(d, today) > 0) fail(field, 'in_future');
+    const d = dateOn(field, required);
+    if (d !== null && past && compareDates(d, today) > 0) fail(field, 'in_future');
     return d;
-  };
-  const number = (
-    field: CreditFormField,
-    required: boolean,
-    invalid: FieldErrorCode,
-  ): number | null => {
-    if (!asked(field)) return null;
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    if (Number.isNaN(n)) {
-      fail(field, invalid);
-      return null;
-    }
-    return n;
   };
   const amount = (field: CreditFormField, required: boolean) =>
     number(field, required, 'invalid_amount');
@@ -213,7 +171,7 @@ function read(form: HTMLFormElement, today: CivilDate): Reading {
   };
 
   const product = choice('product', PRODUCTS);
-  const reach = doorScope(data);
+  const reach = doorScope(text);
   if (product === null || product === 'mortgage' || product === 'lease')
     return { errors, product, input: null };
   const revolving = product === 'revolving';

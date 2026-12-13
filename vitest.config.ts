@@ -24,6 +24,7 @@ export default defineConfig({
       'tests/mortgage/**/*.test.ts',
       'tests/credit/**/*.test.ts',
       'tests/bills/**/*.test.ts',
+      'tests/forms/**/*.test.ts',
       'tests/content/**/*.test.ts',
       'tests/law/**/*.test.ts',
     ],

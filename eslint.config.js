@@ -102,7 +102,7 @@ const employmentReach = {
 // its composition root passes in; of the calculator, only what every section shares; of reading
 // documents, only the shared contract, ports, quotes, summary lines and letter details.
 const insuranceReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|calculation|law/sources|insurance/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|calculation|law/sources|insurance/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/insurance reaches the insurance engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes, summary lines and letter details, and the translator type.',
 };
@@ -110,7 +110,7 @@ const insuranceReach = {
 // composition root passes in; of the calculator, only what every section shares; of reading
 // documents, only the shared contract, ports, quotes, summary lines and letter details.
 const creditReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|calculation|law/sources|credit/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|calculation|law/sources|credit/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/credit reaches the credit engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes, summary lines and letter details, and the translator type.',
 };
@@ -128,7 +128,7 @@ const mortgageReach = {
 // Each review lives in its own folder and shares the bills result and answers one level up.
 // Allowlists of plain segments, so no spelling of a path gets around them.
 const billsShared =
-  'engine/(date|law/sources|bills/[\\w-]+)|calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)|documents/(basket|contract|letter|ports|quote|read|summary)|i18n/(client|dates)';
+  'engine/(date|law/sources|bills/[\\w-]+)|calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)|forms/(answers|form-answers)|documents/(basket|contract|letter|ports|quote|read|summary)|i18n/(client|dates)';
 const billsReach = {
   regex: `^(?!\\./[\\w-]+$|\\.\\./(${billsShared})$)`,
   message:
