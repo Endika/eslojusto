@@ -43,8 +43,8 @@ function jpegSize(b: Uint8Array): ImageSize | null {
 function webpSize(b: Uint8Array): ImageSize | null {
   if (b.length < 30 || ascii(b, 0, 4) !== 'RIFF' || ascii(b, 8, 4) !== 'WEBP') return null;
   const chunk = ascii(b, 12, 4);
-  let width: number;
-  let height: number;
+  let width = 0;
+  let height = 0;
   if (chunk === 'VP8 ') {
     width = u16le(b, 26) & 0x3fff;
     height = u16le(b, 28) & 0x3fff;
@@ -56,8 +56,6 @@ function webpSize(b: Uint8Array): ImageSize | null {
   } else if (chunk === 'VP8X') {
     width = u24le(b, 24) + 1;
     height = u24le(b, 27) + 1;
-  } else {
-    return null;
   }
   return width > 0 && height > 0 ? { format: 'image/webp', width, height } : null;
 }

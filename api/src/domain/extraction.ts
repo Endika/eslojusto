@@ -73,7 +73,7 @@ const hasOnlyKeys = (v: Record<string, unknown>, allowed: readonly string[]): bo
   Object.keys(v).every((k) => allowed.includes(k));
 
 const isConfidence = (v: unknown): v is Confidence =>
-  typeof v === 'string' && (CONFIDENCES as readonly string[]).includes(v);
+  (CONFIDENCES as readonly unknown[]).includes(v);
 
 function isCalendarDate(v: string): boolean {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
@@ -83,8 +83,7 @@ function isCalendarDate(v: string): boolean {
   return d <= new Date(Date.UTC(y, mo, 0)).getUTCDate();
 }
 
-const isMonth = (v: unknown): v is string =>
-  typeof v === 'string' && /^\d{4}-\d{2}$/.test(v) && isCalendarDate(`${v}-01`);
+const isMonth = (v: unknown): v is string => typeof v === 'string' && isCalendarDate(`${v}-01`);
 
 const hasAtMostDecimals = (n: number, decimals: number): boolean => {
   const scaled = n * 10 ** decimals;
@@ -95,8 +94,7 @@ const hasAtMostTwoDecimals = (n: number): boolean => hasAtMostDecimals(n, 2);
 // Stryker disable next-line ConditionalExpression: every caller goes on to Number.isFinite or Number.isInteger, which reject any non-number
 const isNumber = (v: unknown): v is number => typeof v === 'number';
 
-// Stryker disable next-line ConditionalExpression: a string fails Number.isFinite, and NaN and the infinities fail every caller's range
-const isFiniteNumber = (v: unknown): v is number => isNumber(v) && Number.isFinite(v);
+const isFiniteNumber = (v: unknown): v is number => Number.isFinite(v);
 
 const isWhole = (v: unknown, min: number, max: number): v is number =>
   isNumber(v) && Number.isInteger(v) && v >= min && v <= max;
@@ -167,8 +165,8 @@ function keptRows(raw: readonly unknown[], list: ListSpec): readonly unknown[] {
   if (key === undefined || raw.length <= list.maxItems) return raw.slice(0, list.maxItems);
   const latest = raw
     .map((row, index) => ({ index, key: sortKey(row, key) }))
-    // ISO dates and months sort as strings; a row without one goes last.
-    .sort((a, b) => (a.key === b.key ? a.index - b.index : isEarlier(a.key, b.key) ? 1 : -1))
+    // ISO dates and months sort as strings; a row without one goes last, and the sort keeps equal ones in order.
+    .sort((a, b) => (a.key === b.key ? 0 : isEarlier(a.key, b.key) ? 1 : -1))
     .slice(0, list.maxItems)
     .map((r) => r.index)
     .sort((a, b) => a - b);

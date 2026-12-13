@@ -37,7 +37,7 @@ export function sha256(text: string): string {
   padded.set(bytes);
   padded[bytes.length] = 0x80;
   const view = new DataView(padded.buffer);
-  // Stryker disable next-line ArithmeticOperator: the high word of the bit length is 0 below 512 MiB, and no text that long fits in a test
+  // Stryker disable next-line ArithmeticOperator,CallExpression: the buffer starts zeroed, and the high word of the bit length is 0 below 512 MiB, and no text that long fits in a test
   view.setUint32(length - 8, Math.floor((bytes.length * 8) / 2 ** 32));
   view.setUint32(length - 4, (bytes.length * 8) >>> 0);
 
