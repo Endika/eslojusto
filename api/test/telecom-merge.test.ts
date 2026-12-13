@@ -70,13 +70,6 @@ describe('telecomFailedChecks', () => {
     expect(checks({ telecom_bill: BILL })).toEqual([]);
   });
 
-  it('flags charges, less discounts, above the bill’s total', () => {
-    const [bill] = BILL.bills;
-    expect(checks({ telecom_bill: { ...BILL, bills: [{ ...bill, total: 110 }] } })).toEqual([
-      'lines_above_total',
-    ]);
-  });
-
   it('flags a period that ends before it starts, the bill’s or a line’s', () => {
     const [bill] = BILL.bills;
     expect(

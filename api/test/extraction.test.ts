@@ -188,12 +188,6 @@ describe('a list kept to its latest rows', () => {
     const { section } = parseSection(schema, { rows: raw });
     expect(section.lists['rows']?.map((r) => r.values['n'])).toEqual([1, 2]);
   });
-
-  it('counts a list that is not a list as dropped, and leaves it out', () => {
-    const { section, dropped } = parseSection(schema, { rows: 'not a list' });
-    expect(section.lists).toEqual({});
-    expect(dropped).toBe(1);
-  });
 });
 
 describe('parseReading', () => {

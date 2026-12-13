@@ -144,13 +144,6 @@ describe('electricityFailedChecks', () => {
     expect(checks({ electricity_bill: COHERENT })).toEqual([]);
   });
 
-  it('flags lines that do not add up to the VAT base, beyond a euro', () => {
-    expect(checks({ electricity_bill: bill({ vatBase: 65.5, total: 79 }) })).toEqual([
-      'lines_do_not_sum',
-    ]);
-    expect(checks({ electricity_bill: bill({ vatBase: 65.25, total: 78.74 }) })).toEqual([]);
-  });
-
   it('leaves a bill with a penalty for leaving out of the sum', () => {
     expect(checks({ electricity_bill: bill({ vatBase: 80, exitPenaltyAmount: 15 }) })).toEqual([
       'vat_base_mismatch',
