@@ -70,7 +70,8 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 
 function readJson(event: HttpEvent): Record<string, unknown> | ResultCode {
   if (event.requestContext.http.method !== 'POST') return 'method_not_allowed';
-  const raw = event.body ?? '';
+  const raw = event.body;
+  if (raw === undefined) return 'invalid_request';
   if (raw.length > LIMITS.maxPayloadBytes) return 'payload_too_large';
   try {
     const parsed: unknown = JSON.parse(

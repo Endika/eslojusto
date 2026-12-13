@@ -1,4 +1,4 @@
-import { checkAllowance, passClaims, passExpiry, passSessionProblem, readsLeft } from './allowance';
+import { checkPass, passClaims, passExpiry, passSessionProblem, readsLeft } from './allowance';
 import type {
   CaptchaVerifier,
   CheckoutCreator,
@@ -105,7 +105,7 @@ export interface VerifyMemo {
   set(key: string, response: VerifyResponse, nowMs: number): void;
 }
 
-const MEMO_LIMIT = 500;
+export const MEMO_LIMIT = 500;
 
 export function createVerifyMemo(): VerifyMemo {
   const entries = new Map<string, { response: VerifyResponse; until: number }>();
@@ -136,9 +136,8 @@ export async function verifyPass(
   deps: PassDeps & { readonly memo: VerifyMemo; readonly hash: (token: string) => string },
 ): Promise<VerifyResponse> {
   const now = deps.clock.now();
-  const check = checkAllowance({ type: 'pass', token }, deps.signer, now);
+  const check = checkPass(token, deps.signer, now);
   if (!check.ok) return { code: check.code };
-  if (check.type !== 'pass') return { code: 'pass_invalid' };
   const key = deps.hash(token);
   const remembered = deps.memo.get(key, now);
   if (remembered) return remembered;

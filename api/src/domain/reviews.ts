@@ -13,7 +13,7 @@ export const REVIEWS = [
 export type ReviewKind = (typeof REVIEWS)[number];
 
 export const isReview = (v: unknown): v is ReviewKind =>
-  typeof v === 'string' && (REVIEWS as readonly string[]).includes(v);
+  (REVIEWS as readonly unknown[]).includes(v);
 
 // The reviews a pass can be bought from: the insurance review has no figure for one to unlock, and
 // the renewal letter's reading is free.
@@ -30,10 +30,10 @@ export type CheckoutReview = (typeof CHECKOUT_REVIEWS)[number];
 
 // What a checkout may name to be sent back to; none is the final pay.
 export const isReturnTo = (v: unknown): v is Exclude<CheckoutReview, 'final_pay'> =>
-  v !== 'final_pay' && typeof v === 'string' && (CHECKOUT_REVIEWS as readonly string[]).includes(v);
+  v !== 'final_pay' && (CHECKOUT_REVIEWS as readonly unknown[]).includes(v);
 
 // The languages of the site's pages, which a checkout may be sent back to; Spanish has no prefix.
 export const CHECKOUT_LANGS = ['es', 'en', 'ar', 'ro', 'fr', 'uk', 'zh', 'ca', 'eu', 'gl'] as const;
 export type CheckoutLang = (typeof CHECKOUT_LANGS)[number];
 export const isCheckoutLang = (v: unknown): v is CheckoutLang =>
-  typeof v === 'string' && (CHECKOUT_LANGS as readonly string[]).includes(v);
+  (CHECKOUT_LANGS as readonly unknown[]).includes(v);

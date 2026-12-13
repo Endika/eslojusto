@@ -49,7 +49,38 @@ describe('free reads', () => {
     const forged = signer.sign({ typ: 'quota', day: '2026-10-07', used: 0 }).replace(/.$/, 'A');
     const pass = signer.sign(passClaims('cs_test_a', exp));
     for (const token of [forged, pass, 'garbage'])
-      expect(checkAllowance({ type: 'free', token }, signer, now).ok).toBe(false);
+      expect(checkAllowance({ type: 'free', token }, signer, now)).toEqual({
+        ok: false,
+        code: 'invalid_request',
+      });
+  });
+
+  it.each([
+    ['another type', { typ: 'pass', day: '2026-10-07', used: 0 }],
+    ['no day', { typ: 'quota', used: 0 }],
+    ['a day that is no string', { typ: 'quota', day: 20261007, used: 0 }],
+    ['no count', { typ: 'quota', day: '2026-10-07' }],
+    ['a negative count', { typ: 'quota', day: '2026-10-07', used: -1 }],
+    ['a fractional count', { typ: 'quota', day: '2026-10-07', used: 0.5 }],
+    ['a count that is no number', { typ: 'quota', day: '2026-10-07', used: '0' }],
+  ])('refuse a signed quota token with %s', (_, claims) => {
+    const token = signer.sign(claims);
+    expect(checkAllowance({ type: 'free', token }, signer, now)).toEqual({
+      ok: false,
+      code: 'invalid_request',
+    });
+  });
+
+  it.each([null, [], 'quota', 7, true])('refuse a signed payload that is %j', (payload) => {
+    const odd = { sign: signer.sign, verify: () => payload };
+    expect(checkAllowance({ type: 'free', token: 't' }, odd, now)).toEqual({
+      ok: false,
+      code: 'invalid_request',
+    });
+    expect(checkAllowance({ type: 'pass', token: 't' }, odd, now)).toEqual({
+      ok: false,
+      code: 'pass_invalid',
+    });
   });
 });
 
@@ -88,6 +119,22 @@ describe('passes', () => {
       });
   });
 
+  it.each([
+    ['another type', { typ: 'quota', sid: 'cs_test_a', exp }],
+    ['no session', { typ: 'pass', exp }],
+    ['a session that is no string', { typ: 'pass', sid: 5, exp }],
+    ['no expiry', { typ: 'pass', sid: 'cs_test_a' }],
+    ['a negative expiry', { typ: 'pass', sid: 'cs_test_a', exp: -1 }],
+    ['a fractional expiry', { typ: 'pass', sid: 'cs_test_a', exp: 1.5 }],
+    ['an expiry that is no number', { typ: 'pass', sid: 'cs_test_a', exp: String(exp) }],
+  ])('refuse a signed pass with %s', (_, claims) => {
+    const token = signer.sign(claims);
+    expect(checkAllowance({ type: 'pass', token }, signer, now)).toEqual({
+      ok: false,
+      code: 'pass_invalid',
+    });
+  });
+
   it('last seven days from the payment', () => {
     expect(passExpiry(1_000)).toBe(1_000 + 7 * 86_400);
   });
@@ -111,6 +158,13 @@ describe('pass sessions', () => {
     ['over a week old', { created: CREATED - 8 * 86_400 }, 'pass_expired'],
   ] as const)('are refused when %s', (_, change, code) => {
     expect(passSessionProblem(paidSession(change), nowMs)).toBe(code);
+  });
+
+  it('expire the second their week is up, not after it', () => {
+    const session = paidSession();
+    const end = passExpiry(session.created) * 1000;
+    expect(passSessionProblem(session, end - 1)).toBeNull();
+    expect(passSessionProblem(session, end)).toBe('pass_expired');
   });
 
   it('count the reads left', () => {

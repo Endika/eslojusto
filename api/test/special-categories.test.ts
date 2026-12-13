@@ -91,3 +91,12 @@ describe('hasSpecialCategory', () => {
     expect(hasSpecialCategory(text)).toBe(false);
   });
 });
+
+describe('whitespace in the text', () => {
+  it.each(['Baja   médica', 'Baja\n\t médica', 'Inc.     temporal', '   IT   ', '\nI.T.\n'])(
+    'is collapsed and trimmed before matching «%j»',
+    (text) => {
+      expect(hasSpecialCategory(text)).toBe(true);
+    },
+  );
+});

@@ -5,6 +5,7 @@ import { consoleLogger } from '../src/adapters/runtime';
 import type { HttpEvent } from '../src/http/common';
 import { handleExtract } from '../src/http/extract';
 import { tokenHash } from '../src/adapters/token-hash';
+import { LIMITS } from '../src/domain/documents';
 import { createVerifyMemo } from '../src/domain/payments';
 import { handleCheckout, handlePass } from '../src/http/payments';
 import { coherentSettlement, f, page, proposal } from './support/fields';
@@ -191,6 +192,108 @@ describe('handleExtract', () => {
         conflicts: 0,
       },
     ]);
+  });
+});
+
+describe('the request an extract handler accepts', () => {
+  const answer = async (body: unknown) => {
+    const { deps, logger } = extractDeps();
+    const response = await handleExtract(post(body), deps);
+    return { response, code: json(response)['code'], logger };
+  };
+
+  it('answers with JSON that no cache keeps', async () => {
+    const { response } = await answer(extractBody());
+    expect(response.headers).toEqual({
+      'content-type': 'application/json',
+      'cache-control': 'no-store',
+    });
+  });
+
+  it('needs a body, and one that is a JSON object', async () => {
+    const { deps } = extractDeps();
+    const none: HttpEvent = { ...post(''), body: undefined };
+    const response = await handleExtract(none, deps);
+    expect([response.statusCode, json(response)]).toEqual([400, { code: 'invalid_request' }]);
+    for (const body of ['null', '[]', '"text"', '42', 'true'])
+      expect(json(await handleExtract(post(body), deps))).toEqual({ code: 'invalid_request' });
+  });
+
+  it('takes a payload of exactly the limit and refuses one byte more', async () => {
+    const { deps } = extractDeps();
+    const sized = (bytes: number) => `{"filler":"${'x'.repeat(bytes - 13)}"}`;
+    expect(sized(LIMITS.maxPayloadBytes)).toHaveLength(LIMITS.maxPayloadBytes);
+    expect(json(await handleExtract(post(sized(LIMITS.maxPayloadBytes)), deps))).toEqual({
+      code: 'invalid_request',
+    });
+    const response = await handleExtract(post(sized(LIMITS.maxPayloadBytes + 1)), deps);
+    expect([response.statusCode, json(response)]).toEqual([413, { code: 'payload_too_large' }]);
+  });
+
+  it('takes a captcha token of 2048 characters and refuses one that is not a string', async () => {
+    expect((await answer(extractBody({ captchaToken: 'x'.repeat(2048) }))).code).toBe('ok');
+    expect((await answer(extractBody({ captchaToken: 'x'.repeat(2049) }))).code).toBe(
+      'invalid_request',
+    );
+    expect((await answer(extractBody({ captchaToken: ['x'] }))).code).toBe('invalid_request');
+  });
+
+  it('refuses more files than a read takes before looking at them', async () => {
+    const junk = Array(LIMITS.maxImages + 1).fill(null);
+    expect((await answer(extractBody({ files: junk }))).code).toBe('too_many_files');
+  });
+
+  it.each([
+    ['a pass that is empty', { pass: '' }],
+    ['a pass that is null', { pass: null }],
+    ['a pass that is no string', { pass: 7 }],
+    ['a quota that is empty', { quota: '' }],
+    ['a quota that is no string', { quota: 7 }],
+    ['a quota that is a list', { quota: ['x'] }],
+  ])('refuses %s', async (_, change) => {
+    expect((await answer(extractBody(change))).code).toBe('invalid_request');
+  });
+
+  it('starts the free reads from no quota token, whether it is missing or null', async () => {
+    for (const change of [{}, { quota: null }]) {
+      const { response } = await answer(extractBody(change));
+      expect(signer.verify(json(response)['allowance'] as string)).toMatchObject({ used: 1 });
+    }
+    const quota = signer.sign({ typ: 'quota', day: '2026-10-07', used: 1 });
+    const { response } = await answer(extractBody({ quota }));
+    expect(signer.verify(json(response)['allowance'] as string)).toMatchObject({ used: 2 });
+  });
+
+  it.each([
+    ['null', [null]],
+    ['a string', ['jpeg']],
+    ['a number', [7]],
+  ])('refuses a file that is %s', async (_, files) => {
+    expect((await answer(extractBody({ files }))).code).toBe('invalid_request');
+  });
+
+  it.each([
+    ['a list', []],
+    ['not a multiple of four long', 'AAA'],
+    ['no base64', '@@@@'],
+  ])('refuses file data that is %s', async (_, data) => {
+    const files = [{ mediaType: 'image/jpeg', data }];
+    expect((await answer(extractBody({ files }))).code).toBe('invalid_request');
+  });
+
+  it('answers without allowance fields a pass read has no use for, and says it did not escalate', async () => {
+    const session = paidSession();
+    const { deps } = extractDeps();
+    const pass = signer.sign(passClaims(session.id, session.created + 7 * 86_400));
+    const response = await handleExtract(post(extractBody({ pass })), {
+      ...deps,
+      payments: new FakePayments({ [session.id]: session }),
+    });
+    const body = json(response);
+    expect(body['code']).toBe('ok');
+    expect(body['escalated']).toBe(false);
+    expect(body).not.toHaveProperty('allowance');
+    expect(body['readsLeft']).toBe(14);
   });
 });
 
@@ -653,6 +756,19 @@ describe('payment handlers', () => {
     expect(json(await handleCheckout(post(body), deps()))).toEqual({ code: 'invalid_request' });
   });
 
+  it('logs a checkout as one, and refuses an empty or too long captcha token', async () => {
+    const nonce = 'n0nce-generated-by-the-browser';
+    const logged = deps();
+    await handleCheckout(post({ nonce, captchaToken: 't' }), logged);
+    expect(logged.logger.events[0]).toMatchObject({ op: 'checkout', code: 'ok' });
+    for (const captchaToken of ['', 'x'.repeat(2049)])
+      expect(json(await handleCheckout(post({ nonce, captchaToken }), deps()))).toEqual({
+        code: 'invalid_request',
+      });
+    const longest = await handleCheckout(post({ nonce, captchaToken: 'x'.repeat(2048) }), deps());
+    expect(json(longest)['code']).toBe('ok');
+  });
+
   it('sends a checkout back to the page it came from, the final pay when it names none', async () => {
     const checkout = new FakeCheckout();
     const body = { nonce: 'n0nce-generated-by-the-browser', captchaToken: 'turnstile-token' };
@@ -739,11 +855,17 @@ describe('payment handlers', () => {
       expect(logger.events[0]).toMatchObject({ op: 'pass', code: 'ok', verify: true });
     });
 
+    it('takes a pass token up to 2048 characters long, and refuses it as a pass, not as a request', async () => {
+      const { r } = await verify({ pass: 'x'.repeat(2048) });
+      expect(json(r)).toEqual({ code: 'pass_invalid' });
+    });
+
     it.each([
       [{ pass: '' }],
       [{ pass: 42 }],
       [{ pass: 'x'.repeat(2049) }],
       [{ pass: token, sessionId: paidSession().id }],
+      [{ pass: token, nonce: 'n0nce-generated-by-the-browser' }],
     ])('refuses a malformed verify %j', async (body) => {
       expect(json((await verify(body)).r)).toEqual({ code: 'invalid_request' });
     });

@@ -162,6 +162,18 @@ describe('the locate step', () => {
     expect(locator.calls).toHaveLength(0);
   });
 
+  it('takes a single place for pages, and logs the step even when it refuses the request', async () => {
+    const { deps, logger } = setup({ answer: listed(9, 8) });
+    expect(json(await handleExtract(post(locateBody({ maxPages: 1 })), deps))).toEqual({
+      code: 'ok',
+      pages: [9],
+    });
+    expect(json(await handleExtract(post(locateBody({ maxPages: 0 })), deps))).toEqual({
+      code: 'invalid_request',
+    });
+    expect(logger.events[1]).toMatchObject({ code: 'invalid_request', step: 'locate' });
+  });
+
   it('checks the captcha, and answers as the read would when no read is left', async () => {
     const refused = setup({ captcha: new FakeCaptcha(false), answer: listed(1) });
     expect(json(await handleExtract(post(locateBody()), refused.deps))).toEqual({

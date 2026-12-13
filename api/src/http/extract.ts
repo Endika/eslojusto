@@ -16,8 +16,7 @@ import { handle, type HttpEvent, type HttpResponse } from './common';
 const BASE64 = /^[A-Za-z0-9+/]*={0,2}$/;
 const MAX_TOKEN_LENGTH = 2048;
 
-const isMediaType = (v: unknown): v is MediaType =>
-  typeof v === 'string' && (MEDIA_TYPES as readonly string[]).includes(v);
+const isMediaType = (v: unknown): v is MediaType => (MEDIA_TYPES as readonly unknown[]).includes(v);
 const isToken = (v: unknown): v is string =>
   typeof v === 'string' && v.length > 0 && v.length <= MAX_TOKEN_LENGTH;
 
@@ -36,6 +35,7 @@ function toRequest(
     allowance = { type: 'pass', token: pass };
   } else {
     if (quota !== undefined && quota !== null && !isToken(quota)) return 'invalid_request';
+    // Stryker disable next-line StringLiteral: checkAllowance treats any type but 'pass' as a free read
     allowance = { type: 'free', token: isToken(quota) ? quota : null };
   }
 
@@ -48,7 +48,7 @@ function toRequest(
       return 'invalid_request';
     decoded.push({ mediaType, bytes: new Uint8Array(Buffer.from(data, 'base64')) });
   }
-  return { files: decoded, captchaToken, allowance, ...(review !== undefined && { review }) };
+  return { files: decoded, captchaToken, allowance, review: review as ReviewKind | undefined };
 }
 
 function toLocateRequest(body: Record<string, unknown>): LocateRequest | ErrorCode {
@@ -86,9 +86,9 @@ export function handleExtract(
       code: 'ok',
       extraction: response.extraction,
       failedChecks: response.failedChecks,
-      escalated: metrics.escalated ?? false,
-      ...(response.allowanceToken !== undefined && { allowance: response.allowanceToken }),
-      ...(response.readsLeft !== undefined && { readsLeft: response.readsLeft }),
+      escalated: metrics.escalated,
+      allowance: response.allowanceToken,
+      readsLeft: response.readsLeft,
     };
   });
 }

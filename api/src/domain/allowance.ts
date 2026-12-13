@@ -17,8 +17,10 @@ type AllowanceCheck =
   // Passes: the count lives in Stripe, so the token itself never changes.
   | { readonly ok: true; readonly type: 'pass'; readonly sessionId: string };
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === 'object' && v !== null && !Array.isArray(v);
+// A signed payload may be any JSON; reading a missing claim off a primitive or an array gives
+// undefined, which the checks below refuse.
+const claimsOf = (signer: TokenSigner, token: string): Record<string, unknown> =>
+  (signer.verify(token) ?? {}) as Record<string, unknown>;
 
 const isCount = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0;
 
@@ -32,6 +34,18 @@ export function passExpiry(sessionCreated: number): number {
   return sessionCreated + PASS_DAYS * DAY_SECONDS;
 }
 
+type PassCheck =
+  | { readonly ok: false; readonly code: ErrorCode }
+  | { readonly ok: true; readonly sessionId: string };
+
+export function checkPass(token: string, signer: TokenSigner, nowMs: number): PassCheck {
+  const c = claimsOf(signer, token);
+  if (c['typ'] !== 'pass' || typeof c['sid'] !== 'string' || !isCount(c['exp']))
+    return { ok: false, code: 'pass_invalid' };
+  if (nowMs >= c['exp'] * 1000) return { ok: false, code: 'pass_expired' };
+  return { ok: true, sessionId: c['sid'] };
+}
+
 // Signature and dates only; a pass is checked against Stripe once the captcha has passed.
 export function checkAllowance(
   allowance: Allowance,
@@ -39,19 +53,16 @@ export function checkAllowance(
   nowMs: number,
 ): AllowanceCheck {
   if (allowance.type === 'pass') {
-    const c = signer.verify(allowance.token);
-    if (!isRecord(c) || c['typ'] !== 'pass' || typeof c['sid'] !== 'string' || !isCount(c['exp']))
-      return { ok: false, code: 'pass_invalid' };
-    if (nowMs >= c['exp'] * 1000) return { ok: false, code: 'pass_expired' };
-    return { ok: true, type: 'pass', sessionId: c['sid'] };
+    const pass = checkPass(allowance.token, signer, nowMs);
+    return pass.ok ? { ok: true, type: 'pass', sessionId: pass.sessionId } : pass;
   }
 
   // Cooperative: without storage, a browser that drops or replays this token starts over.
   const today = utcDay(nowMs);
   let used = 0;
   if (allowance.token !== null) {
-    const c = signer.verify(allowance.token);
-    if (!isRecord(c) || c['typ'] !== 'quota' || typeof c['day'] !== 'string' || !isCount(c['used']))
+    const c = claimsOf(signer, allowance.token);
+    if (c['typ'] !== 'quota' || typeof c['day'] !== 'string' || !isCount(c['used']))
       return { ok: false, code: 'invalid_request' };
     if (c['day'] === today) used = c['used'];
   }
