@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { parseReading } from '../src/domain/extraction';
+import { parseReading, type ExtractedValue, type Reading } from '../src/domain/extraction';
 import { SECTIONS } from '../src/domain/extraction-schema';
-import { groupDocuments, merge } from '../src/domain/merge';
+import {
+  groupDocuments,
+  listsReachedMaximum,
+  merge,
+  mergeFields,
+  own,
+  withoutIdentifiers,
+} from '../src/domain/merge';
+import { RENEWAL_SECTIONS } from '../src/domain/renewal-schema';
 import { f, page, proposal } from './support/fields';
+
+const field = (value: ExtractedValue) => ({ value, confidence: 'high' as const });
 
 const line = (concept: string, amount: number, category: string, confidence = 'high') => ({
   concept,
@@ -334,5 +344,147 @@ describe('groupDocuments', () => {
       { kind: 'other', pages: [1] },
       { kind: 'other', pages: [3] },
     ]);
+  });
+});
+
+describe('mergeFields', () => {
+  const rules = { amount: own('settlement_proposal', 'final_payslip') };
+  const stating = (first: ExtractedValue, second: ExtractedValue): Reading => ({
+    pages: [],
+    dropped: 0,
+    unclassified: 0,
+    sections: {
+      settlement_proposal: { fields: { amount: field(first) }, lists: {} },
+      final_payslip: { fields: { amount: field(second) }, lists: {} },
+    },
+  });
+
+  it.each([
+    ['numbers within a euro', 100, 100.99, false],
+    ['numbers more than a euro apart', 100, 101.01, true],
+    ['equal texts', 'cs', 'cs', false],
+    ['different texts', 'cs', 'ct', true],
+    ['equal flags', true, true, false],
+    ['different flags', true, false, true],
+    ['a number and the text of that number', 100, '100', true],
+    ['a number and a flag of the same value', 1, true, true],
+    ['a text and a number that reads the same', '100', 100, true],
+  ])('calls %s a conflict: %s', (_, first, second, conflict) => {
+    const { conflicts } = mergeFields(stating(first, second), rules);
+    expect(conflicts).toEqual(
+      conflict ? [{ field: 'amount', sources: ['settlement_proposal', 'payslip'] }] : [],
+    );
+  });
+
+  it('names a source once however many of its documents disagree', () => {
+    const merged = merge(
+      parseReading(
+        {
+          pages: [page(1, 'settlement_proposal'), page(2, 'payslip')],
+          settlement_proposal: { startDate: f('2022-03-01') },
+          final_payslip: { startDate: f('2021-01-01') },
+          monthly_payslip: { startDate: f('2020-01-01') },
+        },
+        2,
+      ),
+    );
+    expect(merged.conflicts).toEqual([
+      { field: 'startDate', sources: ['settlement_proposal', 'payslip'] },
+    ]);
+  });
+});
+
+describe('withoutIdentifiers', () => {
+  const section = {
+    fields: { name: field(42), text: field('ES00 0000') },
+    lists: { rows: [{ values: { name: 7, text: 'ES00 0000' }, confidence: 'high' as const }] },
+  };
+
+  it('looks only at texts: a figure under a copied text’s name stays', () => {
+    const kept = withoutIdentifiers(
+      section,
+      { fields: ['name', 'text'], items: ['name', 'text'] },
+      () => true,
+    );
+    expect(kept.dropped).toBe(2);
+    expect(kept.section.fields).toEqual({ name: field(42) });
+    expect(kept.section.lists['rows']?.[0]?.values).toEqual({ name: 7 });
+  });
+});
+
+describe('listsReachedMaximum', () => {
+  const { maxItems } = RENEWAL_SECTIONS.price_change_notice.lists.priceChanges;
+  const notice = (rows: number) => ({
+    pages: [page(1, 'price_change_notice')],
+    price_change_notice: {
+      priceChanges: Array.from({ length: rows }, () => ({
+        term: 'energy',
+        period: 'all',
+        confidence: 'high',
+      })),
+    },
+  });
+  const reached = (toolInput: unknown, pages = 1) =>
+    listsReachedMaximum(toolInput, parseReading(notice(1), pages, 'renewal'), RENEWAL_SECTIONS);
+
+  it('is true at the maximum and false one row below it', () => {
+    expect(reached(notice(maxItems))).toBe(true);
+    expect(reached(notice(maxItems - 1))).toBe(false);
+  });
+
+  it.each([null, undefined, 'text', 7, [notice(maxItems)]])(
+    'is false for a tool input that is %j',
+    (toolInput) => {
+      expect(reached(toolInput)).toBe(false);
+    },
+  );
+
+  it.each([
+    ['nothing', {}],
+    ['a text', { price_change_notice: 'x' }],
+    ['a list', { price_change_notice: [] }],
+  ])('is false when the section was sent as %s', (_, toolInput) => {
+    expect(reached(toolInput)).toBe(false);
+  });
+
+  it('is false for a full list of a section the reading left out', () => {
+    const noPage = parseReading(
+      { pages: [], price_change_notice: notice(1).price_change_notice },
+      0,
+      'renewal',
+    );
+    expect(listsReachedMaximum(notice(maxItems), noPage, RENEWAL_SECTIONS)).toBe(false);
+  });
+});
+
+describe('the pages of a document', () => {
+  const grouped = (...pages: ReturnType<typeof page>[]) =>
+    groupDocuments(parseReading({ pages }, pages.length).pages);
+
+  it('does not join pages of different kinds that share a document number', () => {
+    expect(grouped(page(1, 'dismissal_letter', 1), page(2, 'other', 1))).toEqual([
+      { kind: 'dismissal_letter', pages: [1] },
+      { kind: 'other', pages: [2] },
+    ]);
+  });
+
+  it.each([
+    ['the first page names it', ['2026-08', undefined], '2026-08'],
+    ['only a later page names it', [undefined, '2026-08'], '2026-08'],
+    ['two pages name different ones: the first wins', ['2026-08', '2026-09'], '2026-08'],
+    ['no page names it', [undefined, undefined], undefined],
+  ])('takes its month when %s', (_, months, month) => {
+    const [first, second] = months;
+    const documents = grouped(
+      page(1, 'payslip', 1, 'high', first),
+      page(2, 'payslip', 1, 'high', second),
+    );
+    expect(documents).toStrictEqual([
+      { kind: 'payslip', pages: [1, 2], ...(month !== undefined && { month }) },
+    ]);
+  });
+
+  it('leaves out the month of a single page that has none', () => {
+    expect(grouped(page(1, 'other'))).toStrictEqual([{ kind: 'other', pages: [1] }]);
   });
 });

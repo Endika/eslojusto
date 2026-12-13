@@ -34,6 +34,19 @@ export class FakeReader implements DocumentReader {
   }
 }
 
+// Answers each read in turn whatever the model, for a test of a read made after another.
+export class SequencedReader implements DocumentReader {
+  readonly calls: Parameters<DocumentReader['read']>[0][] = [];
+  constructor(private readonly answers: readonly Answer[]) {}
+  async read(request: Parameters<DocumentReader['read']>[0]) {
+    this.calls.push(request);
+    const answer = this.answers[this.calls.length - 1];
+    if (answer === undefined) throw new Error(`No answer left for read ${this.calls.length}`);
+    if (answer instanceof Error) throw answer;
+    return answer;
+  }
+}
+
 export const LOCATE = 'locate-model';
 
 export class FakeLocator implements PageLocator {

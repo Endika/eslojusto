@@ -53,6 +53,14 @@ describe('insuranceMerge', () => {
     expect(named('person').discarded).toBe(1);
   });
 
+  it('drops an intermediary’s name that comes with no type', () => {
+    const m = pack({
+      insurance_policy: { intermediaryCompanyName: f('Correduría Imaginaria S.L.') },
+    });
+    expect(m.fields.intermediaryCompanyName).toBeUndefined();
+    expect(m.discarded).toBe(1);
+  });
+
   it('drops a copied text that holds an identifier or tells about health, and keeps the figures', () => {
     const m = pack({
       insurance_policy: {

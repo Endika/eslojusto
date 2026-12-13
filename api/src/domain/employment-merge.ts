@@ -128,14 +128,13 @@ function withoutPersonsNames(
       return { section, dropped: 0 };
     return { section: { ...section, fields }, dropped: 1 };
   }
-  if (kind !== 'employment_work_history') return { section, dropped: 0 };
+  const rows = section.lists['contracts'];
+  if (rows === undefined) return { section, dropped: 0 };
   let dropped = 0;
-  const contracts = (section.lists['contracts'] ?? []).map((row): ExtractedRow => {
+  const contracts = rows.map((row): ExtractedRow => {
     if (isCompany(row.values['employerType'])) return row;
     const { employerName, accountCode, ...values } = row.values;
-    const held = [employerName, accountCode].filter((v) => v !== undefined).length;
-    if (held === 0) return row;
-    dropped += held;
+    dropped += [employerName, accountCode].filter((v) => v !== undefined).length;
     return { ...row, values };
   });
   return { section: { ...section, lists: { ...section.lists, contracts } }, dropped };
@@ -144,15 +143,17 @@ function withoutPersonsNames(
 // The agreement and category of the most recent payslip that prints them, as fields of the
 // payslips' section, so they merge like any other.
 function withPayslipHeadings(section: Section): Section {
-  const latest = [...(section.lists['payslips'] ?? [])].sort((a, b) =>
+  const payslips = section.lists['payslips'];
+  if (payslips === undefined) return section;
+  const latest = [...payslips].sort((a, b) =>
     String(b.values['month']).localeCompare(String(a.values['month'])),
   );
-  const fields: Record<string, ExtractedField> = { ...section.fields };
+  const headings: Record<string, ExtractedField> = {};
   for (const name of ['agreementName', 'category']) {
     const row = latest.find((r) => typeof r.values[name] === 'string');
-    if (row) fields[name] = { value: row.values[name] as string, confidence: row.confidence };
+    if (row) headings[name] = { value: row.values[name] as string, confidence: row.confidence };
   }
-  return { ...section, fields };
+  return { ...section, fields: { ...section.fields, ...headings } };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -197,8 +198,7 @@ export function employmentMerge(read: Reading, toolInput: unknown): EmploymentMe
       section: special.section,
       dropped: identified.dropped + special.dropped,
     };
-    sections[kind] =
-      kind === 'employment_payslips' ? withPayslipHeadings(cleaned.section) : cleaned.section;
+    sections[kind] = withPayslipHeadings(cleaned.section);
     dropped += named.dropped + cleaned.dropped;
   }
   const reading: Reading = { ...read, sections };

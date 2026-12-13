@@ -92,7 +92,7 @@ function priceFields(reading: Reading): {
       }
       if (unit === 'per_kw_day' || unit === 'per_kw_year') put('powerUnit', unit, confidence);
       else clashed.add('powerUnit');
-    } else if (term === 'energy') {
+    } else {
       const sides = [
         ['current', before],
         ['next', after],

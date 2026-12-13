@@ -4,6 +4,7 @@ import { HAIKU_4_5, SONNET_4_6 } from '../src/config';
 import { passClaims } from '../src/domain/allowance';
 import type { DocumentFile } from '../src/domain/documents';
 import {
+  assess,
   extract,
   NO_ESCALATION_AFTER_MS,
   READ_DEADLINE_MS,
@@ -12,7 +13,7 @@ import {
   type ExtractRequest,
 } from '../src/domain/extract';
 import type { SessionSnapshot } from '../src/domain/ports';
-import { MAX_ESCALATION_INPUT_TOKENS } from '../src/domain/tokens';
+import { MAX_ESCALATION_INPUT_TOKENS, PROMPT_TOKENS_BY_REVIEW } from '../src/domain/tokens';
 import { coherentSettlement, f, page, proposal } from './support/fields';
 import {
   ESCALATION,
@@ -175,6 +176,32 @@ describe('extract', () => {
     );
     expect(reader.calls).toHaveLength(1);
     expect(metrics.escalated).toBe(false);
+  });
+
+  it('escalates a read whose input is exactly the escalation cap', async () => {
+    const { reader, deps } = setup({
+      [PRIMARY]: read(coherentSettlement('low'), MAX_ESCALATION_INPUT_TOKENS),
+      [ESCALATION]: read(coherentSettlement()),
+    });
+    await extract(request(), deps, {});
+    expect(reader.calls.map((c) => c.model)).toEqual([PRIMARY, ESCALATION]);
+  });
+
+  it('asks for the first read of a model with no correction at all', async () => {
+    const { reader, deps } = setup({ [PRIMARY]: read(coherentSettlement()) });
+    await extract(request(), deps, {});
+    expect(Object.keys(reader.calls[0] ?? {}).sort()).toEqual([
+      'deadline',
+      'files',
+      'model',
+      'review',
+    ]);
+  });
+
+  it('answers document_unreadable when the primary model fails and the escalation says nothing', async () => {
+    const { reader, deps } = setup({ [PRIMARY]: new Error('down'), [ESCALATION]: read(null) });
+    expect(await extract(request(), deps, {})).toEqual({ code: 'document_unreadable' });
+    expect(reader.calls.map((c) => c.model)).toEqual([PRIMARY, ESCALATION]);
   });
 
   it('never escalates a read whose input was over the escalation cap', async () => {
@@ -460,6 +487,116 @@ describe('extract', () => {
       },
     });
     expect(metrics.readability).toEqual({ ok: 1, handwritten: 1 });
+  });
+});
+
+describe('the input token cap', () => {
+  const largest: DocumentFile = { mediaType: 'image/jpeg', bytes: jpeg(1568, 1568) };
+
+  it('takes the largest pack of the review with the longest prompt, which comes to the cap', async () => {
+    const { reader, deps } = setup({
+      [PRIMARY]: read({ pages: [page(1, 'employment_contract')] }),
+    });
+    const files = Array.from({ length: 25 }, () => largest);
+    const response = await extract(
+      { ...request(), review: 'employment' as const, files },
+      deps,
+      {},
+    );
+    expect(response.code).not.toBe('document_too_dense');
+    expect(reader.calls[0]?.model).toBe(PRIMARY);
+  });
+
+  it('refuses a pack whose estimate is over the cap before it asks any model', async () => {
+    const prompts = PROMPT_TOKENS_BY_REVIEW as Record<string, number>;
+    const original = prompts['employment'] ?? 0;
+    prompts['employment'] = original + 1;
+    try {
+      const { reader, deps } = setup({ [PRIMARY]: read(null) });
+      const files = Array.from({ length: 25 }, () => largest);
+      const metrics: ExtractMetrics = {};
+      expect(
+        await extract({ ...request(), review: 'employment' as const, files }, deps, metrics),
+      ).toEqual({
+        code: 'document_too_dense',
+      });
+      expect(reader.calls).toEqual([]);
+      expect(metrics.pages).toBeUndefined();
+    } finally {
+      prompts['employment'] = original;
+    }
+  });
+});
+
+describe('assess', () => {
+  const doubtful = (input: unknown, pages: number) =>
+    assess(read(input), pages, 'final_pay').doubtful;
+  const unreadable = (n: number, kind: string) => page(n, kind, n, 'high', undefined, 'blurry');
+  const line = (amount: number, category: string) => ({
+    concept: 'CONCEPTO FICTICIO',
+    amount,
+    category,
+    confidence: 'high',
+  });
+
+  it('is doubtful of a read with no output even when there is no page to leave unclassified', () => {
+    const assessed = assess(read(null), 0, 'final_pay');
+    expect(assessed.noOutput).toBe(true);
+    expect(assessed.doubtful).toBe(true);
+  });
+
+  it.each([
+    ['every page classified', 1, false],
+    ['a page the model left out', 2, true],
+  ])('is doubtful of a coherent read with %s: %s', (_, pages, expected) => {
+    expect(doubtful(coherentSettlement(), pages)).toBe(expected);
+  });
+
+  describe('a pack about the end of a job', () => {
+    const letter = { dismissal_letter: { severance: f(900) } };
+
+    it.each([
+      ['a page set aside that can be read', page(2, 'other'), true],
+      ['a page set aside that cannot be read', unreadable(2, 'other'), false],
+    ])('with a letter, no settlement and %s, doubts it: %s', (_, aside, expected) => {
+      expect(doubtful({ pages: [page(1, 'dismissal_letter'), aside], ...letter }, 2)).toBe(
+        expected,
+      );
+    });
+
+    it.each([
+      ['no salary line', [line(100, 'one_off')], true],
+      ['salary lines that outweigh nothing positive', [line(-100, 'salary')], false],
+      ['a salary line', [line(1500, 'salary')], false],
+    ])('doubts a final payslip with %s: %s', (_, lines, expected) => {
+      expect(doubtful({ pages: [page(1, 'payslip')], final_payslip: { lines } }, 1)).toBe(expected);
+    });
+  });
+
+  describe('the end before the start', () => {
+    const between = (startDate: string, endDate: string) =>
+      assess(
+        read({
+          pages: [page(1, 'settlement_proposal'), page(2, 'company_certificate')],
+          settlement_proposal: { startDate: f(startDate) },
+          company_certificate: { endDate: f(endDate) },
+        }),
+        2,
+        'final_pay',
+      ).failed;
+
+    it.each([
+      ['an end before the start', '2022-03-01', '2020-01-01', ['end_before_start']],
+      ['an end on the day of the start', '2022-03-01', '2022-03-01', []],
+      ['an end after the start', '2022-03-01', '2024-01-01', []],
+    ])('between two documents: %s', (_, start, end, failed) => {
+      expect(between(start, end)).toEqual(failed);
+    });
+
+    it('is named once when one document already has it', () => {
+      const { failed } = assess(read(withProposal({ endDate: f('2020-01-01') })), 1, 'final_pay');
+      expect(failed.filter((c) => c === 'end_before_start')).toHaveLength(1);
+    });
   });
 });
 

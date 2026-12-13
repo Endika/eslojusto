@@ -99,6 +99,14 @@ describe('merging a mortgage read', () => {
     expect(result.discarded).toBe(4);
   });
 
+  it('lists no list the read left empty', () => {
+    const { lists } = merged({
+      pages: [page(1, 'mortgage_deed')],
+      mortgage_deed: { clauses: [] },
+    });
+    expect(lists).toStrictEqual({});
+  });
+
   it('says the clauses were cut when the model sent as many as the list holds', () => {
     const clauses = (n: number) =>
       Array.from({ length: n }, (_, i) => clause('euribor', `Cláusula ficticia ${i + 1}.`));
