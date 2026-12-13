@@ -47,6 +47,8 @@ describe('input token estimate', () => {
     // Anthropic's example: a 1269 × 952 image is about 1,600 tokens (1,564 by patches).
     expect(imageTokens({ format: 'image/jpeg', width: 1269, height: 952 })).toBe(1611);
     expect(imageTokens({ format: 'image/jpeg', width: 1568, height: 1568 })).toBe(3279);
+    // 29 × 29 spills into 2 × 2 patches: 4 tokens, more than the 2 the pixel count gives.
+    expect(imageTokens({ format: 'image/jpeg', width: 29, height: 29 })).toBe(4);
   });
 
   it.each(REVIEWS)(

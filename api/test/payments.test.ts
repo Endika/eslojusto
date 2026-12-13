@@ -12,7 +12,10 @@ import {
 } from '../src/adapters/stripe-payments';
 import {
   createVerifyMemo,
+  isNonce,
+  isSessionId,
   issuePass,
+  MEMO_LIMIT,
   startCheckout,
   verifyPass,
   VERIFY_MEMO_MS,
@@ -96,6 +99,21 @@ describe('issuePass', () => {
       'price_mismatch',
     ],
     ['no line items', { lineItems: [] }, 'price_mismatch'],
+    [
+      'a second line item',
+      {
+        lineItems: [
+          { priceId: PRICE, unitAmount: 499, quantity: 1 },
+          { priceId: PRICE, unitAmount: 499, quantity: 1 },
+        ],
+      },
+      'price_mismatch',
+    ],
+    [
+      'a line item at another unit amount',
+      { lineItems: [{ priceId: PRICE, unitAmount: 100, quantity: 1 }] },
+      'price_mismatch',
+    ],
     ['a session paid over a week ago', { created: CREATED - 8 * 86_400 }, 'pass_expired'],
   ] as const)('refuses %s', async (_, change, code) => {
     const session = change === null ? null : paidSession(change as Partial<SessionSnapshot>);
@@ -108,6 +126,22 @@ describe('issuePass', () => {
   });
 });
 
+describe('nonce and session id shapes', () => {
+  it('accept the strings the browser and Stripe produce', () => {
+    expect(isNonce(NONCE)).toBe(true);
+    expect(isSessionId('cs_test_a1B2')).toBe(true);
+    expect(isSessionId('cs_live_a1B2')).toBe(true);
+  });
+
+  it('refuse anything that is not a string, even if it prints like one', () => {
+    expect(isNonce([NONCE])).toBe(false);
+    expect(isNonce(undefined)).toBe(false);
+    expect(isSessionId(['cs_test_a1B2'])).toBe(false);
+    expect(isSessionId(undefined)).toBe(false);
+    expect(isSessionId('cs_test_')).toBe(false);
+  });
+});
+
 describe('startCheckout', () => {
   it('verifies the captcha, then returns the session to keep before redirecting', async () => {
     const checkout = new FakeCheckout();
@@ -117,6 +151,7 @@ describe('startCheckout', () => {
     expect(captcha.tokens).toEqual(['turnstile-token']);
     expect(checkout.nonces).toEqual([NONCE]);
     expect(checkout.returns).toEqual(['final_pay']);
+    expect(checkout.langs).toEqual(['es']);
   });
 
   it('asks Stripe to return the person to the review they pay from', async () => {
@@ -378,5 +413,36 @@ describe('verifyPass', () => {
     await verifyPass(token, revoked.deps);
     await verifyPass(token, revoked.deps);
     expect(revoked.lookups()).toBe(2);
+  });
+});
+
+describe('verify memo', () => {
+  const ok = { code: 'ok', expiresAt: 1, readsLeft: 1 } as const;
+
+  it('forgets an entry once it has expired', () => {
+    const memo = createVerifyMemo();
+    memo.set('a', ok, 0);
+    expect(memo.get('a', VERIFY_MEMO_MS - 1)).toEqual(ok);
+    expect(memo.get('a', VERIFY_MEMO_MS)).toBeNull();
+  });
+
+  it('holds exactly its limit, then starts over with the newest entry', () => {
+    const memo = createVerifyMemo();
+    for (let i = 0; i < MEMO_LIMIT; i += 1) memo.set(`k${i}`, ok, 0);
+    expect(memo.get('k0', 1)).toEqual(ok);
+    expect(memo.get(`k${MEMO_LIMIT - 1}`, 1)).toEqual(ok);
+    memo.set('newest', ok, 1);
+    expect(memo.get('k0', 1)).toBeNull();
+    expect(memo.get('newest', 1)).toEqual(ok);
+  });
+
+  it('frees the room of an expired entry it drops', () => {
+    const memo = createVerifyMemo();
+    memo.set('old', ok, 0);
+    for (let i = 1; i < MEMO_LIMIT; i += 1) memo.set(`k${i}`, ok, 50_000);
+    expect(memo.get('old', VERIFY_MEMO_MS)).toBeNull();
+    memo.set('newest', ok, VERIFY_MEMO_MS);
+    expect(memo.get('k1', VERIFY_MEMO_MS)).toEqual(ok);
+    expect(memo.get('newest', VERIFY_MEMO_MS)).toEqual(ok);
   });
 });
