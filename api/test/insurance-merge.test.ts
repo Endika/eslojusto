@@ -108,6 +108,41 @@ describe('insuranceFailedChecks', () => {
   });
 });
 
+describe('insuranceFailedChecks edges', () => {
+  const policy = (fields: Record<string, unknown>) => checks({ insurance_policy: fields });
+
+  it('takes an expiry on the day of effect and a notice on the day of expiry for coherent', () => {
+    expect(policy({ effectiveOn: f('2026-03-31'), expiresOn: f('2026-03-31') })).toEqual([]);
+    expect(
+      checks({
+        insurance_renewal_notice: { noticeOn: f('2027-03-31'), expiresOn: f('2027-03-31') },
+      }),
+    ).toEqual([]);
+  });
+
+  it('lets the parts of a premium be 5 cents from the total and no more', () => {
+    const total = (premiumTotal: number) =>
+      policy({ premiumNet: f(260), premiumTaxes: f(15.6), premiumTotal: f(premiumTotal) });
+    expect(total(275.65)).toEqual([]);
+    expect(total(275.55)).toEqual([]);
+    expect(total(275.66)).toEqual(['premium_parts_do_not_sum']);
+    expect(total(275.54)).toEqual(['premium_parts_do_not_sum']);
+  });
+
+  it('adds the surcharges to the parts of a premium', () => {
+    const fields = { premiumNet: f(260), premiumTaxes: f(15.6), premiumTotal: f(278.72) };
+    expect(policy({ ...fields, premiumSurcharges: f(3.12) })).toEqual([]);
+    expect(policy(fields)).toEqual(['premium_parts_do_not_sum']);
+  });
+
+  it.each([
+    ['the net', { premiumTaxes: f(15.6), premiumTotal: f(300) }],
+    ['the total', { premiumNet: f(260), premiumTaxes: f(15.6) }],
+  ])('leaves the premium alone without %s', (_, fields) => {
+    expect(policy(fields)).toEqual([]);
+  });
+});
+
 describe('insuranceIncomplete', () => {
   const incomplete = (input: Record<string, unknown>) => {
     const reading = parseReading({ pages: PAGES, ...input }, PAGES.length, 'insurance');
@@ -117,5 +152,21 @@ describe('insuranceIncomplete', () => {
   it('doubts a legible policy or notice that gives no end date', () => {
     expect(incomplete({ insurance_policy: { line: f('home') } })).toBe(true);
     expect(incomplete({ insurance_renewal_notice: { expiresOn: f('2027-03-01') } })).toBe(false);
+  });
+
+  it('looks for the policy or the notice among every page of the pack', () => {
+    const doubts = (kind: string, pages = [page(1, 'other'), page(2, kind)]) => {
+      const reading = parseReading({ pages }, pages.length, 'insurance');
+      return insuranceIncomplete(reading, insuranceMerge(reading));
+    };
+    expect(doubts('insurance_policy')).toBe(true);
+    expect(doubts('insurance_renewal_notice')).toBe(true);
+    expect(doubts('other')).toBe(false);
+  });
+
+  it('does not doubt a policy or a notice set aside as unreadable', () => {
+    const pages = [page(1, 'insurance_policy', 1, 'high', undefined, 'blurry')];
+    const reading = parseReading({ pages }, 1, 'insurance');
+    expect(insuranceIncomplete(reading, insuranceMerge(reading))).toBe(false);
   });
 });
