@@ -1,4 +1,4 @@
-import { dayText } from '../../calculator/review-result';
+import { dayText } from '../../sheets/review-result';
 import type { ReviewBasket } from '../../documents/basket';
 import { PASS_PRICE } from '../../documents/contract';
 import { reviewBasket, type Basket } from '../../engine/bills/basket';

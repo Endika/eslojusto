@@ -10,11 +10,11 @@ import { setUpTelecom } from '../../../src/bills/telecom/main';
 import { renderTelecomResult } from '../../../src/bills/telecom/render';
 import { TELECOM_FLOW } from '../../../src/bills/telecom/steps';
 import { renderErrors, renderOutOfScope } from '../../../src/bills/result';
-import { applyConditions } from '../../../src/calculator/review-form';
-import { setUpSection } from '../../../src/calculator/section';
+import { applyConditions } from '../../../src/sheets/review-form';
+import { setUpSection } from '../../../src/sheets/section';
 import { reviewTelecom } from '../../../src/engine/bills/telecom-review';
 
-vi.mock('../../../src/calculator/section', () => ({ setUpSection: vi.fn((_root, c) => c) }));
+vi.mock('../../../src/sheets/section', () => ({ setUpSection: vi.fn((_root, c) => c) }));
 vi.mock('../../../src/bills/telecom/conditions', async (original) => ({
   ...(await original<typeof import('../../../src/bills/telecom/conditions')>()),
   gate: vi.fn(),

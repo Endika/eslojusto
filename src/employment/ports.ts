@@ -1,11 +1,11 @@
-import type { Detail } from '../calculator/flow';
+import type { Detail } from '../sheets/flow';
 import type { CivilDate } from '../engine/date';
 import type { EmploymentDeps, EmploymentReview } from '../engine/employment/review';
 import type { EmploymentInput, ItemId, Scope } from '../engine/employment/types';
 import type { Translate } from '../i18n/client';
 import type { Step } from './steps';
 
-export type { Detail } from '../calculator/flow';
+export type { Detail } from '../sheets/flow';
 export type { Step } from './steps';
 
 export type OutOfScopeReason = Extract<Scope, { inScope: false }>['reason'];

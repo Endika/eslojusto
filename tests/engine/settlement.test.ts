@@ -10,7 +10,7 @@ import {
 } from '../../src/engine/settlement';
 import { SOURCES } from '../../src/engine/sources';
 import { compareItem } from '../../src/engine/compare';
-import { calculationText } from '../../src/calculator/calculation';
+import { calculationText } from '../../src/sheets/calculation';
 import type { Calculation } from '../../src/engine/calculation';
 import { t } from '../../src/i18n';
 

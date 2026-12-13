@@ -1,4 +1,4 @@
-import { formatCalculationEuros, formatWholeEuros } from '../calculator/number';
+import { formatCalculationEuros, formatWholeEuros } from '../sheets/number';
 import { longDate } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { CivilDate } from '../engine/date';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseAmount } from '../../src/calculator/number';
+import { parseAmount } from '../../src/sheets/number';
 describe('parseAmount', () => {
   it.each([
     ['1234.56', 1234.56],

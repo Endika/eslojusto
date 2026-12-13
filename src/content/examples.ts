@@ -1,6 +1,6 @@
 import { t } from '../i18n';
 import type { Lang } from '../i18n/languages';
-import { formatEuros } from '../calculator/number';
+import { formatEuros } from '../sheets/number';
 import { parseDate } from '../engine/date';
 import type { Range } from '../engine/money';
 import { reviewFinalPay, type EmployerFigures, type Review } from '../engine/review';

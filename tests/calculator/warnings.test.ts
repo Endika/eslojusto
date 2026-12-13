@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { calculatorAnalytics } from '../../src/analytics/calculator';
 import type { Track } from '../../src/analytics/events';
 import { applyConditions } from '../../src/calculator/conditions';
-import { formEntries } from '../../src/calculator/fill';
+import { formEntries } from '../../src/sheets/fill';
 import { readForm, readSituations } from '../../src/calculator/form';
 import { warnings, type Warning, type ResultData } from '../../src/calculator/render';
 import { reviewFinalPay } from '../../src/engine/review';

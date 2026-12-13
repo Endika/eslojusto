@@ -12,6 +12,7 @@ export default defineConfig({
     include: [
       'tests/engine/**/*.test.ts',
       'tests/calculator/**/*.test.ts',
+      'tests/sheets/**/*.test.ts',
       'tests/content/**/*.test.ts',
       'tests/analytics/**/*.test.ts',
       'tests/lint/**/*.test.ts',

@@ -1,4 +1,4 @@
-import { setUpSection } from '../calculator/section';
+import { setUpSection } from '../sheets/section';
 import { reviewHousehold } from '../engine/household/review';
 import { applyConditions, gate } from './conditions';
 import { SHEETS, endingOf, readHouseholdForm, sheetErrors, sheetOfField } from './form';

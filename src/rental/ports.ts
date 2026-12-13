@@ -1,4 +1,4 @@
-import type { Detail } from '../calculator/flow';
+import type { Detail } from '../sheets/flow';
 import type { CivilDate } from '../engine/date';
 import type { RentalReview } from '../engine/rental/review';
 import type { OutOfScopeReason } from '../engine/rental/scope';
@@ -7,7 +7,7 @@ import type { RentalInput, ReviewDeps } from '../engine/rental/types';
 import type { Translate } from '../i18n/client';
 import type { Step } from './steps';
 
-export type { Detail } from '../calculator/flow';
+export type { Detail } from '../sheets/flow';
 export type { Step } from './steps';
 
 export interface CompletedRentalReview {

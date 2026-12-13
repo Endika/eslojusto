@@ -4,7 +4,7 @@ import { DOCUMENTS } from '../documents/config';
 import { RENTAL_EXTRACTION } from '../documents/contract';
 import { pageTranslator, papersTranslator, type ClientKey, type Translate } from '../i18n/client';
 import { rentalCase } from '../rental/case';
-import type { SectionForm } from '../calculator/section';
+import type { SectionForm } from '../sheets/section';
 import type { CompletedRentalReview } from '../rental/ports';
 import { rentalReading } from '../rental/reading';
 import { STEPS } from '../rental/steps';

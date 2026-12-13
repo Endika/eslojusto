@@ -5,7 +5,7 @@ import type { OfferComparison, OfferDifference } from '../engine/employment/offe
 import type { PermanentReference } from '../engine/employment/reference';
 import type { Assessed, EmploymentInput, Finding } from '../engine/employment/types';
 import type { NormSource } from '../engine/law/sources';
-import { formatEuros, formatInteger, formatWholeEuros } from '../calculator/number';
+import { formatEuros, formatInteger, formatWholeEuros } from '../sheets/number';
 import { longDate } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { ClientKey, Translate } from '../i18n/client';

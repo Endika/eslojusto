@@ -3,8 +3,8 @@ import {
   formatEuros,
   formatInteger,
   formatWholeEuros,
-} from '../calculator/number';
-import { dayText } from '../calculator/review-result';
+} from '../sheets/number';
+import { dayText } from '../sheets/review-result';
 import { addDays, parseDate, toIso, type CivilDate } from '../engine/date';
 import { interestByYear, type LegalInterestTable } from '../engine/law/interest';
 import type { ExpenseItem, MortgageSource } from '../engine/mortgage/expenses';

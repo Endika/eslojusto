@@ -28,8 +28,8 @@ import {
   formatDays,
   formatInteger,
   formatWholeEuros,
-} from '../calculator/number';
-import { amountEl, pieces, shownAmount, type Piece, type Shown } from '../calculator/amounts';
+} from '../sheets/number';
+import { amountEl, pieces, shownAmount, type Piece, type Shown } from '../sheets/amounts';
 import type { ClientKey, Translate } from '../i18n/client';
 import type { FieldError } from './form';
 import type { EmploymentItemKind, OutOfScopeReason } from './ports';

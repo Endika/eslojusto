@@ -1,5 +1,5 @@
-import { formatCalculationEuros, formatDays, formatInteger } from '../calculator/number';
-import { dayText, find, listOf, template, renderFieldErrors } from '../calculator/review-result';
+import { formatCalculationEuros, formatDays, formatInteger } from '../sheets/number';
+import { dayText, find, listOf, template, renderFieldErrors } from '../sheets/review-result';
 import type { BillsFigure, BillsPhrase } from '../engine/bills/calculation';
 import {
   findingsOf,

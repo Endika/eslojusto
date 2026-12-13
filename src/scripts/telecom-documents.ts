@@ -4,7 +4,7 @@ import { telecomCase } from '../bills/telecom/case';
 import type { CompletedTelecomReview } from '../bills/telecom/ports';
 import { telecomReading } from '../bills/telecom/reading';
 import { STEPS } from '../bills/telecom/steps';
-import type { SectionForm } from '../calculator/section';
+import type { SectionForm } from '../sheets/section';
 import { DOCUMENTS } from '../documents/config';
 import { TELECOM_EXTRACTION } from '../documents/contract';
 import type { NormTable } from '../engine/bills/norms';

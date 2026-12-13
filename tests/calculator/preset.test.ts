@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { startStep } from '../../src/calculator/flow';
+import { startStep } from '../../src/sheets/flow';
 import { STEPS, presetCauseFlow } from '../../src/calculator/steps';
 import type { Cause } from '../../src/engine/types';
 

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { formEntries, setEntry } from '../../src/calculator/fill';
+import { formEntries, setEntry } from '../../src/sheets/fill';
 import type {
   Api,
   ExtractedFieldName,

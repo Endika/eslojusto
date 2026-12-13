@@ -20,7 +20,7 @@ import {
   type InputErrorCode,
   type OtherContractErrorCode,
 } from '../engine/validate';
-import { parseAmount } from './number';
+import { parseAmount } from '../sheets/number';
 
 // Fields the form itself requires before the engine sees them.
 const REQUIRED_FIELDS = [

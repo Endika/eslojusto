@@ -3,7 +3,7 @@ import { computeSeverance } from '../../src/engine/severance';
 import { SOURCES, type Source } from '../../src/engine/sources';
 import type { FixedTermType, StatedCause } from '../../src/engine/types';
 import { parseDate as f } from '../../src/engine/date';
-import { calculationText } from '../../src/calculator/calculation';
+import { calculationText } from '../../src/sheets/calculation';
 import type { Calculation } from '../../src/engine/calculation';
 import { t } from '../../src/i18n';
 

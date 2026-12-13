@@ -3,7 +3,7 @@ import { findingsOf, type CreditFinding } from '../engine/credit/finding';
 import type { NormTable } from '../engine/credit/norms';
 import type { CreditReview } from '../engine/credit/review';
 import { ruleSource } from '../engine/credit/rules';
-import { formatEuros } from '../calculator/number';
+import { formatEuros } from '../sheets/number';
 import { detailLine, placeAndDate, type LetterDetails, type LetterKind } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { ClientKey, Translate } from '../i18n/client';

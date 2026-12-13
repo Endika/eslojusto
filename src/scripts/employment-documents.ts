@@ -3,7 +3,7 @@ import { track } from '../analytics/posthog';
 import { DOCUMENTS } from '../documents/config';
 import { EMPLOYMENT_EXTRACTION } from '../documents/contract';
 import { employmentCase } from '../employment/case';
-import type { SectionForm } from '../calculator/section';
+import type { SectionForm } from '../sheets/section';
 import type { CompletedEmploymentReview } from '../employment/ports';
 import { employmentReading } from '../employment/reading';
 import { STEPS } from '../employment/steps';

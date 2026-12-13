@@ -1,5 +1,5 @@
-import { formatEuros } from '../calculator/number';
-import { dayText } from '../calculator/review-result';
+import { formatEuros } from '../sheets/number';
+import { dayText } from '../sheets/review-result';
 import { toIso, type CivilDate } from '../engine/date';
 import type { ExpenseItem, MortgageSource } from '../engine/mortgage/expenses';
 import { feeFindings, type FeeFinding } from '../engine/mortgage/fees';

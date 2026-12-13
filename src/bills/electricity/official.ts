@@ -1,4 +1,4 @@
-import { formatCalculationEuros } from '../../calculator/number';
+import { formatCalculationEuros } from '../../sheets/number';
 import type { Block } from '../../documents/ports';
 import {
   officialFigures,

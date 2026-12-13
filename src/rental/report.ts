@@ -4,7 +4,7 @@ import type { IndexFigure, RentUpdateReading } from '../engine/rental/rent-updat
 import type { RentalItemResult, RentUpdateItem } from '../engine/rental/review';
 import type { RentalSource } from '../engine/rental/rules';
 import type { ItemStatus, RentalInput } from '../engine/rental/types';
-import { formatEuros, formatInteger } from '../calculator/number';
+import { formatEuros, formatInteger } from '../sheets/number';
 import { longDate } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { Translate } from '../i18n/client';

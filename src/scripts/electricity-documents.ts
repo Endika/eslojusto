@@ -7,8 +7,8 @@ import type { CompletedElectricityReview, YearEvents } from '../bills/electricit
 import { electricityReading } from '../bills/electricity/reading';
 import { STEPS } from '../bills/electricity/steps';
 import { electricityBasket, offeredWith } from '../bills/electricity/year';
-import type { FormEntries } from '../calculator/fill';
-import type { SectionForm } from '../calculator/section';
+import type { FormEntries } from '../sheets/fill';
+import type { SectionForm } from '../sheets/section';
 import { createBasket } from '../documents/basket';
 import { DOCUMENTS } from '../documents/config';
 import { ELECTRICITY_EXTRACTION } from '../documents/contract';

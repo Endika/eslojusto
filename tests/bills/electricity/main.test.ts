@@ -4,13 +4,13 @@ import { gate } from '../../../src/bills/electricity/conditions';
 import { readElectricityForm } from '../../../src/bills/electricity/form';
 import { renderElectricityResult } from '../../../src/bills/electricity/render';
 import { renderErrors, renderOutOfScope } from '../../../src/bills/result';
-import { setUpSection } from '../../../src/calculator/section';
+import { setUpSection } from '../../../src/sheets/section';
 import { reviewElectricityBill } from '../../../src/engine/bills/electricity-review';
 import { ELECTRICITY_FLOW } from '../../../src/bills/electricity/steps';
 import { SHEETS, sheetErrors, sheetOfField } from '../../../src/bills/electricity/form';
-import { applyConditions } from '../../../src/calculator/review-form';
+import { applyConditions } from '../../../src/sheets/review-form';
 
-vi.mock('../../../src/calculator/section', () => ({ setUpSection: vi.fn((_root, c) => c) }));
+vi.mock('../../../src/sheets/section', () => ({ setUpSection: vi.fn((_root, c) => c) }));
 vi.mock('../../../src/bills/electricity/conditions', async (original) => ({
   ...(await original<typeof import('../../../src/bills/electricity/conditions')>()),
   gate: vi.fn(),

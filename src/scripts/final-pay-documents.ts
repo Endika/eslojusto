@@ -1,7 +1,7 @@
 import { documentsAnalytics } from '../analytics/documents';
 import { track } from '../analytics/posthog';
-import type { FormEntries } from '../calculator/fill';
-import type { SectionForm } from '../calculator/section';
+import type { FormEntries } from '../sheets/fill';
+import type { SectionForm } from '../sheets/section';
 import type { CompletedReview } from '../calculator/ports';
 import { STEPS } from '../calculator/steps';
 import { finalPayCase } from '../documents/case';

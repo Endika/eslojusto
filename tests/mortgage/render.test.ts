@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { formatWholeEuros } from '../../src/calculator/number';
+import { formatWholeEuros } from '../../src/sheets/number';
 import { parseDate } from '../../src/engine/date';
 import { reviewMortgage, type MortgageReview } from '../../src/engine/mortgage/review';
 import type { MortgageDeps, MortgageInput } from '../../src/engine/mortgage/types';

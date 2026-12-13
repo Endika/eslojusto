@@ -1,5 +1,5 @@
-import { applyConditions } from '../calculator/review-form';
-import { setUpSection, type SectionForm } from '../calculator/section';
+import { applyConditions } from '../sheets/review-form';
+import { setUpSection, type SectionForm } from '../sheets/section';
 import { reviewMortgage } from '../engine/mortgage/review';
 import { gate } from './conditions';
 import { SHEETS, onQuestions, readMortgageForm, sheetErrors, sheetOfField } from './form';

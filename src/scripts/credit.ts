@@ -3,7 +3,7 @@ import { CREDIT_SOURCES } from '../engine/credit/data/sources';
 import { BE1904 } from '../engine/credit/data/be1904';
 import { creditAnalytics } from '../analytics/credit';
 import { track } from '../analytics/posthog';
-import type { Detail } from '../calculator/flow';
+import type { Detail } from '../sheets/flow';
 import { DOCUMENTS_BUILD } from '../documents/config';
 import type { PassMode } from '../documents/ports';
 import { setUpCredit } from '../credit/main';

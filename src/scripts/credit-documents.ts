@@ -1,6 +1,6 @@
 import { documentsAnalytics } from '../analytics/documents';
 import { track } from '../analytics/posthog';
-import type { SectionForm } from '../calculator/section';
+import type { SectionForm } from '../sheets/section';
 import { creditCase } from '../credit/case';
 import type { CompletedCreditReview } from '../credit/ports';
 import { creditReading } from '../credit/reading';

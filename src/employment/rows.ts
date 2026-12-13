@@ -1,4 +1,4 @@
-import { required } from '../calculator/dom';
+import { required } from '../sheets/dom';
 import type { ClientKey, Translate } from '../i18n/client';
 
 // The lists whose rows the person adds: one contract of the work history, salary part, payslip,

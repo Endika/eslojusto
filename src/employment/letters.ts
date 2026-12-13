@@ -13,7 +13,7 @@ import type {
   FindingStatus,
   InfoElement,
 } from '../engine/employment/types';
-import { formatEuros } from '../calculator/number';
+import { formatEuros } from '../sheets/number';
 import { detailLine, placeAndDate, type LetterDetails, type LetterKind } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { ClientKey, Translate } from '../i18n/client';

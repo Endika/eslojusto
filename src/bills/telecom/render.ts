@@ -1,4 +1,4 @@
-import { dayText, find } from '../../calculator/review-result';
+import { dayText, find } from '../../sheets/review-result';
 import { findingsOf, type BillItem, type BillsItemId } from '../../engine/bills/finding';
 import type { NormTable } from '../../engine/bills/norms';
 import { toIso } from '../../engine/date';

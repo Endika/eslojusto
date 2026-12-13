@@ -71,17 +71,23 @@ const analyticsReach = {
 };
 // Every review section walks its sheets on the same navigation, tabs and sheet walk, which learn a
 // section's steps from the Flow they are given, so a new section plugs in without touching them.
+// The sheets every review section shares know nothing of any section, the final pay included.
+const sheetsOnly = {
+  regex: `^(?!\\./[\\w-]+$|\\.\\./engine/(date|calculation)$|\\.\\./i18n/client$)|${notCanonical}`,
+  message:
+    'src/sheets reaches only itself, the engine dates and calculations, and the translator type.',
+};
 const flowOnly = {
   regex: `^(?!\\./(dom|fill|flow|navigation|tabs)$|\\.\\./engine/date$)|${notCanonical}`,
   message:
     'Navigation, tabs and the sheet walk serve every section: its specifics come in through a Flow.',
 };
 // The rental review reaches the rental engine through its modules, never its tables, which its
-// composition root passes in; of the calculator, only what every section shares; of reading
+// composition root passes in; the shared sheets in src/sheets; of reading
 // documents, only the shared contract, ports, letter details and summary lines, never the final
 // pay's pieces.
 const rentalReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|rental/(?!data$)[\\w-]+)$|\\.\\./calculator/(amounts|dom|fill|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|rental/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|dom|fill|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/rental reaches the rental engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes and letter details, and the translator type.',
 };
@@ -90,45 +96,45 @@ const noRental = {
   message: 'The final pay never reaches into the rental review.',
 };
 // The employment contract review reaches the employment engine through its modules, never its
-// tables, which its composition root passes in; of the calculator, only what every section shares;
+// tables, which its composition root passes in; the shared sheets in src/sheets;
 // of reading documents, only the shared contract, ports, letter details and summary lines, never
 // the final pay's pieces.
 const employmentReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|calculation|sources|law/sources|employment/(?!data$)[\\w-]+)$|\\.\\./calculator/(amounts|dom|fill|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|calculation|sources|law/sources|employment/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|dom|fill|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/employment reaches the employment engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes and letter details, and the translator type.',
 };
 // The insurance review reaches the insurance engine through its modules, never its tables, which
-// its composition root passes in; of the calculator, only what every section shares; of reading
+// its composition root passes in; the shared sheets in src/sheets; of reading
 // documents, only the shared contract, ports, quotes, summary lines and letter details.
 const insuranceReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|calculation|law/sources|insurance/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|calculation|law/sources|insurance/(?!data$)[\\w-]+)$|\\.\\./sheets/(dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/insurance reaches the insurance engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes, summary lines and letter details, and the translator type.',
 };
 // The credit review reaches the credit engine through its modules, never its tables, which its
-// composition root passes in; of the calculator, only what every section shares; of reading
+// composition root passes in; the shared sheets in src/sheets; of reading
 // documents, only the shared contract, ports, quotes, summary lines and letter details.
 const creditReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|calculation|law/sources|credit/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|calculation|law/sources|credit/(?!data$)[\\w-]+)$|\\.\\./sheets/(dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/credit reaches the credit engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes, summary lines and letter details, and the translator type.',
 };
 // The mortgage review reaches the mortgage engine through its modules, never its tables, which its
-// composition root passes in; of the calculator, only what every section shares; of reading
+// composition root passes in; the shared sheets in src/sheets; of reading
 // documents, only the shared contract, ports, quotes, summary lines and letter details.
 const mortgageReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|money|law/(interest|sources)|mortgage/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|money|law/(interest|sources)|mortgage/(?!data$)[\\w-]+)$|\\.\\./sheets/(dom|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/mortgage reaches the mortgage engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes, summary lines and letter details, and the translator type.',
 };
 // The bills reviews reach the bills engine through its modules, never its tables, which their
-// composition roots pass in; of the calculator, only what every section shares; of reading
+// composition roots pass in; the shared sheets in src/sheets; of reading
 // documents, only the shared contract, ports, quotes, summary lines, letter details and basket.
 // Each review lives in its own folder and shares the bills result and answers one level up.
 // Allowlists of plain segments, so no spelling of a path gets around them.
 const billsShared =
-  'engine/(date|law/sources|bills/[\\w-]+)|calculator/(dom|fill|flow|navigation|number|review-form|review-result|section)|forms/(answers|form-answers)|documents/(basket|contract|letter|ports|quote|read|summary)|i18n/(client|dates)';
+  'engine/(date|law/sources|bills/[\\w-]+)|sheets/(dom|fill|flow|navigation|number|review-form|review-result|section)|forms/(answers|form-answers)|documents/(basket|contract|letter|ports|quote|read|summary)|i18n/(client|dates)';
 const billsReach = {
   regex: `^(?!\\./[\\w-]+$|\\.\\./(${billsShared})$)`,
   message:
@@ -160,10 +166,10 @@ const noEmployment = {
   message: 'The final pay never reaches into the employment contract review.',
 };
 // The household worker review reaches the household engine through its modules, never its tables,
-// which its composition root passes in; of the calculator, only what every section shares. It
+// which its composition root passes in; the shared sheets in src/sheets. It
 // reads no documents.
 const householdReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|money|types|calculation|sources|law/sources|household/(?!data$)[\\w-]+)$|\\.\\./calculator/(amounts|calculation|dom|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|money|types|calculation|sources|law/sources|household/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|calculation|dom|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/household reaches the household engine (its tables come from the composition root), the shared sheets and the translator type.',
 };
@@ -180,12 +186,12 @@ const sharedDocuments =
 // The contract mirrors one constant of the API package, two levels up.
 const apiMirror = '\\.\\./\\.\\./api/src/domain/image-limit$';
 const documentsPlatform = {
-  regex: `^(?!\\./(${sharedDocuments})$|\\./fonts/(sans|serif)$|\\.\\./calculator/(dom|fill|number)$|\\.\\./engine/date$|\\.\\./i18n/(client|dates)$|${apiMirror})|^(?!${apiMirror})(\\.\\.?/(.*/)?\\.\\.?(/|$)|.*//)`,
+  regex: `^(?!\\./(${sharedDocuments})$|\\./fonts/(sans|serif)$|\\.\\./sheets/(dom|fill|number)$|\\.\\./engine/date$|\\.\\./i18n/(client|dates)$|${apiMirror})|^(?!${apiMirror})(\\.\\.?/(.*/)?\\.\\.?(/|$)|.*//)`,
   message:
     'Document reading and the pass serve every section: its specifics come in through ports.',
 };
 const documentsRoot = {
-  regex: `^(?!\\.\\./analytics/(documents|posthog)$|\\.\\./calculator/(fill|flow)$|\\.\\./documents/(api|config|contract|files|outage|pass|payment|ports|upload)$|\\.\\./i18n/(client|dates)$|\\./(clock|jpeg|quality)$)|${notCanonical}`,
+  regex: `^(?!\\.\\./analytics/(documents|posthog)$|\\.\\./sheets/(fill|flow)$|\\.\\./documents/(api|config|contract|files|outage|pass|payment|ports|upload)$|\\.\\./i18n/(client|dates)$|\\./(clock|jpeg|quality)$)|${notCanonical}`,
   message:
     'The documents wiring serves every section: its specifics come in as a DocumentsSection.',
 };
@@ -311,9 +317,12 @@ export default tseslint.config(
   boundary(['src/**/*.ts'], [noAnalytics, noRoot, noPosthogSdk], { ignores: AREAS }),
   boundary(['src/**/*.astro', 'src/**/*.astro/**'], [noAnalytics, noPosthogSdk]),
   boundary(
-    ['src/calculator/{flow,navigation,section,tabs}.ts'],
+    ['src/sheets/{flow,navigation,section,tabs}.ts'],
     [noAnalytics, noRoot, noPosthogSdk, flowOnly],
   ),
+  boundary(['src/sheets/**'], [noAnalytics, noRoot, noPosthogSdk, sheetsOnly], {
+    ignores: ['src/sheets/{flow,navigation,section,tabs}.ts'],
+  }),
   boundary(
     ['src/calculator/**'],
     [
@@ -328,9 +337,6 @@ export default tseslint.config(
       noMortgage,
       noBills,
     ],
-    {
-      ignores: ['src/calculator/{flow,navigation,section,tabs}.ts'],
-    },
   ),
   boundary(['src/rental/**'], [noAnalytics, noRoot, noPosthogSdk, rentalReach]),
   boundary(['src/employment/**'], [noAnalytics, noRoot, noPosthogSdk, employmentReach]),
