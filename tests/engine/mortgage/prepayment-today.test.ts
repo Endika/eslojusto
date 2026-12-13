@@ -206,6 +206,18 @@ describe('a lower percentage in the deed', () => {
     expect(sourceIds(c)).toEqual(['prepayment_law41']);
   });
 
+  it('a deed percentage of nothing under the LCCI leaves no loss to bound either', () => {
+    const c = only({
+      deedOn: d('2024-06-01'),
+      rateType: 'variable',
+      prepaymentOption: 'a_015_5y',
+      deedPercents: { variable: 0 },
+    });
+    expect(brief(c)).toEqual(['cap', 0.15, 0, 0, null]);
+    expect(keys(c)).toEqual(['fees.lcci_variable', 'fees.deed_lower']);
+    expect(sourceIds(c)).toEqual(['prepayment_lcci_variable']);
+  });
+
   it('a deed percentage with the law’s cap at its end has no next change to compare', () => {
     expect(brief(only({ deedOn: d('2010-05-01'), deedPercents: { variable: 0.2 } }))).toEqual([
       'cap',
