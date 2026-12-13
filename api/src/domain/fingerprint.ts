@@ -37,6 +37,7 @@ export function sha256(text: string): string {
   padded.set(bytes);
   padded[bytes.length] = 0x80;
   const view = new DataView(padded.buffer);
+  // Stryker disable next-line ArithmeticOperator: the high word of the bit length is 0 below 512 MiB, and no text that long fits in a test
   view.setUint32(length - 8, Math.floor((bytes.length * 8) / 2 ** 32));
   view.setUint32(length - 4, (bytes.length * 8) >>> 0);
 
@@ -46,6 +47,7 @@ export function sha256(text: string): string {
   const w = new Uint32Array(64);
   for (let block = 0; block < length; block += 64) {
     for (let i = 0; i < 16; i++) w[i] = view.getUint32(block + i * 4);
+    // Stryker disable next-line EqualityOperator: w has 64 slots, so a write to w[64] is ignored and nothing reads it
     for (let i = 16; i < 64; i++) {
       const [a, b] = [w[i - 15] ?? 0, w[i - 2] ?? 0];
       const s0 = rotr(a, 7) ^ rotr(a, 18) ^ (a >>> 3);

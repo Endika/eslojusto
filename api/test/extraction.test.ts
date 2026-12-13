@@ -3,9 +3,17 @@ import {
   failedChecks,
   hasLowConfidence,
   parseReading,
+  parseSection,
+  withinTolerance,
   withLineTotals,
+  type ExtractedField,
+  type ExtractedValue,
+  type Reading,
+  type Section,
 } from '../src/domain/extraction';
 import { LIMITS } from '../src/domain/documents';
+import { MAX_DAYS, MAX_MONEY } from '../src/domain/extraction-schema';
+import type { FieldType, SectionKind, SectionSchema } from '../src/domain/extraction-schema';
 import { coherentSettlement, f, page, proposal } from './support/fields';
 
 const withProposal = (fields: Record<string, unknown>) => ({
@@ -13,10 +21,185 @@ const withProposal = (fields: Record<string, unknown>) => ({
   settlement_proposal: fields,
 });
 
+const SUPPLY = 'ES0000111122223333BB';
+
+// A String object is no string for typeof, yet coerces like one in a regex or a template.
+const boxed = (text: string): ExtractedValue => Object(text) as ExtractedValue;
+
+const schemaOf = (type: FieldType): SectionSchema => ({
+  description: 'x',
+  source: 'payslip',
+  fields: { x: { type, description: 'x' } },
+  lists: {},
+});
+
+const DATE: FieldType = { type: 'date' };
+const MONTH: FieldType = { type: 'month' };
+const TEXT: FieldType = { type: 'text', maxLength: 3 };
+const PATTERNED: FieldType = { type: 'text', maxLength: 9, pattern: '^[A-Z]+$' };
+const DECIMAL: FieldType = { type: 'decimal', min: 0, max: 10 };
+const WHOLE_DECIMAL: FieldType = { type: 'decimal', min: 0, max: 10, decimals: 0 };
+const INTEGER: FieldType = { type: 'integer', min: 2, max: 5 };
+
+describe('the values a field accepts', () => {
+  it.each<[string, FieldType, unknown, boolean]>([
+    ['the first year', DATE, '1950-01-01', true],
+    ['a year before it', DATE, '1949-12-31', false],
+    ['the last year', DATE, '2100-12-31', true],
+    ['a year after it', DATE, '2101-01-01', false],
+    ['the first month', DATE, '2026-01-05', true],
+    ['month zero', DATE, '2026-00-10', false],
+    ['the last month', DATE, '2026-12-31', true],
+    ['month thirteen', DATE, '2026-13-01', false],
+    ['day zero', DATE, '2026-01-00', false],
+    ['the last day of a leap February', DATE, '2024-02-29', true],
+    ['a day past a short February', DATE, '2023-02-29', false],
+    ['a date followed by text', DATE, '2026-01-05x', false],
+    ['a date preceded by text', DATE, 'x2026-01-05', false],
+    ['a date with another format', DATE, '20260105', false],
+    ['a date that is not a string', DATE, boxed('2026-01-05'), false],
+    ['a month', MONTH, '2026-01', true],
+    ['the last month of a year', MONTH, '2026-12', true],
+    ['month zero of a year', MONTH, '2026-00', false],
+    ['month thirteen of a year', MONTH, '2026-13', false],
+    ['a month before the first year', MONTH, '1949-12', false],
+    ['a month followed by text', MONTH, '2026-01x', false],
+    ['a month preceded by text', MONTH, 'x2026-01', false],
+    ['a full date as a month', MONTH, '2026-01-05', false],
+    ['a month that is not a string', MONTH, boxed('2026-01'), false],
+    ['a text as long as the maximum', TEXT, 'abc', true],
+    ['a text one longer', TEXT, 'abcd', false],
+    ['an empty text', TEXT, '', false],
+    ['a text that is not a string', TEXT, boxed('abc'), false],
+    ['a text that fits its pattern', PATTERNED, 'ABC', true],
+    ['a text that does not', PATTERNED, 'abc', false],
+    ['zero euros', { type: 'money' }, 0, true],
+    ['the most money', { type: 'money' }, MAX_MONEY, true],
+    ['a cent over it', { type: 'money' }, MAX_MONEY + 0.01, false],
+    ['a negative amount', { type: 'money' }, -0.01, false],
+    ['an amount with a third decimal', { type: 'money' }, 1.005, false],
+    ['an amount with two decimals', { type: 'money' }, 1.01, true],
+    ['an amount as text', { type: 'money' }, '5', false],
+    ['an amount that is not a number', { type: 'money' }, Number.NaN, false],
+    ['an infinite amount', { type: 'money' }, Number.POSITIVE_INFINITY, false],
+    ['no days', { type: 'days' }, 0, true],
+    ['the most days', { type: 'days' }, MAX_DAYS, true],
+    ['one day too many', { type: 'days' }, MAX_DAYS + 1, false],
+    ['a negative number of days', { type: 'days' }, -1, false],
+    ['half a day', { type: 'days' }, 0.5, false],
+    ['days as text', { type: 'days' }, '5', false],
+    ['the least integer', INTEGER, 2, true],
+    ['the most integer', INTEGER, 5, true],
+    ['an integer below it', INTEGER, 1, false],
+    ['an integer above it', INTEGER, 6, false],
+    ['a fraction between', INTEGER, 3.5, false],
+    ['an integer as text', INTEGER, '3', false],
+    ['the least decimal', DECIMAL, 0, true],
+    ['the most decimal', DECIMAL, 10, true],
+    ['a decimal below it', DECIMAL, -0.01, false],
+    ['a decimal above it', DECIMAL, 10.01, false],
+    ['a decimal with two decimals', DECIMAL, 1.23, true],
+    ['a decimal with three decimals', DECIMAL, 1.234, false],
+    ['a decimal as text', DECIMAL, '5', false],
+    ['a decimal that is not a number', DECIMAL, Number.NaN, false],
+    ['a decimal with none allowed', WHOLE_DECIMAL, 3, true],
+    ['a decimal a millionth over a whole', WHOLE_DECIMAL, 1e-6, false],
+    ['a decimal under a millionth over a whole', WHOLE_DECIMAL, 9e-7, true],
+    ['no percent', { type: 'percent' }, 0, true],
+    ['the whole percent', { type: 'percent' }, 100, true],
+    ['a percent over it', { type: 'percent' }, 100.01, false],
+    ['a negative percent', { type: 'percent' }, -0.01, false],
+    ['a percent with two decimals', { type: 'percent' }, 12.34, true],
+    ['a percent with three decimals', { type: 'percent' }, 0.875, false],
+    ['a percent as text', { type: 'percent' }, '5', false],
+    ['a percent that is not a number', { type: 'percent' }, Number.NaN, false],
+    ['an infinite percent', { type: 'percent' }, Number.POSITIVE_INFINITY, false],
+    ['no rate', { type: 'rate' }, 0, true],
+    ['the whole rate', { type: 'rate' }, 100, true],
+    ['a rate over it', { type: 'rate' }, 100.01, false],
+    ['a negative rate', { type: 'rate' }, -0.001, false],
+    ['a rate with three decimals', { type: 'rate' }, 0.875, true],
+    ['a rate with four decimals', { type: 'rate' }, 0.8751, false],
+    ['a rate as text', { type: 'rate' }, '5', false],
+    ['a rate that is not a number', { type: 'rate' }, Number.NaN, false],
+    ['an infinite rate', { type: 'rate' }, Number.POSITIVE_INFINITY, false],
+    ['a flag', { type: 'boolean' }, false, true],
+    ['a flag as text', { type: 'boolean' }, 'true', false],
+    ['a flag as a number', { type: 'boolean' }, 1, false],
+    ['one of the values', { type: 'enum', values: ['a', 'b'] }, 'b', true],
+    ['none of the values', { type: 'enum', values: ['a', 'b'] }, 'c', false],
+    ['a value that is not text', { type: 'enum', values: ['1'] }, 1, false],
+    ['a supply code', { type: 'fingerprint' }, SUPPLY, true],
+    ['text that is no supply code', { type: 'fingerprint' }, 'no consta', false],
+    ['a supply code that is not a string', { type: 'fingerprint' }, boxed(SUPPLY), false],
+  ])('%s', (_, type, value, accepted) => {
+    const { section, dropped } = parseSection(schemaOf(type), { x: f(value) });
+    expect(Object.keys(section.fields)).toEqual(accepted ? ['x'] : []);
+    expect(dropped).toBe(accepted ? 0 : 1);
+  });
+
+  it('keeps a supply code only as its fingerprint, and any other text as written', () => {
+    const supply = parseSection(schemaOf({ type: 'fingerprint' }), {
+      x: f('es 0000 1111 2222 3333 bb'),
+    });
+    const code = supply.section.fields['x']?.value;
+    expect(code).toMatch(/^[0-9a-f]{16}$/);
+    const text = parseSection(schemaOf({ type: 'text', maxLength: 30 }), { x: f(SUPPLY) });
+    expect(text.section.fields['x']?.value).toBe(SUPPLY);
+  });
+});
+
+describe('a list kept to its latest rows', () => {
+  const schema: SectionSchema = {
+    description: 'x',
+    source: 'work_history',
+    fields: {},
+    lists: {
+      rows: {
+        description: 'x',
+        maxItems: 2,
+        keepLatestBy: 'd',
+        required: ['d'],
+        item: {
+          d: { type: { type: 'date' }, description: 'x' },
+          n: { type: { type: 'integer', min: 0, max: 9 }, description: 'x' },
+        },
+      },
+    },
+  };
+  const row = (d: unknown, n: number) => ({ d, n, confidence: 'high' });
+
+  it('keeps the latest by date, the earlier of equal ones, and puts rows with none last', () => {
+    const raw = [
+      row('2025-01-01', 0),
+      'not a row',
+      row('2026-01-01', 1),
+      row(5, 2),
+      row('2025-01-01', 3),
+      row('2025-01-01', 4),
+    ];
+    const { section, dropped } = parseSection(schema, { rows: raw });
+    expect(section.lists['rows']?.map((r) => r.values['n'])).toEqual([0, 1]);
+    expect(dropped).toBe(4);
+  });
+
+  it('keeps the rows in the order sent', () => {
+    const raw = [row('2024-01-01', 0), row('2026-01-01', 1), row('2025-06-01', 2)];
+    const { section } = parseSection(schema, { rows: raw });
+    expect(section.lists['rows']?.map((r) => r.values['n'])).toEqual([1, 2]);
+  });
+
+  it('counts a list that is not a list as dropped, and leaves it out', () => {
+    const { section, dropped } = parseSection(schema, { rows: 'not a list' });
+    expect(section.lists).toEqual({});
+    expect(dropped).toBe(1);
+  });
+});
+
 describe('parseReading', () => {
   it('keeps valid pages and fields with their confidence', () => {
     const r = parseReading(coherentSettlement(), 1);
-    expect(r.pages).toEqual([page(1, 'settlement_proposal')]);
+    expect(r.pages).toStrictEqual([page(1, 'settlement_proposal')]);
     expect(r.sections.settlement_proposal?.fields['holiday_pay']).toEqual(f(640.5));
     expect(r.dropped).toBe(0);
     expect(r.unclassified).toBe(0);
@@ -133,25 +316,41 @@ describe('parseReading', () => {
     const rows = [
       { startDate: '2020-01-01', endDate: '2020-06-30', confidence: 'high' },
       { startDate: '2021-01-01', confidence: 'medium' },
+      { startDate: '2021-02-01', endDate: null, confidence: 'high' },
       { endDate: '2021-06-30', confidence: 'high' },
       { startDate: '2021-13-01', confidence: 'high' },
       { startDate: '2022-01-01' },
       { startDate: '2022-01-01', confidence: 'high', employer: 'Empresa Inventada' },
       'not a row',
-      ...Array.from({ length: 60 }, () => ({ startDate: '2023-01-01', confidence: 'high' })),
+      ...Array.from({ length: 59 }, () => ({ startDate: '2023-01-01', confidence: 'high' })),
     ];
     const r = parseReading(
       { pages: [page(1, 'work_history')], work_history: { contracts: rows } },
       1,
     );
     const contracts = r.sections.work_history?.lists['contracts'];
-    expect(contracts).toHaveLength(2 + 53);
+    expect(contracts).toHaveLength(3 + 52);
     expect(contracts?.[1]).toEqual({ values: { startDate: '2021-01-01' }, confidence: 'medium' });
+    expect(contracts?.[2]).toEqual({ values: { startDate: '2021-02-01' }, confidence: 'high' });
     expect(r.dropped).toBe(5 + 7);
   });
 
   it('counts a section that is not an object as dropped', () => {
     expect(parseReading({ pages: [], dismissal_letter: 'text' }, 0).dropped).toBe(1);
+  });
+
+  it('counts pages that are not a list as dropped, and none when there are no pages', () => {
+    expect(parseReading({}, 2).dropped).toBe(0);
+    expect(parseReading({ pages: 'x' }, 2).dropped).toBe(1);
+  });
+
+  it('counts a list that is not a list as dropped, and leaves it out', () => {
+    const r = parseReading(
+      { pages: [page(1, 'work_history')], work_history: { contracts: 'x' } },
+      1,
+    );
+    expect(r.sections.work_history?.lists).toEqual({});
+    expect(r.dropped).toBe(1);
   });
 
   it('returns nothing from something that is not an object', () => {
@@ -215,6 +414,23 @@ describe('the monthly payslip', () => {
     expect(r.dropped).toBe(0);
     expect(failedChecks(r)).toEqual([]);
     expect(withLineTotals(r).sections.final_payslip?.fields['pending_salary']).toEqual(f(1449.99));
+  });
+
+  it('gives a sum the lowest confidence of its lines, and keeps a sum of zero', () => {
+    const line = (amount: number, confidence: string) => ({
+      concept: 'X',
+      amount,
+      category: 'salary',
+      confidence,
+    });
+    const r = parseReading(
+      {
+        pages: [page(1, 'payslip')],
+        final_payslip: { lines: [line(100, 'high'), line(-150, 'low'), line(50, 'medium')] },
+      },
+      1,
+    );
+    expect(withLineTotals(r).sections.final_payslip?.fields['pending_salary']).toEqual(f(0, 'low'));
   });
 
   it('leaves the item out when its negative lines outweigh the rest', () => {
@@ -344,7 +560,112 @@ describe('failedChecks', () => {
   });
 });
 
+const field = (value: ExtractedValue): ExtractedField => ({ value, confidence: 'high' });
+const sectionOf = (
+  fields: Record<string, ExtractedValue>,
+  rows: readonly Record<string, ExtractedValue>[] = [],
+): Section => ({
+  fields: Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, field(v)])),
+  lists: { lines: rows.map((values) => ({ values, confidence: 'high' as const })) },
+});
+const readingOf = (sections: Partial<Record<SectionKind, Section>>): Reading => ({
+  pages: [],
+  sections,
+  dropped: 0,
+  unclassified: 0,
+});
+
+describe('failedChecks on readings of any shape', () => {
+  it.each<[string, Record<string, ExtractedValue>, readonly string[]]>([
+    ['an end after the start', { startDate: '2020-01-01', endDate: '2020-06-01' }, []],
+    ['an end on the start', { startDate: '2020-01-01', endDate: '2020-01-01' }, []],
+    [
+      'an end before the start',
+      { startDate: '2020-06-01', endDate: '2020-01-01' },
+      ['end_before_start'],
+    ],
+    ['an end with no start', { endDate: '-1' }, []],
+    ['a start with no end', { startDate: '5' }, []],
+    ['an end that is not a date', { startDate: '5', endDate: 3 }, []],
+    ['a start that is not a date', { startDate: 5, endDate: '3' }, []],
+  ])('compares the dates of a certificate: %s', (_, fields, failed) => {
+    expect(failedChecks(readingOf({ company_certificate: sectionOf(fields) }))).toEqual(failed);
+  });
+
+  it.each<[string, Record<string, ExtractedValue>, readonly string[]]>([
+    [
+      'a proration over the total',
+      { totalAccrued: 100, extraPayProratedAmount: 150 },
+      ['proration_exceeds_total'],
+    ],
+    ['a proration equal to the total', { totalAccrued: 100, extraPayProratedAmount: 100 }, []],
+    ['a total with no proration', { totalAccrued: -5 }, []],
+    ['a proration with no total', { extraPayProratedAmount: 150 }, []],
+  ])('checks the proration of a payslip: %s', (_, fields, failed) => {
+    expect(failedChecks(readingOf({ monthly_payslip: sectionOf(fields) }))).toEqual(failed);
+  });
+
+  it('adds up only the lines that carry a number', () => {
+    const payslip = sectionOf({ totalAccrued: 1000 }, [{ amount: 1000 }, { amount: '500' }]);
+    expect(failedChecks(readingOf({ monthly_payslip: payslip }))).toEqual([]);
+  });
+
+  it('has no sum to check in a settlement with a total and no items', () => {
+    const settlement = sectionOf({ totalGross: 1000 });
+    expect(failedChecks(readingOf({ settlement_proposal: settlement }))).toEqual([]);
+  });
+
+  it.each<[string, Record<string, ExtractedValue>[], readonly string[]]>([
+    ['rows in order', [{ startDate: '2020-01-01', endDate: '2020-06-01' }], []],
+    ['a row ending the day it starts', [{ startDate: '2020-01-01', endDate: '2020-01-01' }], []],
+    [
+      'a row ending before it starts',
+      [{ startDate: '2020-06-01', endDate: '2020-01-01' }],
+      ['contract_end_before_start'],
+    ],
+    ['a row with no end', [{ startDate: '2020-06-01' }], []],
+    ['a row with no start', [{ endDate: '-1' }], []],
+    ['an end that is not a date', [{ startDate: '5', endDate: 3 }], []],
+    ['a start that is not a date', [{ startDate: 5, endDate: '3' }], []],
+  ])('checks the rows of a work history: %s', (_, rows, failed) => {
+    const section: Section = {
+      fields: {},
+      lists: { contracts: rows.map((values) => ({ values, confidence: 'high' as const })) },
+    };
+    expect(failedChecks(readingOf({ work_history: section }))).toEqual(failed);
+  });
+});
+
+describe('withinTolerance', () => {
+  it.each([
+    [10, 11, true],
+    [11, 10, true],
+    [10, 11.01, false],
+    [10, 10, true],
+  ])('compares %f and %f to the euro: %s', (a, b, within) => {
+    expect(withinTolerance(a, b)).toBe(within);
+  });
+});
+
 describe('hasLowConfidence', () => {
+  it('finds one low page among others, and one low row among others', () => {
+    const pages = [page(1, 'other', 1, 'low'), page(2, 'other')];
+    expect(hasLowConfidence(parseReading({ pages }, 2))).toBe(true);
+    const rows = parseReading(
+      {
+        pages: [page(1, 'work_history')],
+        work_history: {
+          contracts: [
+            { startDate: '2020-06-01', confidence: 'low' },
+            { startDate: '2021-06-01', confidence: 'high' },
+          ],
+        },
+      },
+      1,
+    );
+    expect(hasLowConfidence(rows)).toBe(true);
+  });
+
   it('looks at pages, fields and rows', () => {
     expect(hasLowConfidence(parseReading(coherentSettlement(), 1))).toBe(false);
     expect(hasLowConfidence(parseReading(coherentSettlement('low'), 1))).toBe(true);

@@ -128,6 +128,13 @@ describe('toolInputSchema', () => {
     });
   });
 
+  it('asks for no pattern of a text that has none', () => {
+    const payslip = properties(properties(toolInputSchema('final_pay'))['final_payslip']);
+    const concept = properties(payslip['lines']?.['items'])['concept'];
+    expect(concept).toBeDefined();
+    expect(concept).not.toHaveProperty('pattern');
+  });
+
   it('tells a settlement notification and a company certificate by what they show', () => {
     const kind = properties(properties(toolInputSchema('final_pay'))['pages']?.['items'])['kind'];
     const description = String(kind?.['description']);

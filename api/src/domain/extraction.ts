@@ -92,8 +92,17 @@ const hasAtMostDecimals = (n: number, decimals: number): boolean => {
 };
 const hasAtMostTwoDecimals = (n: number): boolean => hasAtMostDecimals(n, 2);
 
+// Stryker disable next-line ConditionalExpression: every caller goes on to Number.isFinite or Number.isInteger, which reject any non-number
+const isNumber = (v: unknown): v is number => typeof v === 'number';
+
+// Stryker disable next-line ConditionalExpression: a string fails Number.isFinite, and NaN and the infinities fail every caller's range
+const isFiniteNumber = (v: unknown): v is number => isNumber(v) && Number.isFinite(v);
+
 const isWhole = (v: unknown, min: number, max: number): v is number =>
-  typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
+  isNumber(v) && Number.isInteger(v) && v >= min && v <= max;
+
+// Stryker disable next-line ConditionalExpression: new RegExp(undefined) matches everything, as no pattern does
+const fits = (p: string | undefined, v: string) => p === undefined || new RegExp(p).test(v);
 
 function isValidValue(type: FieldType, v: unknown): v is ExtractedValue {
   switch (type.type) {
@@ -101,56 +110,49 @@ function isValidValue(type: FieldType, v: unknown): v is ExtractedValue {
       return typeof v === 'string' && isCalendarDate(v);
     case 'text':
       return (
-        typeof v === 'string' &&
-        v.length > 0 &&
-        v.length <= type.maxLength &&
-        (type.pattern === undefined || new RegExp(type.pattern).test(v))
+        typeof v === 'string' && v.length > 0 && v.length <= type.maxLength && fits(type.pattern, v)
       );
     case 'money':
-      return (
-        typeof v === 'number' &&
-        Number.isFinite(v) &&
-        v >= 0 &&
-        v <= MAX_MONEY &&
-        hasAtMostTwoDecimals(v)
-      );
+      return isFiniteNumber(v) && v >= 0 && v <= MAX_MONEY && hasAtMostTwoDecimals(v);
     case 'days':
       return isWhole(v, 0, MAX_DAYS);
     case 'integer':
       return isWhole(v, type.min, type.max);
     case 'decimal':
       return (
-        typeof v === 'number' &&
-        Number.isFinite(v) &&
+        isFiniteNumber(v) &&
         v >= type.min &&
         v <= type.max &&
         hasAtMostDecimals(v, type.decimals ?? 2)
       );
     case 'percent':
-      return (
-        typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100 && hasAtMostTwoDecimals(v)
-      );
+      return isFiniteNumber(v) && v >= 0 && v <= 100 && hasAtMostTwoDecimals(v);
     case 'rate':
-      return (
-        typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100 && hasAtMostDecimals(v, 3)
-      );
+      return isFiniteNumber(v) && v >= 0 && v <= 100 && hasAtMostDecimals(v, 3);
     case 'month':
       return isMonth(v);
     case 'boolean':
       return typeof v === 'boolean';
     case 'enum':
-      return typeof v === 'string' && type.values.includes(v);
+      return (type.values as readonly unknown[]).includes(v);
     case 'fingerprint':
       return typeof v === 'string' && supplyNumber(v) !== null;
   }
 }
 
 // What the read keeps of a valid value: itself, or a supply number's fingerprint.
+// Stryker disable next-line ConditionalExpression: a fingerprint field only ever holds a string once it is valid
+const isString = (v: ExtractedValue): v is string => typeof v === 'string';
+
 const kept = (type: FieldType, v: ExtractedValue): ExtractedValue => {
-  if (type.type !== 'fingerprint' || typeof v !== 'string') return v;
+  if (type.type !== 'fingerprint' || !isString(v)) return v;
   const normalised = supplyNumber(v);
+  // Stryker disable next-line ConditionalExpression: a valid fingerprint value always has a supply number
   return normalised === null ? v : fingerprint(normalised);
 };
+
+// Stryker disable next-line EqualityOperator: equal keys never get here, so < and <= agree
+const isEarlier = (a: string, b: string): boolean => a < b;
 
 const sortKey = (row: unknown, field: string): string => {
   const v = isRecord(row) ? row[field] : undefined;
@@ -161,11 +163,12 @@ const sortKey = (row: unknown, field: string): string => {
 // list's date when it asks for them.
 function keptRows(raw: readonly unknown[], list: ListSpec): readonly unknown[] {
   const key = list.keepLatestBy;
+  // Stryker disable next-line ConditionalExpression,LogicalOperator,EqualityOperator: a shortcut, as the sort below keeps the same rows when there is nothing to choose between
   if (key === undefined || raw.length <= list.maxItems) return raw.slice(0, list.maxItems);
   const latest = raw
     .map((row, index) => ({ index, key: sortKey(row, key) }))
     // ISO dates and months sort as strings; a row without one goes last.
-    .sort((a, b) => (a.key === b.key ? a.index - b.index : a.key < b.key ? 1 : -1))
+    .sort((a, b) => (a.key === b.key ? a.index - b.index : isEarlier(a.key, b.key) ? 1 : -1))
     .slice(0, list.maxItems)
     .map((r) => r.index)
     .sort((a, b) => a - b);
@@ -238,7 +241,7 @@ function parseReadability(
 ): PageReading['readability'] | null {
   if (!isRecord(raw) || !hasOnlyKeys(raw, ['value', 'confidence'])) return null;
   const { value, confidence } = raw;
-  if (typeof value !== 'string' || !(allowed as readonly string[]).includes(value)) return null;
+  if (!(allowed as readonly unknown[]).includes(value)) return null;
   return isConfidence(confidence) ? { value: value as Readability, confidence } : null;
 }
 
@@ -250,8 +253,7 @@ function parsePage(raw: unknown, pageCount: number, schema: ReviewSchema): PageR
     readability === null ||
     !isWhole(page, 1, pageCount) ||
     !isWhole(document, 1, LIMITS.maxImages) ||
-    typeof kind !== 'string' ||
-    !(schema.pageKinds as readonly string[]).includes(kind) ||
+    !(schema.pageKinds as readonly unknown[]).includes(kind) ||
     !isConfidence(confidence) ||
     (month !== undefined && !isMonth(month))
   )
@@ -356,8 +358,9 @@ function itemsDoNotSum(s: Section | undefined): boolean {
   const total = num(s, 'totalGross');
   const credits = CREDIT_ITEM_IDS.map((id) => num(s, id)).filter((v) => v !== null);
   if (total === null || credits.length === 0) return false;
-  const sum =
-    credits.reduce((sum, v) => sum + cents(v), 0) + listSum(s?.lists['otherAccruals'], 'amount');
+  // Stryker disable next-line OptionalChaining: with no section there is no total, and the check has already returned
+  const others = listSum(s?.lists['otherAccruals'], 'amount');
+  const sum = credits.reduce((sum, v) => sum + cents(v), 0) + others;
   const deduction = cents(num(s, 'notice_deduction') ?? 0);
   // Some documents print the notice deduction among the gross lines, others below the total.
   return !withinCents(sum, cents(total)) && !withinCents(sum - deduction, cents(total));
@@ -410,9 +413,11 @@ export function hasLowConfidence(r: Reading): boolean {
 
 const RANK: Readonly<Record<Confidence, number>> = { high: 2, medium: 1, low: 0 };
 const lowest = (rows: readonly ExtractedRow[]): Confidence =>
+  // Stryker disable next-line EqualityOperator: equal ranks are the same confidence, so < and <= agree
   rows.reduce<Confidence>((c, r) => (RANK[r.confidence] < RANK[c] ? r.confidence : c), 'high');
 
 function linesOf(s: Section | undefined, category: LineCategory): readonly ExtractedRow[] {
+  // Stryker disable next-line OptionalChaining: both callers have checked the section is there
   return (s?.lists['lines'] ?? []).filter((r) => r.values['category'] === category);
 }
 
