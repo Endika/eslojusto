@@ -38,8 +38,6 @@ const optInSpecs = [
 const port = Number(process.env['E2E_PORT'] ?? 4321);
 
 const buildEnv = {
-  // The renewal letter review is built only when asked for; every e2e build asks.
-  PUBLIC_RENEWAL: 'true',
   // The household, insurance and credit projects also measure their own events, so their builds
   // have a test analytics key.
   ...(analytics || household || insurance || credit ? { PUBLIC_POSTHOG_KEY: 'phc_test' } : {}),

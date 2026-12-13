@@ -6458,8 +6458,6 @@ export const es = {
   'bills.description':
     'Tu factura de la luz línea por línea frente a tus precios y a la norma, y la penalización y la baja de tu contrato de móvil o internet.',
   'bills.h1': 'Tus facturas, frente a la norma',
-  'bills.lead':
-    'Dos revisiones: tu factura de la luz, línea por línea, y la penalización y la baja de tu contrato de móvil o internet.',
   'bills.note': 'Lo que escribes no sale de tu dispositivo.',
   'bills.hub.label': 'Facturas',
   'bills.hub.electricity': 'Luz',
@@ -6474,7 +6472,7 @@ export const es = {
   'bills.hub.renewal_situation':
     'Te llega la carta de renovación de tu contrato de luz: lo que cambia, qué es regulado y qué dice la norma del aviso',
   'bills.hub.renewal_citation': 'Real Decreto 88/2026 · Real Decreto-ley 25/2026',
-  'bills.lead_renewal':
+  'bills.lead':
     'Tres revisiones: tu factura de la luz, línea por línea; la carta de renovación de tu contrato de luz, y la penalización y la baja de tu contrato de móvil o internet.',
   'bills.beta': 'Beta',
   'bills.beta_note':

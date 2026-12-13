@@ -58,16 +58,12 @@ describe.skipIf(!built)('a build with the bills reviews', () => {
         'potencia máxima demandada',
       );
   });
-  // The renewal review is built only with PUBLIC_RENEWAL=true: the page, its sitemap entry and the
-  // card on /facturas/ all exist together or none does.
   describe('the renewal letter review', () => {
-    const page = existsSync('dist/facturas/renovacion/index.html');
-    it('is linked, listed and built together, or not at all', () => {
-      const sitemap = read('dist/sitemap-0.xml');
-      expect(sitemap.includes('/facturas/renovacion/')).toBe(page);
-      expect(read('dist/facturas/index.html').includes('href="/facturas/renovacion/"')).toBe(page);
+    it('is linked from /facturas/ and listed in the sitemap', () => {
+      expect(read('dist/sitemap-0.xml')).toContain('/facturas/renovacion/');
+      expect(read('dist/facturas/index.html')).toContain('href="/facturas/renovacion/"');
     });
-    it.skipIf(!page)('carries its guide, the quoted notice and its questions', () => {
+    it('carries its guide, the quoted notice and its questions', () => {
       const html = read('dist/facturas/renovacion/index.html');
       expect(html).toContain('Qué comprueba la revisión de tu carta de renovación');
       expect(html).toContain('id="faq-renovacion-aviso"');

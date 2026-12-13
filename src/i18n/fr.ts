@@ -4275,8 +4275,6 @@ export const fr: Translation = {
   'bills.description':
     "Votre facture d'électricité ligne par ligne face à vos prix et à la réglementation, ainsi que la pénalité et la résiliation de votre contrat de mobile ou d'internet.",
   'bills.h1': 'Vos factures face à la réglementation',
-  'bills.lead':
-    "Deux vérifications\u00a0: votre facture d'électricité, ligne par ligne, et la pénalité et la résiliation de votre contrat de mobile ou d'internet.",
   'bills.note': 'Ce que vous saisissez ne quitte pas votre appareil.',
   'bills.hub.label': 'Factures',
   'bills.hub.electricity': 'Électricité',
@@ -4291,7 +4289,7 @@ export const fr: Translation = {
   'bills.hub.renewal_situation':
     "Vous recevez la lettre de renouvellement (carta de renovación) de votre contrat d'électricité\u00a0: ce qui change, ce qui est réglementé et ce que dit la réglementation sur le préavis",
   'bills.hub.renewal_citation': 'Real Decreto 88/2026 · Real Decreto-ley 25/2026',
-  'bills.lead_renewal':
+  'bills.lead':
     "Trois vérifications\u00a0: votre facture d'électricité, ligne par ligne\u00a0; la lettre de renouvellement (carta de renovación) de votre contrat d'électricité\u00a0; et la pénalité et la résiliation de votre contrat de mobile ou d'internet.",
   'bills.beta': 'Bêta',
   'bills.beta_note':

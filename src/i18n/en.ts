@@ -4156,8 +4156,6 @@ export const en: Translation = {
   'bills.description':
     'Your electricity bill line by line against your prices and the regulations, and the penalty and cancellation of your mobile or internet contract.',
   'bills.h1': 'Your bills, against the regulations',
-  'bills.lead':
-    'Two reviews: your electricity bill, line by line, and the penalty and cancellation of your mobile or internet contract.',
   'bills.note': 'What you type does not leave your device.',
   'bills.hub.label': 'Bills',
   'bills.hub.electricity': 'Electricity',
@@ -4172,7 +4170,7 @@ export const en: Translation = {
   'bills.hub.renewal_situation':
     'The renewal letter (carta de renovación) for your electricity contract arrives: what changes, what is regulated and what the rules say about the notice',
   'bills.hub.renewal_citation': 'Real Decreto 88/2026 · Real Decreto-ley 25/2026',
-  'bills.lead_renewal':
+  'bills.lead':
     'Three reviews: your electricity bill, line by line; the renewal letter (carta de renovación) for your electricity contract; and the penalty and cancellation of your mobile or internet contract.',
   'bills.beta': 'Beta',
   'bills.beta_note':

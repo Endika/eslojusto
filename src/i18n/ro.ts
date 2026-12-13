@@ -4186,8 +4186,6 @@ export const ro: Translation = {
   'bills.description':
     'Factura ta la electricitate, linie cu linie, comparată cu prețurile tale și cu norma, plus penalitatea și rezilierea contractului tău de telefonie mobilă sau internet.',
   'bills.h1': 'Facturile tale, comparate cu norma',
-  'bills.lead':
-    'Două verificări: factura ta la electricitate, linie cu linie, și penalitatea și rezilierea contractului tău de telefonie mobilă sau internet.',
   'bills.note': 'Ce scrii nu iese de pe dispozitivul tău.',
   'bills.hub.label': 'Facturi',
   'bills.hub.electricity': 'Electricitate',
@@ -4202,7 +4200,7 @@ export const ro: Translation = {
   'bills.hub.renewal_situation':
     'Primești scrisoarea de reînnoire (carta de renovación) a contractului tău de electricitate: ce se schimbă, ce este reglementat și ce spune norma despre notificare',
   'bills.hub.renewal_citation': 'Real Decreto 88/2026 · Real Decreto-ley 25/2026',
-  'bills.lead_renewal':
+  'bills.lead':
     'Trei verificări: factura ta la electricitate, linie cu linie; scrisoarea de reînnoire (carta de renovación) a contractului tău de electricitate; și penalitatea și rezilierea contractului tău de telefonie mobilă sau internet.',
   'bills.beta': 'Beta',
   'bills.beta_note':

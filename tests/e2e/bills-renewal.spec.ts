@@ -1,8 +1,7 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { fitsScreen, forwardButton, noSideScroll } from '../support/sheets';
 
-// Runs only against a build with /facturas/renovacion/ (PUBLIC_RENEWAL=true, as the e2e config
-// builds). Prices of a synthetic letter dated 31-10-2026 that renews on 10-12-2026; the tables
+// Prices of a synthetic letter dated 31-10-2026 that renews on 10-12-2026; the tables
 // are read as loaded on this day, so the clock is fixed.
 const TODAY = new Date('2026-11-25T12:00:00');
 
