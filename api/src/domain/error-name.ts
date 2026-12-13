@@ -20,6 +20,7 @@ export const ERROR_NAMES = [
 export type ErrorName = (typeof ERROR_NAMES)[number] | 'other';
 
 export function errorName(error: unknown): ErrorName {
+  // Stryker disable next-line StringLiteral: any string off the list reads as «other», the empty one too
   const name = error instanceof Error ? error.name : '';
   return (ERROR_NAMES as readonly string[]).includes(name) ? (name as ErrorName) : 'other';
 }
