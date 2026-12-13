@@ -103,7 +103,7 @@ describe('renewalMerge', () => {
   });
 
   describe('prices that cannot be read as one', () => {
-    const incomplete = (rows: ReturnType<typeof row>[]) => {
+    const incomplete = (rows: object[]) => {
       const { reading, merged } = pack({ priceChanges: rows });
       return { merged, flagged: renewalIncomplete(reading, merged) };
     };
@@ -124,9 +124,59 @@ describe('renewalMerge', () => {
       expect(flagged).toBe(true);
     });
 
-    it('flags a power price for P3 or all the day, which the form has no field for', () => {
-      expect(incomplete([row('power', 'p3', 0.1, 0.11, 'per_kw_day')]).flagged).toBe(true);
-      expect(incomplete([row('power', 'all', 0.1, 0.11, 'per_kw_day')]).flagged).toBe(true);
+    it.each(['p3', 'all'])(
+      'flags a power price for %s, which the form has no field for, and leaves the unit out',
+      (period) => {
+        const { merged, flagged } = incomplete([
+          row('power', 'p1', 0.11, 0.12, 'per_kw_day'),
+          row('power', period, 0.1, 0.11, 'per_kw_day'),
+        ]);
+        expect(merged.fields).toEqual({
+          currentPowerP1: { ...f(0.11), source: 'price_change_notice' },
+          nextPowerP1: { ...f(0.12), source: 'price_change_notice' },
+        });
+        expect(merged.conflicts).toEqual([
+          { field: 'powerUnit', sources: ['price_change_notice'] },
+        ]);
+        expect(flagged).toBe(true);
+      },
+    );
+
+    it('names the energy prices it left out when the unit is not euros per kWh', () => {
+      const { merged } = incomplete([row('energy', 'all', 0.14, 0.16, 'per_kw_day')]);
+      expect(merged.conflicts).toEqual([
+        { field: 'currentEnergy', sources: ['price_change_notice'] },
+        { field: 'nextEnergy', sources: ['price_change_notice'] },
+      ]);
+    });
+
+    it('takes an energy price that names no unit', () => {
+      const { merged, flagged } = incomplete([
+        { term: 'energy', period: 'all', before: 0.14, after: 0.16, confidence: 'high' },
+      ]);
+      expect(merged.fields.currentEnergy?.value).toBe(0.14);
+      expect(merged.fields.nextEnergy?.value).toBe(0.16);
+      expect(merged.conflicts).toEqual([]);
+      expect(flagged).toBe(false);
+    });
+
+    it('leaves out a side of a price the letter does not give', () => {
+      const power = { term: 'power', period: 'p1', after: 0.12, unit: 'per_kw_day' };
+      const before = { term: 'power', period: 'p2', before: 0.03, unit: 'per_kw_day' };
+      const energy = { term: 'energy', period: 'all', before: 0.14, unit: 'per_kwh' };
+      const { merged } = pack({
+        priceChanges: [
+          { ...power, confidence: 'high' },
+          { ...before, confidence: 'high' },
+          { ...energy, confidence: 'high' },
+        ],
+      });
+      expect(Object.keys(merged.fields).sort()).toEqual([
+        'currentEnergy',
+        'currentPowerP2',
+        'nextPowerP1',
+        'powerUnit',
+      ]);
     });
 
     it('leaves a price out when two rows give different values for it', () => {
@@ -161,6 +211,13 @@ describe('renewalMerge', () => {
       expect(flagged).toBe(true);
     });
 
+    it('flags a read whose letter has no price besides a power unit', () => {
+      const unit = { term: 'power', period: 'p1', unit: 'per_kw_day', confidence: 'high' };
+      const { merged, flagged } = incomplete([unit]);
+      expect(Object.keys(merged.fields)).toEqual(['powerUnit']);
+      expect(flagged).toBe(true);
+    });
+
     it('keeps a price two rows state alike', () => {
       const { merged, flagged } = incomplete([
         row('energy', 'all', 0.14, 0.16, 'per_kwh'),
@@ -168,6 +225,33 @@ describe('renewalMerge', () => {
       ]);
       expect(merged.fields.nextEnergy?.value).toBe(0.16);
       expect(flagged).toBe(false);
+    });
+  });
+
+  describe('which pages make a missing price a gap', () => {
+    const flaggedFor = (...pages: ReturnType<typeof page>[]) => {
+      const toolInput = { pages, price_change_notice: { sentOn: f('2026-10-31') } };
+      const reading = parseReading(toolInput, pages.length, 'renewal');
+      return renewalIncomplete(reading, renewalMerge(reading, toolInput));
+    };
+    const blurry = page(2, 'price_change_notice', 2, 'high', undefined, 'blurry');
+
+    it.each([
+      ['a legible notice', [page(1, 'price_change_notice')], true],
+      [
+        'a legible notice among pages set aside',
+        [page(1, 'other'), page(2, 'price_change_notice', 2)],
+        true,
+      ],
+      ['a notice that cannot be read', [blurry], false],
+      ['a legible page that is no notice', [page(1, 'other')], false],
+      [
+        'a legible page that is no notice beside one that cannot be read',
+        [page(1, 'other'), blurry],
+        false,
+      ],
+    ])('is %s: incomplete is %s', (_, pages, expected) => {
+      expect(flaggedFor(...pages)).toBe(expected);
     });
   });
 });

@@ -109,7 +109,12 @@ const same = (a: ExtractedValue, b: ExtractedValue): boolean =>
 
 // Consecutive pages of one kind that the model numbered as one document.
 export function groupDocuments(pages: Reading['pages']): readonly RecognisedDocument[] {
-  const documents: { kind: PageKind; pages: number[]; document: number; month?: string }[] = [];
+  const documents: {
+    kind: PageKind;
+    pages: number[];
+    document: number;
+    month: string | undefined;
+  }[] = [];
   for (const p of pages) {
     const last = documents.at(-1);
     if (
@@ -119,14 +124,8 @@ export function groupDocuments(pages: Reading['pages']): readonly RecognisedDocu
       last.pages.at(-1) === p.page - 1
     ) {
       last.pages.push(p.page);
-      if (p.month !== undefined) last.month ??= p.month;
-    } else
-      documents.push({
-        kind: p.kind,
-        pages: [p.page],
-        document: p.document,
-        ...(p.month !== undefined && { month: p.month }),
-      });
+      last.month ??= p.month;
+    } else documents.push({ kind: p.kind, pages: [p.page], document: p.document, month: p.month });
   }
   return documents.map(({ kind, pages: numbers, month }) => ({
     kind,

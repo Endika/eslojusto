@@ -42,6 +42,29 @@ describe('employmentMerge', () => {
     expect(m.conflicts).toEqual([]);
   });
 
+  it.each([
+    ['oldest first', ['2026-04', '2026-05', '2026-06']],
+    ['newest first', ['2026-06', '2026-05', '2026-04']],
+    ['the latest in the middle', ['2026-04', '2026-06', '2026-05']],
+  ])('reads the headings off the latest payslip that prints them: %s', (_, months) => {
+    // 2026-05 is the latest to print them; 2026-06 prints none.
+    const headings: Record<string, Record<string, string>> = {
+      '2026-04': { agreementName: 'Convenio antiguo', category: 'Peón' },
+      '2026-05': { agreementName: 'Convenio de ficción', category: 'Oficial' },
+      '2026-06': {},
+    };
+    const m = pack(
+      {
+        pages: [page(1, 'employment_contract'), page(2, 'payslip')],
+        employment_contract: {},
+        employment_payslips: { payslips: months.map((month) => payslip(month, headings[month])) },
+      },
+      2,
+    );
+    expect(m.fields.agreementName?.value).toBe('Convenio de ficción');
+    expect(m.fields.category?.value).toBe('Oficial');
+  });
+
   it('takes the agreement from the contract, and from the latest payslip when it names none', () => {
     const payslips = {
       payslips: [
@@ -131,6 +154,29 @@ describe('employmentMerge', () => {
       accountCode: '28/0000000/00',
     });
     expect(company.discarded).toBe(0);
+  });
+
+  it.each([
+    ['only its name', { employerName: 'Fulanita Inventada Ejemplo' }, 1],
+    ['only its account code', { accountCode: '28/0000000/00' }, 1],
+    ['neither', {}, 0],
+  ])('counts what a household employer’s row held: %s', (_, held, discarded) => {
+    const m = pack(
+      {
+        pages: [page(1, 'work_history')],
+        employment_work_history: {
+          contracts: [
+            { startDate: '2024-01-01', employerType: 'person', ...held, confidence: 'high' },
+          ],
+        },
+      },
+      1,
+    );
+    expect(m.discarded).toBe(discarded);
+    expect(m.lists.contracts?.[0]?.values).toEqual({
+      startDate: '2024-01-01',
+      employerType: 'person',
+    });
   });
 
   it('drops a copied text that still holds an identifier, and keeps the figures beside it', () => {
@@ -244,6 +290,24 @@ describe('employmentMerge', () => {
     const fewer = employmentRecord(below);
     expect(fewer).toMatchObject({ employment_contract: { information: { length: 17 } } });
     expect(pack(fewer, 25).truncated).toBe(false);
+  });
+
+  it.each([null, undefined, 'text', [employmentRecord()]])(
+    'says no list is at its maximum when the tool input is %j',
+    (toolInput) => {
+      const record = employmentRecord();
+      expect(employmentMerge(parseReading(record, 25, 'employment'), toolInput).truncated).toBe(
+        false,
+      );
+    },
+  );
+
+  it.each([
+    ['nothing', {}],
+    ['a text', { employment_payslips: 'x', employment_work_history: 'x' }],
+  ])('says no list is at its maximum when a section was sent as %s', (_, sent) => {
+    const record = employmentRecord();
+    expect(employmentMerge(parseReading(record, 25, 'employment'), sent).truncated).toBe(false);
   });
 
   it('counts a list at its maximum even when a row failed validation', () => {

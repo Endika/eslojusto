@@ -12,7 +12,10 @@ import {
 import { malformedParts } from '../src/domain/extraction';
 import type { ReviewKind } from '../src/domain/reviews';
 import { EXTRA_OUTPUT_TOKENS_BY_REVIEW } from '../src/domain/tokens';
-import { FakeCaptcha, FakeClock, FakePayments } from './support/fakes';
+import { CORRECTION_TOKENS, MAX_ESTIMATED_INPUT_TOKENS } from '../src/domain/tokens';
+import type { ModelRead } from '../src/domain/ports';
+import { coherentSettlement } from './support/fields';
+import { FakeCaptcha, FakeClock, FakePayments, read, SequencedReader } from './support/fakes';
 import { recording, type Recording } from './support/recorded';
 import { jpeg } from './support/synthetic';
 
@@ -249,6 +252,83 @@ describe('a read whose tool input has a section of the wrong type', () => {
     const { metrics } = await run(reader, 'final_pay', 1, { escalation: SONNET_4_6 });
     expect(metrics).toMatchObject({ retried: false, escalated: false });
     expect(sent).toHaveLength(1);
+  });
+});
+
+describe('when a corrective retry is allowed', () => {
+  const MAX = 10_000;
+  const malformed = (overrides: Partial<ModelRead> = {}): ModelRead => ({
+    ...read({ pages: 'not a list' }, 1_000, 200),
+    toolUseId: 'toolu_1',
+    maxTokens: MAX,
+    ...overrides,
+  });
+  // A single model, so a read that is not retried is not escalated either.
+  const attempt = async (answers: readonly (ModelRead | Error)[]) => {
+    const reader = new SequencedReader(answers);
+    const metrics: ExtractMetrics = {};
+    const response = await extract(
+      {
+        files: [photo],
+        captchaToken: 'turnstile-token',
+        allowance: { type: 'free', token: null },
+      },
+      {
+        reader,
+        captcha: new FakeCaptcha(),
+        signer: createHmacSigner('test-key-that-is-long-enough-for-hmac-sha256'),
+        payments: new FakePayments({}),
+        clock: new FakeClock(),
+        models: { primary: 'primary-model', escalation: 'primary-model' },
+      },
+      metrics,
+    );
+    return { reader, response, metrics };
+  };
+  const whole = read(coherentSettlement());
+  // What two reads may take together: the first's input and output twice over, and the correction.
+  const roomForInput = (outputTokens: number) =>
+    (MAX_ESTIMATED_INPUT_TOKENS - CORRECTION_TOKENS - outputTokens) / 2;
+
+  it.each([
+    ['it names its tool call and the room it had', {}, true],
+    ['it names no tool call', { toolUseId: undefined }, false],
+    ['it does not say how much room it had', { maxTokens: undefined }, false],
+    ['it wrote exactly half of its room', { outputTokens: MAX / 2 }, true],
+    ['it wrote more than half of its room', { outputTokens: MAX / 2 + 1 }, false],
+    [
+      'both reads fit the input cap exactly',
+      { outputTokens: 200, inputTokens: roomForInput(200) },
+      true,
+    ],
+    [
+      'both reads are one token over the input cap',
+      { outputTokens: 200, inputTokens: roomForInput(200) + 1 },
+      false,
+    ],
+  ])('retries when %s: %s', async (_, overrides, retried) => {
+    const { reader, response, metrics } = await attempt([malformed(overrides), whole]);
+    expect(metrics.retried).toBe(retried);
+    expect(reader.calls).toHaveLength(retried ? 2 : 1);
+    expect(response.code).toBe(retried ? 'ok' : 'nothing_read');
+  });
+
+  it('keeps the first read when the retry says nothing', async () => {
+    const { response, metrics } = await attempt([malformed(), read(null)]);
+    expect(metrics.retried).toBe(true);
+    expect(response.code).toBe('nothing_read');
+  });
+
+  it('keeps the first read when the retry is malformed too, whatever else it holds', async () => {
+    const stillMalformed = read({ ...coherentSettlement(), final_payslip: 'not an object' });
+    const { response } = await attempt([malformed(), stillMalformed]);
+    expect(response.code).toBe('nothing_read');
+  });
+
+  it('makes the retry with the first read and what was wrong with it', async () => {
+    const first = malformed();
+    const { reader } = await attempt([first, whole]);
+    expect(reader.calls[1]?.correction).toEqual({ previous: first, malformed: ['pages'] });
   });
 });
 

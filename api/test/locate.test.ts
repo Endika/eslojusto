@@ -4,7 +4,16 @@ import { createHmacSigner } from '../src/adapters/hmac-signer';
 import { LOCATE_PROMPTS, LOCATE_TOOL_NAME, locateToolSchema } from '../src/adapters/prompts/locate';
 import { HAIKU_4_5 } from '../src/config';
 import { passClaims } from '../src/domain/allowance';
-import { chosenPages, LOCATE_PROMPT_TOKENS } from '../src/domain/locate';
+import type { DocumentFile } from '../src/domain/documents';
+import {
+  chosenPages,
+  isLocateReview,
+  locate,
+  LOCATE_PROMPT_TOKENS,
+  type LocateDeps,
+  type LocateRequest,
+} from '../src/domain/locate';
+import type { SessionSnapshot } from '../src/domain/ports';
 import type { HttpEvent } from '../src/http/common';
 import { handleExtract } from '../src/http/extract';
 import {
@@ -87,6 +96,155 @@ describe('which pages a locate answer picks', () => {
     expect(chosenPages(input, 57, 25)).toEqual([3]);
     expect(chosenPages(null, 57, 25)).toEqual([]);
     expect(chosenPages({ pages: 'all' }, 57, 25)).toEqual([]);
+  });
+
+  it('accepts the first and the last page of the upload', () => {
+    expect(chosenPages({ pages: [{ page: 57 }, { page: 1 }] }, 57, 25)).toEqual([1, 57]);
+  });
+
+  it('ignores whatever is not a list of objects with a page', () => {
+    expect(chosenPages({ pages: [3, 'x', null, [4], { page: 5 }] }, 57, 25)).toEqual([5]);
+    expect(chosenPages({ pages: { page: 3 } }, 57, 25)).toEqual([]);
+    expect(chosenPages('pages', 57, 25)).toEqual([]);
+    expect(chosenPages(undefined, 57, 25)).toEqual([]);
+  });
+});
+
+describe('isLocateReview', () => {
+  it.each([
+    ['mortgage', true],
+    ['rental', false],
+    ['', false],
+    [undefined, false],
+    [['mortgage'], false],
+  ])('answers %j with %j', (value, expected) => {
+    expect(isLocateReview(value)).toBe(expected);
+  });
+});
+
+describe('locate', () => {
+  const file = (width: number, height: number): DocumentFile => ({
+    mediaType: 'image/jpeg',
+    bytes: jpeg(width, height),
+  });
+  const pass = signer.sign(passClaims('cs_test_paid', CREATED + 86_400));
+
+  function run(
+    options: {
+      files?: readonly DocumentFile[];
+      allowance?: LocateRequest['allowance'];
+      payments?: FakePayments;
+      answer?: ReturnType<typeof read> | Error;
+    } = {},
+  ) {
+    const locator = new FakeLocator(options.answer ?? listed(1));
+    const clock = new FakeClock();
+    const deps: LocateDeps = {
+      locator,
+      captcha: new FakeCaptcha(),
+      signer,
+      payments: options.payments ?? new FakePayments({}),
+      clock,
+      model: LOCATE,
+    };
+    const metrics: Record<string, unknown> = {};
+    const request: LocateRequest = {
+      files: options.files ?? [file(543, 768)],
+      captchaToken: 'turnstile-token',
+      allowance: options.allowance ?? { type: 'free', token: null },
+      review: 'mortgage',
+      maxPages: 25,
+    };
+    return { locator, clock, metrics, response: locate(request, deps, metrics) };
+  }
+
+  it.each([
+    ['no files', [], 'no_files'],
+    ['more than 80 pages', Array.from({ length: 81 }, () => file(543, 768)), 'too_many_files'],
+    [
+      'bytes that are no image',
+      [{ mediaType: 'image/jpeg' as const, bytes: new Uint8Array(9) }],
+      'image_unreadable',
+    ],
+  ])('refuses %s before it asks the model', async (_, files, code) => {
+    const { response, locator, metrics } = run({ files });
+    expect(await response).toEqual({ code });
+    expect(locator.calls).toHaveLength(0);
+    expect(metrics).toEqual({ step: 'locate', review: 'mortgage' });
+  });
+
+  describe('the token cap', () => {
+    // 806 and 807 tokens a page: 60 of the first and 20 of the second come to 64,500, which with
+    // the prompt is exactly the 66,000 the call may take.
+    const pack = (extra: number) => [
+      ...Array.from({ length: 60 - extra }, () => file(750, 806)),
+      ...Array.from({ length: 20 + extra }, () => file(750, 807)),
+    ];
+
+    it('takes a pack that comes to the cap and refuses one token over it', async () => {
+      const atCap = run({ files: pack(0) });
+      expect(await atCap.response).toEqual({ code: 'ok', pages: [1] });
+      expect(atCap.metrics['pages']).toBe(80);
+
+      const over = run({ files: pack(1) });
+      expect(await over.response).toEqual({ code: 'document_too_dense' });
+      expect(over.locator.calls).toHaveLength(0);
+      expect(over.metrics['pages']).toBeUndefined();
+    });
+
+    it('refuses 80 pages of the largest size', async () => {
+      const { response, locator } = run({
+        files: Array.from({ length: 80 }, () => file(1024, 1024)),
+      });
+      expect(await response).toEqual({ code: 'document_too_dense' });
+      expect(locator.calls).toHaveLength(0);
+    });
+  });
+
+  it('gives the model a deadline of 90 s from the start of the call', async () => {
+    const { response, locator, clock } = run();
+    const started = clock.ms;
+    await response;
+    expect(locator.calls[0]?.deadline).toBe(started + 90_000);
+  });
+
+  describe('with a pass', () => {
+    const allowance = { type: 'pass' as const, token: pass };
+    const withSession = (session: SessionSnapshot | null, fail: 'find' | null = null) =>
+      new FakePayments(session ? { cs_test_paid: session } : {}, fail);
+
+    it('asks the model while the pass has reads left, without counting one', async () => {
+      const payments = withSession(paidSession({ readsUsed: 14 }));
+      const { response, locator } = run({ allowance, payments });
+      expect(await response).toEqual({ code: 'ok', pages: [1] });
+      expect(locator.calls).toHaveLength(1);
+      expect(payments.recorded).toEqual([]);
+    });
+
+    it.each([
+      ['Stripe is down', withSession(paidSession(), 'find'), 'payment_provider_unavailable'],
+      ['Stripe has no such session', withSession(null), 'pass_unconfirmed'],
+      ['the payment was refunded', withSession(paidSession({ revoked: true })), 'pass_revoked'],
+      [
+        'the payment is not complete',
+        withSession(paidSession({ paymentStatus: 'unpaid' })),
+        'payment_not_complete',
+      ],
+      ['every read is spent', withSession(paidSession({ readsUsed: 15 })), 'pass_exhausted'],
+    ])('answers as the read would when %s', async (_, payments, code) => {
+      const { response, locator } = run({ allowance, payments });
+      expect(await response).toEqual({ code });
+      expect(locator.calls).toHaveLength(0);
+    });
+
+    it('names the class of the error when Stripe is down', async () => {
+      const { response, metrics } = run({
+        allowance,
+        payments: withSession(paidSession(), 'find'),
+      });
+      await response;
+      expect(metrics['error']).toBe('other');
+    });
   });
 });
 

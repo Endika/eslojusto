@@ -202,8 +202,8 @@ function incomplete(reading: Reading, extraction: Merged): boolean {
   const figures = ITEM_IDS.some((id) => extraction.fields[id] !== undefined);
   if ((kinds.has('dismissal_letter') || final) && !figures && !salaryLines) return true;
   const monthly = reading.sections.monthly_payslip;
-  if ((monthly?.lists['lines'] ?? []).length > 0 && !monthly?.fields['extraPayProrated'])
-    return true;
+  const prorated = monthly?.fields['extraPayProrated'];
+  if ((monthly?.lists['lines'] ?? []).length > 0 && !prorated) return true;
   // A page set aside is worth a second look only when the pack lacks what a dismissal brings
   // with it: a letter but no settlement and no final payslip. An IRPF certificate alone is not.
   const missing = kinds.has('dismissal_letter') && !kinds.has('settlement_proposal') && !final;
@@ -338,8 +338,7 @@ function measure(files: readonly DocumentFile[], review: ReviewKind): number | E
 }
 
 const hasUsableValue = (e: AnyMerged): boolean =>
-  Object.keys(e.fields).length > 0 ||
-  Object.values(e.lists).some((rows) => (rows?.length ?? 0) > 0);
+  Object.keys(e.fields).length > 0 || Object.values(e.lists).flat().length > 0;
 
 function readabilityCounts(pages: readonly PageReading[]): Partial<Record<Readability, number>> {
   const counts: Partial<Record<Readability, number>> = {};
@@ -371,8 +370,9 @@ export async function extract<R extends ReviewKind = 'final_pay'>(
   const pageCount = request.files.length;
   metrics.pages = pageCount;
 
-  let passSession = null;
+  let readsUsed = 0;
   if (allowance.type === 'pass') {
+    let passSession;
     try {
       passSession = await deps.payments.findSession(allowance.sessionId);
     } catch (error) {
@@ -384,6 +384,7 @@ export async function extract<R extends ReviewKind = 'final_pay'>(
     const problem = passSessionProblem(passSession, deps.clock.now());
     if (problem !== null) return { code: problem };
     if (readsLeft(passSession) === 0) return { code: 'pass_exhausted' };
+    readsUsed = passSession.readsUsed;
   }
 
   const readWith = async (model: string, correction?: Correction): Promise<ModelRead | null> => {
@@ -422,7 +423,7 @@ export async function extract<R extends ReviewKind = 'final_pay'>(
   // Its input is the first read's input and output, and it may write only what the first read
   // left of max_tokens, so both reads together cost no more than one read can; it needs at least
   // as much room as the first read took to write the record again.
-  const malformed = primary === null ? [] : malformedParts(primary.toolInput, review);
+  const malformed = malformedParts(primary?.toolInput, review);
   const canRetry = (read: ModelRead): boolean =>
     read.toolUseId !== undefined &&
     read.maxTokens !== undefined &&
@@ -470,10 +471,8 @@ export async function extract<R extends ReviewKind = 'final_pay'>(
   // A count, never which values: the log carries nothing a document said.
   metrics.conflicts = result.extraction.conflicts.length;
   if ('truncated' in result.extraction && result.extraction.truncated) metrics.truncated = true;
-  if (
-    request.review === 'mortgage' &&
-    pages.some((p) => p.kind === 'mortgage_deed' && isReadable(p))
-  )
+  // Only a mortgage read can have a deed page: the other reviews' schemas drop that kind.
+  if (pages.some((p) => p.kind === 'mortgage_deed' && isReadable(p)))
     metrics.missingKeyPage = result.failed.includes('missing_key_page');
   const { discarded: _discarded, ...extraction } = result.extraction;
   // The review chose the schema, so the extraction is that review's.
@@ -488,7 +487,7 @@ export async function extract<R extends ReviewKind = 'final_pay'>(
   // If the browser has given up by now (it waits 60 s longer than the function), the read is
   // counted all the same; the person sees an error and the pass shows one read fewer.
   // Read-modify-write on Stripe: two reads racing on one pass can both count as one.
-  const used = (passSession?.readsUsed ?? 0) + 1;
+  const used = readsUsed + 1;
   try {
     await deps.payments.recordReads(allowance.sessionId, used);
   } catch (error) {

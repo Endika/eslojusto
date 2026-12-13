@@ -61,14 +61,14 @@ export interface RentalMerged {
 
 // The landlord's name is kept only for a company: a person's name is personal data the review
 // has no use for, whatever the model was told.
-function withoutPersonsName(lease: Section): {
+function withoutPersonsName(section: Section): {
   readonly section: Section;
   readonly dropped: number;
 } {
-  const { landlordCompanyName, ...fields } = lease.fields;
-  if (landlordCompanyName === undefined || lease.fields['landlordType']?.value === 'company')
-    return { section: lease, dropped: 0 };
-  return { section: { ...lease, fields }, dropped: 1 };
+  const { landlordCompanyName, ...fields } = section.fields;
+  if (landlordCompanyName === undefined || section.fields['landlordType']?.value === 'company')
+    return { section, dropped: 0 };
+  return { section: { ...section, fields }, dropped: 1 };
 }
 
 // Texts copied from a lease, an invoice or a deposit return.
@@ -81,7 +81,7 @@ export function rentalMerge(read: Reading): RentalMerged {
   let dropped = 0;
   const sections: Partial<Record<SectionKind, Section>> = {};
   for (const [kind, section] of Object.entries(read.sections) as [SectionKind, Section][]) {
-    const named = kind === 'lease' ? withoutPersonsName(section) : { section, dropped: 0 };
+    const named = withoutPersonsName(section);
     const cleaned = withoutIdentifiers(named.section, FREE_TEXTS);
     sections[kind] = cleaned.section;
     dropped += named.dropped + cleaned.dropped;

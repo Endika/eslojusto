@@ -127,17 +127,19 @@ function withoutPersonsName(section: Section): {
 // A representative example's figures are not this credit's: only its delivery date is kept.
 function ownFigures(section: Section): Section {
   if (section.fields['representativeExample']?.value !== true) return section;
-  const { deliveredOn } = section.fields;
-  return { ...section, fields: deliveredOn === undefined ? {} : { deliveredOn } };
+  return {
+    ...section,
+    fields: Object.fromEntries(
+      Object.entries(section.fields).filter(([name]) => name === 'deliveredOn'),
+    ),
+  };
 }
 
 export function creditMerge(read: Reading, toolInput: unknown): CreditMerged {
   let dropped = 0;
   const sections: Partial<Record<SectionKind, Section>> = {};
   for (const [kind, section] of Object.entries(read.sections) as [SectionKind, Section][]) {
-    const named = withoutPersonsName(
-      kind === 'credit_precontract_info' ? ownFigures(section) : section,
-    );
+    const named = withoutPersonsName(ownFigures(section));
     const cleaned = withoutIdentifiers(named.section, FREE_TEXTS, leaks);
     sections[kind] = cleaned.section;
     dropped += named.dropped + cleaned.dropped;

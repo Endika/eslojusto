@@ -11,7 +11,7 @@ export const LOCATE_REVIEWS = ['mortgage'] as const satisfies readonly ReviewKin
 export type LocateReview = (typeof LOCATE_REVIEWS)[number];
 
 export const isLocateReview = (v: unknown): v is LocateReview =>
-  typeof v === 'string' && (LOCATE_REVIEWS as readonly string[]).includes(v);
+  (LOCATE_REVIEWS as readonly unknown[]).includes(v);
 
 // Low-resolution page images, enough to tell a clause from a land registry certificate.
 export const LOCATE_LIMITS = { maxImages: 80, maxImageLongSide: 1024 } as const;
@@ -59,16 +59,19 @@ interface LocateMetrics {
   step?: 'locate';
 }
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === 'object' && v !== null && !Array.isArray(v);
+// A key of whatever the model sent: a primitive, an array or nothing has none of the keys read here.
+const keyOf = (v: unknown, key: string): unknown =>
+  (v as Record<string, unknown> | null | undefined)?.[key];
 
 // The pages the model named, most useful first as it listed them, cut to `maxPages` and put back
 // in order. Anything it named twice, out of range or not as a whole number is dropped.
 export function chosenPages(toolInput: unknown, pageCount: number, maxPages: number): number[] {
-  const listed = isRecord(toolInput) && Array.isArray(toolInput['pages']) ? toolInput['pages'] : [];
+  const pages = keyOf(toolInput, 'pages');
+  // Stryker disable next-line ArrayDeclaration: an entry that is no object names no page, so what the fallback holds is never read
+  const listed: readonly unknown[] = Array.isArray(pages) ? pages : [];
   const seen = new Set<number>();
   for (const entry of listed) {
-    const page = isRecord(entry) ? entry['page'] : undefined;
+    const page = keyOf(entry, 'page');
     if (!Number.isInteger(page)) continue;
     const n = page as number;
     if (n < 1 || n > pageCount || seen.has(n)) continue;
