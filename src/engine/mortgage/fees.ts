@@ -238,9 +238,10 @@ const windowOn = (operation: Operation, rate: RateReading, norms: NormTable) =>
 
 function capFor(operation: Operation, input: MortgageInput, world: World, deps: MortgageDeps): Cap {
   const reachesLcci = lcciDeed(input, deps.norms) || world.reach === 'lcci_reach';
-  const window = windowOn(operation, world.rate, deps.norms);
-  if (window !== undefined && reachesLcci) {
-    if (window.doubt !== null) return none('review_it', 'fees.doubtful_norm', ['fee_free_window']);
+  const feeWindow = windowOn(operation, world.rate, deps.norms);
+  if (feeWindow !== undefined && reachesLcci) {
+    if (feeWindow.doubt !== null)
+      return none('review_it', 'fees.doubtful_norm', ['fee_free_window']);
     return cap(0, ['fee_free_window'], [p('fees.window')]);
   }
   if (operation.kind !== 'fixed_rate_novation') return prepaymentCap(operation, input, world, deps);
