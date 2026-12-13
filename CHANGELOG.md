@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.119.1](https://github.com/Endika/eslojusto/compare/v1.119.0...v1.119.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **api:** budget only this account's spend, not the whole organization's ([5fca3f9](https://github.com/Endika/eslojusto/commit/5fca3f92f5ad4a2a99527433023ed4a7d606b530))
+
 ## [1.119.0](https://github.com/Endika/eslojusto/compare/v1.118.9...v1.119.0) (2026-12-09)
 
 
