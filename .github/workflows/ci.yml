@@ -125,6 +125,8 @@ jobs:
         working-directory: api
     steps:
       - uses: actions/checkout@v7
+        # The mutation step diffs against the base branch.
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm, cache-dependency-path: api/package-lock.json }
       # The deploy job's install path: no install scripts; esbuild ships its binary as a package.
@@ -136,6 +138,20 @@ jobs:
       - run: npm run synth
       # Only what ships in the Lambda bundles; the CDK toolchain never runs in production.
       - run: npm audit --omit=dev --audit-level=high
+      - name: Mutation targets
+        id: targets
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: echo "files=$(scripts/mutation-targets.sh "$BASE")" >> "$GITHUB_OUTPUT"
+      # The heaviest file, the reading's validation, takes about half an hour alone.
+      - name: Mutation test the changed logic
+        if: steps.targets.outputs.files != ''
+        timeout-minutes: 45
+        env:
+          FILES: ${{ steps.targets.outputs.files }}
+        run: |
+          npm i --no-save --ignore-scripts @stryker-mutator/core@10.1.1 @stryker-mutator/vitest-runner@10.1.1
+          npx stryker run --mutate "$FILES"
   all-green:
     name: all-green
     needs: [scope, quality, e2e, audit, api]
