@@ -4,13 +4,23 @@
 # copy, translations and prose are covered by the e2e and copy tests instead and stay out,
 # and so does any other file that touches the DOM: its pure logic lives in a module of its own.
 # A section's form.ts, which reads the form into a request, is also left to the e2e tests.
+# A source or test file whose only change, renames followed, is in its import and re-export
+# lines is left out too: a moved module brings no new mutant to the files that import it.
 set -euo pipefail
 base="$1"
+strip_imports() {
+  perl -0pe 's/^(?:import|export)(?:\s+type)?\s+(?:[\w\$]+\s*,?\s*)?(?:\{[^}]*\}|\*\s*(?:as\s+[\w\$]+)?)?\s*from\s*[\x27"][^\x27"]*[\x27"];?\n//gm; s/^import\s*[\x27"][^\x27"]*[\x27"];?\n//gm'
+}
+only_imports() {
+  cmp -s <(git show "$base:$1" | strip_imports) <(strip_imports <"$2")
+}
 # A deleted test counts too: removing it can leave its source with surviving mutants.
-git diff --name-only --diff-filter=AMRD "$base"...HEAD -- src tests |
-  while read -r f; do
+git diff --name-status -M --diff-filter=AMRD "$base"...HEAD -- src tests |
+  while IFS=$'\t' read -r status old new; do
+    f=${new:-$old}
     case "$f" in
       tests/*.test.ts | tests/*.test.tsx)
+        case "$status" in M | R*) only_imports "$old" "$f" && continue ;; esac
         stem="src/${f#tests/}"
         stem="${stem%.test.ts*}"
         # Event.restore.test.ts belongs to Event.ts: drop dotted parts until a source exists.
@@ -21,7 +31,11 @@ git diff --name-only --diff-filter=AMRD "$base"...HEAD -- src tests |
           case "$(basename "$stem")" in *.*) stem="${stem%.*}" ;; *) break ;; esac
         done
         ;;
-      *) [ -f "$f" ] && echo "$f" ;;
+      *)
+        [ -f "$f" ] || continue
+        case "$status" in M | R*) only_imports "$old" "$f" && continue ;; esac
+        echo "$f"
+        ;;
     esac
   done |
   grep -E '^src/.*\.tsx?$' |
