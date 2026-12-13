@@ -29,7 +29,7 @@ function run(cmd, args, options = {}) {
 
 // The deploy build's variables change the chunks, so the same ones go into this build.
 function deployEnv() {
-  const env = { PUBLIC_RENEWAL: 'true', BUILD_SOURCEMAPS: '1' };
+  const env = { BUILD_SOURCEMAPS: '1' };
   try {
     const vars = JSON.parse(
       run('gh', ['variable', 'list', '-R', 'Endika/eslojusto', '--json', 'name,value']),

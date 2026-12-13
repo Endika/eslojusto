@@ -4177,8 +4177,6 @@ export const eu: Translation = {
   'bills.description':
     'Zure argiaren faktura lerroz lerro, zure prezioen eta arauaren aurrean, eta zure mugikorraren edo interneten kontratuaren penalizazioa eta baja.',
   'bills.h1': 'Zure fakturak, arauaren aurrean',
-  'bills.lead':
-    'Bi berrikuspen: zure argiaren faktura, lerroz lerro, eta zure mugikorraren edo interneten kontratuaren penalizazioa eta baja.',
   'bills.note': 'Idazten duzuna ez da zure gailutik ateratzen.',
   'bills.hub.label': 'Fakturak',
   'bills.hub.electricity': 'Argia',
@@ -4193,7 +4191,7 @@ export const eu: Translation = {
   'bills.hub.renewal_situation':
     'Zure argiaren kontratuaren berritze-gutuna (carta de renovación) iritsi zaizu: zer aldatzen den, zer dagoen arautua eta zer dioen arauak abisuaz',
   'bills.hub.renewal_citation': 'Real Decreto 88/2026 · Real Decreto-ley 25/2026',
-  'bills.lead_renewal':
+  'bills.lead':
     'Hiru berrikuspen: zure argiaren faktura, lerroz lerro; zure argiaren kontratuaren berritze-gutuna (carta de renovación); eta zure mugikorreko edo interneteko kontratuaren penalizazioa eta baja.',
   'bills.beta': 'Beta',
   'bills.beta_note':

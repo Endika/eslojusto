@@ -4075,8 +4075,6 @@ export const ar: Translation = {
   'bills.description':
     'فاتورة الكهرباء سطرًا سطرًا مقارنةً بأسعارك وبالنص القانوني، والغرامة وإلغاء الاشتراك في عقد الهاتف المحمول أو الإنترنت.',
   'bills.h1': 'فواتيرك مقارنةً بالنص القانوني',
-  'bills.lead':
-    'مراجعتان: فاتورة الكهرباء، سطرًا سطرًا، والغرامة وإلغاء الاشتراك في عقد الهاتف المحمول أو الإنترنت.',
   'bills.note': 'ما تكتبه لا يغادر جهازك.',
   'bills.hub.label': 'الفواتير',
   'bills.hub.electricity': 'الكهرباء',
@@ -4089,7 +4087,7 @@ export const ar: Translation = {
   'bills.hub.renewal_situation':
     'تصلك رسالة تجديد عقد الكهرباء \u2068(carta de renovación)\u2069: ما الذي يتغيّر، وما هو منظَّم، وما يقوله النص القانوني عن الإشعار',
   'bills.hub.renewal_citation': 'Real Decreto 88/2026 · Real Decreto-ley 25/2026',
-  'bills.lead_renewal':
+  'bills.lead':
     'ثلاث مراجعات: فاتورة الكهرباء، سطرًا سطرًا؛ ورسالة تجديد عقد الكهرباء \u2068(carta de renovación)\u2069؛ والغرامة وإلغاء الاشتراك في عقد الهاتف المحمول أو الإنترنت.',
   'bills.beta': 'تجريبي \u2068(Beta)\u2069',
   'bills.beta_note':

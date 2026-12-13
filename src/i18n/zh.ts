@@ -3868,7 +3868,6 @@ export const zh: Translation = {
   'bills.description':
     '将您的电费账单逐项与您自己的价格和法规对照，并核查您的手机或网络合同的违约金和退订。',
   'bills.h1': '您的账单，与法规对照',
-  'bills.lead': '两项核查：逐项核查您的电费账单，以及您的手机或网络合同的违约金和退订。',
   'bills.note': '您填写的内容不会离开您的设备。',
   'bills.hub.label': '账单',
   'bills.hub.electricity': '电费',
@@ -3881,7 +3880,7 @@ export const zh: Translation = {
   'bills.hub.renewal_situation':
     '您收到了电力合同的续约函（carta de renovación）：哪些有变化、哪些是受监管的，以及法规对通知有何规定',
   'bills.hub.renewal_citation': 'Real Decreto 88/2026 · Real Decreto-ley 25/2026',
-  'bills.lead_renewal':
+  'bills.lead':
     '三项核查：您的电费账单，逐项核查；您电力合同的续约函（carta de renovación）；以及您手机或网络合同的违约金和解约。',
   'bills.beta': '测试版',
   'bills.beta_note': '测试中的栏目。数字来自您填写的内容、官方价目表和法规。',
