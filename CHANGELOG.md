@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.119.3](https://github.com/Endika/eslojusto/compare/v1.119.2...v1.119.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ci:** read the whole file in the DOM filter, so a broken pipe never lets one in ([d0f1dfc](https://github.com/Endika/eslojusto/commit/d0f1dfcaba1ff31798160b366b1422b1dbc45ad7))
+
 ## [1.119.2](https://github.com/Endika/eslojusto/compare/v1.119.1...v1.119.2) (2026-12-13)
 
 
