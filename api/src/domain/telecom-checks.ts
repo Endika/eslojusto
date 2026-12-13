@@ -10,12 +10,14 @@ const TOLERANCE_CENTS = 100;
 
 const num = (row: ExtractedRow, name: string): number | null => {
   const v = row.values[name];
+  // Stryker disable next-line ConditionalExpression: an absent amount is undefined, whose NaN cents fail every comparison as a null would
   return typeof v === 'number' ? v : null;
 };
 
 // ISO dates compare correctly as strings.
 const endsBeforeStart = (row: ExtractedRow, from: string, to: string): boolean => {
   const [start, end] = [row.values[from], row.values[to]];
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: an absent date is undefined, which compares false against any string
   return typeof start === 'string' && typeof end === 'string' && end < start;
 };
 
@@ -23,7 +25,7 @@ const endsBeforeStart = (row: ExtractedRow, from: string, to: string): boolean =
 function linesAboveTotal(bill: ExtractedRow, lines: readonly ExtractedRow[]): boolean {
   const total = num(bill, 'total');
   const own = lines.filter((l) => l.values['document'] === bill.values['document']);
-  if (total === null || own.length === 0) return false;
+  if (total === null) return false;
   const charged = own.reduce((sum, l) => {
     const amount = cents(num(l, 'amount') ?? 0);
     return sum + (l.values['kind'] === 'discount' ? -amount : amount);

@@ -90,6 +90,48 @@ describe('rentalFailedChecks', () => {
     ).toEqual([]);
   });
 
+  it('flags a return before the keys even when others come after', () => {
+    expect(
+      checks({
+        deposit_return: {
+          keysReturnedOn: f('2026-07-31'),
+          returns: [
+            row({ on: '2026-07-30', amount: 100 }),
+            row({ on: '2026-07-31', amount: 100 }),
+            row({ amount: 100 }),
+          ],
+        },
+      }),
+    ).toEqual(['return_before_keys']);
+  });
+
+  it.each([
+    ['a receipt with parts and no total', { receipts: [row({ month: '2026-01', rent: 900 })] }],
+    ['a receipt with a total and no parts', { receipts: [row({ month: '2026-01', total: 900 })] }],
+  ])('checks nothing on %s', (_, receipts) => {
+    expect(checks({ rent_receipt: receipts })).toEqual([]);
+  });
+
+  it.each([
+    ['base', { vat: 52.5, total: 302.5 }],
+    ['VAT', { base: 250, total: 302.5 }],
+    ['total', { base: 250, vat: 52.5 }],
+  ])('checks no invoice without its %s', (_, figures) => {
+    expect(
+      checks({
+        agency_invoice: { invoices: [row({ conceptKind: 'agency_fee', ...figures })] },
+      }),
+    ).toEqual([]);
+  });
+
+  it.each([
+    ['previous rent', { percent: 2, newRent: 1 }],
+    ['percent', { previousRent: 900, newRent: 1 }],
+    ['new rent', { previousRent: 900, percent: 2 }],
+  ])('checks no notice without its %s', (_, figures) => {
+    expect(checks({ rent_update_notice: { notices: [row(figures)] } })).toEqual([]);
+  });
+
   it('checks nothing it lacks a figure for', () => {
     expect(
       checks({
@@ -112,6 +154,17 @@ describe('rentalIncomplete', () => {
     expect(incomplete({ deposit: f(900) })).toBe(true);
     expect(incomplete({ initialRent: f(900) })).toBe(false);
     expect(incomplete({ signedOn: f('2024-05-20') })).toBe(false);
+  });
+
+  it('finds the legible lease among the other pages', () => {
+    const pages = [page(1, 'rent_receipt'), page(2, 'lease')];
+    const reading = parseReading({ pages, lease: { deposit: f(900) } }, 2, 'rental');
+    expect(rentalIncomplete(reading, rentalMerge(reading))).toBe(true);
+  });
+
+  it('does not look again at a pack with no lease', () => {
+    const reading = parseReading({ pages: [page(1, 'rent_receipt')] }, 1, 'rental');
+    expect(rentalIncomplete(reading, rentalMerge(reading))).toBe(false);
   });
 
   it('does not look again at a lease set aside', () => {
