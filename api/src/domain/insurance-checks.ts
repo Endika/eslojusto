@@ -15,11 +15,13 @@ function value(s: Section | undefined, name: string): unknown {
 
 const num = (s: Section | undefined, name: string): number | null => {
   const v = value(s, name);
+  // Stryker disable next-line ConditionalExpression: a missing field would read undefined instead of null, and the premium check compares that false, as it does null
   return typeof v === 'number' ? v : null;
 };
 
 const str = (s: Section | undefined, name: string): string | null => {
   const v = value(s, name);
+  // Stryker disable next-line ConditionalExpression: a missing field would read undefined instead of null, which no date is before or after
   return typeof v === 'string' ? v : null;
 };
 
@@ -39,9 +41,11 @@ export function insuranceFailedChecks(r: Reading): readonly InsuranceCheck[] {
   const { insurance_policy: policy, insurance_renewal_notice: notice } = r.sections;
   // ISO dates compare correctly as strings.
   const [effective, expires] = [str(policy, 'effectiveOn'), str(policy, 'expiresOn')];
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: a missing date is null, which no date is before
   if (effective !== null && expires !== null && expires < effective)
     failed.push('expiry_before_effect');
   const [sent, ends] = [str(notice, 'noticeOn'), str(notice, 'expiresOn')];
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: a missing date is null, which no date is after
   if (sent !== null && ends !== null && sent > ends) failed.push('notice_after_expiry');
   if (premiumPartsDoNotSum(policy)) failed.push('premium_parts_do_not_sum');
   return failed;

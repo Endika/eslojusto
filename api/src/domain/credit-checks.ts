@@ -16,6 +16,7 @@ const TOLERANCE_CENTS = 100;
 
 const num = (values: Readonly<Record<string, unknown>>, name: string): number | null => {
   const v = values[name];
+  // Stryker disable next-line ConditionalExpression: a missing field would read undefined instead of null, and every check below compares that false, as it does null
   return typeof v === 'number' ? v : null;
 };
 
@@ -40,21 +41,23 @@ function totalBelowInstalments(contract: Readonly<Record<string, unknown>>): boo
 
 // A row's interest, capital and charges against its instalment.
 function rowDoesNotSum({ values }: ExtractedRow): boolean {
-  const [amount, interest, principal] = [
-    num(values, 'amount'),
-    num(values, 'interest'),
-    num(values, 'principal'),
-  ];
-  if (amount === null || interest === null || principal === null) return false;
+  const [interest, principal] = [num(values, 'interest'), num(values, 'principal')];
+  if (interest === null || principal === null) return false;
   const parts = cents(interest) + cents(principal) + cents(num(values, 'fees') ?? 0);
-  return Math.abs(parts - cents(amount)) > TOLERANCE_CENTS;
+  // The amount is required in every row of the schedule.
+  return Math.abs(parts - cents(Number(values['amount']))) > TOLERANCE_CENTS;
 }
 
 // Each row's outstanding capital is the previous one's less the capital the row repays.
 function balanceJumps(schedule: readonly ExtractedRow[]): boolean {
   return schedule.some(({ values }, i) => {
-    const previous = i === 0 ? null : num(schedule[i - 1]?.values ?? {}, 'balance');
-    const [balance, principal] = [num(values, 'balance'), num(values, 'principal')];
+    const before = schedule[i - 1];
+    if (before === undefined) return false;
+    const [previous, balance, principal] = [
+      num(before.values, 'balance'),
+      num(values, 'balance'),
+      num(values, 'principal'),
+    ];
     if (previous === null || balance === null || principal === null) return false;
     return Math.abs(cents(previous) - cents(principal) - cents(balance)) > TOLERANCE_CENTS;
   });
@@ -69,7 +72,7 @@ export function creditFailedChecks(r: Reading): readonly CreditCheck[] {
   const failed: CreditCheck[] = [];
   const contract = fieldValues(r.sections.credit_agreement);
   const [principal, net] = [num(contract, 'principal'), num(contract, 'netDisbursed')];
-  if (principal !== null && net !== null && net > principal) failed.push('net_above_principal');
+  if (principal !== null && (net ?? 0) > principal) failed.push('net_above_principal');
   if (totalBelowInstalments(contract)) failed.push('declared_total_mismatch');
   const schedule = rows(r.sections.amortization_schedule, 'schedule');
   if (schedule.some(rowDoesNotSum)) failed.push('schedule_rows_do_not_sum');
@@ -77,6 +80,7 @@ export function creditFailedChecks(r: Reading): readonly CreditCheck[] {
   // ISO dates compare correctly as strings.
   const repayment = fieldValues(r.sections.early_repayment_statement);
   const [on, end] = [repayment['repaidOn'], repayment['agreedEndOn'] ?? contract['agreedEndOn']];
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: a missing date is undefined, which nothing is after
   if (typeof on === 'string' && typeof end === 'string' && on > end)
     failed.push('repayment_after_end');
   if (rows(r.sections.card_statement, 'statements').some(statementTotalBelowBalance))

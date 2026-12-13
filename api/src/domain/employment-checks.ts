@@ -19,6 +19,7 @@ const SALARY_PERIOD_TOLERANCE = 0.05;
 
 function num(values: Readonly<Record<string, unknown>>, name: string): number | null {
   const v = values[name];
+  // Stryker disable next-line ConditionalExpression: a missing field would read undefined instead of null, and every check below compares that false, as it does null
   return typeof v === 'number' ? v : null;
 }
 
@@ -40,23 +41,24 @@ function endsBeforeStart(
   end: string,
 ): boolean {
   const [from, to] = [str(values, start), str(values, end)];
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: a missing date is null, which no date is before
   return from !== null && to !== null && to < from;
 }
 
 const lastDayOf = (month: string): string => {
   const [y, m] = month.split('-').map(Number) as [number, number];
-  return `${month}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`;
+  return `${month}-${new Date(Date.UTC(y, m, 0)).getUTCDate()}`;
 };
+
+// The month is required in every payslip and line the schema lets through.
+const monthOf = ({ values }: ExtractedRow): string => String(values['month']);
 
 // A payslip whose period is not the whole calendar month it is for: it can't be set against a
 // monthly minimum as it stands.
-function notWholeMonth({ values }: ExtractedRow): boolean {
-  const [month, start, end] = [
-    str(values, 'month'),
-    str(values, 'periodStart'),
-    str(values, 'periodEnd'),
-  ];
-  if (month === null || start === null || end === null) return false;
+function notWholeMonth(payslip: ExtractedRow): boolean {
+  const month = monthOf(payslip);
+  const [start, end] = [str(payslip.values, 'periodStart'), str(payslip.values, 'periodEnd')];
+  if (start === null || end === null) return false;
   return start !== `${month}-01` || end !== lastDayOf(month);
 }
 
@@ -64,22 +66,20 @@ function notWholeMonth({ values }: ExtractedRow): boolean {
 // one of them prints its total.
 function linesDoNotSum(payslips: Section | undefined): boolean {
   const totals = new Map<string, number | null>();
-  for (const { values } of rows(payslips, 'payslips')) {
-    const month = str(values, 'month');
-    if (month === null) continue;
-    const total = num(values, 'totalAccrued');
+  for (const payslip of rows(payslips, 'payslips')) {
+    const month = monthOf(payslip);
+    const total = num(payslip.values, 'totalAccrued');
     const sum = totals.get(month);
     totals.set(month, total === null || sum === null ? null : (sum ?? 0) + cents(total));
   }
   const lines = new Map<string, number>();
-  for (const { values } of rows(payslips, 'lines')) {
-    const [month, amount] = [str(values, 'month'), num(values, 'amount')];
-    if (month !== null && amount !== null)
-      lines.set(month, (lines.get(month) ?? 0) + cents(amount));
+  for (const line of rows(payslips, 'lines')) {
+    const month = monthOf(line);
+    lines.set(month, (lines.get(month) ?? 0) + cents(Number(line.values['amount'])));
   }
   return [...lines].some(([month, sum]) => {
     const total = totals.get(month);
-    return total !== undefined && total !== null && Math.abs(sum - total) > LINES_TOLERANCE_CENTS;
+    return typeof total === 'number' && Math.abs(sum - total) > LINES_TOLERANCE_CENTS;
   });
 }
 

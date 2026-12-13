@@ -196,6 +196,97 @@ describe('electricityFailedChecks', () => {
   });
 });
 
+describe('electricityFailedChecks edges', () => {
+  const first: Record<string, unknown> = { ...COHERENT.bills[0] };
+  // Without a key the model could not read, as a bill sent without it would be.
+  const without = (...keys: string[]) =>
+    Object.fromEntries(Object.entries(first).filter(([k]) => !keys.includes(k)));
+  const only = (bills: Record<string, unknown>[], rest: Record<string, unknown> = COHERENT) =>
+    checks({ electricity_bill: { ...rest, bills } });
+
+  it('keeps the lines of each bill to itself', () => {
+    const second = row({
+      document: 4,
+      readingFrom: '2026-07-31',
+      readingTo: '2026-08-31',
+      billedDays: 31,
+      supplyFingerprint: SUPPLY,
+      vatBase: 10,
+      vatAmount: 2.1,
+      total: 12.1,
+    });
+    expect(
+      checks({
+        electricity_bill: {
+          bills: [first, second],
+          powerLines: [...COHERENT.powerLines, row({ document: 4, period: 'p1', amount: 4 })],
+          energyLines: [...COHERENT.energyLines, row({ document: 4, period: 'p1', amount: 6 })],
+          otherLines: COHERENT.otherLines,
+        },
+      }),
+    ).toEqual([]);
+  });
+
+  it('leaves the lines alone without a VAT base, power lines or energy lines to set them against', () => {
+    const noBase = { ...without('vatBase', 'vatAmount'), total: 90 };
+    expect(only([noBase])).toEqual([]);
+    expect(only([first], { ...COHERENT, powerLines: [] })).toEqual([]);
+    expect(only([first], { ...COHERENT, energyLines: [] })).toEqual([]);
+  });
+
+  it.each(['socialBonusFunding', 'excessPowerAmount', 'electricityTaxAmount', 'meterAmount'])(
+    'adds %s to the lines of the VAT base',
+    (name) => {
+      const added = { [name]: Number(first[name] ?? 0) + 5 };
+      expect(only([{ ...first, ...added, vatBase: 69.25, total: 90 }])).toEqual([]);
+    },
+  );
+
+  it('takes the social bonus from the lines of the VAT base', () => {
+    expect(only([{ ...first, socialBonusAmount: 3, vatBase: 61.25, total: 90 }])).toEqual([]);
+  });
+
+  it('lets the lines be 1 € from the base and no more', () => {
+    const base = (vatBase: number) => only([{ ...first, vatBase, total: 90 }]);
+    expect(base(65.25)).toEqual([]);
+    expect(base(63.25)).toEqual([]);
+    expect(base(65.26)).toEqual(['lines_do_not_sum']);
+    expect(base(63.24)).toEqual(['lines_do_not_sum']);
+  });
+
+  it('lets a total fall short of the base and its VAT by 1 € and no more', () => {
+    const total = (n: number) => only([{ ...first, total: n }]);
+    expect(total(76.74)).toEqual([]);
+    expect(total(76.73)).toEqual(['vat_base_mismatch']);
+  });
+
+  it.each([
+    ['the base', { vatAmount: 50, total: 10 }],
+    ['the VAT', { vatBase: 64.25, total: 10 }],
+    ['the total', { vatBase: 64.25, vatAmount: 13.49 }],
+  ])('leaves the VAT alone without %s', (_, kept) => {
+    expect(only([{ ...without('vatBase', 'vatAmount', 'total'), ...kept }])).toEqual([]);
+  });
+
+  it('flags a last reading before the first, not only on it', () => {
+    expect(only([{ ...first, readingTo: '2026-06-29', billedDays: 1 }])).toContain(
+      'period_end_before_start',
+    );
+  });
+
+  it.each(['readingFrom', 'readingTo', 'billedDays'])('leaves the days alone without %s', (key) => {
+    expect(only([without(key)])).toEqual([]);
+  });
+
+  it('leaves two bills alone when they cannot be told for the same supply and period', () => {
+    const twice = (...keys: string[]) =>
+      only([without(...keys), { ...without(...keys), document: 4 }], {});
+    expect(twice('supplyFingerprint')).toEqual([]);
+    expect(twice('readingFrom', 'billedDays')).toEqual([]);
+    expect(twice('readingTo', 'billedDays')).toEqual([]);
+  });
+});
+
 describe('electricityIncomplete', () => {
   it('doubts a legible bill that yields no total, and a contract with no price', () => {
     const bills = [page(1, 'electricity_bill'), page(2, 'electricity_bill', 2)];
@@ -210,5 +301,28 @@ describe('electricityIncomplete', () => {
     expect(
       incomplete({ electricity_bill: COHERENT, electricity_contract: { priceType: f('fixed') } }),
     ).toBe(false);
+  });
+
+  it('is content with one bill that yields its total among several', () => {
+    const pages = [page(1, 'electricity_bill'), page(2, 'electricity_bill', 2)];
+    const bills = [row({ document: 1, total: 77.74 }), row({ document: 2 })];
+    const r = read({ electricity_bill: { bills } }, pages);
+    expect(
+      electricityIncomplete(
+        r,
+        electricityMerge(r, toolInput({ electricity_bill: { bills } }, pages)),
+      ),
+    ).toBe(false);
+  });
+
+  it('is content with agreed prices when the contract gives no price type', () => {
+    const pages = [page(1, 'electricity_contract')];
+    const input = {
+      electricity_contract: {
+        agreedPrices: [row({ term: 'energy', period: 'p1', price: 0.12 })],
+      },
+    };
+    const r = read(input, pages);
+    expect(electricityIncomplete(r, electricityMerge(r, toolInput(input, pages)))).toBe(false);
   });
 });

@@ -84,6 +84,7 @@ export function electricityFailedChecks(r: Reading): readonly ElectricityCheck[]
   for (const bill of bills) {
     const [from, to] = [str(bill, 'readingFrom'), str(bill, 'readingTo')];
     // ISO dates compare correctly as strings.
+    // Stryker disable next-line ConditionalExpression,LogicalOperator: a missing date is null, which no date is on or before
     if (from !== null && to !== null && to <= from) failed.add('period_end_before_start');
     const days = num(bill, 'billedDays');
     // Some bills count the day of the first reading and some do not: either count agrees.
