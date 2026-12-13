@@ -13,5 +13,5 @@
   "rules": {
     "duplicates": "off"
   },
-  "ignore": ["stryker/**"]
+  "ignore": ["stryker/**", "api/stryker/**"]
 }
