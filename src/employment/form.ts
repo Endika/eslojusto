@@ -1,4 +1,4 @@
-import { compareDates, parseDate, type CivilDate } from '../engine/date';
+import { compareDates, type CivilDate } from '../engine/date';
 import { scope } from '../engine/employment/scope';
 import {
   INFO_ELEMENTS,
@@ -26,7 +26,9 @@ import {
   type ValidationCode,
   type ValidationError,
 } from '../engine/employment/validate';
-import { parseAmount } from '../calculator/number';
+import { pick, triState } from '../calculator/review-form';
+import type { FieldError as AnswerError } from '../forms/answers';
+import { formAnswers } from '../forms/form-answers';
 import type { EmploymentFormField } from './ports';
 import { ROW_LISTS, rowField, type RowList } from './rows';
 
@@ -183,10 +185,7 @@ export type FieldErrorCode =
   ValidationCode | 'missing_value' | 'missing_choice' | 'invalid_amount' | 'invalid_number';
 
 // The UI words `code` through `client.employment.error.<code>`.
-export interface FieldError {
-  readonly field: string;
-  readonly code: FieldErrorCode;
-}
+export type FieldError = AnswerError<string, FieldErrorCode>;
 
 const infoFields = (sheet: Sheet): EmploymentFormField[] =>
   INFO_SHEETS.find(([s]) => s === sheet)?.[1].map(infoField) ?? [];
@@ -332,12 +331,6 @@ interface Reading {
   readonly sheets: ReadonlySet<Sheet>;
 }
 
-const pick = <T extends string>(value: string | null, options: readonly T[]): T | null =>
-  value !== null && (options as readonly string[]).includes(value) ? (value as T) : null;
-
-const triState = (value: string | null): boolean | null | undefined =>
-  value === 'yes' ? true : value === 'no' ? false : value === 'unknown' ? null : undefined;
-
 const MONTH = /^(\d{4})-(\d{2})$/;
 
 // The questions on the relationship decide the reach; the rest of the sheets follow from it.
@@ -367,61 +360,20 @@ function readAgreement(
 }
 
 function read(form: HTMLFormElement): Reading {
-  const data = new FormData(form);
+  const core = formAnswers<string, FieldErrorCode>(form);
+  const { errors, fail, text, asked, choice, date, answer } = core;
   const partial: Partial<Mutable<EmploymentInput>> = {};
-  const errors: FieldError[] = [];
-  const text = (field: string): string | null => {
-    const v = data.get(field);
-    return typeof v === 'string' ? v : null;
-  };
   const filled = (field: string): boolean => (text(field)?.trim() ?? '') !== '';
-  // Whether the question is asked: some control of it is on and enabled.
-  const asked = (field: string) => form.querySelector(`[name="${field}"]:not(:disabled)`) !== null;
-  const fail = (field: string, code: FieldErrorCode) => errors.push({ field, code });
-
-  const choice = <T extends string>(field: string, options: readonly T[]): T | null => {
-    const v = pick(text(field), options);
-    if (v === null) fail(field, 'missing_choice');
-    return v;
-  };
-  const date = (field: string, required: boolean): CivilDate | null => {
-    const t = text(field)?.trim() ?? '';
-    if (t === '') {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    try {
-      return parseDate(t);
-    } catch {
-      fail(field, 'invalid_date');
-      return null;
-    }
-  };
   // Any figure: an amount, hours or a percentage; the engine checks its range.
-  const figure = (field: string, required: boolean): number | null => {
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    if (Number.isNaN(n)) fail(field, 'invalid_amount');
-    else return n;
-    return null;
-  };
+  const figure = (field: string, required: boolean): number | null =>
+    core.number(field, required, 'invalid_amount');
   const whole = (field: string, required: boolean): number | null => {
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) {
-      if (required) fail(field, 'missing_value');
+    const n = core.number(field, required, 'invalid_number');
+    if (n !== null && !Number.isInteger(n)) {
+      fail(field, 'invalid_number');
       return null;
     }
-    if (Number.isNaN(n) || !Number.isInteger(n)) fail(field, 'invalid_number');
-    else return n;
-    return null;
-  };
-  const answer = (field: string): boolean | null | undefined => {
-    const v = triState(text(field));
-    if (v === undefined) fail(field, 'missing_choice');
-    return v;
+    return n;
   };
   const yesNo = (field: string): boolean | undefined => {
     const v = triState(text(field));

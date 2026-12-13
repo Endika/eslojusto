@@ -7,7 +7,9 @@ import type {
 } from '../engine/household/types';
 import { validate, type HouseholdField as EngineField } from '../engine/household/validate';
 import type { Accrual } from '../engine/types';
-import { parseAmount } from '../calculator/number';
+import { pick, triState } from '../calculator/review-form';
+import type { FieldError as AnswerError } from '../forms/answers';
+import { formAnswers } from '../forms/form-answers';
 import type { HouseholdEnding, HouseholdField } from './ports';
 
 // The ending comes before the pay, so the last sheet, the one that asks to review, is always asked.
@@ -67,10 +69,7 @@ export type FieldErrorCode =
   | 'invalid_number';
 
 // The UI words `code` through `client.household.error.<code>`.
-export interface FieldError {
-  readonly field: string;
-  readonly code: FieldErrorCode;
-}
+export type FieldError = AnswerError<string, FieldErrorCode>;
 
 // The questions each sheet asks.
 export const SHEET_FIELDS: Record<Sheet, readonly HouseholdField[]> = {
@@ -128,81 +127,49 @@ interface Reading {
   readonly read: ReadonlySet<string>;
 }
 
-const pick = <T extends string>(value: string | null, options: readonly T[]): T | null =>
-  value !== null && (options as readonly string[]).includes(value) ? (value as T) : null;
-
-const triState = (value: string | null): boolean | null | undefined =>
-  value === 'yes' ? true : value === 'no' ? false : value === 'unknown' ? null : undefined;
-
 // FormData leaves out disabled controls, so a question that does not apply never reaches the engine.
 function read(form: HTMLFormElement, today: CivilDate): Reading {
-  const data = new FormData(form);
-  const errors: FieldError[] = [];
+  const core = formAnswers<string, FieldErrorCode>(form);
+  const { errors, fail, text, asked } = core;
   const done = new Set<string>();
-  const text = (field: string): string | null => {
-    const v = data.get(field);
-    return typeof v === 'string' ? v : null;
-  };
-  const asked = (field: string) => form.querySelector(`[name="${field}"]:not(:disabled)`) !== null;
-  const fail = (field: string, code: FieldErrorCode) => errors.push({ field, code });
   const ok = <T>(field: string, value: T): T => {
     done.add(field);
     return value;
   };
 
   const choice = <T extends string>(field: string, options: readonly T[]): T | null => {
-    const v = pick(text(field), options);
-    if (v === null) fail(field, 'missing_choice');
-    else done.add(field);
-    return v;
+    const v = core.choice(field, options);
+    return v === null ? v : ok(field, v);
   };
   const date = (field: string, required: boolean): CivilDate | null => {
-    const t = text(field)?.trim() ?? '';
-    if (t === '') {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    try {
-      return ok(field, parseDate(t));
-    } catch {
-      fail(field, 'invalid_date');
-      return null;
-    }
+    const d = core.date(field, required);
+    return d === null ? d : ok(field, d);
   };
   const figure = (field: string, required: boolean): number | null => {
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    if (Number.isNaN(n)) fail(field, 'invalid_amount');
-    else if (n < 0 || n > MAX_AMOUNT) fail(field, 'amount_range');
+    const n = core.number(field, required, 'invalid_amount');
+    if (n === null) return null;
+    if (n < 0 || n > MAX_AMOUNT) fail(field, 'amount_range');
     else return ok(field, n);
     return null;
   };
   const hours = (field: string): number | null => {
-    const n = parseAmount(text(field) ?? '');
+    const n = core.number(field, false, 'hours_range');
     if (n === null) return null;
-    if (Number.isNaN(n) || n < 0 || n > HOURS_IN_WEEK) fail(field, 'hours_range');
+    if (n < 0 || n > HOURS_IN_WEEK) fail(field, 'hours_range');
     else return ok(field, n);
     return null;
   };
   const whole = (field: string, required: boolean): number | null => {
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    if (Number.isNaN(n) || !Number.isInteger(n)) fail(field, 'invalid_number');
+    const n = core.number(field, required, 'invalid_number');
+    if (n === null) return null;
+    if (!Number.isInteger(n)) fail(field, 'invalid_number');
     else if (n < 0 || n > MAX_DAYS) fail(field, 'count_range');
     else return ok(field, n);
     return null;
   };
   const answer = (field: string): boolean | null | undefined => {
-    const v = triState(text(field));
-    if (v === undefined) fail(field, 'missing_choice');
-    else done.add(field);
-    return v;
+    const v = core.answer(field);
+    return v === undefined ? v : ok(field, v);
   };
 
   const input: Mutable<HouseholdInput> = {
