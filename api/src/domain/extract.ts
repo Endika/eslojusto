@@ -424,10 +424,11 @@ export async function extract<R extends ReviewKind = 'final_pay'>(
   // left of max_tokens, so both reads together cost no more than one read can; it needs at least
   // as much room as the first read took to write the record again.
   const malformed = malformedParts(primary?.toolInput, review);
-  const canRetry = (read: ModelRead): boolean =>
+  // A read that reported no max_tokens leaves no room to measure: NaN refuses it.
+  const canRetry = (read: ModelRead | null): read is ModelRead =>
+    read !== null &&
     read.toolUseId !== undefined &&
-    read.maxTokens !== undefined &&
-    2 * read.outputTokens <= read.maxTokens &&
+    2 * read.outputTokens <= (read.maxTokens ?? Number.NaN) &&
     2 * read.inputTokens + read.outputTokens + CORRECTION_TOKENS <= MAX_ESTIMATED_INPUT_TOKENS &&
     deps.clock.now() - started < NO_ESCALATION_AFTER_MS;
 
@@ -436,7 +437,7 @@ export async function extract<R extends ReviewKind = 'final_pay'>(
   // escalation model, unless the pack is too big to be worth a dearer second read. Either way,
   // a request makes at most one second read.
   const doubt = result === null || result.doubtful;
-  if (primary !== null && malformed.length > 0 && canRetry(primary)) {
+  if (canRetry(primary) && malformed.length > 0) {
     metrics.retried = true;
     const retry = await readWith(primaryModel, { previous: primary, malformed });
     // The retry wins only if it came back whole.

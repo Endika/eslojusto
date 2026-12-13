@@ -292,15 +292,17 @@ describe('employmentMerge', () => {
     expect(pack(fewer, 25).truncated).toBe(false);
   });
 
-  it.each([null, undefined, 'text', [employmentRecord()]])(
-    'says no list is at its maximum when the tool input is %j',
-    (toolInput) => {
-      const record = employmentRecord();
-      expect(employmentMerge(parseReading(record, 25, 'employment'), toolInput).truncated).toBe(
-        false,
-      );
-    },
-  );
+  it.each([
+    ['null', null],
+    ['undefined', undefined],
+    ['a text', 'text'],
+    ['a list', [employmentRecord()]],
+  ])('says no list is at its maximum when the tool input is %s', (_, toolInput) => {
+    const record = employmentRecord();
+    expect(employmentMerge(parseReading(record, 25, 'employment'), toolInput).truncated).toBe(
+      false,
+    );
+  });
 
   it.each([
     ['nothing', {}],
