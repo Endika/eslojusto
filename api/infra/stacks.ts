@@ -215,8 +215,10 @@ class GlobalStack extends Stack {
       }),
     ]);
 
-    // Budget: the whole account, because Claude on Bedrock is billed through AWS Marketplace and
-    // a service filter on Bedrock would not see it. Budgets are in USD.
+    // Budget: everything this account spends, because Claude on Bedrock is billed through AWS
+    // Marketplace and a service filter on Bedrock would not see it. Only this account: as the payer
+    // of an organization, an unfiltered budget would also count the other accounts' spend and cut
+    // eslojusto for it. Budgets are in USD.
     const denyBedrock = new iam.ManagedPolicy(this, 'DenyBedrock', {
       managedPolicyName: DENY_BEDROCK_POLICY_NAME,
       statements: [
@@ -251,6 +253,7 @@ class GlobalStack extends Stack {
         budgetType: 'COST',
         timeUnit: 'MONTHLY',
         budgetLimit: { amount: MONTHLY_BUDGET_USD, unit: 'USD' },
+        costFilters: { LinkedAccount: [this.account] },
       },
       notificationsWithSubscribers: BUDGET_ALERT_PERCENTAGES.map((threshold) => ({
         notification: {
