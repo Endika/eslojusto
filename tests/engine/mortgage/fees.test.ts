@@ -77,6 +77,7 @@ describe('art. 23.5 LCCI, variable rate', () => {
     );
     expect(brief(f)).toEqual(['above_cap', 0, 0, 25]);
     expect(keys(f)).toEqual(['fees.lcci_variable', 'fees.after_period', 'fees.above_cap']);
+    expect(f.calculation[1]?.vars).toEqual({ years: { integer: 3 } });
   });
 
   it('a fee of nothing after the period is within a cap of nothing, with no loss to bound', () => {
@@ -85,6 +86,13 @@ describe('art. 23.5 LCCI, variable rate', () => {
     );
     expect(brief(f)).toEqual(['within_cap', 0, 0, null]);
     expect(keys(f)).toEqual(['fees.lcci_variable', 'fees.after_period', 'fees.within_cap']);
+    expect(sourceIds(f)).toEqual(['prepayment_lcci_variable']);
+  });
+
+  it('a repayment whose cap rounds to nothing has no loss to bound', () => {
+    const f = only(lcciVariable('a_015_5y', [operation('2021-05-10', 'partial_prepayment', 1, 0)]));
+    expect(brief(f)).toEqual(['within_cap', 0.15, 0, null]);
+    expect(keys(f)).toEqual(['fees.lcci_variable', 'fees.within_cap']);
     expect(sourceIds(f)).toEqual(['prepayment_lcci_variable']);
   });
 

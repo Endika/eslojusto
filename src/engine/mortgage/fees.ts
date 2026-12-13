@@ -452,11 +452,16 @@ function windowDays(): readonly CivilDate[] {
 
 // Whether a reading of a later day is the same as today's. A day outside the window has no reach,
 // so it matches a later day on either side of it.
-const sameReading = (today: World, later: World): boolean =>
-  later.rate === today.rate &&
-  later.option === today.option &&
-  (today.reach === null || later.reach === today.reach) &&
-  later.revision === today.revision;
+const sameReading = (today: World, later: World): boolean => {
+  // Stryker disable next-line ConditionalExpression: a variable rate's two readings inside the window never agree, so a day before it finds no change either way
+  const sameReach = today.reach === null || later.reach === today.reach;
+  return (
+    later.rate === today.rate &&
+    later.option === today.option &&
+    sameReach &&
+    later.revision === today.revision
+  );
+};
 
 // The next day the law's cap changes, only when every reading of that day agrees on it: a mixed
 // rate past its tenth year may count them from the day the fixed rate applies, a day not asked.
