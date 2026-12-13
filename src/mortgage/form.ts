@@ -1,6 +1,4 @@
-import { parseAmount } from '../calculator/number';
-import { pick, triState } from '../calculator/review-form';
-import { dateOf } from '../documents/read';
+import { pick } from '../calculator/review-form';
 import { compareDates, type CivilDate } from '../engine/date';
 import { deedPicksOption } from '../engine/mortgage/fees';
 import { scope } from '../engine/mortgage/scope';
@@ -22,6 +20,8 @@ import {
   type ValidationCode,
   type ValidationError,
 } from '../engine/mortgage/validate';
+import type { FieldError as AnswerError } from '../forms/answers';
+import { formAnswers } from '../forms/form-answers';
 import type { MortgageFormField } from './ports';
 
 export { type MortgageFormField } from './ports';
@@ -115,10 +115,7 @@ export type FieldErrorCode =
   | 'invalid_count';
 
 // The UI words `code` through `client.mortgage.error.<code>`.
-export interface FieldError {
-  readonly field: MortgageFormField;
-  readonly code: FieldErrorCode;
-}
+export type FieldError = AnswerError<MortgageFormField, FieldErrorCode>;
 
 // The invoices asked one by one, each on its own question. The purchase's own costs are never
 // asked: this review does not count them, and an invoice that mixes both is marked as such.
@@ -152,28 +149,24 @@ const CLAUSES: readonly (readonly [ClauseLabel, MortgageFormField])[] = [
   ['insurance_required', 'insuranceRequired'],
 ];
 
-const textOf = (data: FormData, field: MortgageFormField): string | null => {
-  const v = data.get(field);
-  return typeof v === 'string' ? v : null;
-};
-
 // The answers the door reads: what the loan is, who took it and on what. Null until the sheets
 // before it have answers that read.
-function doorScope(data: FormData): Scope | null {
-  const loanKind = pick(textOf(data, 'loanKind'), LOAN_KINDS);
+function doorScope(text: (field: MortgageFormField) => string | null): Scope | null {
+  const loanKind = pick(text('loanKind'), LOAN_KINDS);
   if (loanKind === null) return null;
   if (loanKind !== 'standard')
     return scope({ borrower: 'individual', purpose: 'housing', loanKind });
-  const borrower = pick(textOf(data, 'borrower'), BORROWERS);
+  const borrower = pick(text('borrower'), BORROWERS);
   if (borrower === null) return null;
   if (borrower === 'company') return scope({ borrower, purpose: 'housing', loanKind });
-  const purpose = pick(textOf(data, 'purpose'), PURPOSES);
+  const purpose = pick(text('purpose'), PURPOSES);
   if (purpose === null) return null;
   return scope({ borrower, purpose, loanKind });
 }
 
 // The reach of the review once the door's answers read; null until it can be told.
-export const formScope = (form: HTMLFormElement): Scope | null => doorScope(new FormData(form));
+export const formScope = (form: HTMLFormElement): Scope | null =>
+  doorScope(formAnswers<MortgageFormField, FieldErrorCode>(form).text);
 
 interface Reading {
   readonly errors: FieldError[];
@@ -186,54 +179,14 @@ interface Reading {
 // FormData leaves out disabled controls, so a question that does not apply never reaches the
 // engine.
 function read(form: HTMLFormElement, today: CivilDate): Reading {
-  const data = new FormData(form);
-  const errors: FieldError[] = [];
-  const text = (field: MortgageFormField) => textOf(data, field);
-  const asked = (field: MortgageFormField) =>
-    form.querySelector(`[name="${field}"]:not(:disabled)`) !== null;
-  const fail = (field: MortgageFormField, code: FieldErrorCode) => errors.push({ field, code });
-
-  const choice = <T extends string>(field: MortgageFormField, options: readonly T[]): T | null => {
-    if (!asked(field)) return null;
-    const v = pick(text(field), options);
-    if (v === null) fail(field, 'missing_choice');
-    return v;
-  };
-  // Undefined while not asked or unanswered; «No lo sé» reads as null.
-  const answer = (field: MortgageFormField): boolean | null | undefined => {
-    if (!asked(field)) return undefined;
-    const v = triState(text(field));
-    if (v === undefined) fail(field, 'missing_choice');
-    return v;
-  };
-  const date = (field: MortgageFormField, required: boolean, past = false): CivilDate | null => {
-    if (!asked(field)) return null;
-    const t = text(field)?.trim() ?? '';
-    if (t === '') {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    const d = dateOf(t);
-    if (d === null) fail(field, 'invalid_date');
-    else if (past && compareDates(d, today) > 0) fail(field, 'in_future');
+  const { errors, fail, text, choice, answer, number, date } = formAnswers<
+    MortgageFormField,
+    FieldErrorCode
+  >(form, { onlyAsked: true });
+  const dateOn = (field: MortgageFormField, required: boolean, past = false): CivilDate | null => {
+    const d = date(field, required);
+    if (past && d !== null && compareDates(d, today) > 0) fail(field, 'in_future');
     return d;
-  };
-  const number = (
-    field: MortgageFormField,
-    required: boolean,
-    invalid: FieldErrorCode,
-  ): number | null => {
-    if (!asked(field)) return null;
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    if (Number.isNaN(n)) {
-      fail(field, invalid);
-      return null;
-    }
-    return n;
   };
   const amount = (field: MortgageFormField, required = false) =>
     number(field, required, 'invalid_amount');
@@ -251,7 +204,7 @@ function read(form: HTMLFormElement, today: CivilDate): Reading {
   const loanKind = choice('loanKind', LOAN_KINDS);
   const borrower = choice('borrower', BORROWERS);
   const purpose = choice('purpose', PURPOSES);
-  const reach = doorScope(data);
+  const reach = doorScope(text);
   if (
     reach === null ||
     !reach.inScope ||
@@ -261,7 +214,7 @@ function read(form: HTMLFormElement, today: CivilDate): Reading {
   )
     return none;
 
-  const deedOn = date('deedOn', true, true);
+  const deedOn = dateOn('deedOn', true, true);
   const loanAmount = amount('loanAmount');
   const consumer = answer('consumer');
   const rateType = choice('rateType', RATE_TYPES);
@@ -306,7 +259,7 @@ function read(form: HTMLFormElement, today: CivilDate): Reading {
   // Whether there are invoices opens their sheets; an invoice left blank stays listed as not
   // entered.
   const invoicesAtHand = answer('hasInvoices') === true;
-  const paidOn = date('paidOn', false, true);
+  const paidOn = dateOn('paidOn', false, true);
   const invoices: Invoice[] = [];
   const invoiceFields: MortgageFormField[] = [];
   for (const q of INVOICES) {
@@ -335,7 +288,7 @@ function read(form: HTMLFormElement, today: CivilDate): Reading {
   const operations: Operation[] = [];
   let prepaymentOption: PrepaymentOption | null = null;
   if (kind !== null && kind !== 'none') {
-    const on = date('operationOn', true, true);
+    const on = dateOn('operationOn', true, true);
     const principal = amount('operationPrincipal', true);
     const feeCharged = amount('operationFee', true);
     // Asked only of a variable or mixed rate repaid early under a deed that picks one; left open,

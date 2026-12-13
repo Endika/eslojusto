@@ -1,4 +1,4 @@
-import { compareDates, parseDate, type CivilDate } from '../engine/date';
+import { compareDates, type CivilDate } from '../engine/date';
 import { anniversaryIn } from '../engine/rental/anniversary';
 import {
   REGION_CODES,
@@ -22,7 +22,9 @@ import {
   type RentalInputError,
   type RentalInputErrorCode,
 } from '../engine/rental/validate';
-import { parseAmount } from '../calculator/number';
+import { pick } from '../calculator/review-form';
+import type { FieldError as AnswerError } from '../forms/answers';
+import { formAnswers } from '../forms/form-answers';
 import type { RentalField } from './ports';
 import { ROW_LISTS, rowField, type RowList } from './rows';
 
@@ -112,10 +114,7 @@ export type FieldErrorCode =
   RentalInputErrorCode | 'missing_value' | 'missing_choice' | 'invalid_amount' | 'invalid_number';
 
 // The UI words `code` through `client.rental.error.<code>`.
-export interface FieldError {
-  readonly field: string;
-  readonly code: FieldErrorCode;
-}
+export type FieldError = AnswerError<string, FieldErrorCode>;
 
 // The questions each sheet asks; a row list counts by its name.
 export const SHEET_FIELDS: Record<Sheet, readonly RentalField[]> = {
@@ -176,68 +175,28 @@ interface Reading {
 // LAU amounts the engine accepts: above zero and up to a million.
 const MAX_AMOUNT = 1_000_000;
 
-const pick = <T extends string>(value: string | null, options: readonly T[]): T | null =>
-  value !== null && (options as readonly string[]).includes(value) ? (value as T) : null;
-
-const triState = (value: string | null): boolean | null | undefined =>
-  value === 'yes' ? true : value === 'no' ? false : value === 'unknown' ? null : undefined;
-
 // FormData leaves out disabled controls, so a question that does not apply never reaches the engine.
 function read(form: HTMLFormElement): Reading {
-  const data = new FormData(form);
   const partial: Partial<Mutable<RentalInput>> = {};
-  const errors: FieldError[] = [];
-  const text = (field: string): string | null => {
-    const v = data.get(field);
-    return typeof v === 'string' ? v : null;
-  };
-  // Whether the question is asked: some control of it is on and enabled.
-  const asked = (field: string) => form.querySelector(`[name="${field}"]:not(:disabled)`) !== null;
-  const fail = (field: string, code: FieldErrorCode) => errors.push({ field, code });
-
-  const choice = <T extends string>(field: string, options: readonly T[]): T | null => {
-    const v = pick(text(field), options);
-    if (v === null) fail(field, 'missing_choice');
-    return v;
-  };
-  const date = (field: string, required: boolean): CivilDate | null => {
-    const t = text(field)?.trim() ?? '';
-    if (t === '') {
-      if (required) fail(field, 'missing_value');
-      return null;
-    }
-    try {
-      return parseDate(t);
-    } catch {
-      fail(field, 'invalid_date');
-      return null;
-    }
-  };
+  const { errors, fail, text, asked, choice, answer, number, date } = formAnswers<
+    string,
+    FieldErrorCode
+  >(form);
   const amount = (field: string, required: boolean): number | null => {
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) {
-      if (required) fail(field, 'missing_value');
+    const n = number(field, required, 'invalid_amount');
+    if (n !== null && (n <= 0 || n > MAX_AMOUNT)) {
+      fail(field, 'amount_out_of_range');
       return null;
     }
-    if (Number.isNaN(n)) fail(field, 'invalid_amount');
-    else if (n <= 0 || n > MAX_AMOUNT) fail(field, 'amount_out_of_range');
-    else return n;
-    return null;
+    return n;
   };
   const whole = (field: string, required: boolean): number | null => {
-    const n = parseAmount(text(field) ?? '');
-    if (n === null) {
-      if (required) fail(field, 'missing_value');
+    const n = number(field, required, 'invalid_number');
+    if (n !== null && !Number.isInteger(n)) {
+      fail(field, 'invalid_number');
       return null;
     }
-    if (Number.isNaN(n) || !Number.isInteger(n)) fail(field, 'invalid_number');
-    else return n;
-    return null;
-  };
-  const answer = (field: string): boolean | null | undefined => {
-    const v = triState(text(field));
-    if (v === undefined) fail(field, 'missing_choice');
-    return v;
+    return n;
   };
   const enabledRows = (list: RowList): number[] =>
     [...form.querySelectorAll<HTMLElement>(`[data-rows="${list}"] [data-row]`)]
@@ -319,11 +278,9 @@ function read(form: HTMLFormElement): Reading {
     const clause = choice('updateClause', UPDATE_CLAUSES);
     if (clause) partial.updateClause = clause;
   }
-  if (data.has('fixedPercent')) {
-    const n = parseAmount(text('fixedPercent') ?? '');
-    if (n === null) fail('fixedPercent', 'missing_value');
-    else if (Number.isNaN(n)) fail('fixedPercent', 'invalid_amount');
-    else partial.fixedPercent = n;
+  if (text('fixedPercent') !== null) {
+    const n = number('fixedPercent', true, 'invalid_amount');
+    if (n !== null) partial.fixedPercent = n;
   }
 
   if (text('hasUpdates') === 'yes') {

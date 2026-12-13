@@ -81,7 +81,7 @@ const flowOnly = {
 // documents, only the shared contract, ports, letter details and summary lines, never the final
 // pay's pieces.
 const rentalReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|rental/(?!data$)[\\w-]+)$|\\.\\./calculator/(amounts|dom|fill|flow|navigation|number|section)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|rental/(?!data$)[\\w-]+)$|\\.\\./calculator/(amounts|dom|fill|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/rental reaches the rental engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes and letter details, and the translator type.',
 };
@@ -118,7 +118,7 @@ const creditReach = {
 // composition root passes in; of the calculator, only what every section shares; of reading
 // documents, only the shared contract, ports, quotes, summary lines and letter details.
 const mortgageReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|money|law/(interest|sources)|mortgage/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|flow|navigation|number|review-form|review-result|section)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|money|law/(interest|sources)|mortgage/(?!data$)[\\w-]+)$|\\.\\./calculator/(dom|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/mortgage reaches the mortgage engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes, summary lines and letter details, and the translator type.',
 };
