@@ -125,8 +125,8 @@ describe('rentalFailedChecks', () => {
   });
 
   it.each([
-    ['previous rent', { percent: 2, newRent: 1 }],
-    ['percent', { previousRent: 900, newRent: 1 }],
+    ['previous rent', { percent: 2, newRent: 950 }],
+    ['percent', { previousRent: 900, newRent: 950 }],
     ['new rent', { previousRent: 900, percent: 2 }],
   ])('checks no notice without its %s', (_, figures) => {
     expect(checks({ rent_update_notice: { notices: [row(figures)] } })).toEqual([]);

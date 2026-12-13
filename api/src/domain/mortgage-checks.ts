@@ -34,11 +34,12 @@ const LCCI_IN_FORCE = '2019-06-16';
 
 // An invoice's base, VAT and outlays against its total; `extra` adds outlays listed apart.
 function partsDoNotSum(row: ExtractedRow, baseName: string, extra = 0): boolean {
-  const [total, base] = [num(row, 'total'), num(row, baseName)];
-  if (total === null || base === null) return false;
+  const base = num(row, baseName);
+  if (base === null) return false;
   const parts =
     cents(base) + cents(num(row, 'vat') ?? 0) + cents(num(row, 'supplied') ?? 0) + cents(extra);
-  return Math.abs(parts - cents(total)) > TOLERANCE_CENTS;
+  // The total is required in every invoice.
+  return Math.abs(parts - cents(num(row, 'total') ?? 0)) > TOLERANCE_CENTS;
 }
 
 const sumOf = (list: readonly ExtractedRow[]): number =>
