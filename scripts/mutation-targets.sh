@@ -26,6 +26,9 @@ git diff --name-only --diff-filter=AMRD "$base"...HEAD -- src tests |
   grep -E '^src/.*\.tsx?$' |
   grep -vE '\.d\.ts$|^src/(components|content|i18n|layouts|pages|prose|scripts|styles|views)/' |
   while read -r f; do
-    grep -qE 'document\.|querySelector|addEventListener|window\.' "$f" || echo "$f"
+    # Comments are dropped first: prose such as «… a document.» must not take a file out.
+    sed -E -e '/^[[:space:]]*(\/\/|\/\*|\*)/d' -e 's#[[:space:]]//.*$##' "$f" |
+      grep -qE '(^|[^.[:alnum:]_$])(document|window)\.|querySelector|addEventListener' ||
+      echo "$f"
   done |
   sort -u | paste -sd, -
