@@ -18,6 +18,10 @@ describe('the answers of a bills form', () => {
     expect(answers(formOf({ a: '  hola  ' })).text('a')).toBe('hola');
   });
 
+  it('reads a question the form lacks as empty', () => {
+    expect(answers(formOf({})).text('a')).toBe('');
+  });
+
   it('keeps a date that does not exist as invalid', () => {
     const a = answers(formOf({ d: '2026-02-31' }));
     expect(a.date('d', false)).toBeNull();

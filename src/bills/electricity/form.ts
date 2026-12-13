@@ -161,9 +161,6 @@ export const onQuestions = (
   errors: readonly ValidationError<ElectricityField>[],
 ): ElectricityFieldError[] => errors.map(({ field, code }) => ({ field: FIELD_OF[field], code }));
 
-const triState = (v: 'yes' | 'no' | 'unknown' | null): boolean | null =>
-  v === 'yes' ? true : v === 'no' ? false : null;
-
 // The answers that decide the gate, as far as they read: what is missing never stops the visit.
 interface GateAnswers {
   readonly postcode: string | null;
@@ -195,10 +192,8 @@ interface Reading {
 
 function read(form: HTMLFormElement): Reading {
   const a = answers<ElectricityFormField>(form);
-  const { errors, choice, figure, date, text } = a;
-  const answer = (field: ElectricityFormField) => triState(choice(field, ANSWERS));
-  const asked = (field: ElectricityFormField) =>
-    form.querySelector(`[name="${field}"]:not(:disabled)`) !== null;
+  const { errors, asked, choice, figure, date, text } = a;
+  const answer = (field: ElectricityFormField) => a.answer(field) ?? null;
 
   const postcodeText = text('postcode');
   if (postcodeText === '') a.fail('postcode', 'missing_value');
