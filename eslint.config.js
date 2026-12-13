@@ -69,6 +69,16 @@ const analyticsReach = {
   message:
     'src/analytics reaches only the engine, the help topics, the translator type, the calculator, rental, employment, household, credit, insurance, mortgage, bills and documents ports and the documents switch.',
 };
+// The event catalogue of each section sits one folder deeper, so its paths climb one more level; of
+// src/analytics it reaches every file but the catalogue assembly (which imports it) and the adapter.
+// The lookahead takes the leading `./`, `../` or `../../` whole, so the check below never reads it as
+// a `..` segment of its own.
+const notCanonicalDeep = '^(?=(?<lead>(?:\\.\\./){1,2}|\\./))\\k<lead>(.*/)?\\.\\.?(/|$)|//';
+const catalogueReach = {
+  regex: `^\\.\\./(?!\\.\\./(engine/|content/(rental-|employment-|household-|credit-|insurance-|mortgage-|bills-)?faq-topics$|i18n/client$|calculator/ports$|rental/ports$|employment/ports$|household/ports$|credit/ports$|insurance/ports$|mortgage/ports$|bills/(electricity|telecom|renewal)/ports$|documents/ports$|documents/config$)|(?!events$|posthog$)[\\w-]+$)|${notCanonicalDeep}`,
+  message:
+    'src/analytics/catalogue reaches only the engine, the help topics, the translator type, the calculator, rental, employment, household, credit, insurance, mortgage, bills and documents ports, the documents switch and the analytics files that are not the assembly or the adapter.',
+};
 // Every review section walks its sheets on the same navigation, tabs and sheet walk, which learn a
 // section's steps from the Flow they are given, so a new section plugs in without touching them.
 // The sheets every review section shares know nothing of any section, the final pay included.
@@ -304,8 +314,16 @@ export default tseslint.config(
   ]),
   boundary(['src/i18n/**'], [localOnly('i18n')]),
   boundary(['src/analytics/**'], [analyticsReach, noPosthogAdapter], {
-    ignores: ['src/analytics/posthog.ts'],
+    ignores: ['src/analytics/posthog.ts', 'src/analytics/catalogue/**'],
   }),
+  boundary(
+    ['src/analytics/catalogue/**'],
+    [
+      catalogueReach,
+      { ...noPosthogAdapter, regex: `(^|/)posthog(\\.[jt]s)?/?$|${notCanonicalDeep}` },
+      noPosthogSdk,
+    ],
+  ),
   {
     files: ['src/analytics/posthog.ts'],
     rules: { 'no-restricted-imports': ['error', { patterns: [analyticsReach] }] },

@@ -12,13 +12,13 @@ import type {
 } from '../employment/ports';
 import {
   EMPLOYMENT_TRACKABLE_FIELDS,
-  POINT_STATUSES,
   attemptBucket,
   differenceBucket,
   reviewSecondsBucket,
   type Props,
   type Track,
 } from './events';
+import { POINT_STATUSES } from './catalogue/employment';
 import { sectionAnalytics } from './section';
 
 type Completed = Props<'employment_review_completed'>;

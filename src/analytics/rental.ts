@@ -4,15 +4,13 @@ import type { ItemStatus, RentalInput } from '../engine/rental/types';
 import type { PassMode } from '../documents/ports';
 import type { CompletedRentalReview, Detail, RentalEvents, Step } from '../rental/ports';
 import {
-  DOUBT_REASONS,
-  ITEM_STATUSES,
-  RENT_UNCHECKED,
   attemptBucket,
   differenceBucket,
   reviewSecondsBucket,
   type Props,
   type Track,
 } from './events';
+import { DOUBT_REASONS, ITEM_STATUSES, RENT_UNCHECKED } from './catalogue/rental';
 import { sectionAnalytics } from './section';
 
 type Family = 'fees' | 'guarantees' | 'rent_update' | 'charges' | 'deposit_return';
