@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.119.2](https://github.com/Endika/eslojusto/compare/v1.119.1...v1.119.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ci:** keep pure files whose comments mention the DOM in mutation testing ([55c68d2](https://github.com/Endika/eslojusto/commit/55c68d2bf64f1fc6f15dae49ce9e8cb0698fbcbd))
+
 ## [1.119.1](https://github.com/Endika/eslojusto/compare/v1.119.0...v1.119.1) (2026-12-13)
 
 
