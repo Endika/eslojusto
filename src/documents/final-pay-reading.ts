@@ -1,5 +1,5 @@
-import type { FormEntries } from '../calculator/fill';
-import { formatEuros } from '../calculator/number';
+import type { FormEntries } from '../sheets/fill';
+import { formatEuros } from '../sheets/number';
 import type { Translate } from '../i18n/client';
 import type { ExtractedFieldName } from './contract';
 import type { DocumentReading, ReadMark } from './ports';

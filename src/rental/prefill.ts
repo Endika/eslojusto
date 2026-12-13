@@ -1,4 +1,4 @@
-import { formatAmountInput, formatEuros } from '../calculator/number';
+import { formatAmountInput, formatEuros } from '../sheets/number';
 import {
   RENTAL_CHECKS,
   type Confidence,

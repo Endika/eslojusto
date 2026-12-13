@@ -1,4 +1,4 @@
-import { formatAmountInput } from '../calculator/number';
+import { formatAmountInput } from '../sheets/number';
 import {
   EMPLOYMENT_CHECKS,
   EMPLOYMENT_LIST_MAXIMA,

@@ -1,5 +1,5 @@
-import { formatCalculationEuros, formatWholeEuros } from '../../calculator/number';
-import { find, listOf } from '../../calculator/review-result';
+import { formatCalculationEuros, formatWholeEuros } from '../../sheets/number';
+import { find, listOf } from '../../sheets/review-result';
 import type { Translate } from '../../i18n/client';
 import { billHeading, electricityBasket } from './year';
 import type { CompletedElectricityReview } from './ports';

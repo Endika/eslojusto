@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { required } from '../../src/calculator/dom';
+import { required } from '../../src/sheets/dom';
 
 describe('required', () => {
   it('names what is missing', () => {

@@ -1,4 +1,4 @@
-import type { FormEntries } from '../calculator/fill';
+import type { FormEntries } from '../sheets/fill';
 import type { CivilDate } from '../engine/date';
 import type { ClientKey, Translate } from '../i18n/client';
 import type {

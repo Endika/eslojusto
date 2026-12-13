@@ -1,4 +1,4 @@
-import type { FormEntries } from '../calculator/fill';
+import type { FormEntries } from '../sheets/fill';
 import type { ReadMark, ReadPrefill } from './ports';
 
 // How a list's rows are told apart: two rows are the same document's when they share at least

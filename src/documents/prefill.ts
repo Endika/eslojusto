@@ -1,5 +1,5 @@
 import { daysInMonth, parseDate, toIso, type CivilDate } from '../engine/date';
-import { formatAmountInput } from '../calculator/number';
+import { formatAmountInput } from '../sheets/number';
 import type { Confidence, Extraction, ExtractedField } from './contract';
 import { lowest } from './read';
 

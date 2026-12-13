@@ -1,5 +1,5 @@
 import type { Range } from '../engine/money';
-import { formatEuros, formatInteger, formatWholeEuros } from '../calculator/number';
+import { formatEuros, formatInteger, formatWholeEuros } from '../sheets/number';
 
 export { formatEuros as euros, formatInteger as integer, formatWholeEuros as wholeEuros };
 

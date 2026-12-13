@@ -20,7 +20,7 @@ const m = vi.hoisted(() => ({
   renderOutOfScope: vi.fn(),
 }));
 
-vi.mock('../../src/calculator/section', () => ({ setUpSection: m.setUpSection }));
+vi.mock('../../src/sheets/section', () => ({ setUpSection: m.setUpSection }));
 vi.mock('../../src/engine/household/review', () => ({ reviewHousehold: m.reviewHousehold }));
 vi.mock('../../src/household/conditions', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../src/household/conditions')>()),

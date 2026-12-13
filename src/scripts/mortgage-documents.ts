@@ -1,6 +1,6 @@
 import { documentsAnalytics } from '../analytics/documents';
 import { track } from '../analytics/posthog';
-import type { SectionForm } from '../calculator/section';
+import type { SectionForm } from '../sheets/section';
 import { DOCUMENTS } from '../documents/config';
 import { MORTGAGE_EXTRACTION } from '../documents/contract';
 import type { LegalInterestTable } from '../engine/law/interest';

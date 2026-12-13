@@ -1,5 +1,5 @@
-import { parseAmount } from '../calculator/number';
-import { pick, triState } from '../calculator/review-form';
+import { parseAmount } from '../sheets/number';
+import { pick, triState } from '../sheets/review-form';
 import { dateOf } from '../documents/read';
 import type { CivilDate } from '../engine/date';
 

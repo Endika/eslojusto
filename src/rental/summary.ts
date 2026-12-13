@@ -9,9 +9,9 @@ import { rentUpdateAmount, type RentUpdateReading } from '../engine/rental/rent-
 import type { RentalItemResult, RentalReview, Total } from '../engine/rental/review';
 import type { ItemStatus } from '../engine/rental/types';
 
-import { shownPair, type Shown } from '../calculator/amounts';
+import { shownPair, type Shown } from '../sheets/amounts';
 
-export { roundToTens, shownOne, shownPair, type Shown } from '../calculator/amounts';
+export { roundToTens, shownOne, shownPair, type Shown } from '../sheets/amounts';
 
 // The most something can be, said «hasta unos …»: rounded up to tens so the figure never falls
 // below the true maximum, and with its cents under 10 €, where rounding up would say too much.

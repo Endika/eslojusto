@@ -1,8 +1,8 @@
 import { estimateBenefit } from '../engine/unemployment';
 import { reviewFinalPay } from '../engine/review';
 import { applyConditions, followHolidayDefault } from './conditions';
-import { required } from './dom';
-import { rowsNeeded } from './fill';
+import { required } from '../sheets/dom';
+import { rowsNeeded } from '../sheets/fill';
 import {
   SHEETS,
   baseField,
@@ -17,7 +17,7 @@ import type { ItemId } from '../engine/types';
 import type { CalculatorDeps, CompletedReview } from './ports';
 import { renderErrors, renderResult, type ResultData } from './render';
 import { revealSteps, stageReveal } from './reveal';
-import { setUpSection, type SectionForm } from './section';
+import { setUpSection, type SectionForm } from '../sheets/section';
 import { FINAL_PAY_FLOW } from './steps';
 
 // The final pay's review: its sheets and the result, shown again when its detail is locked or

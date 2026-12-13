@@ -1,4 +1,4 @@
-import { formatAmountInput } from '../../calculator/number';
+import { formatAmountInput } from '../../sheets/number';
 import type { RenewalExtraction, SourcedField } from '../../documents/contract';
 import type { ReadPrefill } from '../../documents/ports';
 import type { Translate } from '../../i18n/client';

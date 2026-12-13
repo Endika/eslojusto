@@ -9,8 +9,8 @@ import {
   stepOfHash,
   stepFrom,
   type Flow,
-} from '../../src/calculator/flow';
-import { createNavigation, type NavigationEvents } from '../../src/calculator/navigation';
+} from '../../src/sheets/flow';
+import { createNavigation, type NavigationEvents } from '../../src/sheets/navigation';
 import { FINAL_PAY_FLOW } from '../../src/calculator/steps';
 
 const today = { y: 2026, m: 10, d: 7 };

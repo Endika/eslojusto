@@ -1,5 +1,5 @@
-import { formatCalculationEuros } from '../../calculator/number';
-import { dayText, find, listOf, template } from '../../calculator/review-result';
+import { formatCalculationEuros } from '../../sheets/number';
+import { dayText, find, listOf, template } from '../../sheets/review-result';
 import type { ExtractedRow, ExtractedValue, TelecomExtraction } from '../../documents/contract';
 import {
   TELECOM_LINE_KINDS,

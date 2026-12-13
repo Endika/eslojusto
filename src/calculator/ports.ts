@@ -3,10 +3,10 @@ import type { EmployerFigures, Review } from '../engine/review';
 import type { FinalPayInput, ItemId } from '../engine/types';
 import type { BenefitEstimate } from '../engine/unemployment';
 import type { Translate } from '../i18n/client';
-import type { Detail, Flow } from './flow';
+import type { Detail, Flow } from '../sheets/flow';
 import type { Step } from './steps';
 
-export type { Detail } from './flow';
+export type { Detail } from '../sheets/flow';
 export type { Step } from './steps';
 
 export interface CompletedReview {

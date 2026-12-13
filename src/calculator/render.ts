@@ -13,10 +13,10 @@ import type { Review } from '../engine/review';
 import { SOURCES } from '../engine/sources';
 import type { Cause, Erte, Item, ItemId, ProtectedSituation } from '../engine/types';
 import type { ClientKey, Translate } from '../i18n/client';
-import { pieces, shownAmount, shownOne } from './amounts';
-import { calculationText, phraseText } from './calculation';
+import { pieces, shownAmount, shownOne } from '../sheets/amounts';
+import { calculationText, phraseText } from '../sheets/calculation';
 import type { FieldError } from './form';
-import { formatInteger, formatEuros, formatWholeEuros } from './number';
+import { formatInteger, formatEuros, formatWholeEuros } from '../sheets/number';
 
 const TONE: Record<ItemId, string> = {
   pending_salary: 'salary',

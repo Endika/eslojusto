@@ -30,7 +30,7 @@ describe('js-error-locate', () => {
   });
 
   it('turns a map path into a repo path', () => {
-    expect(repoPath('../../src/calculator/flow.ts')).toBe('src/calculator/flow.ts');
+    expect(repoPath('../../src/sheets/flow.ts')).toBe('src/sheets/flow.ts');
     expect(repoPath('src/a.ts')).toBe('src/a.ts');
   });
 

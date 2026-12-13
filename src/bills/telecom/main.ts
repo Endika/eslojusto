@@ -1,5 +1,5 @@
-import { applyConditions } from '../../calculator/review-form';
-import { setUpSection, type SectionForm } from '../../calculator/section';
+import { applyConditions } from '../../sheets/review-form';
+import { setUpSection, type SectionForm } from '../../sheets/section';
 import { reviewTelecom, type TelecomReview } from '../../engine/bills/telecom-review';
 import { renderErrors, renderOutOfScope } from '../result';
 import { gate } from './conditions';

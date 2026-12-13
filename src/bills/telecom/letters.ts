@@ -1,5 +1,5 @@
-import { formatCalculationEuros } from '../../calculator/number';
-import { dayText } from '../../calculator/review-result';
+import { formatCalculationEuros } from '../../sheets/number';
+import { dayText } from '../../sheets/review-result';
 import {
   detailLine,
   placeAndDate,

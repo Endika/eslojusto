@@ -3,7 +3,7 @@ import { concreteCount } from '../engine/employment/readings';
 import { everyAssessed, type EmploymentReview } from '../engine/employment/review';
 import type { Assessed, Finding, FindingStatus } from '../engine/employment/types';
 
-export { shownOne, shownPair } from '../calculator/amounts';
+export { shownOne, shownPair } from '../sheets/amounts';
 
 // Only a shortfall against the minimum wage carries euros; every other finding is worded by its
 // status, never as «0 €».

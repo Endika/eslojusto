@@ -1,4 +1,4 @@
-import type { Flow } from '../../calculator/flow';
+import type { Flow } from '../../sheets/flow';
 import { applies } from './conditions';
 import { SHEETS, sheetErrors, type Sheet } from './form';
 

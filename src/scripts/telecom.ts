@@ -1,6 +1,6 @@
 import { telecomAnalytics } from '../analytics/bills';
 import { track } from '../analytics/posthog';
-import type { Detail } from '../calculator/flow';
+import type { Detail } from '../sheets/flow';
 import { BILLS_NORMS } from '../engine/bills/data/norms';
 import { BILLS_SOURCES } from '../engine/bills/data/sources';
 import { BILLS_TABLES } from '../engine/bills/data/tables';

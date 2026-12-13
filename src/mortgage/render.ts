@@ -1,5 +1,5 @@
-import { formatCalculationEuros, formatInteger, formatWholeEuros } from '../calculator/number';
-import { dayText, find, listOf, renderFieldErrors, template } from '../calculator/review-result';
+import { formatCalculationEuros, formatInteger, formatWholeEuros } from '../sheets/number';
+import { dayText, find, listOf, renderFieldErrors, template } from '../sheets/review-result';
 import type { LawSource } from '../engine/law/sources';
 import type {
   MortgageCalculation,

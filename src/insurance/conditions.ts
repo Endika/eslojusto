@@ -1,8 +1,8 @@
-import { chosen } from '../calculator/review-form';
+import { chosen } from '../sheets/review-form';
 import type { Scope } from '../engine/insurance/types';
 import { formScope, type Sheet } from './form';
 
-export { applyConditions } from '../calculator/review-form';
+export { applyConditions } from '../sheets/review-form';
 
 // The gate after each sheet: a policy the review does not cover goes straight to the result.
 // Until its answers read, the visit goes on.

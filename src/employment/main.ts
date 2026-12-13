@@ -1,5 +1,5 @@
-import { required } from '../calculator/dom';
-import { setUpSection, type SectionForm } from '../calculator/section';
+import { required } from '../sheets/dom';
+import { setUpSection, type SectionForm } from '../sheets/section';
 import { reviewEmployment } from '../engine/employment/review';
 import { applyConditions, gate } from './conditions';
 import {

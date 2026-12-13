@@ -1,4 +1,4 @@
-import type { SectionEvents } from '../../calculator/section';
+import type { SectionEvents } from '../../sheets/section';
 import type { CivilDate } from '../../engine/date';
 import type { OfficialDeps } from '../../engine/bills/electricity-official';
 import type { RenewalReview } from '../../engine/bills/renewal-review';

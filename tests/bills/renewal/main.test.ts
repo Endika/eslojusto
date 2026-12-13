@@ -10,10 +10,10 @@ import { setUpRenewal } from '../../../src/bills/renewal/main';
 import { clearRenewalResult, renderRenewalResult } from '../../../src/bills/renewal/render';
 import { RENEWAL_FLOW } from '../../../src/bills/renewal/steps';
 import { renderErrors } from '../../../src/bills/result';
-import { setUpSection } from '../../../src/calculator/section';
+import { setUpSection } from '../../../src/sheets/section';
 import { reviewRenewal } from '../../../src/engine/bills/renewal-review';
 
-vi.mock('../../../src/calculator/section', () => ({ setUpSection: vi.fn((_root, c) => c) }));
+vi.mock('../../../src/sheets/section', () => ({ setUpSection: vi.fn((_root, c) => c) }));
 vi.mock('../../../src/bills/renewal/form', async (original) => ({
   ...(await original<typeof import('../../../src/bills/renewal/form')>()),
   readRenewalForm: vi.fn(),

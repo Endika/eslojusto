@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { applyConditions } from '../../src/calculator/review-form';
-import type { setUpSection as realSetUp } from '../../src/calculator/section';
+import { applyConditions } from '../../src/sheets/review-form';
+import type { setUpSection as realSetUp } from '../../src/sheets/section';
 import { reviewMortgage } from '../../src/engine/mortgage/review';
 import { gate } from '../../src/mortgage/conditions';
 import {
@@ -15,7 +15,7 @@ import { renderErrors, renderMortgageResult, renderOutOfScope } from '../../src/
 import { MORTGAGE_FLOW } from '../../src/mortgage/steps';
 
 const { setUpSection } = vi.hoisted(() => ({ setUpSection: vi.fn(() => 'the section') }));
-vi.mock('../../src/calculator/section', () => ({ setUpSection }));
+vi.mock('../../src/sheets/section', () => ({ setUpSection }));
 vi.mock('../../src/mortgage/conditions', async (original) => ({
   ...(await original<typeof import('../../src/mortgage/conditions')>()),
   gate: vi.fn(),

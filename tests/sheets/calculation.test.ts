@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculationText } from '../../src/calculator/calculation';
+import { calculationText } from '../../src/sheets/calculation';
 import { phrase } from '../../src/engine/calculation';
 import { reviewFinalPay } from '../../src/engine/review';
 import { parseDate as f } from '../../src/engine/date';

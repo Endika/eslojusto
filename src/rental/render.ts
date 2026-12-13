@@ -12,8 +12,8 @@ import type { RentalItemResult, RentalReview } from '../engine/rental/review';
 import type { RentalSource } from '../engine/rental/rules';
 import type { OutOfScopeReason } from '../engine/rental/scope';
 import type { ItemStatus, RentalInput } from '../engine/rental/types';
-import { formatCalculationEuros, formatDays, formatInteger } from '../calculator/number';
-import { amountEl, pieces, shownAmount, type Piece } from '../calculator/amounts';
+import { formatCalculationEuros, formatDays, formatInteger } from '../sheets/number';
+import { amountEl, pieces, shownAmount, type Piece } from '../sheets/amounts';
 import type { ClientKey, Translate } from '../i18n/client';
 import type { FieldError } from './form';
 import {

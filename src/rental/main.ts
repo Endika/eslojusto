@@ -1,5 +1,5 @@
-import { required } from '../calculator/dom';
-import { setUpSection, type SectionForm } from '../calculator/section';
+import { required } from '../sheets/dom';
+import { setUpSection, type SectionForm } from '../sheets/section';
 import { reviewRental } from '../engine/rental/review';
 import { applyConditions, gate } from './conditions';
 import { SHEETS, baseField, readRentalForm, sheetErrors, sheetOfField } from './form';

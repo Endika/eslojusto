@@ -1,5 +1,5 @@
-import type { FormEntries } from '../calculator/fill';
-import { stepOfHash, type Detail } from '../calculator/flow';
+import type { FormEntries } from '../sheets/fill';
+import { stepOfHash, type Detail } from '../sheets/flow';
 import { createApi } from '../documents/api';
 import { TURNSTILE_SCRIPT, type DocumentsConfig } from '../documents/config';
 import type { Api, ExtractionShape, PassApi } from '../documents/contract';

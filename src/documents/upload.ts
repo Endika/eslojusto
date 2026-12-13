@@ -1,5 +1,5 @@
-import { required } from '../calculator/dom';
-import { formatInteger } from '../calculator/number';
+import { required } from '../sheets/dom';
+import { formatInteger } from '../sheets/number';
 import type { Translate } from '../i18n/client';
 import {
   LIMITS,

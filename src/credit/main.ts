@@ -1,5 +1,5 @@
-import { applyConditions } from '../calculator/review-form';
-import { setUpSection, type SectionForm } from '../calculator/section';
+import { applyConditions } from '../sheets/review-form';
+import { setUpSection, type SectionForm } from '../sheets/section';
 import { reviewCredit, type CreditReview } from '../engine/credit/review';
 import type { Scope } from '../engine/credit/types';
 import { gate } from './conditions';

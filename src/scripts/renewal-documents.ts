@@ -2,7 +2,7 @@ import { documentsAnalytics } from '../analytics/documents';
 import { track } from '../analytics/posthog';
 import { renewalReading } from '../bills/renewal/reading';
 import { STEPS } from '../bills/renewal/steps';
-import type { SectionForm } from '../calculator/section';
+import type { SectionForm } from '../sheets/section';
 import { DOCUMENTS } from '../documents/config';
 import { RENEWAL_EXTRACTION } from '../documents/contract';
 import { billsTranslator } from './bills-copy';

@@ -1,5 +1,5 @@
-import type { Detail } from '../calculator/flow';
-import type { SectionEvents } from '../calculator/section';
+import type { Detail } from '../sheets/flow';
+import type { SectionEvents } from '../sheets/section';
 import type { CivilDate } from '../engine/date';
 import type { CreditDeps, CreditReview } from '../engine/credit/review';
 import type { CreditInput, OutOfScopeReason } from '../engine/credit/types';

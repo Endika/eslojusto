@@ -3,8 +3,8 @@ import { toIso, type CivilDate } from '../engine/date';
 import type { Range } from '../engine/money';
 import type { BenefitEstimate } from '../engine/unemployment';
 import type { Item } from '../engine/types';
-import { calculationText, phraseText } from '../calculator/calculation';
-import { formatDays, formatEuros, formatInteger, formatWholeEuros } from '../calculator/number';
+import { calculationText, phraseText } from '../sheets/calculation';
+import { formatDays, formatEuros, formatInteger, formatWholeEuros } from '../sheets/number';
 import type { CompletedReview } from '../calculator/ports';
 import {
   benefitStatusKey,

@@ -1,5 +1,5 @@
 import { applies, prepareFigures } from './conditions';
-import { stepAt, stepFrom, type Flow } from './flow';
+import { stepAt, stepFrom, type Flow } from '../sheets/flow';
 import { SHEETS, sheetErrors, type Sheet } from './form';
 
 // A step is one sheet or the result; a section (one tab, one ground colour) can own more than one

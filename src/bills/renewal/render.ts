@@ -1,5 +1,5 @@
-import { formatCalculationEuros, formatInteger } from '../../calculator/number';
-import { dayText, find } from '../../calculator/review-result';
+import { formatCalculationEuros, formatInteger } from '../../sheets/number';
+import { dayText, find } from '../../sheets/review-result';
 import { ordinal, parseDate } from '../../engine/date';
 import type { BillsNormId, NormTable } from '../../engine/bills/norms';
 import type { Outcome, PvpcComparison, RenewalTaxes } from '../../engine/bills/renewal-official';

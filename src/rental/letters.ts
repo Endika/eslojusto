@@ -8,7 +8,7 @@ import {
 } from '../engine/rental/rent-update';
 import type { RentalReview, RentUpdateItem } from '../engine/rental/review';
 import type { MoveOut } from '../engine/rental/types';
-import { formatEuros } from '../calculator/number';
+import { formatEuros } from '../sheets/number';
 import { detailLine, placeAndDate, type LetterDetails, type LetterKind } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { Translate } from '../i18n/client';

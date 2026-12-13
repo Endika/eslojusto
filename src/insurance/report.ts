@@ -1,7 +1,7 @@
 import type { CivilDate } from '../engine/date';
 import type { InsuranceInput } from '../engine/insurance/types';
 import type { NormSource } from '../engine/law/sources';
-import { formatEuros } from '../calculator/number';
+import { formatEuros } from '../sheets/number';
 import { longDate } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { Translate } from '../i18n/client';

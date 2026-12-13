@@ -1,4 +1,4 @@
-import { parseAmount } from '../calculator/number';
+import { parseAmount } from '../sheets/number';
 import type { Scope } from '../engine/employment/types';
 import { formScope, sheetApplies, type Sheet } from './form';
 

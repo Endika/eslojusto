@@ -1,5 +1,5 @@
-import type { Detail } from '../../calculator/flow';
-import type { SectionEvents } from '../../calculator/section';
+import type { Detail } from '../../sheets/flow';
+import type { SectionEvents } from '../../sheets/section';
 import type { CivilDate } from '../../engine/date';
 import type { Basket } from '../../engine/bills/basket';
 import type { ElectricityDeps, ElectricityReview } from '../../engine/bills/electricity-review';

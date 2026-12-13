@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Detail } from '../../src/calculator/flow';
+import type { Detail } from '../../src/sheets/flow';
 import { SHEET_FIELDS, SHEETS } from '../../src/credit/form';
 import { setUpCredit } from '../../src/credit/main';
 import type { CreditEvents } from '../../src/credit/ports';

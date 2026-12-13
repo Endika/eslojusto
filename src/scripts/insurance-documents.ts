@@ -1,6 +1,6 @@
 import { documentsAnalytics } from '../analytics/documents';
 import { track } from '../analytics/posthog';
-import type { SectionForm } from '../calculator/section';
+import type { SectionForm } from '../sheets/section';
 import { DOCUMENTS } from '../documents/config';
 import { INSURANCE_EXTRACTION } from '../documents/contract';
 import { pageTranslator, papersTranslator, type ClientKey, type Translate } from '../i18n/client';

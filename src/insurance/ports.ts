@@ -1,4 +1,4 @@
-import type { SectionEvents } from '../calculator/section';
+import type { SectionEvents } from '../sheets/section';
 import type { CivilDate } from '../engine/date';
 import type { InsuranceDeps, InsuranceReview } from '../engine/insurance/review';
 import type { InsuranceInput, OutOfScopeReason } from '../engine/insurance/types';

@@ -4,8 +4,8 @@ import {
   formatDays,
   formatInteger,
   formatWholeEuros,
-} from '../calculator/number';
-import { dayText, find, listOf, template, renderFieldErrors } from '../calculator/review-result';
+} from '../sheets/number';
+import { dayText, find, listOf, template, renderFieldErrors } from '../sheets/review-result';
 import type {
   CreditCalculation,
   CreditFigure,

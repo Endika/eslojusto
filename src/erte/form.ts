@@ -1,4 +1,4 @@
-import { parseAmount } from '../calculator/number';
+import { parseAmount } from '../sheets/number';
 import {
   isReductionPercent,
   type ErteInput,

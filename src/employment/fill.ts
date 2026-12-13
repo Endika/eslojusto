@@ -1,4 +1,4 @@
-import type { FormEntries } from '../calculator/fill';
+import type { FormEntries } from '../sheets/fill';
 import { parseRowField, type RowList } from './rows';
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;

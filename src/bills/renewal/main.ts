@@ -1,4 +1,4 @@
-import { setUpSection, type SectionForm } from '../../calculator/section';
+import { setUpSection, type SectionForm } from '../../sheets/section';
 import { reviewRenewal } from '../../engine/bills/renewal-review';
 import { renderErrors } from '../result';
 import { applyConditions } from './conditions';

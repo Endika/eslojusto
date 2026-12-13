@@ -4,7 +4,7 @@ import { MINIMUM_WAGE } from '../../src/engine/employment/data/minimum-wage';
 import { LAW_QUOTES } from '../../src/engine/employment/quotes';
 import { reviewEmployment, type EmploymentDeps } from '../../src/engine/employment/review';
 import { INFO_ELEMENTS, type EmploymentInput } from '../../src/engine/employment/types';
-import { formatEuros } from '../../src/calculator/number';
+import { formatEuros } from '../../src/sheets/number';
 import { NO_DETAILS, type LetterDetails } from '../../src/documents/letter';
 import type { Block, DocumentModel } from '../../src/documents/ports';
 import { employmentCase } from '../../src/employment/case';

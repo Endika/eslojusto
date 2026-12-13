@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FormEntries } from '../../src/calculator/fill';
+import type { FormEntries } from '../../src/sheets/fill';
 import { heldEntries, mergeRead, type Applied, type ListSpecs } from '../../src/documents/merge';
 import type { ReadMark } from '../../src/documents/ports';
 

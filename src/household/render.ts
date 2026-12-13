@@ -11,8 +11,8 @@ import type {
   ItemId,
 } from '../engine/household/types';
 import type { Item } from '../engine/types';
-import { formatCalculationEuros, formatDays, formatInteger } from '../calculator/number';
-import { calculationText } from '../calculator/calculation';
+import { formatCalculationEuros, formatDays, formatInteger } from '../sheets/number';
+import { calculationText } from '../sheets/calculation';
 import {
   pieces,
   shownAmount,
@@ -20,7 +20,7 @@ import {
   shownPair,
   type Piece,
   type Shown,
-} from '../calculator/amounts';
+} from '../sheets/amounts';
 import type { ClientKey, Translate } from '../i18n/client';
 import type { FieldError } from './form';
 import type { HouseholdItemKind, OutOfScopeReason } from './ports';

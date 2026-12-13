@@ -1,5 +1,5 @@
-import { parseAmount } from '../calculator/number';
-import { pick } from '../calculator/review-form';
+import { parseAmount } from '../sheets/number';
+import { pick } from '../sheets/review-form';
 import { dateOf } from '../documents/read';
 import { compareDates, type CivilDate } from '../engine/date';
 import { MIN_PRINCIPAL, scope } from '../engine/credit/scope';

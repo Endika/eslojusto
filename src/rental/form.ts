@@ -22,7 +22,7 @@ import {
   type RentalInputError,
   type RentalInputErrorCode,
 } from '../engine/rental/validate';
-import { pick } from '../calculator/review-form';
+import { pick } from '../sheets/review-form';
 import type { FieldError as AnswerError } from '../forms/answers';
 import { formAnswers } from '../forms/form-answers';
 import type { RentalField } from './ports';

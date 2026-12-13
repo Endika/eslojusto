@@ -1,10 +1,10 @@
 import type { CivilDate } from '../engine/date';
 import { reviewFinalPay } from '../engine/review';
-import { required } from './dom';
+import { required } from '../sheets/dom';
 import { ITEM_IDS, asksAboutBenefit, figureField, provisionalInput } from './form';
 import { minimumHolidays } from '../engine/settlement';
 import type { HolidayUnit } from '../engine/types';
-import { parseAmount } from './number';
+import { parseAmount } from '../sheets/number';
 import type { Step } from './steps';
 
 const DISMISSALS: readonly string[] = [

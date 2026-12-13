@@ -1,4 +1,4 @@
-import { formatAmountInput } from '../../calculator/number';
+import { formatAmountInput } from '../../sheets/number';
 import {
   ELECTRICITY_CHECKS,
   type Confidence,

@@ -1,6 +1,6 @@
 import { toIso, type CivilDate } from '../engine/date';
-import { formatCalculationEuros, formatDays, formatInteger } from '../calculator/number';
-import { dayText, find, template, renderFieldErrors } from '../calculator/review-result';
+import { formatCalculationEuros, formatDays, formatInteger } from '../sheets/number';
+import { dayText, find, template, renderFieldErrors } from '../sheets/review-result';
 import type {
   InsuranceCalculation,
   InsuranceFigure,

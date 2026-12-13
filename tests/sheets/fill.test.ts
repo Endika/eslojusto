@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { formEntries, rowsNeeded, setEntry } from '../../src/calculator/fill';
+import { formEntries, rowsNeeded, setEntry } from '../../src/sheets/fill';
 
 const form = () => {
   document.body.innerHTML = `
