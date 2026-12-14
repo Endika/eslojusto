@@ -40,12 +40,12 @@
     "doc-bank": "node scripts/rental-bank/render.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/golos-text": "^5.3.0",
-    "@fontsource-variable/martian-mono": "^5.3.0",
-    "@fontsource-variable/noto-kufi-arabic": "^5.3.0",
-    "@fontsource-variable/noto-naskh-arabic": "^5.3.0",
-    "@fontsource-variable/source-serif-4": "^5.3.1",
-    "astro": "^7.4.14",
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
+    "@fontsource-variable/noto-kufi-arabic": "^5.3.1",
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "astro": "^7.5.0",
     "pdfjs-dist": "6.5.438",
     "posthog-js": "1.458.8"
   },
