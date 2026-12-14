@@ -47,7 +47,7 @@
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "astro": "^7.4.14",
     "pdfjs-dist": "6.5.438",
-    "posthog-js": "1.457.6"
+    "posthog-js": "1.458.8"
   },
   "allowScripts": {
     "esbuild": true
