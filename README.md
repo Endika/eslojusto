@@ -52,4 +52,9 @@ outputs `extractUrl`, `checkoutUrl` and `passUrl`) plus `PUBLIC_TURNSTILE_SITE_K
 
 ## Licence
 
-[MIT](LICENSE)
+Copyright (c) 2026 Endika Iglesias, under the [GNU Affero General Public License v3.0 or later](LICENSE).
+Whoever runs a modified version as a web service must offer its source to the people who use it,
+under the same licence. Code published before this change keeps the MIT licence it was released
+under.
+
+The eslojusto name and logo are not covered by the licence.
