@@ -25,9 +25,7 @@ import type { ClientKey, Translate } from '../i18n/client';
 import type { FieldError } from './form';
 import type { HouseholdItemKind, OutOfScopeReason } from './ports';
 import { TAB_NUMBER } from './steps';
-
-// «2025-03-14» → «14-03-2025».
-const dayText = (iso: string): string => iso.split('-').reverse().join('-');
+import { dayText, find, listOf, template } from '../sheets/review-result';
 
 // Hours, percentages and coefficients: Spanish decimals, up to four of them.
 const NUMBER = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 4 });
@@ -57,25 +55,6 @@ function phraseText(p: HouseholdPhrase, tr: Translate): string {
 }
 
 // ---------- DOM helpers ----------
-
-function template(container: ParentNode, name: string): DocumentFragment {
-  const t = container.querySelector<HTMLTemplateElement>(`template[data-template="${name}"]`);
-  if (!t) throw new Error(`Missing template ${name}`);
-  return t.content.cloneNode(true) as DocumentFragment;
-}
-
-function find<T extends Element = HTMLElement>(root: ParentNode, selector: string): T {
-  const el = root.querySelector<T>(selector);
-  if (!el) throw new Error(`Missing ${selector}`);
-  return el;
-}
-
-const listItems = (lines: readonly string[]): HTMLLIElement[] =>
-  lines.map((line) => {
-    const li = document.createElement('li');
-    li.textContent = line;
-    return li;
-  });
 
 function note(el: HTMLElement, text: string | null) {
   el.hidden = text === null;
@@ -233,7 +212,7 @@ function renderDetail(container: ParentNode, el: HTMLElement, a: Assessed, tr: T
       heading.textContent = title ?? '';
       const lines = finding.calculation.map((p) => phraseText(p, tr));
       find(reading, '[data-calculation]').replaceChildren(
-        ...listItems(lines.length > 0 ? lines : [tr(`client.household.status.${finding.status}`)]),
+        ...listOf(lines.length > 0 ? lines : [tr(`client.household.status.${finding.status}`)]),
       );
       return reading;
     }),
@@ -364,7 +343,7 @@ function renderUnemployment(root: HTMLElement, review: HouseholdReview, tr: Tran
   find(root, '[data-unemployment-text]').hidden = found !== undefined;
   if (found === undefined) return;
   find(box, '[data-unemployment-lines]').replaceChildren(
-    ...listItems(found.finding.calculation.map((p) => phraseText(p, tr))),
+    ...listOf(found.finding.calculation.map((p) => phraseText(p, tr))),
   );
   renderRules(root, find(box, '[data-rules]'), uniqueSources(found.finding.sources), tr);
 }
@@ -471,7 +450,7 @@ export function renderHouseholdResult(
   find(root, '[data-headline]').textContent = tr(`client.household.headline.${headline(review)}`);
   renderTotals(find(root, '[data-totals]'), review, tr);
   find(root, '[data-warnings]').replaceChildren(
-    ...listItems(warningCodes(review).map((code) => tr(`client.household.warning.${code}`))),
+    ...listOf(warningCodes(review).map((code) => tr(`client.household.warning.${code}`))),
   );
   note(
     find(root, '[data-ending-unknown]'),
@@ -485,7 +464,7 @@ export function renderHouseholdResult(
   renderFinalPay(root, review.finalPay, tr);
   renderUnemployment(root, review, tr);
   find(root, '[data-unchecked]').replaceChildren(
-    ...listItems(review.unchecked.map((code) => tr(`client.household.unchecked.${code}`))),
+    ...listOf(review.unchecked.map((code) => tr(`client.household.unchecked.${code}`))),
   );
 }
 

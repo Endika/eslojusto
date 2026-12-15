@@ -1,6 +1,6 @@
 import { toIso, type CivilDate } from '../engine/date';
 import { formatCalculationEuros, formatDays, formatInteger } from '../sheets/number';
-import { dayText, find, template, renderFieldErrors } from '../sheets/review-result';
+import { dayText, find, link, template, renderFieldErrors } from '../sheets/review-result';
 import type {
   InsuranceCalculation,
   InsuranceFigure,
@@ -101,15 +101,6 @@ const NORM_STATUS: Record<NormSource['status'], ClientKey> = {
 export const normStatusText = (s: NormSource, tr: Translate): string =>
   tr(NORM_STATUS[s.status], { fecha: s.statusSince ? dayText(s.statusSince) : '' });
 
-function sourceLink(s: NormSource): HTMLAnchorElement {
-  const a = document.createElement('a');
-  a.href = s.url;
-  a.rel = 'noopener';
-  a.target = '_blank';
-  a.textContent = s.citation;
-  return a;
-}
-
 // Each rule a finding rests on: the norm and article, a link to it, since when and how it stands.
 function renderRules(
   container: ParentNode,
@@ -207,7 +198,7 @@ function renderInformation(
       links.replaceChildren(
         ...b.sources.map((s) => {
           const li = document.createElement('li');
-          li.append(sourceLink(s));
+          li.append(link(s.url, s.citation));
           return li;
         }),
       );

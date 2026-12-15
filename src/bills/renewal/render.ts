@@ -1,5 +1,5 @@
 import { formatCalculationEuros, formatInteger } from '../../sheets/number';
-import { dayText, find } from '../../sheets/review-result';
+import { dayText, find, link } from '../../sheets/review-result';
 import { ordinal, parseDate } from '../../engine/date';
 import type { BillsNormId, NormTable } from '../../engine/bills/norms';
 import type { Outcome, PvpcComparison, RenewalTaxes } from '../../engine/bills/renewal-official';
@@ -62,14 +62,6 @@ function card(title: string, ...body: Child[]): HTMLElement {
 }
 
 const note = (text: string): HTMLElement => el('p', 'item__note', text);
-
-function link(url: string, text: string): HTMLAnchorElement {
-  const a = el('a', null, text);
-  a.href = url;
-  a.rel = 'noopener';
-  a.target = '_blank';
-  return a;
-}
 
 const citations = (ids: readonly BillsNormId[], norms: NormTable): string =>
   ids.map((id) => norms[id].citation).join('; ');

@@ -14,7 +14,8 @@ import type { Block, DocumentModel } from '../documents/ports';
 import type { Translate } from '../i18n/client';
 import type { CompletedRentalReview } from './ports';
 import { capSource } from './cap';
-import { dayText, monthText, percentText } from './render';
+import { dayText } from '../sheets/review-result';
+import { monthText, percentText } from './render';
 
 const day = (d: CivilDate) => dayText(toIso(d));
 

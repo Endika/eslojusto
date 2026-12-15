@@ -1,5 +1,5 @@
 import { formatCalculationEuros, formatInteger, formatWholeEuros } from '../sheets/number';
-import { dayText, find, listOf, renderFieldErrors, template } from '../sheets/review-result';
+import { dayText, find, link, listOf, renderFieldErrors, template } from '../sheets/review-result';
 import type { LawSource } from '../engine/law/sources';
 import type {
   MortgageCalculation,
@@ -430,12 +430,7 @@ function renderInformation(
       links.replaceChildren(
         ...b.sources.map((s) => {
           const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = s.url;
-          a.rel = 'noopener';
-          a.target = '_blank';
-          a.textContent = s.citation;
-          li.append(a);
+          li.append(link(s.url, s.citation));
           return li;
         }),
       );

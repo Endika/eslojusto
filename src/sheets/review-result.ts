@@ -16,6 +16,16 @@ export function find<T extends Element = HTMLElement>(root: ParentNode, selector
   return el;
 }
 
+// A link to an outside page, such as a norm, opened in a new tab.
+export function link(url: string, text: string): HTMLAnchorElement {
+  const a = document.createElement('a');
+  a.href = url;
+  a.rel = 'noopener';
+  a.target = '_blank';
+  a.textContent = text;
+  return a;
+}
+
 export const listOf = (lines: readonly string[]): HTMLLIElement[] =>
   lines.map((line) => {
     const li = document.createElement('li');

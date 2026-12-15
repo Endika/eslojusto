@@ -18,7 +18,8 @@ import { detailLine, placeAndDate, type LetterDetails, type LetterKind } from '.
 import type { Block, DocumentModel } from '../documents/ports';
 import type { ClientKey, Translate } from '../i18n/client';
 import type { CompletedEmploymentReview } from './ports';
-import { dayText, findingsOf } from './render';
+import { dayText } from '../sheets/review-result';
+import { findingsOf } from './render';
 
 // What a letter may say: only what holds in every reading of the review, never a doubt, a limit
 // the agreement may move or a year whose minimum wage is not published yet.
