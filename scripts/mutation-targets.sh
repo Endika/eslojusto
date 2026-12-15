@@ -3,7 +3,8 @@
 # source file plus the source file behind every changed test. Components, page scripts,
 # copy, translations and prose are covered by the e2e and copy tests instead and stay out,
 # and so does any other file that touches the DOM: its pure logic lives in a module of its own.
-# A section's form.ts, which reads the form into a request, is also left to the e2e tests.
+# A section's form.ts, which reads the form into a request, and its main.ts, which wires the
+# form to the engine and the result, are also left to the e2e tests.
 # A source or test file whose only change, renames followed, is in its import and re-export
 # lines is left out too: a moved module brings no new mutant to the files that import it.
 set -euo pipefail
@@ -39,7 +40,7 @@ git diff --name-status -M --diff-filter=AMRD "$base"...HEAD -- src tests |
     esac
   done |
   grep -E '^src/.*\.tsx?$' |
-  grep -vE '\.d\.ts$|/form\.ts$|^src/(components|content|i18n|layouts|pages|prose|scripts|styles|views)/' |
+  grep -vE '\.d\.ts$|/(form|main)\.ts$|^src/(components|content|i18n|layouts|pages|prose|scripts|styles|views)/' |
   while read -r f; do
     # Comments are dropped first: prose such as «… a document.» must not take a file out.
     sed -E -e '/^[[:space:]]*(\/\/|\/\*|\*)/d' -e 's#[[:space:]]//.*$##' "$f" |
