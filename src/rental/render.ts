@@ -32,9 +32,7 @@ import {
 } from './summary';
 import { TAB_NUMBER } from './steps';
 import { monthYear } from '../i18n/dates';
-
-// «2025-03-14» → «14-03-2025».
-export const dayText = (iso: string): string => iso.split('-').reverse().join('-');
+import { dayText, find, link, template } from '../sheets/review-result';
 
 // «2025-02» → «febrero de 2025», in the words of the translator.
 export const monthText = monthYear;
@@ -91,18 +89,6 @@ function phraseText(p: RentalPhrase, tr: Translate): string {
 
 export const calculationLines = (c: RentalCalculation, tr: Translate): string[] =>
   c.map((p) => phraseText(p, tr));
-
-function template(container: ParentNode, name: string): DocumentFragment {
-  const t = container.querySelector<HTMLTemplateElement>(`template[data-template="${name}"]`);
-  if (!t) throw new Error(`Missing template ${name}`);
-  return t.content.cloneNode(true) as DocumentFragment;
-}
-
-function find<T extends Element = HTMLElement>(root: ParentNode, selector: string): T {
-  const el = root.querySelector<T>(selector);
-  if (!el) throw new Error(`Missing ${selector}`);
-  return el;
-}
 
 // ---------- Summary ----------
 
@@ -357,12 +343,7 @@ function renderInformation(
       links.replaceChildren(
         ...sources.map(({ url, text }) => {
           const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = url;
-          a.rel = 'noopener';
-          a.target = '_blank';
-          a.textContent = text;
-          li.append(a);
+          li.append(link(url, text));
           return li;
         }),
       );

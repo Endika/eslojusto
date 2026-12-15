@@ -46,9 +46,7 @@ import {
   type EurosRange,
 } from './summary';
 import { monthName } from '../i18n/dates';
-
-// «2025-03-14» → «14-03-2025».
-export const dayText = (iso: string): string => iso.split('-').reverse().join('-');
+import { dayText, find, link, listOf, template } from '../sheets/review-result';
 
 export const civilText = ({ y, m, d }: { y: number; m: number; d: number }): string =>
   `${String(d).padStart(2, '0')}-${String(m).padStart(2, '0')}-${y}`;
@@ -185,34 +183,6 @@ export const calculationLines = (c: EmploymentCalculation, tr: Translate): strin
   c.map((p) => phraseText(p, tr));
 
 // ---------- DOM helpers ----------
-
-function template(container: ParentNode, name: string): DocumentFragment {
-  const t = container.querySelector<HTMLTemplateElement>(`template[data-template="${name}"]`);
-  if (!t) throw new Error(`Missing template ${name}`);
-  return t.content.cloneNode(true) as DocumentFragment;
-}
-
-function find<T extends Element = HTMLElement>(root: ParentNode, selector: string): T {
-  const el = root.querySelector<T>(selector);
-  if (!el) throw new Error(`Missing ${selector}`);
-  return el;
-}
-
-const listItems = (lines: readonly string[]): HTMLLIElement[] =>
-  lines.map((line) => {
-    const li = document.createElement('li');
-    li.textContent = line;
-    return li;
-  });
-
-function link(url: string, text: string): HTMLAnchorElement {
-  const a = document.createElement('a');
-  a.href = url;
-  a.rel = 'noopener';
-  a.target = '_blank';
-  a.textContent = text;
-  return a;
-}
 
 // ---------- Verdicts ----------
 
@@ -547,7 +517,7 @@ function renderDetail(
       heading.textContent = title ?? '';
       const lines = calculationLines(finding.calculation, tr);
       find(reading, '[data-calculation]').replaceChildren(
-        ...listItems(lines.length > 0 ? lines : [tr(`client.employment.status.${finding.status}`)]),
+        ...listOf(lines.length > 0 ? lines : [tr(`client.employment.status.${finding.status}`)]),
       );
       return reading;
     }),
@@ -683,7 +653,7 @@ function dutyCard(
           ? tr(`client.employment.status.${e.finding.status}`)
           : tr(`client.employment.duty.${e.reason}`);
         find(li, '[data-element-lines]').replaceChildren(
-          ...listItems(e.applies ? calculationLines(e.finding.calculation, tr) : []),
+          ...listOf(e.applies ? calculationLines(e.finding.calculation, tr) : []),
         );
         return li;
       }),
@@ -748,7 +718,7 @@ function offerCard(
       }),
     );
     find(detail, '[data-offer-not-compared]').replaceChildren(
-      ...listItems(
+      ...listOf(
         offer.notCompared.map((c) =>
           tr(`client.employment.offer.not_compared.${c.reason}`, {
             dato: tr(`client.employment.offer.field.${c.field}`),
@@ -861,7 +831,7 @@ function renderInformation(
       const frag = template(container, 'information');
       find(frag, '[data-info-title]').textContent = tr(`client.employment.block.${b.id}`);
       find(frag, '[data-info-text]').replaceChildren(
-        ...listItems([
+        ...listOf([
           ...(b.id === 'agreement' ? agreementLines(agreement, tr) : []),
           ...calculationLines(b.calculation, tr),
         ]),
@@ -922,7 +892,7 @@ export function renderEmploymentResult(
   partial.hidden = !(review.scope.inScope && review.scope.partial);
   find(root, '[data-headline]').textContent = tr(`client.employment.headline.${headline(review)}`);
   find(root, '[data-warnings]').replaceChildren(
-    ...listItems(review.warnings.map((w) => tr(`client.employment.warning.${w.code}`))),
+    ...listOf(review.warnings.map((w) => tr(`client.employment.warning.${w.code}`))),
   );
   const count = shortCount(review);
   const counted = find(root, '[data-count]');
@@ -936,7 +906,7 @@ export function renderEmploymentResult(
     find(root, '[data-items]').replaceChildren();
     renderInformation(root, review.information, tr, input.agreement);
     find(root, '[data-unchecked]').replaceChildren(
-      ...listItems(review.unchecked.map((code) => tr(`client.employment.unchecked.${code}`))),
+      ...listOf(review.unchecked.map((code) => tr(`client.employment.unchecked.${code}`))),
     );
     return;
   }
@@ -951,7 +921,7 @@ export function renderEmploymentResult(
   );
   renderInformation(root, review.information, tr, input.agreement);
   find(root, '[data-unchecked]').replaceChildren(
-    ...listItems(review.unchecked.map((code) => tr(`client.employment.unchecked.${code}`))),
+    ...listOf(review.unchecked.map((code) => tr(`client.employment.unchecked.${code}`))),
   );
 }
 

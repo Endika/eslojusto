@@ -97,7 +97,7 @@ const flowOnly = {
 // documents, only the shared contract, ports, letter details and summary lines, never the final
 // pay's pieces.
 const rentalReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|rental/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|dom|fill|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|rental/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/rental reaches the rental engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes and letter details, and the translator type.',
 };
@@ -110,7 +110,7 @@ const noRental = {
 // of reading documents, only the shared contract, ports, letter details and summary lines, never
 // the final pay's pieces.
 const employmentReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|calculation|sources|law/sources|employment/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|dom|fill|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|calculation|sources|law/sources|employment/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|dom|fill|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./documents/(contract|letter|ports|quote|read|summary)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/employment reaches the employment engine (its tables come from the composition root), the shared sheets, the documents contract, ports, quotes and letter details, and the translator type.',
 };
@@ -179,7 +179,7 @@ const noEmployment = {
 // which its composition root passes in; the shared sheets in src/sheets. It
 // reads no documents.
 const householdReach = {
-  regex: `^(?!\\./|\\.\\./engine/(date|money|types|calculation|sources|law/sources|household/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|calculation|dom|flow|navigation|number|review-form|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
+  regex: `^(?!\\./|\\.\\./engine/(date|money|types|calculation|sources|law/sources|household/(?!data$)[\\w-]+)$|\\.\\./sheets/(amounts|calculation|dom|flow|navigation|number|review-form|review-result|section)$|\\.\\./forms/(answers|form-answers)$|\\.\\./i18n/(client|dates)$)|${notCanonical}`,
   message:
     'src/household reaches the household engine (its tables come from the composition root), the shared sheets and the translator type.',
 };

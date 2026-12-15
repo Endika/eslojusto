@@ -8,11 +8,11 @@ import { formatEuros, formatInteger } from '../sheets/number';
 import { longDate } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { Translate } from '../i18n/client';
+import { dayText } from '../sheets/review-result';
 import { capSource } from './cap';
 import type { CompletedRentalReview } from './ports';
 import {
   calculationLines,
-  dayText,
   inForceText,
   informationText,
   itemTitle,

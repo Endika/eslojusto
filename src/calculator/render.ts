@@ -17,6 +17,7 @@ import { pieces, shownAmount, shownOne } from '../sheets/amounts';
 import { calculationText, phraseText } from '../sheets/calculation';
 import type { FieldError } from './form';
 import { formatInteger, formatEuros, formatWholeEuros } from '../sheets/number';
+import { template } from '../sheets/review-result';
 
 const TONE: Record<ItemId, string> = {
   pending_salary: 'salary',
@@ -133,12 +134,6 @@ function setRange(el: HTMLElement, item: Item, tr: Translate): void {
   else if (deduction) el.replaceChildren(amountEl(range.max));
   else if (range.min === range.max) el.replaceChildren(amountEl(range.min));
   else setWithAmounts(el, tr('client.range.between'), { minimo: range.min, maximo: range.max });
-}
-
-function template(container: HTMLElement, name: string): DocumentFragment {
-  const t = container.querySelector<HTMLTemplateElement>(`template[data-template="${name}"]`);
-  if (!t) throw new Error(`Missing template ${name}`);
-  return t.content.cloneNode(true) as DocumentFragment;
 }
 
 function setText(root: ParentNode, selector: string, text: string): HTMLElement {
