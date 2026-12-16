@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.120.0](https://github.com/Endika/eslojusto/compare/v1.119.3...v1.120.0) (2026-12-16)
+
+
+### Features
+
+* **rental:** load the INE's November CPI and IRAV ([1ca3fbb](https://github.com/Endika/eslojusto/commit/1ca3fbb77abadd3777760ec097c1832361f5d38f))
+
 ## [1.119.3](https://github.com/Endika/eslojusto/compare/v1.119.2...v1.119.3) (2026-12-13)
 
 
