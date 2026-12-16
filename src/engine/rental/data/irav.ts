@@ -17,7 +17,7 @@ export const IRAV: IndexSeries = {
   url: 'https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IRAV1',
   table: 72975,
   series: 'IRAV1',
-  coveredUntil: '2026-12-14',
+  coveredUntil: '2027-01-13',
   loadedFromStart: true,
   values: [
     month('2024-11', 2.2, '2025-01-02'),
@@ -44,6 +44,7 @@ export const IRAV: IndexSeries = {
     month('2026-08', 2.47, '2026-09-15'),
     month('2026-09', 2.54, '2026-10-14'),
     month('2026-10', 2.57, '2026-11-13'),
+    month('2026-11', 2.32, '2026-12-15'),
   ],
   pendingFlash: null,
 };
