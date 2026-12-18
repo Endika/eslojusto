@@ -17,7 +17,7 @@ export const IGC: IndexSeries = {
   url: 'https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IGC1',
   table: 10802,
   series: 'IGC1',
-  coveredUntil: '2026-12-17',
+  coveredUntil: '2027-01-19',
   loadedFromStart: false,
   values: [
     month('2018-12', -1.21, '2019-02-25'),
@@ -114,6 +114,7 @@ export const IGC: IndexSeries = {
     month('2026-07', -0.33, '2026-09-18'),
     month('2026-08', 0.03, '2026-10-19'),
     month('2026-09', 0.6, '2026-11-19'),
+    month('2026-10', 0.76, '2026-12-18'),
   ],
   pendingFlash: null,
 };
