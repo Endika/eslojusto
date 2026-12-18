@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.121.0](https://github.com/Endika/eslojusto/compare/v1.120.0...v1.121.0) (2026-12-18)
+
+
+### Features
+
+* **rental:** load the INE's October IGC ([4e87668](https://github.com/Endika/eslojusto/commit/4e87668de38acac032dfa7159bbc97b65fb539b5))
+
 ## [1.120.0](https://github.com/Endika/eslojusto/compare/v1.119.3...v1.120.0) (2026-12-16)
 
 
