@@ -346,7 +346,7 @@ describe('the blocks of the report', () => {
         'Si un seguro era de verdad obligatorio',
         'Las comisiones por impago',
         'Los cambios de límite de una tarjeta',
-        'Lo que cambie con la nueva ley de crédito al consumo',
+        'Lo que cambia si amplías el plazo o el importe de un contrato anterior al 25-01-2027',
       ]);
     }
   });

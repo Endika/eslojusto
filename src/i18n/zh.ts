@@ -612,9 +612,10 @@ export const zh: Translation = {
   'client.error.other_contract_end_before_start': '这份合同的离职日期早于入职日期',
   'client.error.other_contract_ends_after_this_one':
     '这份合同的离职日期晚于您正在核查的合同的离职日期',
-  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007',
+  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007 · Real Decreto-ley 44/2026',
   'home.mortgage_citation': 'Ley 5/2019（房地产信贷法）· Ley 41/2007',
-  'home.credit_citation': 'Ley 16/2011（消费信贷法）· 西班牙银行（Banco de España）平均利率',
+  'home.credit_citation':
+    'Ley 16/2011 和 Real Decreto-ley 44/2026（消费信贷）· 西班牙银行（Banco de España）平均利率',
   'home.rent_citation':
     '《城市租赁法》（Ley de Arrendamientos Urbanos）· Ley 12/2023 · INE 的 IRAV 和 IPC',
   'home.beta': '测试版',
@@ -1215,7 +1216,7 @@ export const zh: Translation = {
   'footer.note_insurance':
     'eslojusto.es 介绍您的权利，不提供咨询。日期依据《保险合同法》（Ley de Contrato de Seguro，Ley 50/1980）和关于金融服务远程销售的 Ley 22/2007。',
   'footer.note_credit':
-    'eslojusto.es 介绍您的权利，不提供咨询。数字依据关于消费信贷合同的 Ley 16/2011，以及西班牙银行（Banco de España）公布的平均利率。',
+    'eslojusto.es 介绍您的权利，不提供咨询。数字依据关于消费信贷合同的 Ley 16/2011 和 Real Decreto-ley 44/2026，以及西班牙银行（Banco de España）公布的平均利率。',
   'footer.note_bills':
     'eslojusto.es 介绍您的权利，不提供咨询。数字依据2026年官方电价表、Real Decreto 88/2026、Ley 11/2022 以及消费者保护法综合文本（texto refundido）。',
   'footer.note_mortgage':
@@ -1398,7 +1399,7 @@ export const zh: Translation = {
     '与离职结算相同，按从贷款类型到结果的各页统计：您打开了哪一页、按区间计的停留时间，以及是否返回上一步。如果某个数据未被接受，统计的是字段名称以及未通过的检查，例如“签约时间”，绝不是您填写的内容。您打开了哪个常见问题。',
   'privacy.credit.tracked_scope': '如果您的贷款不在核查范围内',
   'privacy.credit.tracked_scope_what':
-    '原因，从一个固定列表中选出：房贷、不含购买选项的租赁（renting）、经营用途的贷款、低于200 €，或在25-09-2011之前签订的合同。',
+    '原因，从一个固定列表中选出：房贷、不含购买选项的租赁（renting）、经营用途的贷款、低于200 €、高于100.000 €，或在25-09-2011之前签订的合同。',
   'privacy.credit.tracked_review': '核查贷款时',
   'privacy.credit.tracked_review_what':
     '贷款类型（个人贷款、汽车贷款或循环信用卡（revolving））以及签约年份所在的区间（2011年之前、2011至2015年、2016至2020年或2021年起）。每一项（TAE、提前还款补偿、经销商折扣和撤回）的结果，以代码形式统计；与平均利率的比较，统计其所在区间，以及比较的是根据数字算出的 TAE 还是合同上写的 TAE。是否向您提供了通行证，以及您看到的结果是否带有详细内容。您核查了几次以及用了多长时间，按区间统计。绝不包括金额、利率、日期或贷款方名称。',
@@ -1415,7 +1416,7 @@ export const zh: Translation = {
     '识别贷款文件时不发送任何统计事件。下载时，统计下载的是报告、索取贷款信息的信函，还是关于提前还款补偿的信函；对于信函，统计您填写了其中的全部、部分还是没有填写任何数据，绝不统计是哪些。绝不包括文件上的任何内容，也不包括您在信函中填写的内容。',
   'legal_notice.credit': '贷款年化实际利率（TAE）和期限核查',
   'legal_notice.credit.does':
-    '按照 Ley 16/2011 的规定，用合同上的数字重新计算个人贷款、汽车分期或循环信用卡（revolving）的 TAE；将该 TAE 与西班牙银行（Banco de España）公布的合同签订当月平均利率进行比较；核查提前还款收取的费用是否超过 art. 30 规定的上限，并计算撤回期限。每个结果都注明其所依据的法规、司法判例或官方数据。',
+    '按照法律的规定（Ley 16/2011，或对自25-01-2027起签订的合同适用 Real Decreto-ley 44/2026），用合同上的数字重新计算个人贷款、汽车分期或循环信用卡（revolving）的 TAE；将该 TAE 与西班牙银行（Banco de España）公布的合同签订当月平均利率进行比较；核查提前还款收取的费用是否超过 法定上限，并计算撤回期限。每个结果都注明其所依据的法规、司法判例或官方数据。',
   'legal_notice.credit.does_not':
     '本工具不评估条款的透明度，也不对您的利率作出定性：与平均利率的比较只是一个参考，并注明来源；法官还会综合考虑个案的具体情况。不根据这一比较计算任何金额，也不链接到律师事务所。不会询问姓名、DNI 或账号。本工具介绍法律规定，不构成法律咨询。',
   'legal_notice.credit.beta':
@@ -5869,6 +5870,7 @@ export const zh: Translation = {
     '什么是 TAE，您的合同必须写明什么，您有多长时间可以撤回贷款，提前还款时可以向您收取什么费用，每一项都注明所依据的法规。另外还介绍西班牙银行的平均利率是什么：您的利率就是与它对比的。',
   'credit.guide.sources': '来源',
   'credit.guide.source_lcc': 'Ley 16/2011',
+  'credit.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'credit.guide.source_bde': '西班牙银行（Banco de España），cuadro 19.4',
   'credit.guide.who': '我们是谁',
   'credit.guide.rules': '法规和司法判例',
@@ -5916,7 +5918,11 @@ export const zh: Translation = {
     '计算其 TAE 时，法律假设您用完全部额度，并在一年内分12期还清（anexo I, parte II）。银行透明度部令（orden de transparencia bancaria）规定，循环信用卡至少每季度告知欠款金额、利率、每期还款额，以及您何时、以多少金额还清（art. 33 quinquies）；如果您提出要求，须在5个工作日（hábiles）内提供已付款项和欠款金额及其明细，以及还款计划表（art. 33 sexies）。尚未核查这些规定适用于哪些机构和此前的合同。',
   'credit.guide.law_change.title': '法律将于25-01-2027变更',
   'credit.guide.law_change.p1':
-    '关于消费信贷合同的 Real Decreto-ley 44/2026 已经公布并获众议院确认。它自25-01-2027起生效，对自该日起签订的合同取代 Ley 16/2011；除其过渡条款（disposiciones transitorias）另有规定外，不适用于此前的合同。自25-02-2027起，在实施条例获批之前，新合同的一般上限为22 % TAE；自该日之后的首个结算期起，您已持有的无固定期限的信用卡和信贷额度，年利率不得超过22 %，除非贷款人将其取消。核查对自25-09-2011（该法生效之日）起签订的合同适用 Ley 16/2011（disposición final séptima y disposición transitoria）。',
+    '关于消费信贷合同的 Real Decreto-ley 44/2026 已经公布并获众议院确认。它自25-01-2027起生效，对自该日起签订的合同取代 Ley 16/2011；除其过渡条款（disposiciones transitorias）另有规定外，不适用于此前的合同。自25-02-2027起，在实施条例获批之前，新合同的一般上限为22 % TAE；自该日之后的首个结算期起，您已持有的无固定期限的信用卡和信贷额度，年利率不得超过22 %，除非贷款人将其取消。核查对每份合同适用其签订日期的法律：自25-09-2011（该法生效之日）至24-01-2027签订的合同适用 Ley 16/2011，此后的合同适用 Real Decreto-ley 44/2026。其他各节引用的是 Ley 16/2011 的条文。',
+  'credit.guide.law_change.p2':
+    '对于自25-01-2027起签订的合同，如果没有向您提供合同条款，撤回期限在12个月零14天后结束，除非没有人告知您这项权利（art. 44.2）。如果您还清全部贷款且金额低于500 €，不得收取补偿费（art. 46.4.c）；经销商收回的折扣与该补偿费计入同一上限（art. 46.7）。提前还款时，开办手续费超过150 €的部分按期限比例减少（disposición adicional sexta）。低于200 €的贷款不再被排除在外，而高于100.000 €的贷款被排除，但用于翻修住房且无不动产担保的除外（art. 4.c）。',
+  'credit.guide.law_change.p3':
+    '如果合同超过 TAE 上限，只需按约定期限偿还本金，利息为上限的一半，除非贷款人在投诉之前更正（art. 75）。自25-01-2027起，包括此前的合同在内，逾期利息不得超过贷款利率加3个百分点，逾期费用必须是实际发生的费用并在合同中载明（art. 58）。',
   'credit.guide.channels.title': '免费咨询的渠道',
   'credit.guide.channels.p1':
     '只列出免费的官方渠道：本页面不链接到律师事务所，也不链接到代理案件的公司。',
@@ -5939,9 +5945,9 @@ export const zh: Translation = {
   'credit.faq.before_2011': '如果我的合同早于2011年呢？',
   'credit.faq.before_2011_answer':
     'Ley 16/2011 适用于自25-09-2011起签订的合同；此前的合同受其他规则约束，这里不作计算。不过，对于此前的循环信用卡，核查仍会将其 TAE 与平均利率对比，因为西班牙最高法院的判例不取决于合同日期；如果早于2010年六月，则与法院为这类合同采用的19,32 %对比。',
-  'credit.faq.new_law': '消费信贷法会修改吗？',
+  'credit.faq.new_law': '消费信贷法何时修改？',
   'credit.faq.new_law_answer':
-    '会，在25-01-2027。Real Decreto-ley 44/2026 自该日起对此后签订的合同生效；自25-02-2027起，新合同的一般上限为22 % TAE。核查适用 Ley 16/2011。',
+    '25-01-2027。Real Decreto-ley 44/2026 自该日起对此后签订的合同生效；自25-02-2027起，新合同的一般上限为22 % TAE。核查对每份合同适用其签订日期的法律。',
   'credit.faq.data': '我填写的数据会怎样处理？',
   'credit.faq.data_answer':
     '一切都在您的设备上计算：您填写的内容不会离开设备，也不会保存。核查不要求您提供姓名、DNI 或账号。关于您的访问，只在不使用 cookie 的情况下统计您浏览了哪些表格，以及以固定列表中的代码表示的结果，绝不统计您的数字、日期或贷款方名称。',
@@ -6376,7 +6382,7 @@ export const zh: Translation = {
   'client.credit.calculation.information.late_interest.charges':
     '催收该笔款项的费用必须在合同中载明，与实际成本相符，每次逾期只能收取一次，并须事先告知，同时说明您补缴的期限（art. 58.1）。',
   'client.credit.calculation.information.law_change':
-    '消费信贷法将于25-01-2027变更：Real Decreto-ley 44/2026 将适用于自该日起签订的合同。这里适用 Ley 16/2011。',
+    'Real Decreto-ley 44/2026 适用于自25-01-2027起签订的合同。您的合同更早：仍适用 Ley 16/2011，但新法律同样适用于此前合同的部分除外。',
   'client.credit.info.contract_mentions': '您的合同必须写明的内容',
   'client.credit.info.cost_cap': '贷款成本的上限',
   'client.credit.info.linked_insurance': '与贷款捆绑的保险',
@@ -6393,7 +6399,7 @@ export const zh: Translation = {
   'client.credit.unchecked.insurance_required': '某项保险是否确实是必要条件',
   'client.credit.unchecked.default_charges': '逾期手续费',
   'client.credit.unchecked.limit_changes': '信用卡额度的变更',
-  'client.credit.unchecked.new_law': '新消费信贷法将带来的变化',
+  'client.credit.unchecked.novation': '如果您延长25-01-2027之前合同的期限或增加其金额会有哪些变化',
   'client.credit.norm.in_force': '现行有效',
   'client.credit.norm.pending_validation': '待众议院确认',
   'client.credit.norm.repealed': '已于{fecha}废止',
@@ -6992,6 +6998,7 @@ export const zh: Translation = {
   'insurance.guide.sources': '来源',
   'insurance.guide.source_lcs': 'Ley 50/1980',
   'insurance.guide.source_law22_2007': 'Ley 22/2007',
+  'insurance.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'insurance.guide.who': '我们是谁',
   'insurance.guide.rules': '法规',
   'insurance.guide.faq': '常见问题',
@@ -7007,7 +7014,7 @@ export const zh: Translation = {
     '通知迟到会产生什么后果，这里不作说明：没有在官方来源中找到相关规定。如果唯一的变化是保费，这里也不认定这在此意义上是否算作合同变更。',
   'insurance.guide.withdrawal.title': '撤回远程签订的保险',
   'insurance.guide.withdrawal.p1':
-    '如果您是通过互联网或电话签订的保险，没有与任何人见面，您有14个自然日（naturales）可以撤回，从签订之日起算；如果您在签订之后才收到合同条款，则从收到之日起算（关于金融服务远程销售的 Ley 22/2007 的 art. 10.1）。',
+    '如果您是通过互联网或电话签订的保险，没有与任何人见面，您有14个自然日（naturales）可以撤回，从签订之日起算；如果您在签订之后才收到合同条款，则从收到之日起算（关于金融服务远程销售的 Ley 22/2007 的 art. 10.1）。对于自25-01-2027起签订的保险，由 Ley General para la Defensa de los Consumidores y Usuarios 的 art. 108 ter 规定，期限相同：如果没有向您提供条款，期限在12个月零14天后结束，除非没有人告知您可以撤回。',
   'insurance.guide.withdrawal.p2':
     '法律将用于履行投保义务的保险排除在外，例如汽车强制保险。房贷要求您购买的家庭保险同样属于履行投保义务（Ley 2/1981 的 art. 8）。法律没有明确能否只撤回这类保单中的自愿保障项目：在这些情况下，本核查不给出日期。',
   'insurance.guide.proportional.title': '保险金额低于或高于实际价值',
@@ -7030,7 +7037,7 @@ export const zh: Translation = {
     '保险公司须在当前保险期间结束前至少提前两个月，将合同的任何变更通知您（《保险合同法》（Ley de Contrato de Seguro）art. 22.3）。通知迟到会产生什么后果，这里不作说明：没有在官方来源中找到相关规定。',
   'insurance.faq.withdrawal': '通过互联网签订的保险可以撤回吗？',
   'insurance.faq.withdrawal_answer':
-    '如果您是通过互联网或电话签订的，没有与任何人见面，您有14个自然日，从签订之日起算；如果您在签订之后才收到合同条款，则从收到之日起算；人寿保险为30天（关于金融服务远程销售的 Ley 22/2007 的 art. 10.1）。这不适用于用于履行投保义务的保险，例如汽车强制保险。',
+    '如果您是通过互联网或电话签订的，没有与任何人见面，您有14个自然日，从签订之日起算；如果您在签订之后才收到合同条款，则从收到之日起算；人寿保险为30天（关于金融服务远程销售的 Ley 22/2007 的 art. 10.1）。这不适用于用于履行投保义务的保险，例如汽车强制保险。对于自25-01-2027起签订的保险，14天期限由 Ley General para la Defensa de los Consumidores y Usuarios 的 art. 108 ter 规定。',
   'insurance.faq.proportional_rule': '如果我的房屋按低于实际价值的金额投保，会怎样？',
   'insurance.faq.proportional_rule_answer':
     '保险公司按保险金额与保险标的实际价值之间的比例赔付损失，除非保单排除了这一规则（《保险合同法》（Ley de Contrato de Seguro）art. 30）。例如，一套价值200.000 €的住房按150.000 €投保：发生20.000 €的损失时，保险公司赔付15.000 €。',

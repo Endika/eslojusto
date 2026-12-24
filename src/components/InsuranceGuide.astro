@@ -38,7 +38,12 @@ const blocks: readonly {
     id: 'withdrawal',
     anchor: 'g-desistimiento',
     paragraphs: ['insurance.guide.withdrawal.p1', 'insurance.guide.withdrawal.p2'],
-    rules: ['distance_withdrawal', 'distance_withdrawal_excluded'],
+    rules: [
+      'distance_withdrawal',
+      'distance_withdrawal_excluded',
+      'distance_withdrawal_rdl44',
+      'distance_withdrawal_excluded_rdl44',
+    ],
   },
   {
     id: 'proportional',
@@ -88,7 +93,8 @@ const faq = insuranceFaqEntries(lang);
       <span>
         {tx('insurance.guide.sources')}:{' '}
         <a href={INSURANCE_NORMS.lcs.url}>{tx('insurance.guide.source_lcs')}</a> ·{' '}
-        <a href={INSURANCE_NORMS.law22_2007.url}>{tx('insurance.guide.source_law22_2007')}</a>
+        <a href={INSURANCE_NORMS.law22_2007.url}>{tx('insurance.guide.source_law22_2007')}</a> ·{' '}
+        <a href={INSURANCE_NORMS.rdl44_2026.url}>{tx('insurance.guide.source_rdl44')}</a>
       </span>
       <a href={link(lang, 'aviso-legal/')}>{tx('insurance.guide.who')}</a>
     </p>

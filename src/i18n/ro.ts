@@ -660,10 +660,10 @@ export const ro: Translation = {
     'Data plecării pentru acest contract este anterioară datei angajării',
   'client.error.other_contract_ends_after_this_one':
     'Data plecării pentru acest contract este ulterioară celei a contractului pe care îl verifici',
-  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007',
+  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007 · Real Decreto-ley 44/2026',
   'home.mortgage_citation': 'Ley 5/2019 privind creditul imobiliar · Ley 41/2007',
   'home.credit_citation':
-    'Ley 16/2011 privind creditul de consum · ratele medii ale Banco de España',
+    'Ley 16/2011 și Real Decreto-ley 44/2026 privind creditul de consum · ratele medii ale Banco de España',
   'home.rent_citation': 'Ley de Arrendamientos Urbanos · Ley 12/2023 · IRAV și IPC de la INE',
   'home.beta': 'Beta',
   'home.contract_citation': 'Estatuto de los Trabajadores · SMI 2026 · RD 723/2026',
@@ -1345,7 +1345,7 @@ export const ro: Translation = {
   'footer.note_insurance':
     'eslojusto.es informează despre drepturile tale și nu oferă consultanță. Termenele urmează Ley de Contrato de Seguro (Ley 50/1980) și Ley 22/2007, privind comercializarea la distanță a serviciilor financiare.',
   'footer.note_credit':
-    'eslojusto.es informează despre drepturile tale și nu oferă consultanță. Cifrele urmează Ley 16/2011, privind contractele de credit de consum, și ratele medii ale dobânzii publicate de Banca Spaniei (Banco de España).',
+    'eslojusto.es informează despre drepturile tale și nu oferă consultanță. Cifrele urmează Ley 16/2011 și Real Decreto-ley 44/2026, privind contractele de credit de consum, și ratele medii ale dobânzii publicate de Banca Spaniei (Banco de España).',
   'footer.note_bills':
     'eslojusto.es informează despre drepturile tale și nu oferă consultanță. Cifrele urmează tabelele oficiale din 2026 pentru electricitate, Real Decreto 88/2026, Ley 11/2022 și textul consolidat al legii consumatorilor (texto refundido).',
   'footer.note_mortgage':
@@ -1530,7 +1530,7 @@ export const ro: Translation = {
     'Același lucru ca la lichidarea finală, pentru fiecare dintre pașii acestei verificări, de la tipul de credit la rezultat: că deschizi fiecare pas, cât timp îți ia, pe intervale, și dacă te întorci înapoi. Dacă o informație nu este acceptată, numele câmpului și verificarea pe care nu a trecut-o, de exemplu „când l-ai contractat”, niciodată ce ai scris. Ce întrebare frecventă deschizi.',
   'privacy.credit.tracked_scope': 'Dacă creditul tău nu intră în verificare',
   'privacy.credit.tracked_scope_what':
-    'Motivul, dintr-o listă închisă: un credit ipotecar, un renting fără cumpărare, un credit pentru o afacere, mai puțin de 200 € sau un contract anterior datei de 25-09-2011.',
+    'Motivul, dintr-o listă închisă: un credit ipotecar, un renting fără cumpărare, un credit pentru o afacere, mai puțin de 200 €, mai mult de 100.000 € sau un contract anterior datei de 25-09-2011.',
   'privacy.credit.tracked_review': 'Când îți verifici creditul',
   'privacy.credit.tracked_review_what':
     'Tipul de credit (împrumut personal, credit auto sau card revolving) și intervalul de ani în care l-ai contractat (înainte de 2011, din 2011 până în 2015, din 2016 până în 2020 sau din 2021). Pentru fiecare componentă (DAE, compensația pentru rambursarea anticipată, reducerea de la dealer și dreptul de retragere), rezultatul sub forma unui cod; pentru comparația cu rata medie, intervalul ei și dacă s-a comparat DAE care reiese din cifre sau cea din contract. Dacă ți s-a oferit permisul și dacă vezi rezultatul cu detaliile. De câte ori faci verificarea și cât timp îți ia, pe intervale. Niciodată o sumă, o rată a dobânzii, o dată sau numele creditorului.',
@@ -1547,7 +1547,7 @@ export const ro: Translation = {
     'Citirea documentelor creditului nu trimite niciun eveniment. La descărcare, dacă este raportul, scrisoarea prin care ceri informațiile despre credit sau cea despre compensația pentru rambursarea anticipată și, pentru o scrisoare, dacă i-ai completat datele: deloc, parțial sau în întregime, niciodată care anume. Niciodată nimic din ce scrie în documente sau din ce scrii tu în scrisori.',
   'legal_notice.credit': 'Verificarea DAE (TAE) și a termenelor creditului tău',
   'legal_notice.credit.does':
-    'Recalculează DAE (TAE) a unui împrumut personal, a unei finanțări auto sau a unui card revolving cu cifrele din contract, așa cum stabilește Ley 16/2011; compară această DAE cu rata medie publicată de Banca Spaniei (Banco de España) pentru luna contractului; verifică dacă suma percepută pentru rambursarea anticipată depășește plafonul din art. 30 și calculează termenul pentru dreptul de retragere. Fiecare rezultat indică norma, criteriul sau informația oficială din care provine.',
+    'Recalculează DAE (TAE) a unui împrumut personal, a unei finanțări auto sau a unui card revolving cu cifrele din contract, așa cum stabilește legea (Ley 16/2011 sau, pentru contractele încheiate din 25-01-2027, Real Decreto-ley 44/2026); compară această DAE cu rata medie publicată de Banca Spaniei (Banco de España) pentru luna contractului; verifică dacă suma percepută pentru rambursarea anticipată depășește plafonul legal și calculează termenul pentru dreptul de retragere. Fiecare rezultat indică norma, criteriul sau informația oficială din care provine.',
   'legal_notice.credit.does_not':
     'Nu evaluează transparența clauzelor și nici nu califică rata dobânzii tale: comparația cu rata medie este o referință, cu sursa ei, iar un judecător evaluează în plus circumstanțele cazului. Nu calculează nicio sumă pe baza acestei comparații și nu trimite către cabinete de avocatură. Nu cere nume, DNI sau număr de cont. Informează despre lege și nu este consultanță juridică.',
   'legal_notice.credit.beta':
@@ -6327,6 +6327,7 @@ export const ro: Translation = {
     'Ce este DAE (TAE), ce trebuie să cuprindă contractul tău, cât timp ai pentru a te retrage din credit (desistir) și ce ți se poate percepe dacă îl rambursezi anticipat, cu norma din care provine fiecare lucru. Și ce este rata medie a Băncii Spaniei (Banco de España) cu care se compară dobânda ta.',
   'credit.guide.sources': 'Surse',
   'credit.guide.source_lcc': 'Ley 16/2011',
+  'credit.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'credit.guide.source_bde': 'Banco de España, tabelul 19.4',
   'credit.guide.who': 'Cine se află în spate',
   'credit.guide.rules': 'Norme și criterii',
@@ -6375,7 +6376,11 @@ export const ro: Translation = {
     'Pentru a-i calcula DAE (TAE), legea presupune că folosești toată limita și o rambursezi într-un an, în 12 rate (anexa I, partea a II-a). Ordinul privind transparența bancară (orden de transparencia bancaria) prevede ca, la un card revolving, să fii informat cel puțin o dată pe trimestru despre ce se datorează, rata dobânzii, rata lunară și când și cu cât ai termina de plătit (art. 33 quinquies) și ca, dacă ceri, să ți se dea în 5 zile lucrătoare ce s-a plătit și ce se datorează, defalcat, și un grafic de rambursare (art. 33 sexies); nu s-a verificat la ce instituții și la ce contracte anterioare se aplică.',
   'credit.guide.law_change.title': 'Legea se schimbă la 25-01-2027',
   'credit.guide.law_change.p1':
-    'Real Decreto-ley 44/2026, privind contractele de credit de consum, este deja publicat și validat de Congres. Intră în vigoare la 25-01-2027 și înlocuiește Ley 16/2011 pentru contractele încheiate din acea zi; celor anterioare nu li se aplică, cu excepția a ceea ce prevăd dispozițiile sale tranzitorii (disposiciones transitorias). De la 25-02-2027, contractele noi au un plafon general de 22 % TAE până la aprobarea regulamentului, iar de la prima perioadă de decontare de după această dată, dobânda anuală a cardurilor și a liniilor de credit fără dată de încheiere pe care le ai deja nu va putea depăși 22 %, cu excepția cazului în care creditorul le anulează. Verificarea aplică Ley 16/2011 contractelor încheiate din 25-09-2011, când a intrat în vigoare (disposición final séptima și disposición transitoria).',
+    'Real Decreto-ley 44/2026, privind contractele de credit de consum, este deja publicat și validat de Congres. Intră în vigoare la 25-01-2027 și înlocuiește Ley 16/2011 pentru contractele încheiate din acea zi; celor anterioare nu li se aplică, cu excepția a ceea ce prevăd dispozițiile sale tranzitorii (disposiciones transitorias). De la 25-02-2027, contractele noi au un plafon general de 22 % TAE până la aprobarea regulamentului, iar de la prima perioadă de decontare de după această dată, dobânda anuală a cardurilor și a liniilor de credit fără dată de încheiere pe care le ai deja nu va putea depăși 22 %, cu excepția cazului în care creditorul le anulează. Verificarea aplică fiecărui contract legea de la data lui: Ley 16/2011 celor încheiate de la 25-09-2011, când a intrat în vigoare, până la 24-01-2027, și Real Decreto-ley 44/2026 celor ulterioare. Celelalte secțiuni citează articolele din Ley 16/2011.',
+  'credit.guide.law_change.p2':
+    'Pentru contractele încheiate din 25-01-2027, dacă nu ți se dau condițiile, termenul de retragere se încheie la 12 luni și 14 zile, cu excepția cazului în care nu ai fost informat despre acest drept (art. 44.2). Nu se datorează compensație dacă rambursezi integral creditul și este sub 500 € (art. 46.4.c), iar reducerea pe care ți-o retrage un dealer intră în același plafon cu acea compensație (art. 46.7). Comisionul de acordare, pentru partea care depășește 150 €, se reduce proporțional cu durata dacă rambursezi înainte (disposición adicional sexta). Creditele sub 200 € nu mai sunt excluse, iar cele de peste 100.000 € rămân în afară, cu excepția celor pentru renovarea unei locuințe fără garanție imobiliară (art. 4.c).',
+  'credit.guide.law_change.p3':
+    'Dacă un contract depășește plafonul DAE (TAE), se rambursează doar capitalul la termenele convenite, cu o dobândă de jumătate din plafon, cu excepția cazului în care creditorul corectează înainte de o plângere (art. 75). Din 25-01-2027, și pentru contractele anterioare, dobânda penalizatoare nu poate depăși dobânda creditului plus 3 puncte, iar cheltuielile pentru o neplată trebuie să fie cele reale și să fie prevăzute în contract (art. 58).',
   'credit.guide.channels.title': 'Unde te poți informa gratuit',
   'credit.guide.channels.p1':
     'Doar canale oficiale și gratuite: această pagină nu trimite către cabinete de avocatură sau către firme care se ocupă de cazuri.',
@@ -6399,9 +6404,9 @@ export const ro: Translation = {
   'credit.faq.before_2011': 'Și dacă contractul meu este anterior anului 2011?',
   'credit.faq.before_2011_answer':
     'Ley 16/2011 se aplică contractelor încheiate din 25-09-2011; cele anterioare erau reglementate de alte reguli, care aici nu se calculează. Unui card revolving anterior i se compară totuși DAE (TAE) cu rata medie, pentru că criteriul Curții Supreme (Tribunal Supremo) nu depinde de data contractului; dacă este anterior lunii iunie 2010, cu 19,32 % pe care instanța l-a luat ca reper pentru aceste contracte.',
-  'credit.faq.new_law': 'Se va schimba legea creditului de consum?',
+  'credit.faq.new_law': 'Când se schimbă legea creditului de consum?',
   'credit.faq.new_law_answer':
-    'Da, la 25-01-2027. În acea zi intră în vigoare Real Decreto-ley 44/2026 pentru contractele încheiate de atunci înainte, iar de la 25-02-2027 contractele noi au un plafon general de 22 % TAE. Verificarea aplică Ley 16/2011.',
+    'La 25-01-2027. În acea zi intră în vigoare Real Decreto-ley 44/2026 pentru contractele încheiate de atunci înainte, iar de la 25-02-2027 contractele noi au un plafon general de 22 % TAE. Verificarea aplică fiecărui contract legea de la data lui.',
   'credit.faq.data': 'Ce se întâmplă cu datele pe care le scriu?',
   'credit.faq.data_answer':
     'Totul se calculează pe dispozitivul tău: ce scrii nu iese de pe el și nu se păstrează. Verificarea nu îți cere numele, DNI sau numărul de cont. Din vizita ta se măsoară, fără cookie-uri, doar prin ce pași treci și rezultatul, sub formă de coduri dintr-o listă închisă, niciodată cifrele tale, datele calendaristice pe care le introduci sau numele creditorului.',
@@ -6877,7 +6882,7 @@ export const ro: Translation = {
   'client.credit.calculation.information.late_interest.charges':
     'Cheltuielile pentru recuperarea acelei plăți trebuie să fie prevăzute în contract, să corespundă costului real, să fie percepute o singură dată pentru fiecare neplată și să fie anunțate înainte, cu termenul în care poți achita (art. 58.1).',
   'client.credit.calculation.information.law_change':
-    'Legea creditului de consum se schimbă la 25-01-2027: Real Decreto-ley 44/2026 se va aplica contractelor încheiate din acea zi. Aici se aplică Ley 16/2011.',
+    'Contractelor încheiate din 25-01-2027 li se aplică Real Decreto-ley 44/2026. Al tău este anterior: rămâne sub Ley 16/2011, cu excepția a ceea ce noua lege aplică și contractelor dinainte.',
   'client.credit.info.contract_mentions': 'Ce trebuie să cuprindă contractul tău',
   'client.credit.info.cost_cap': 'Plafonul costului unui credit',
   'client.credit.info.linked_insurance': 'Asigurarea legată de credit',
@@ -6895,7 +6900,8 @@ export const ro: Translation = {
   'client.credit.unchecked.insurance_required': 'Dacă o asigurare era cu adevărat obligatorie',
   'client.credit.unchecked.default_charges': 'Comisioanele pentru neplată',
   'client.credit.unchecked.limit_changes': 'Modificările limitei unui card',
-  'client.credit.unchecked.new_law': 'Ce se va schimba odată cu noua lege a creditului de consum',
+  'client.credit.unchecked.novation':
+    'Ce se schimbă dacă prelungești durata sau mărești suma unui contract anterior datei de 25-01-2027',
   'client.credit.norm.in_force': 'în vigoare',
   'client.credit.norm.pending_validation': 'în așteptarea validării',
   'client.credit.norm.repealed': 'abrogată la {fecha}',
@@ -7544,6 +7550,7 @@ export const ro: Translation = {
   'insurance.guide.sources': 'Surse',
   'insurance.guide.source_lcs': 'Ley 50/1980',
   'insurance.guide.source_law22_2007': 'Ley 22/2007',
+  'insurance.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'insurance.guide.who': 'Cine se află în spate',
   'insurance.guide.rules': 'Norme',
   'insurance.guide.faq': 'Întrebări frecvente',
@@ -7559,7 +7566,7 @@ export const ro: Translation = {
     'Ce consecință are o notificare care sosește târziu nu se spune aici: nu a fost găsită într-o sursă oficială. Iar dacă singurul lucru care se schimbă este prima, nu se afirmă dacă aceasta contează ca modificare a contractului în acest sens.',
   'insurance.guide.withdrawal.title': 'Retragerea dintr-o asigurare încheiată la distanță',
   'insurance.guide.withdrawal.p1':
-    'Dacă ai încheiat asigurarea pe internet sau la telefon, fără să te vezi cu cineva, ai 14 zile calendaristice pentru a te retrage (desistir), de la data încheierii sau, dacă ai primit condițiile contractului mai târziu, de la acea zi (art. 10.1 din Ley 22/2007).',
+    'Dacă ai încheiat asigurarea pe internet sau la telefon, fără să te vezi cu cineva, ai 14 zile calendaristice pentru a te retrage (desistir), de la data încheierii sau, dacă ai primit condițiile contractului mai târziu, de la acea zi (art. 10.1 din Ley 22/2007). Pentru cele încheiate din 25-01-2027, o spune art. 108 ter din Ley General para la Defensa de los Consumidores y Usuarios, cu același termen: dacă nu ți se dau condițiile, se încheie la 12 luni și 14 zile, cu excepția cazului în care nu ai fost informat că te puteai retrage.',
   'insurance.guide.withdrawal.p2':
     'Legea exclude asigurările prin care îndeplinești o obligație de a te asigura, cum ar fi asigurarea obligatorie a mașinii (seguro obligatorio). O asigurare a locuinței cerută de creditul tău ipotecar îndeplinește și ea o astfel de obligație (art. 8 din Ley 2/1981). Legea nu lămurește dacă te poți retrage doar din acoperirile facultative ale acestor polițe: în aceste cazuri verificarea nu dă o dată.',
   'insurance.guide.proportional.title':
@@ -7584,7 +7591,7 @@ export const ro: Translation = {
     'Asigurătorul trebuie să îți comunice orice modificare a contractului cu cel puțin două luni înainte de sfârșitul perioadei în curs (art. 22.3 din Ley de Contrato de Seguro). Ce consecință are o notificare care sosește târziu nu se spune aici: nu a fost găsită într-o sursă oficială.',
   'insurance.faq.withdrawal': 'Mă pot retrage dintr-o asigurare încheiată pe internet?',
   'insurance.faq.withdrawal_answer':
-    'Dacă ai încheiat-o pe internet sau la telefon, fără să te vezi cu cineva, ai 14 zile calendaristice de la data încheierii sau, dacă ai primit condițiile contractului mai târziu, de la acea zi; la asigurările de viață sunt 30 de zile (art. 10.1 din Ley 22/2007). Nu se aplică asigurărilor prin care îndeplinești o obligație de a te asigura, cum ar fi asigurarea obligatorie a mașinii.',
+    'Dacă ai încheiat-o pe internet sau la telefon, fără să te vezi cu cineva, ai 14 zile calendaristice de la data încheierii sau, dacă ai primit condițiile contractului mai târziu, de la acea zi; la asigurările de viață sunt 30 de zile (art. 10.1 din Ley 22/2007). Nu se aplică asigurărilor prin care îndeplinești o obligație de a te asigura, cum ar fi asigurarea obligatorie a mașinii. Pentru cele încheiate din 25-01-2027, cele 14 zile sunt prevăzute în art. 108 ter din Ley General para la Defensa de los Consumidores y Usuarios.',
   'insurance.faq.proportional_rule':
     'Ce se întâmplă dacă îmi asigur casa pentru mai puțin decât valorează?',
   'insurance.faq.proportional_rule_answer':

@@ -655,9 +655,10 @@ export const en: Translation = {
     'The leaving date of this contract is before its start date',
   'client.error.other_contract_ends_after_this_one':
     'The leaving date of this contract is after that of the contract you are reviewing',
-  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007',
+  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007 · Real Decreto-ley 44/2026',
   'home.mortgage_citation': 'Ley 5/2019 on real estate credit · Ley 41/2007',
-  'home.credit_citation': 'Ley 16/2011 on consumer credit · Banco de España average rates',
+  'home.credit_citation':
+    'Ley 16/2011 and Real Decreto-ley 44/2026 on consumer credit · Banco de España average rates',
   'home.rent_citation': 'Ley de Arrendamientos Urbanos · Ley 12/2023 · INE IRAV and IPC',
   'home.beta': 'Beta',
   'home.contract_citation': 'Estatuto de los Trabajadores · SMI 2026 · RD 723/2026',
@@ -1329,7 +1330,7 @@ export const en: Translation = {
   'footer.note_insurance':
     'eslojusto.es gives information about your rights and does not give advice. The dates follow the Ley de Contrato de Seguro (Ley 50/1980, the insurance contracts law) and Ley 22/2007, on the distance marketing of financial services.',
   'footer.note_credit':
-    'eslojusto.es gives information about your rights and does not give advice. The figures follow Ley 16/2011, on consumer credit agreements, and the average rates published by the Banco de España.',
+    'eslojusto.es gives information about your rights and does not give advice. The figures follow Ley 16/2011 and Real Decreto-ley 44/2026, on consumer credit agreements, and the average rates published by the Banco de España.',
   'footer.note_bills':
     'eslojusto.es gives information about your rights and does not give advice. The figures follow the official 2026 electricity tables, Real Decreto 88/2026, Ley 11/2022 and the consolidated consumer protection law (texto refundido de consumidores).',
   'footer.note_mortgage':
@@ -1513,7 +1514,7 @@ export const en: Translation = {
     'The same as in the final settlement review, with each of its sheets, from the type of credit to the result: that you open each one, how long you take, in bands, and whether you go back. If a value is not accepted, the name of the field and which check it failed, for example “when you took it out”, never what you typed. Which frequently asked question you open.',
   'privacy.credit.tracked_scope': 'If your credit falls outside the review',
   'privacy.credit.tracked_scope_what':
-    'The reason, from a closed list: a mortgage, a lease with no purchase (renting), credit for a business, less than 200 € or an agreement before 25-09-2011.',
+    'The reason, from a closed list: a mortgage, a lease with no purchase (renting), credit for a business, less than 200 €, more than 100,000 € or an agreement before 25-09-2011.',
   'privacy.credit.tracked_review': 'When reviewing your credit',
   'privacy.credit.tracked_review_what':
     'The type of credit (personal loan, car loan or revolving card) and the range of years in which you took it out (before 2011, from 2011 to 2015, from 2016 to 2020 or from 2021). For each item (the APR, the compensation for early repayment, the dealer discount and withdrawal), its result as a code; for the comparison with the average rate, its band and whether the APR compared was the one worked out from the figures or the one in the agreement. Whether you were offered the pass and whether you see the result with its detail. How many times you review and how long you take, in bands. Never an amount, an interest rate, a date or the name of the lender.',
@@ -1530,7 +1531,7 @@ export const en: Translation = {
     'Reading the credit documents does not send any event. When you download, whether it is the report, the letter asking for the credit information or the one about the compensation for early repayment and, for a letter, whether you filled in none, some or all of its details, never which ones. Never anything the documents say or anything you write in the letters.',
   'legal_notice.credit': 'The review of the APR (TAE) and deadlines of your credit',
   'legal_notice.credit.does':
-    'It recalculates the APR (TAE) of a personal loan, car finance or a revolving card from the figures in its agreement, as set by Ley 16/2011; it compares that APR with the average rate published by the Banco de España for the month of the agreement; it checks whether what was charged for early repayment exceeds the cap in art. 30, and it calculates the withdrawal period. Each result comes with the law, the interpretation or the official data it is taken from.',
+    'It recalculates the APR (TAE) of a personal loan, car finance or a revolving card from the figures in its agreement, as set by law (Ley 16/2011 or, for agreements from 25-01-2027, Real Decreto-ley 44/2026); it compares that APR with the average rate published by the Banco de España for the month of the agreement; it checks whether what was charged for early repayment exceeds the legal cap, and it calculates the withdrawal period. Each result comes with the law, the interpretation or the official data it is taken from.',
   'legal_notice.credit.does_not':
     'It does not assess the transparency of the clauses or rate your interest rate: the comparison with the average rate is a reference, with its source, and a judge also weighs the circumstances of the case. It does not calculate any amount from that comparison and does not link to law firms. It does not ask for your name, DNI or account number. It gives information about the law and is not legal advice.',
   'legal_notice.credit.beta':
@@ -6270,6 +6271,7 @@ export const en: Translation = {
     'What the APR (TAE) is, what your contract has to state, how long you have to withdraw (desistir) and what you can be charged if you repay early, with the law each point comes from. And what the Banco de España average rate your interest is compared with is.',
   'credit.guide.sources': 'Sources',
   'credit.guide.source_lcc': 'Ley 16/2011',
+  'credit.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'credit.guide.source_bde': 'Banco de España, table 19.4',
   'credit.guide.who': 'Who is behind this',
   'credit.guide.rules': 'Laws and interpretations',
@@ -6318,7 +6320,11 @@ export const en: Translation = {
     'To calculate its APR (TAE), the law assumes that you draw down the whole limit and repay it in one year, in 12 instalments (annex I, part II). The banking transparency order (orden de transparencia bancaria) provides that a revolving card must report at least every quarter on what is owed, the rate, the instalment, and when and for how much you would finish paying it off (art. 33 quinquies), and that, if you ask, you must be given within 5 working days what has been paid and what is owed, broken down, and a repayment schedule (art. 33 sexies); it has not been checked which lenders and earlier contracts it covers.',
   'credit.guide.law_change.title': 'The law changes on 25-01-2027',
   'credit.guide.law_change.p1':
-    'Real Decreto-ley 44/2026 on consumer credit contracts has been published and validated by Congress. It comes into force on 25-01-2027 and replaces Ley 16/2011 for contracts entered into from that day; it does not apply to earlier ones, except where its transitional provisions say so. From 25-02-2027, new contracts have a general cap of 22 % APR (TAE) until the implementing regulation is approved, and, from the first billing period after that date, the yearly interest on cards and credit lines with no end date that you already have cannot go over 22 %, unless the lender cancels them. The review applies Ley 16/2011 to contracts entered into from 25-09-2011, when it came into force (seventh final provision and transitional provision).',
+    'Real Decreto-ley 44/2026 on consumer credit contracts has been published and validated by Congress. It comes into force on 25-01-2027 and replaces Ley 16/2011 for contracts entered into from that day; it does not apply to earlier ones, except where its transitional provisions say so. From 25-02-2027, new contracts have a general cap of 22 % APR (TAE) until the implementing regulation is approved, and, from the first billing period after that date, the yearly interest on cards and credit lines with no end date that you already have cannot go over 22 %, unless the lender cancels them. The review applies to each contract the law of its date: Ley 16/2011 to those entered into from 25-09-2011, when it came into force, to 24-01-2027, and Real Decreto-ley 44/2026 to later ones. The other sections cite the articles of Ley 16/2011.',
+  'credit.guide.law_change.p2':
+    'For contracts entered into from 25-01-2027, if you are not given the terms, the withdrawal period ends after 12 months and 14 days, unless you were not told of that right (art. 44.2). No compensation is due if you repay the whole credit and it is less than 500 € (art. 46.4.c), and a discount a dealer takes back from you counts towards the same cap as that compensation (art. 46.7). The part of the opening fee above 150 € is reduced in proportion to the term if you repay early (disposición adicional sexta). Credits under 200 € are no longer excluded and those over 100,000 € are left out, except to renovate a home with no security over a property (art. 4.c).',
+  'credit.guide.law_change.p3':
+    'If a contract exceeds the APR (TAE) cap, only the capital is repaid on the agreed dates, with interest of half the cap, unless the lender corrects it before a complaint (art. 75). From 25-01-2027, and for earlier contracts too, late-payment interest cannot exceed the rate of the credit plus 3 points, and the charges for a missed payment have to be the real ones and be in the contract (art. 58).',
   'credit.guide.channels.title': 'Where to find free information',
   'credit.guide.channels.p1':
     'Only official, free channels: this page does not link to law firms or to companies that handle cases.',
@@ -6341,9 +6347,9 @@ export const en: Translation = {
   'credit.faq.before_2011': 'And if my contract is from before 2011?',
   'credit.faq.before_2011_answer':
     "Ley 16/2011 applies to contracts entered into from 25-09-2011; earlier ones were governed by other rules, which are not calculated here. For an earlier revolving card the APR (TAE) is still compared with the average rate, because the Tribunal Supremo's interpretation does not depend on the date of the contract; if it is from before June 2010, with the 19,32 % the court took for those contracts.",
-  'credit.faq.new_law': 'Is the consumer credit law going to change?',
+  'credit.faq.new_law': 'When does the consumer credit law change?',
   'credit.faq.new_law_answer':
-    'Yes, on 25-01-2027. That day Real Decreto-ley 44/2026 comes into force for contracts entered into from then on, and from 25-02-2027 new contracts have a general cap of 22 % APR (TAE). The review applies Ley 16/2011.',
+    'On 25-01-2027. That day Real Decreto-ley 44/2026 comes into force for contracts entered into from then on, and from 25-02-2027 new contracts have a general cap of 22 % APR (TAE). The review applies to each contract the law of its date.',
   'credit.faq.data': 'What happens to the data I enter?',
   'credit.faq.data_answer':
     "Everything is calculated on your device: what you enter does not leave it and is not stored. The review does not ask for your name, your DNI or your account number. Of your visit, only which sheets you go through and the result, as codes from a closed list, are measured, without cookies; never your figures, your dates or the lender's name.",
@@ -6824,7 +6830,7 @@ export const en: Translation = {
   'client.credit.calculation.information.late_interest.charges':
     'The charges for claiming that payment from you have to be in the contract, match what it really costs, be charged only once for each missed payment and be announced beforehand, with the time you have to catch up (art. 58.1).',
   'client.credit.calculation.information.law_change':
-    'The consumer credit law changes on 25-01-2027: Real Decreto-ley 44/2026 will apply to contracts entered into from that day. Here Ley 16/2011 is applied.',
+    'Real Decreto-ley 44/2026 applies to contracts entered into from 25-01-2027. Yours is earlier: it stays under Ley 16/2011, except where the new law also applies to earlier contracts.',
   'client.credit.info.contract_mentions': 'What your contract has to state',
   'client.credit.info.cost_cap': 'The cap on what a credit costs',
   'client.credit.info.linked_insurance': 'The insurance linked to the credit',
@@ -6842,7 +6848,8 @@ export const en: Translation = {
   'client.credit.unchecked.insurance_required': 'Whether an insurance policy was really required',
   'client.credit.unchecked.default_charges': 'Fees for missed payments',
   'client.credit.unchecked.limit_changes': "Changes to a card's limit",
-  'client.credit.unchecked.new_law': 'What changes with the new consumer credit law',
+  'client.credit.unchecked.novation':
+    'What changes if you extend the term or the amount of a contract from before 25-01-2027',
   'client.credit.norm.in_force': 'in force',
   'client.credit.norm.pending_validation': 'awaiting validation by Congress',
   'client.credit.norm.repealed': 'repealed on {fecha}',
@@ -7486,6 +7493,7 @@ export const en: Translation = {
   'insurance.guide.sources': 'Sources',
   'insurance.guide.source_lcs': 'Ley 50/1980',
   'insurance.guide.source_law22_2007': 'Ley 22/2007',
+  'insurance.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'insurance.guide.who': 'Who is behind this',
   'insurance.guide.rules': 'Laws',
   'insurance.guide.faq': 'Frequently asked questions',
@@ -7501,7 +7509,7 @@ export const en: Translation = {
     'What consequence a notice that arrives late has is not stated here: it has not been found in an official source. And if the only thing that changes is the premium, no statement is made on whether that counts as a change to the contract for these purposes.',
   'insurance.guide.withdrawal.title': 'Withdrawing from insurance taken out at a distance',
   'insurance.guide.withdrawal.p1':
-    'If you took out the insurance online or by phone without meeting anyone, you have 14 calendar days to withdraw (desistir), from when you took it out or, if you received the contract terms later, from that day (art. 10.1 of Ley 22/2007).',
+    'If you took out the insurance online or by phone without meeting anyone, you have 14 calendar days to withdraw (desistir), from when you took it out or, if you received the contract terms later, from that day (art. 10.1 of Ley 22/2007). For those taken out from 25-01-2027 it is set by art. 108 ter of the Ley General para la Defensa de los Consumidores y Usuarios, with the same period: if you are not given the terms, it ends after 12 months and 14 days, unless you were not told that you could withdraw.',
   'insurance.guide.withdrawal.p2':
     'The law excludes insurance with which you meet an obligation to be insured, such as compulsory car insurance. Home insurance required by your mortgage also meets one (art. 8 of Ley 2/1981). The law does not make clear whether you can withdraw from only the voluntary cover in those policies: in those cases the review does not give a date.',
   'insurance.guide.proportional.title': 'Insuring for less or more than something is worth',
@@ -7525,7 +7533,7 @@ export const en: Translation = {
     'The insurer has to notify you of any change to the contract at least two months before the end of the current period (art. 22.3 of the Ley de Contrato de Seguro, the Insurance Contracts Act). What consequence a notice that arrives late has is not stated here: it has not been found in an official source.',
   'insurance.faq.withdrawal': 'Can I withdraw from insurance taken out online?',
   'insurance.faq.withdrawal_answer':
-    'If you took it out online or by phone without meeting anyone, you have 14 calendar days from when you took it out or, if you received the contract terms later, from that day; for life insurance it is 30 days (art. 10.1 of Ley 22/2007). It does not apply to insurance with which you meet an obligation to be insured, such as compulsory car insurance.',
+    'If you took it out online or by phone without meeting anyone, you have 14 calendar days from when you took it out or, if you received the contract terms later, from that day; for life insurance it is 30 days (art. 10.1 of Ley 22/2007). It does not apply to insurance with which you meet an obligation to be insured, such as compulsory car insurance. For those taken out from 25-01-2027, the 14 days are in art. 108 ter of the Ley General para la Defensa de los Consumidores y Usuarios.',
   'insurance.faq.proportional_rule': 'What happens if I insure my home for less than it is worth?',
   'insurance.faq.proportional_rule_answer':
     'The insurer pays the damage in the same proportion as there is between the sum insured and what the insured item is worth, unless the policy excludes this (art. 30 of the Ley de Contrato de Seguro). For example, a home worth 200.000 € insured for 150.000 €: for damage of 20.000 €, the insurer pays 15.000 €.',

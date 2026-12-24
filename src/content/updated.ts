@@ -29,7 +29,7 @@ export const LAST_UPDATED: Readonly<Record<string, string>> = {
   '/contrato/': '2026-11-24',
   '/paro/erte/': '2026-10-09',
   '/empleada-de-hogar/': '2026-10-09',
-  '/seguros/': '2026-10-11',
+  '/seguros/': '2026-12-24',
   '/financiacion/': '2026-12-24',
   '/hipoteca/': '2026-11-18',
   '/facturas/': '2026-12-24',

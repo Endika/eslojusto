@@ -661,10 +661,10 @@ export const eu: Translation = {
     'Kontratu honen baja-data alta-data baino lehenagokoa da',
   'client.error.other_contract_ends_after_this_one':
     'Kontratu honen baja-data berrikusten ari zaren kontratuarena baino geroagokoa da',
-  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007',
+  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007 · Real Decreto-ley 44/2026',
   'home.mortgage_citation': 'Ley 5/2019 de crédito inmobiliario · Ley 41/2007',
   'home.credit_citation':
-    'Ley 16/2011 de crédito al consumo · Banco de España erakundearen batez besteko tasak',
+    'Ley 16/2011 eta Real Decreto-ley 44/2026 de crédito al consumo · Banco de España erakundearen batez besteko tasak',
   'home.rent_citation': 'Ley de Arrendamientos Urbanos · Ley 12/2023 · INEren IRAV eta IPC',
   'home.beta': 'Beta',
   'home.contract_citation': 'Estatuto de los Trabajadores · SMI 2026 · RD 723/2026',
@@ -1341,7 +1341,7 @@ export const eu: Translation = {
   'footer.note_insurance':
     'eslojusto.es-ek zure eskubideei buruzko informazioa ematen du, eta ez du aholkularitzarik ematen. Datak hauetan oinarritzen dira: Ley de Contrato de Seguro (Ley 50/1980) eta Ley 22/2007, finantza-zerbitzuen urrutiko merkaturatzeari buruzkoa.',
   'footer.note_credit':
-    'eslojusto.es-ek zure eskubideei buruzko informazioa ematen du, eta ez du aholkularitzarik ematen. Zifrak hauetan oinarritzen dira: Ley 16/2011, kontsumo-kredituko kontratuei buruzkoa, eta Banco de España erakundeak argitaratzen dituen batez besteko tasak.',
+    'eslojusto.es-ek zure eskubideei buruzko informazioa ematen du, eta ez du aholkularitzarik ematen. Zifrak hauetan oinarritzen dira: Ley 16/2011 eta Real Decreto-ley 44/2026, kontsumo-kredituko kontratuei buruzkoak, eta Banco de España erakundeak argitaratzen dituen batez besteko tasak.',
   'footer.note_bills':
     'eslojusto.es-ek zure eskubideei buruzko informazioa ematen du, eta ez du aholkularitzarik ematen. Zifrak hauetan oinarritzen dira: argiaren 2026ko taula ofizialak, Real Decreto 88/2026, Ley 11/2022 eta kontsumitzaileen testu bategina (texto refundido de consumidores).',
   'footer.note_mortgage':
@@ -1528,7 +1528,7 @@ export const eu: Translation = {
     'Kitapenean bezala, bere urrats bakoitzarekin, kreditu motatik emaitzara: bakoitza irekitzen duzula, zenbat denbora behar duzun, tartetan, eta atzera itzultzen zaren. Datu bat onartzen ez bada, eremuaren izena eta zein egiaztapen ez duen gainditu, adibidez «noiz kontratatu zenuen», inoiz ez idatzi duzuna. Zer ohiko galdera irekitzen duzun.',
   'privacy.credit.tracked_scope': 'Zure kreditua berrikuspenetik kanpo geratzen bada',
   'privacy.credit.tracked_scope_what':
-    'Arrazoia, zerrenda itxi batetik: hipoteka bat, erosketarik gabeko renting bat, negozio baterako kreditu bat, 200 € baino gutxiago edo 25-09-2011 baino lehenagoko kontratu bat.',
+    'Arrazoia, zerrenda itxi batetik: hipoteka bat, erosketarik gabeko renting bat, negozio baterako kreditu bat, 200 € baino gutxiago, 100.000 € baino gehiago edo 25-09-2011 baino lehenagoko kontratu bat.',
   'privacy.credit.tracked_review': 'Zure kreditua berrikustean',
   'privacy.credit.tracked_review_what':
     'Kreditu mota (mailegu pertsonala, autoarena edo revolving txartela) eta zer urte-tartetan kontratatu zenuen (2011 baino lehen, 2011tik 2015era, 2016tik 2020ra edo 2021etik aurrera). Kontzeptu bakoitzetik (TAE, aurretik itzultzeagatiko konpentsazioa, kontzesionarioaren deskontua eta atzera egiteko eskubidea), haren emaitza, kode batean; batez besteko tasarekiko alderaketatik, haren tartea eta zifretatik ateratzen den TAE edo kontratukoa alderatu den. Pasea eskaini zitzaizun eta emaitza xehetasunekin ikusten duzun. Zenbat aldiz berrikusten duzun eta zenbat denbora behar duzun, tartetan. Inoiz ez zenbateko bat, interes-tasa bat, data bat, ezta mailegu-emailearen izena ere.',
@@ -1545,7 +1545,7 @@ export const eu: Translation = {
     'Kredituko dokumentuen irakurketak ez du abisurik bidaltzen. Deskargatzean: txostena den, kredituaren informazioa eskatzeko gutuna edo aurretik itzultzeagatiko konpentsazioarena, eta, gutun bat bada, haren datuetatik bat ere ez, batzuk edo guztiak bete dituzun, inoiz ez zein. Inoiz ez dokumentuek dioten ezer, ezta gutunetan idazten duzun ezer ere.',
   'legal_notice.credit': 'Zure kredituaren TAEren eta epeen berrikuspena',
   'legal_notice.credit.does':
-    'Mailegu pertsonal baten, auto-finantzaketa baten edo revolving txartel baten TAE berriro kalkulatzen du haren kontratuko zifrekin, Ley 16/2011 arauak ezartzen duen bezala; TAE hori Banco de España erakundeak kontratuaren hilabeterako argitaratzen duen batez besteko tasarekin alderatzen du; aurretik itzultzeagatik kobratutakoak 30. artikuluko muga gainditzen duen egiaztatzen du, eta atzera egiteko epea kalkulatzen du. Emaitza bakoitzak zein arau, irizpide edo datu ofizialetatik ateratzen den adierazten du.',
+    'Mailegu pertsonal baten, auto-finantzaketa baten edo revolving txartel baten TAE berriro kalkulatzen du haren kontratuko zifrekin, legeak ezartzen duen bezala (Ley 16/2011 edo, 25-01-2027tik aurrera egindako kontratuetan, Real Decreto-ley 44/2026); TAE hori Banco de España erakundeak kontratuaren hilabeterako argitaratzen duen batez besteko tasarekin alderatzen du; aurretik itzultzeagatik kobratutakoak legezko muga gainditzen duen egiaztatzen du, eta atzera egiteko epea kalkulatzen du. Emaitza bakoitzak zein arau, irizpide edo datu ofizialetatik ateratzen den adierazten du.',
   'legal_notice.credit.does_not':
     'Ez du klausulen gardentasuna baloratzen, ezta zure interes-tasa kalifikatzen ere: batez besteko tasarekiko alderaketa erreferentzia bat da, bere iturriarekin, eta epaile batek kasuaren inguruabarrak ere baloratzen ditu. Ez du zenbatekorik kalkulatzen alderaketa horren ondorioz, ezta bulegoetarako estekarik jartzen ere. Ez du eskatzen izenik, DNIrik edo kontu-zenbakirik. Legeari buruzko informazioa ematen du, eta ez da aholkularitza juridikoa.',
   'legal_notice.credit.beta':
@@ -6309,6 +6309,7 @@ export const eu: Translation = {
     'Zer den TAEa, zer esan behar duen zure kontratuak, zenbat denbora duzun atzera egiteko eta zer kobra diezazuketen aurretik itzultzen baduzu, gauza bakoitza zein arautatik ateratzen den adierazita. Eta zer den Banco de España erakundearen batez besteko tasa, zure interesa harekin alderatzen baita.',
   'credit.guide.sources': 'Iturriak',
   'credit.guide.source_lcc': 'Ley 16/2011',
+  'credit.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'credit.guide.source_bde': 'Banco de España, 19.4 taula',
   'credit.guide.who': 'Nor dago atzean',
   'credit.guide.rules': 'Arauak eta irizpideak',
@@ -6357,7 +6358,11 @@ export const eu: Translation = {
     'Haren TAEa kalkulatzeko, legeak suposatzen du muga osoa erabiltzen duzula eta urtebetean itzultzen duzula, 12 kuotatan (anexo I, parte II). Banku-gardentasunaren aginduak aurreikusten du revolving txartel batek gutxienez hiru hilean behin jakinaraztea zer zor den, tasa, kuota eta noiz eta zenbatean amaituko zenukeen ordaintzen (art. 33 quinquies), eta, eskatzen baduzu, 5 egun baliodunean ordaindutakoa eta zor dena ematea, banakatuta, eta amortizazio-taula bat (art. 33 sexies); ez da egiaztatu zer erakundetara eta aurreko zer kontratutara iristen den.',
   'credit.guide.law_change.title': 'Legea 25-01-2027an aldatuko da',
   'credit.guide.law_change.p1':
-    'Real Decreto-ley 44/2026, kontsumo-kredituen kontratuei buruzkoa, argitaratuta eta baliozkotuta dago. 25-01-2027an sartuko da indarrean, eta Ley 16/2011 legea ordeztuko du egun horretatik aurrera egindako kontratuetan; aurrekoei ez zaie aplikatzen, bere xedapen iragankorrek (disposiciones transitorias) diotenean izan ezik. 25-02-2027tik aurrera, kontratu berriek 22 %-eko TAE muga orokorra izango dute erregelamendua onartu arte, eta, data horren ondorengo lehen likidaziotik aurrera, dagoeneko dituzun amaiera-datarik gabeko txartelen eta kreditu-lerroen urteko interesa ezin izango da 22 %-tik gorakoa izan, mailegu-emaileak bertan behera uzten ez baditu. Berrikuspenak Ley 16/2011 legea aplikatzen die 25-09-2011tik aurrera egindako kontratuei, orduan sartu baitzen indarrean (disposición final séptima eta disposición transitoria).',
+    'Real Decreto-ley 44/2026, kontsumo-kredituen kontratuei buruzkoa, argitaratuta eta baliozkotuta dago. 25-01-2027an sartuko da indarrean, eta Ley 16/2011 legea ordeztuko du egun horretatik aurrera egindako kontratuetan; aurrekoei ez zaie aplikatzen, bere xedapen iragankorrek (disposiciones transitorias) diotenean izan ezik. 25-02-2027tik aurrera, kontratu berriek 22 %-eko TAE muga orokorra izango dute erregelamendua onartu arte, eta, data horren ondorengo lehen likidaziotik aurrera, dagoeneko dituzun amaiera-datarik gabeko txartelen eta kreditu-lerroen urteko interesa ezin izango da 22 %-tik gorakoa izan, mailegu-emaileak bertan behera uzten ez baditu. Berrikuspenak kontratu bakoitzari bere datako legea aplikatzen dio: Ley 16/2011, 25-09-2011tik (orduan sartu zen indarrean) 24-01-2027ra egindakoei, eta Real Decreto-ley 44/2026, ondorengoei. Gainerako atalek Ley 16/2011 legearen artikuluak aipatzen dituzte.',
+  'credit.guide.law_change.p2':
+    '25-01-2027tik aurrera egindako kontratuetan, baldintzak ematen ez badizkizute, atzera egiteko epea 12 hilabete eta 14 egunera amaitzen da, eskubide horren berri eman ez bazizuten izan ezik (art. 44.2). Ez dago konpentsaziorik kreditu osoa itzultzen baduzu eta 500 € baino gutxiago bada (art. 46.4.c), eta kontzesionarioak kentzen dizun deskontua konpentsazio horren muga berean zenbatzen da (art. 46.7). Irekiera-komisioa, 150 € gaindiko zatian, epearen proportzioan murrizten da lehenago itzultzen baduzu (disposición adicional sexta). 200 € baino gutxiagoko kredituak ez daude jada kanpoan, eta 100.000 € baino gehiagokoak kanpo geratzen dira, etxebizitza bat higiezin-bermerik gabe berritzeko direnak izan ezik (art. 4.c).',
+  'credit.guide.law_change.p3':
+    'Kontratu batek TAEaren muga gainditzen badu, kapitala bakarrik itzultzen da adostutako epeetan, mugaren erdiko interesarekin, mailegu-emaileak kexa baten aurretik zuzentzen ez badu (art. 75). 25-01-2027tik aurrera, eta aurreko kontratuetan ere bai, berandutze-interesak ezin du gainditu kredituaren interesa gehi 3 puntu, eta ez-ordaintze baten gastuek benetakoak izan eta kontratuan egon behar dute (art. 58).',
   'credit.guide.channels.title': 'Non informatu doan',
   'credit.guide.channels.p1':
     'Kanal ofizialak eta doakoak bakarrik: orri honek ez du kasuak kudeatzen dituzten bulegoetarako edo enpresetarako estekarik jartzen.',
@@ -6380,9 +6385,9 @@ export const eu: Translation = {
   'credit.faq.before_2011': 'Eta nire kontratua 2011 baino lehenagokoa bada?',
   'credit.faq.before_2011_answer':
     'Ley 16/2011 legea 25-09-2011tik aurrera egindako kontratuei aplikatzen zaie; aurrekoak beste arau batzuek arautzen zituzten, eta horiek ez dira hemen kalkulatzen. Aurreko revolving txartel bati, ordea, TAEa batez besteko tasarekin alderatzen zaio, Tribunal Supremoaren irizpidea ez baitago kontratuaren dataren mende; 2010eko ekaina baino lehenagokoa bada, auzitegiak kontratu horietarako hartu zuen 19,32 %-arekin.',
-  'credit.faq.new_law': 'Aldatu egingo da kontsumo-kredituaren legea?',
+  'credit.faq.new_law': 'Noiz aldatzen da kontsumo-kredituaren legea?',
   'credit.faq.new_law_answer':
-    'Bai, 25-01-2027an. Egun horretan sartuko da indarrean Real Decreto-ley 44/2026, ordutik aurrera egindako kontratuentzat, eta 25-02-2027tik aurrera kontratu berriek 22 %-eko TAE muga orokorra izango dute. Berrikuspenak Ley 16/2011 legea aplikatzen du.',
+    '25-01-2027an. Egun horretan sartuko da indarrean Real Decreto-ley 44/2026, ordutik aurrera egindako kontratuentzat, eta 25-02-2027tik aurrera kontratu berriek 22 %-eko TAE muga orokorra izango dute. Berrikuspenak kontratu bakoitzari bere datako legea aplikatzen dio.',
   'credit.faq.data': 'Zer gertatzen da idazten ditudan datuekin?',
   'credit.faq.data_answer':
     'Dena zure gailuan kalkulatzen da: idazten duzuna ez da handik ateratzen, eta ez da gordetzen. Berrikuspenak ez dizu eskatzen zure izena, zure DNIa edo zure kontu-zenbakia. Zure bisitatik, cookierik gabe, zer urratsetatik igarotzen zaren eta emaitza bakarrik neurtzen dira, zerrenda itxi bateko kodeetan; inoiz ez zure zifrak, zure datak edo mailegu-emailearen izena.',
@@ -6863,7 +6868,7 @@ export const eu: Translation = {
   'client.credit.calculation.information.late_interest.charges':
     'Ordainketa hori erreklamatzeko gastuek kontratuan egon behar dute, benetan kostatzen denarekin bat etorri, ez-ordaintze bakoitzeko behin bakarrik kobratu eta aldez aurretik jakinarazi, egunean jartzeko epearekin (art. 58.1).',
   'client.credit.calculation.information.law_change':
-    'Kontsumo-kredituaren legea 25-01-2027an aldatuko da: Real Decreto-ley 44/2026 egun horretatik aurrera egindako kontratuei aplikatuko zaie. Hemen Ley 16/2011 legea aplikatzen da.',
+    '25-01-2027tik aurrera egindako kontratuei Real Decreto-ley 44/2026 aplikatzen zaie. Zurea lehenagokoa da: Ley 16/2011 legearekin jarraitzen du, lege berriak aurreko kontratuei ere aplikatzen dienean izan ezik.',
   'client.credit.info.contract_mentions': 'Zure kontratuak esan behar duena',
   'client.credit.info.cost_cap': 'Kreditu baten kostuaren muga',
   'client.credit.info.linked_insurance': 'Kredituari lotutako asegurua',
@@ -6881,7 +6886,8 @@ export const eu: Translation = {
   'client.credit.unchecked.insurance_required': 'Asegurua benetan derrigorrezkoa zen ala ez',
   'client.credit.unchecked.default_charges': 'Ordainketa-faltengatiko komisioak',
   'client.credit.unchecked.limit_changes': 'Txartel baten muga-aldaketak',
-  'client.credit.unchecked.new_law': 'Kontsumo-kredituaren lege berriarekin aldatzen dena',
+  'client.credit.unchecked.novation':
+    'Zer aldatzen den 25-01-2027 baino lehenagoko kontratu baten epea edo zenbatekoa handitzen baduzu',
   'client.credit.norm.in_force': 'indarrean',
   'client.credit.norm.pending_validation': 'baliozkotzeko zain',
   'client.credit.norm.repealed': 'indargabetuta {fecha} datan',
@@ -7526,6 +7532,7 @@ export const eu: Translation = {
   'insurance.guide.sources': 'Iturriak',
   'insurance.guide.source_lcs': 'Ley 50/1980',
   'insurance.guide.source_law22_2007': 'Ley 22/2007',
+  'insurance.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'insurance.guide.who': 'Nor dago atzean',
   'insurance.guide.rules': 'Arauak',
   'insurance.guide.faq': 'Ohiko galderak',
@@ -7541,7 +7548,7 @@ export const eu: Translation = {
     'Hemen ez da esaten zer ondorio duen berandu iristen den abisu batek: ez da iturri ofizial batean aurkitu. Eta aldatzen den gauza bakarra prima bada, ez da baieztatzen hori ondorio horietarako kontratuaren aldaketatzat hartzen den.',
   'insurance.guide.withdrawal.title': 'Urrutitik kontratatutako aseguru batetik atzera egitea',
   'insurance.guide.withdrawal.p1':
-    'Asegurua internet bidez edo telefonoz kontratatu bazenuen, inor ikusi gabe, 14 egun natural dituzu atzera egiteko, kontratatu zenuenetik edo, kontratuaren baldintzak geroago jaso bazenituen, egun horretatik aurrera (Ley 22/2007, art. 10.1).',
+    'Asegurua internet bidez edo telefonoz kontratatu bazenuen, inor ikusi gabe, 14 egun natural dituzu atzera egiteko, kontratatu zenuenetik edo, kontratuaren baldintzak geroago jaso bazenituen, egun horretatik aurrera (Ley 22/2007, art. 10.1). 25-01-2027tik aurrera kontratatutakoetan, Ley General para la Defensa de los Consumidores y Usuarios legearen art. 108 ter-ek ezartzen du, epe berarekin: baldintzak ematen ez badizkizute, 12 hilabete eta 14 egunera amaitzen da, atzera egin zenezakeela jakinarazi ez bazizuten izan ezik.',
   'insurance.guide.withdrawal.p2':
     'Legeak kanpo uzten ditu aseguratzeko betebehar bat betetzeko erabiltzen dituzun aseguruak, autoaren derrigorrezko asegurua adibidez. Zure hipotekak eskatzen dizun etxeko aseguru batek ere betebehar bat betetzen du (Ley 2/1981, art. 8). Legeak ez du argitzen poliza horien borondatezko estalduretatik bakarrik atzera egin daitekeen: kasu horietan, berrikuspenak ez du datarik ematen.',
   'insurance.guide.proportional.title':
@@ -7566,7 +7573,7 @@ export const eu: Translation = {
     'Aseguru-etxeak kontratuaren edozein aldaketa jakinarazi behar dizu, uneko aldia amaitu baino gutxienez bi hilabete lehenago (Ley de Contrato de Seguro, art. 22.3). Hemen ez da esaten zer ondorio duen berandu iristen den abisu batek: ez da iturri ofizial batean aurkitu.',
   'insurance.faq.withdrawal': 'Internet bidez kontratatutako aseguru batetik atzera egin dezaket?',
   'insurance.faq.withdrawal_answer':
-    'Internet bidez edo telefonoz kontratatu bazenuen, inor ikusi gabe, 14 egun natural dituzu kontratatu zenuenetik edo, kontratuaren baldintzak geroago jaso bazenituen, egun horretatik aurrera; bizitza-aseguruetan, 30 egun dira (Ley 22/2007, art. 10.1). Ez du balio aseguratzeko betebehar bat betetzeko erabiltzen dituzun aseguruetarako, autoaren derrigorrezko asegurua adibidez.',
+    'Internet bidez edo telefonoz kontratatu bazenuen, inor ikusi gabe, 14 egun natural dituzu kontratatu zenuenetik edo, kontratuaren baldintzak geroago jaso bazenituen, egun horretatik aurrera; bizitza-aseguruetan, 30 egun dira (Ley 22/2007, art. 10.1). Ez du balio aseguratzeko betebehar bat betetzeko erabiltzen dituzun aseguruetarako, autoaren derrigorrezko asegurua adibidez. 25-01-2027tik aurrera kontratatutakoetan, 14 egunak Ley General para la Defensa de los Consumidores y Usuarios legearen art. 108 ter-ean daude.',
   'insurance.faq.proportional_rule':
     'Zer gertatzen da nire etxea balio duena baino gutxiagogatik aseguratzen badut?',
   'insurance.faq.proportional_rule_answer':

@@ -21,14 +21,14 @@ import { checkWithdrawal } from './withdrawal';
 
 // What the review never looks at, always listed at the end.
 export type UncheckedCode =
-  'clause_transparency' | 'insurance_required' | 'default_charges' | 'limit_changes' | 'new_law';
+  'clause_transparency' | 'insurance_required' | 'default_charges' | 'limit_changes' | 'novation';
 
 export const UNCHECKED: readonly UncheckedCode[] = [
   'clause_transparency',
   'insurance_required',
   'default_charges',
   'limit_changes',
-  'new_law',
+  'novation',
 ];
 
 interface Total {

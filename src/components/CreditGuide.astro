@@ -78,8 +78,22 @@ const blocks: readonly {
   {
     id: 'law_change',
     anchor: 'g-ley-nueva',
-    paragraphs: ['credit.guide.law_change.p1'],
-    rules: ['consumer', 'withdrawal_cap_12m', 'repayment_under_500', 'tae_caps'],
+    paragraphs: [
+      'credit.guide.law_change.p1',
+      'credit.guide.law_change.p2',
+      'credit.guide.law_change.p3',
+    ],
+    rules: [
+      'exclusions_rdl44',
+      'withdrawal_cap_12m',
+      'repayment_under_500',
+      'dealer_discount_cap',
+      'late_interest',
+      'cost_limit_breach',
+      'opening_fee_reduction',
+      'card_rate_cap',
+      'tae_caps',
+    ],
   },
   {
     id: 'channels',
@@ -100,7 +114,7 @@ const blocks: readonly {
       'client.credit.unchecked.insurance_required',
       'client.credit.unchecked.default_charges',
       'client.credit.unchecked.limit_changes',
-      'client.credit.unchecked.new_law',
+      'client.credit.unchecked.novation',
     ],
   },
 ];
@@ -126,6 +140,7 @@ const faq = creditFaqEntries(lang);
       <span>
         {tx('credit.guide.sources')}:{' '}
         <a href={CREDIT_NORMS.lcc.url}>{tx('credit.guide.source_lcc')}</a> ·{' '}
+        <a href={CREDIT_NORMS.rdl44_2026.url}>{tx('credit.guide.source_rdl44')}</a> ·{' '}
         <a href={CREDIT_SOURCES.bde_be1904.url}>{tx('credit.guide.source_bde')}</a>
       </span>
       <a href={link(lang, 'aviso-legal/')}>{tx('credit.guide.who')}</a>
