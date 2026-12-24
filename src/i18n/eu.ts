@@ -6779,8 +6779,12 @@ export const eu: Translation = {
     'Mailegu-emaileak gehiago kobra dezake, itzulketak muga hori baino galera handiagoa eragin ziola frogatzen badu bakarrik (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     '{charged} kobratu zizuten: ez du muga hori gainditzen.',
+  'client.credit.calculation.early_repayment.under_500':
+    'Ordainketa horrekin osorik itzuli bazenuen, legeak ez du onartzen inolako konpentsaziorik kobratzea, 500 € baino gutxiago baita (art. 46.4.c).',
   'client.credit.calculation.dealer_discount.review_it':
     'Kontzesionarioak finantzatzeagatiko deskontu bat galtzeagatik kobratzen duena ez da mailegu-emailearen konpentsazioa; beraz, ez da art. {art_reembolso}eko mugarekin alderatzen. Kontratuak eskudiruzko prezioa esan behar du (art. {art_menciones}), eta erosketa ez finantzatzea eta saltzailearekin adostu zenuen bezala ordaintzea aukera dezakezu (art. {art_opcion}). Deskontu horrekin zer gertatzen den zure kontratuak dioenaren araberakoa da.',
+  'client.credit.calculation.dealer_discount.shared_cap':
+    'Finantzatzeagatiko deskontua galtzeagatik kontzesionarioak kobratzen dizuna mailegu-emailearen konpentsazioarekin batera zenbatzen da: bien artean ezin dute gainditu kreditua lehenago itzultzeko muga (art. 46.7). Batu bakoitzak kobratu dizuna eta alderatu muga horrekin. Gehiago izan daiteke soilik mailegu-emaileak galera handiagoak frogatzen baditu (art. 46.3).',
   'client.credit.calculation.withdrawal.start':
     '14 egun natural dira, kontratatu zenuen egunetik aurrera ({day}), egun hori zenbatu gabe.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6790,6 +6794,12 @@ export const eu: Translation = {
   'client.credit.calculation.withdrawal.ended': 'Epea {day} datan amaitu zen.',
   'client.credit.calculation.withdrawal.not_started':
     '14 egun natural dira, kontratua eta haren informazioa jasotzen dituzunetik aurrera. Oraindik jaso ez dituzunez, epea ez da oraindik hasi.',
+  'client.credit.calculation.withdrawal.outer_limit':
+    'Nolanahi ere, epea {day} egunean amaitzen da, kontratatu eta 12 hilabete eta 14 egunera (art. 44.2), atzera egin zenezakeela jakinarazi ez bazizuten izan ezik.',
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    'Kontratatu zenuenetik 12 hilabete eta 14 eguneko muga {day} egunean igaro zen (art. 44.2). Oraindik atzera egin zenezake soilik eskubide hori zenuela jakinarazi ez bazizuten, eta hori ez da hemen galdetzen.',
+  'client.credit.calculation.withdrawal.linked_purchase':
+    'Maileguak ondasun baten erosketa ordaintzen badu, ondasuna itzuli eta mailegu-emaileari jakinarazi behar diozu, frogagiriarekin, itzultzen denetik gehienez 5 egun baliodunetan; eta dendak 14 egun baino gehiagoz bermatzen badu dirua itzultzea, epe hori kredituan atzera egiteko ere balio du (art. 44.3).',
   'client.credit.calculation.withdrawal.receipt_unknown':
     'Ez dakizu kontratua eta haren informazioa geroago jaso zenituen; beraz, kontratatu zenuen egunetik aurrera zenbatzen da; geroago iritsi baziren, epea beranduago amaitzen da.',
   'client.credit.calculation.withdrawal.send_by':
@@ -6810,6 +6820,8 @@ export const eu: Translation = {
     'Aurretik itzultzen baduzu, art. {art_prima} primaren kontsumitu gabeko zatiaz arduratzen da.',
   'client.credit.calculation.information.unused_premium.guide':
     'Orientazio gisa, prima maileguaren egunen artean zati berdinetan banatuta, kontsumitu gabeko zatia {euros} ingurukoa izango litzateke. Orientagarria da: zure polizak finkatzen du metodoa.',
+  'client.credit.calculation.information.opening_fee.guide':
+    'Kreditua lehenago itzultzean, irekiera-komisioaren 150 € gaindiko zatia, hemen {over}, epearen proportzioan murrizten da (disposición adicional sexta). Orientazio gisa, osorik itzuli bazenuen, {euros} inguru lirateke.',
   'client.credit.calculation.information.cash_price':
     'Finantzatutako erosketa batean, kontratuak ondasuna eta haren eskudiruzko prezioa esan behar ditu (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6827,6 +6839,7 @@ export const eu: Translation = {
   'client.credit.info.contract_mentions': 'Zure kontratuak esan behar duena',
   'client.credit.info.linked_insurance': 'Kredituari lotutako asegurua',
   'client.credit.info.unused_premium': 'Kontsumitu gabeko prima',
+  'client.credit.info.opening_fee': 'Irekiera-komisioa',
   'client.credit.info.cash_price': 'Erosketa bat finantzatzen baduzu',
   'client.credit.info.linked_credit': 'Erosketa zehatz bat finantzatzen badu',
   'client.credit.info.revolving_info': 'Zure txartelaren informazioa',

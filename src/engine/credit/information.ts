@@ -1,5 +1,5 @@
 import { creditPhrase, type CreditCalculation, type CreditPhraseKey } from './calculation';
-import { unusedPremiumGuide } from './early-repayment';
+import { openingFeeGuide, unusedPremiumGuide } from './early-repayment';
 import { cardPayoff } from './indicator';
 import type { NormStatus, NormTable } from './norms';
 import { citing, contractLaw, type Cite, type StatuteRuleId } from './rules';
@@ -12,6 +12,7 @@ export type InformationBlockId =
   | 'contract_mentions'
   | 'linked_insurance'
   | 'unused_premium'
+  | 'opening_fee'
   | 'cash_price'
   | 'linked_credit'
   | 'revolving_info'
@@ -93,6 +94,24 @@ function linkedInsurance(input: CreditInput, cite: Cite): readonly InformationBl
   return blocks;
 }
 
+function openingFee(input: CreditInput, norms: NormTable, cite: Cite): readonly InformationBlock[] {
+  const guide = openingFeeGuide(input, norms);
+  if (guide === null) return [];
+  return [
+    block(
+      'opening_fee',
+      [
+        creditPhrase('information.opening_fee.guide', {
+          over: { euros: guide.over },
+          euros: { euros: guide.reduction },
+        }),
+      ],
+      ['opening_fee_reduction'],
+      cite,
+    ),
+  ];
+}
+
 // What the contract owes a person who finances a car: the cash price of the goods and the
 // option, at all times, of not taking the credit and paying as agreed with the seller.
 const cashPrice = (cite: Cite): InformationBlock =>
@@ -164,6 +183,7 @@ export function informationBlocks(
   return [
     contractMentions(input, cite),
     ...linkedInsurance(input, cite),
+    ...openingFee(input, norms, cite),
     ...(input.product === 'car_loan' ? [cashPrice(cite)] : []),
     ...(input.product === 'personal_loan' ? [linkedCredit(cite)] : []),
     ...(revolving ? [revolvingInfo(cite), ...payoffBlock(input, cite)] : []),

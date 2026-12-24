@@ -6614,8 +6614,12 @@ export const ar: Translation = {
     'لا يمكن للمُقرِض أن يحصّل أكثر إلا إذا أثبت أن السداد أفقده أكثر من ذلك الحد الأقصى \u2068(art. {art_perdidas})\u2069.',
   'client.credit.calculation.early_repayment.within_cap':
     'حُصِّل منك {charged}: وهو لا يتجاوز ذلك الحد الأقصى.',
+  'client.credit.calculation.early_repayment.under_500':
+    'إذا كنت قد سدّدته بالكامل بهذه الدفعة، فلا يسمح القانون بتحصيل أي مقابل تعويضي، لأن المبلغ أقل من 500 € \u2068(art. 46.4.c)\u2069.',
   'client.credit.calculation.dealer_discount.review_it':
     'ما يحصّله وكيل بيع السيارات \u2068(concesionario)\u2069 مقابل فقدان خصم مُنح بسبب التمويل ليس المقابل التعويضي الخاص بالمُقرِض، ولذلك لا يُقارَن بالحد الأقصى في art. {art_reembolso}. ويلزم أن يذكر العقد السعر نقدًا \u2068(art. {art_menciones})\u2069، ويمكنك ألّا تموّل الشراء وأن تدفع ثمنه كما اتفقت مع البائع \u2068(art. {art_opcion})\u2069. وما يترتّب على ذلك الخصم يتوقف على ما يقوله عقدك.',
+  'client.credit.calculation.dealer_discount.shared_cap':
+    'ما يحصّله منك وكيل السيارات مقابل فقدان خصم التمويل يُحتسب مع تعويض المُقرِض: ولا يمكن أن يتجاوز الاثنان معًا الحد الأقصى للسداد المبكر \u2068(art. 46.7)\u2069. اجمع ما حصّله كل منهما وقارنه بهذا الحد. ولا يمكن أن يزيد عليه إلا إذا أثبت المُقرِض خسائر أكبر \u2068(art. 46.3)\u2069.',
   'client.credit.calculation.withdrawal.start':
     'المهلة 14 يومًا تقويميًا من يوم التعاقد، {day}، دون احتساب ذلك اليوم.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6625,6 +6629,12 @@ export const ar: Translation = {
   'client.credit.calculation.withdrawal.ended': 'انتهت المهلة في {day}.',
   'client.credit.calculation.withdrawal.not_started':
     'المهلة 14 يومًا تقويميًا من استلامك العقد ومعلوماته. ولأنك لم تستلمها بعد، لم تبدأ المهلة بعد.',
+  'client.credit.calculation.withdrawal.outer_limit':
+    'وفي كل الأحوال، تنتهي المهلة في {day}، بعد 12 شهرًا و14 يومًا من التعاقد \u2068(art. 44.2)\u2069، إلا إذا لم يُخبروك بأن بإمكانك العدول.',
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    'انقضى الحد الأقصى البالغ 12 شهرًا و14 يومًا من التعاقد في {day} \u2068(art. 44.2)\u2069. ولا يمكنك العدول بعد ذلك إلا إذا لم يُخبروك بأن لك هذا الحق، وهذا لا يُسأل عنه هنا.',
+  'client.credit.calculation.withdrawal.linked_purchase':
+    'إذا كان القرض يموّل شراء سلعة، فعليك إعادة السلعة وإبلاغ المُقرِض بذلك مع إثبات الإعادة خلال 5 أيام عمل على الأكثر من إعادتها؛ وإذا كان المتجر يضمن ردّ المبلغ لأكثر من 14 يومًا، فإن هذه المهلة تسري أيضًا على العدول عن الائتمان \u2068(art. 44.3)\u2069.',
   'client.credit.calculation.withdrawal.receipt_unknown':
     'لا تعرف هل استلمت العقد ومعلوماته لاحقًا، ولذلك تُحسَب المهلة من يوم التعاقد؛ وإذا وصلت لاحقًا، تنتهي المهلة في وقت أبعد.',
   'client.credit.calculation.withdrawal.send_by':
@@ -6645,6 +6655,8 @@ export const ar: Translation = {
     'إذا سدّدته مبكرًا، فإن art. {art_prima} يتناول الجزء غير المستهلَك من قسط التأمين.',
   'client.credit.calculation.information.unused_premium.guide':
     'على سبيل الاسترشاد، بتوزيع قسط التأمين بالتساوي على أيام القرض، يكون الجزء غير المستهلَك نحو {euros}. وهو رقم استرشادي: وثيقة التأمين \u2068(póliza)\u2069 الخاصة بك هي التي تحدّد الطريقة.',
+  'client.credit.calculation.information.opening_fee.guide':
+    'عند سداد الائتمان مبكرًا، يُخفَّض الجزء من عمولة فتح القرض الذي يتجاوز 150 €، وهو هنا {over}، بما يتناسب مع المدة \u2068(disposición adicional sexta)\u2069. وعلى سبيل الاسترشاد، إذا سدّدته بالكامل فسيكون نحو {euros}.',
   'client.credit.calculation.information.cash_price':
     'في الشراء الممَوَّل، يلزم أن يذكر العقد السلعة وسعرها نقدًا \u2068(art. {art_menciones})\u2069.',
   'client.credit.calculation.information.linked_credit':
@@ -6662,6 +6674,7 @@ export const ar: Translation = {
   'client.credit.info.contract_mentions': 'ما الذي يلزم أن يذكره عقدك',
   'client.credit.info.linked_insurance': 'التأمين المرتبط بالائتمان',
   'client.credit.info.unused_premium': 'قسط التأمين غير المستهلَك',
+  'client.credit.info.opening_fee': 'عمولة فتح القرض',
   'client.credit.info.cash_price': 'إذا موّلت شراءً',
   'client.credit.info.linked_credit': 'إذا كان يموّل شراءً محدّدًا',
   'client.credit.info.revolving_info': 'معلومات بطاقتك',

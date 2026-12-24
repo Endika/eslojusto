@@ -4,6 +4,7 @@ import { CREDIT_NORMS } from '../../../src/engine/credit/data/norms';
 import {
   checkDealerDiscount,
   checkEarlyRepayment,
+  openingFeeGuide,
   unusedPremiumGuide,
 } from '../../../src/engine/credit/early-repayment';
 import type { CreditFinding, CreditItem } from '../../../src/engine/credit/finding';
@@ -111,5 +112,92 @@ describe('the unused premium of a linked insurance', () => {
     ],
   ])('has nothing to share for %s', (_, change) => {
     expect(unusedPremiumGuide(loan(change))).toBeNull();
+  });
+});
+
+describe('an early repayment under RDL 44/2026', () => {
+  const DAY = parseDate('2027-01-25');
+  const DAY_BEFORE = parseDate('2027-01-24');
+  const small = (change: Partial<EarlyRepayment>, agreedOn = DAY) =>
+    only(
+      check(
+        {
+          on: parseDate('2028-01-25'),
+          agreedEndOn: parseDate('2031-01-25'),
+          principalRepaid: 499.99,
+          ...change,
+        },
+        { agreedOn, drawnOn: agreedOn },
+      ),
+    );
+  const told = (f: CreditFinding) => [
+    f.calculation.at(-1)?.key === 'early_repayment.under_500',
+    anchors(f).includes('repayment_under_500'),
+  ];
+
+  it.each([
+    ['above the cap', { compensationCharged: 20 }, 'above_general_cap', 15],
+    ['within it', { compensationCharged: 5 }, 'within_cap', null],
+  ])('under 500 €, a charge %s says a full repayment owes nothing', (_, change, status, amount) => {
+    const f = small(change);
+    expect(f).toMatchObject({ status, amount });
+    expect(told(f)).toEqual([true, true]);
+  });
+
+  it.each([
+    ['500 € repaid', small({ principalRepaid: 500, compensationCharged: 20 })],
+    ['nothing charged', small({ compensationCharged: 0 })],
+    ['a contract of the day before', small({ compensationCharged: 20 }, DAY_BEFORE)],
+  ])('says nothing of it for %s', (_, f) => {
+    expect(told(f)).toEqual([false, false]);
+  });
+
+  it.each([
+    [DAY_BEFORE, 'dealer_discount.review_it', ['contract_mentions', 'early_repayment_cap']],
+    [DAY, 'dealer_discount.shared_cap', ['dealer_discount_cap', 'early_repayment_cap_rdl44']],
+  ])('a discount taken back on a contract of %s', (agreedOn, key, rules) => {
+    const item = checkDealerDiscount(
+      loan({ agreedOn, drawnOn: agreedOn, earlyRepayment: repayment({ discountLost: true }) }),
+      CREDIT_NORMS,
+    );
+    const f = item === null ? null : only(item);
+    expect(f).toMatchObject({ status: 'review_it', amount: null, calculation: [{ key }] });
+    expect(f?.sources.map((s) => s.id)).toEqual(rules);
+  });
+
+  // 461,25 € over a term of 1.461 days, 1.096 of them left.
+  const withFee = (change: Partial<CreditInput> = {}) =>
+    openingFeeGuide(
+      loan({
+        agreedOn: DAY,
+        drawnOn: DAY,
+        charges: [
+          { kind: 'opening', amount: 611.25, paidOn: DAY, how: 'deducted' },
+          { kind: 'study', amount: 300, paidOn: DAY, how: 'paid' },
+        ],
+        earlyRepayment: repayment({
+          on: parseDate('2028-01-25'),
+          agreedEndOn: parseDate('2031-01-25'),
+        }),
+        ...change,
+      }),
+      CREDIT_NORMS,
+    );
+  const opening = (amount: number) => [
+    { kind: 'opening', amount, paidOn: DAY, how: 'deducted' } as const,
+  ];
+
+  it('takes off the opening fee over 150 € in proportion to the term left', () => {
+    expect(withFee()).toEqual({ over: 461.25, reduction: 346.02 });
+    expect(withFee({ charges: opening(150.01) })).toEqual({ over: 0.01, reduction: 0.01 });
+  });
+
+  it.each([
+    ['a fee of 150 €', { charges: opening(150) }],
+    ['no early repayment', { earlyRepayment: null }],
+    ['a contract of the day before', { agreedOn: DAY_BEFORE }],
+    ['a term of no days', { drawnOn: parseDate('2031-01-25') }],
+  ])('has nothing to take off for %s', (_, change) => {
+    expect(withFee(change)).toBeNull();
   });
 });

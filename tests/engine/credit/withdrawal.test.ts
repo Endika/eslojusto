@@ -79,3 +79,51 @@ describe('item 4: the withdrawal period', () => {
     expect(f.sources.map((s) => s.id)).toEqual(['withdrawal', 'period_count']);
   });
 });
+
+describe('the withdrawal period under RDL 44/2026', () => {
+  // Concluded on 28-02-2027: twelve months are 28-02-2028, and 14 days later, in a leap year,
+  // 13-03-2028.
+  const feb28 = { agreedOn: parseDate('2027-02-28'), drawnOn: parseDate('2027-02-28') };
+  const LIMIT = { day: { date: '2028-03-13' } };
+  const keys = (f: CreditFinding) => f.calculation.map((p) => p.key);
+
+  it.each([
+    ['2028-03-13', 'not_started', ['withdrawal.not_started', 'withdrawal.outer_limit']],
+    ['2028-03-14', 'review_it', ['withdrawal.outer_limit_passed']],
+  ])('without the terms, on %s it is %s', (today, status, first) => {
+    const f = withdraw({ ...feb28, infoReceived: false }, today);
+    expect(f).toMatchObject({ status, lastDay: null });
+    expect(keys(f)).toEqual([...first, 'withdrawal.effects', 'withdrawal.linked_purchase']);
+    expect(f.calculation[first.length - 1]?.vars).toEqual(LIMIT);
+    expect(f.sources.map((s) => s.id)).toEqual([
+      'withdrawal_rdl44',
+      'period_count',
+      'withdrawal_cap_12m',
+    ]);
+  });
+
+  it.each([
+    ['2028-03-13', { status: 'open', lastDay: '2028-03-27' }],
+    ['2028-03-14', { status: 'review_it', lastDay: null }],
+  ])('terms that arrive on %s', (day, expected) => {
+    const f = withdraw({ ...feb28, infoReceivedOn: parseDate(day) }, '2028-03-20');
+    expect(f).toMatchObject(expected);
+  });
+
+  it('runs 14 days from the terms as before, with what a financed purchase adds', () => {
+    const f = withdraw(feb28, '2027-03-14');
+    expect(f).toMatchObject({ status: 'open', lastDay: '2027-03-14', daysLeft: 0 });
+    expect(keys(f).slice(-2)).toEqual(['withdrawal.effects', 'withdrawal.linked_purchase']);
+    expect(f.sources.map((s) => s.id)).toEqual(['withdrawal_rdl44', 'period_count']);
+    expect(keys(withdraw({ ...feb28, product: 'revolving' }, '2027-03-14'))).not.toContain(
+      'withdrawal.linked_purchase',
+    );
+  });
+
+  it('has no limit for a contract of the day before the decree', () => {
+    const jan24 = { agreedOn: parseDate('2027-01-24'), drawnOn: parseDate('2027-01-24') };
+    expect(withdraw({ ...jan24, infoReceived: false }, '2030-01-01').status).toBe('not_started');
+    const late = withdraw({ ...jan24, infoReceivedOn: parseDate('2028-06-01') }, '2028-06-02');
+    expect(late).toMatchObject({ status: 'open', lastDay: '2028-06-15' });
+  });
+});

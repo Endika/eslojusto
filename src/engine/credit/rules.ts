@@ -36,6 +36,8 @@ export type StatuteRuleId =
   | 'period_count'
   | 'repayment_under_500'
   | 'withdrawal_cap_12m'
+  | 'opening_fee_reduction'
+  | 'dealer_discount_cap'
   | 'tae_caps';
 
 // Rules that rest on a court's criterion rather than on a norm.
@@ -240,6 +242,17 @@ export const STATUTE_RULES: Readonly<Record<StatuteRuleId, StatuteRule>> = {
   // 44.2: withdrawal ends 12 months and 14 days on when the terms never arrived, unless the
   // consumer was not told of the right itself.
   withdrawal_cap_12m: rdl44('withdrawal_cap_12m', 'art. 44.2', 'a4-6', RDL44_SINCE, 'date'),
+  // What the dealer takes back for a lost discount and the lender's compensation share one cap.
+  dealer_discount_cap: rdl44('dealer_discount_cap', 'art. 46.7', 'a4-8', RDL44_SINCE, 'info'),
+  // Sixth additional provision: an early repayment lowers the opening fee over 150 € in proportion
+  // to the term.
+  opening_fee_reduction: rdl44(
+    'opening_fee_reduction',
+    'disposición adicional sexta',
+    'da-6',
+    RDL44_SINCE,
+    'info',
+  ),
   // Third transitional provision: an APR of 22 % at most until the decree that develops arts. 70 to
   // 72 is in force.
   tae_caps: rdl44('tae_caps', 'disposición transitoria tercera', 'dt-3', RDL44_CAPS_SINCE, 'info'),
