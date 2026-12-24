@@ -3,10 +3,8 @@ import type { SourceTable as LawSourceTable } from '../law/sources';
 
 export { type NormStatus } from '../law/norms';
 
-// `dcc_2023` is a directive not yet transposed and `consumer_credit_bill` the bill that would
-// transpose it: drafts the engine never applies.
-export type CreditNormId =
-  'lcc' | 'lcc_annex_2013' | 'lru' | 'oeha' | 'cc' | 'dcc_2023' | 'consumer_credit_bill';
+// `rdl44_2026` takes the place of `lcc` for contracts concluded from 25-01-2027.
+export type CreditNormId = 'lcc' | 'lcc_annex_2013' | 'lru' | 'oeha' | 'cc' | 'rdl44_2026';
 
 export type Norm = LawNorm<CreditNormId>;
 

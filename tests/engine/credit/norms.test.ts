@@ -7,7 +7,6 @@ import {
   activeRules,
   CRITERION_RULES,
   criterionSource,
-  ruleApplies,
   ruleSource,
   RULES,
   STATUTE_RULES,
@@ -28,9 +27,7 @@ const active = (day: string, norms: NormTable = CREDIT_NORMS) =>
 describe('credit norm table', () => {
   it.each(Object.entries(CREDIT_NORMS))('%s is dated and links to its official text', (id, n) => {
     expect(n.id).toBe(id);
-    expect(n.url).toMatch(
-      /^https:\/\/(www\.boe\.es|eur-lex\.europa\.eu|portal\.mineco\.gob\.es)\//,
-    );
+    expect(n.url).toMatch(/^https:\/\/www\.boe\.es\//);
     expect(n.inForceSince).toMatch(ISO);
     expect(n.inForceUntil).toBeNull();
     const reviewed = NORM_REVIEW[id as CreditNormId];
@@ -61,9 +58,11 @@ describe('credit norm table', () => {
     expect(active('2013-02-09')).toContain('tae_assumptions');
   });
 
-  it('the 2023 directive and the bill are drafts until a Spanish law is in force', () => {
-    expect(CREDIT_NORMS.dcc_2023).toMatchObject({ status: 'draft', inForceSince: '2026-11-20' });
-    expect(CREDIT_NORMS.consumer_credit_bill).toMatchObject({ status: 'draft' });
+  it('RDL 44/2026 is in force from 25-01-2027, two months after its publication', () => {
+    expect(CREDIT_NORMS.rdl44_2026).toMatchObject({
+      status: 'in_force',
+      inForceSince: '2027-01-25',
+    });
   });
 
   it('every norm backs a rule', () => {
@@ -159,43 +158,22 @@ describe('average-rate criteria', () => {
 });
 
 describe('the regime follows the day of the contract', () => {
-  const BILL_RULES = ['repayment_under_500', 'withdrawal_cap_12m', 'tae_caps'];
+  const NEW_RULES = ['repayment_under_500', 'withdrawal_cap_12m', 'tae_caps'];
+  const newOn = (day: string) => active(day).filter((id) => NEW_RULES.includes(id));
 
-  it('a draft changes nothing on any day', () => {
-    for (const day of ['2026-01-07', '2026-11-19', '2026-11-20', '2030-01-01']) {
-      expect(active(day)).not.toContain('directive_notice');
-      for (const id of BILL_RULES) expect(active(day)).not.toContain(id);
-    }
+  it('RDL 44/2026 reaches only contracts from 25-01-2027, and its caps those from 25-02-2027', () => {
+    expect(newOn('2027-01-24')).toEqual([]);
+    expect(newOn('2027-01-25')).toEqual(['repayment_under_500', 'withdrawal_cap_12m']);
+    expect(newOn('2027-02-24')).toEqual(['repayment_under_500', 'withdrawal_cap_12m']);
+    expect(newOn('2027-02-25')).toEqual(NEW_RULES);
   });
 
-  it('the bill brought into force from a later day reaches only contracts from that day', () => {
-    const enacted = withNorm('consumer_credit_bill', {
-      status: 'in_force',
-      inForceSince: '2027-03-01',
+  it('an amount can never rest on a draft', () => {
+    const drafted = withNorm('lcc', { status: 'draft' });
+    expect(amountRuleBreaches(RULES, CREDIT_SOURCES, drafted)).toContainEqual({
+      rule: 'early_repayment_cap',
+      reason: 'draft_norm',
+      norm: 'lcc',
     });
-    const fromDay = (day: string) =>
-      activeRules(parseDate(day), enacted)
-        .map(({ rule }) => rule.id)
-        .filter((id) => BILL_RULES.includes(id));
-    expect(fromDay('2027-02-28')).toEqual([]);
-    expect(active('2027-02-28', enacted)).toEqual(active('2027-02-28'));
-    expect(fromDay('2027-03-01')).toEqual(BILL_RULES);
-  });
-
-  it('a draft brought into force reaches only contracts from its first day', () => {
-    const enacted = withNorm('dcc_2023', { status: 'in_force' });
-    expect(active('2026-11-19', enacted)).toEqual(active('2026-11-19'));
-    expect(active('2026-11-20', enacted)).toEqual([...active('2026-11-20'), 'directive_notice']);
-    expect(ruleApplies('directive_notice', parseDate('2026-11-20'), enacted)).toBe(true);
-  });
-
-  it('an amount can never rest on the draft', () => {
-    const onDraft = {
-      ...RULES,
-      early_repayment_cap: { ...STATUTE_RULES.early_repayment_cap, norm: 'dcc_2023' as const },
-    };
-    expect(amountRuleBreaches(onDraft, CREDIT_SOURCES, CREDIT_NORMS)).toEqual([
-      { rule: 'early_repayment_cap', reason: 'draft_norm', norm: 'dcc_2023' },
-    ]);
   });
 });

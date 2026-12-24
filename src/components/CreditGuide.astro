@@ -1,7 +1,7 @@
 ---
 import { CREDIT_NORMS } from '../engine/credit/data/norms';
 import { CREDIT_SOURCES } from '../engine/credit/data/sources';
-import type { CreditNormId, CreditSourceId } from '../engine/credit/norms';
+import type { CreditSourceId } from '../engine/credit/norms';
 import { STATUTE_RULES, type StatuteRuleId } from '../engine/credit/rules';
 import type { LawSource } from '../engine/law/sources';
 import { formatLongDay } from '../content/rent-indices';
@@ -18,14 +18,13 @@ const { lang, checkedOn } = Astro.props;
 const tx = (key: Key) => t(lang, key);
 
 // Each block: its text keys, the articles it rests on, the court criteria and official data it
-// cites, the norms still in the making it announces, and any list it shows.
+// cites, and any list it shows.
 const blocks: readonly {
   id: string;
   anchor: string;
   paragraphs: readonly Key[];
   rules?: readonly StatuteRuleId[];
   sources?: readonly CreditSourceId[];
-  drafts?: readonly CreditNormId[];
   list?: readonly Key[];
 }[] = [
   {
@@ -80,8 +79,7 @@ const blocks: readonly {
     id: 'law_change',
     anchor: 'g-ley-nueva',
     paragraphs: ['credit.guide.law_change.p1'],
-    rules: ['consumer'],
-    drafts: ['dcc_2023', 'consumer_credit_bill'],
+    rules: ['consumer', 'withdrawal_cap_12m', 'repayment_under_500', 'tae_caps'],
   },
   {
     id: 'channels',
@@ -135,7 +133,7 @@ const faq = creditFaqEntries(lang);
   </header>
 
   <div class="guide__sheets">
-    {blocks.map(({ id, anchor, paragraphs, rules = [], sources = [], drafts = [], list }) => (
+    {blocks.map(({ id, anchor, paragraphs, rules = [], sources = [], list }) => (
       <section class="sheet sheet--text" data-guide={id}>
         <h3 id={anchor}>{tx(`credit.guide.${id}.title` as Key)}</h3>
         {paragraphs.map((key) => (
@@ -148,7 +146,7 @@ const faq = creditFaqEntries(lang);
             ))}
           </ul>
         )}
-        {rules.length + sources.length + drafts.length > 0 && (
+        {rules.length + sources.length > 0 && (
           <>
             <h4 class="rules__title">{tx('credit.guide.rules')}</h4>
             <ul class="sources sources--wrap">
@@ -161,12 +159,6 @@ const faq = creditFaqEntries(lang);
                 <li>
                   <a href={CREDIT_SOURCES[s].url}>{CREDIT_SOURCES[s].citation}</a> ·{' '}
                   {tx(sourceLabel(CREDIT_SOURCES[s]))}
-                </li>
-              ))}
-              {drafts.map((n) => (
-                <li>
-                  <a href={CREDIT_NORMS[n].url}>{CREDIT_NORMS[n].citation}</a> ·{' '}
-                  {tx('credit.guide.draft')}
                 </li>
               ))}
             </ul>

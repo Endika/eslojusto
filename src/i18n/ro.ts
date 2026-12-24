@@ -6335,7 +6335,6 @@ export const ro: Translation = {
   'credit.guide.case_law_unverified':
     'criteriul Curții Supreme (Tribunal Supremo), neverificat în textul hotărârii',
   'credit.guide.official_data': 'date oficiale',
-  'credit.guide.draft': 'în curs de adoptare: nu se aplică',
   'credit.guide.apr.title': 'Ce este DAE (TAE) și ce intră în ea',
   'credit.guide.apr.p1':
     'DAE (TAE, tasa anual equivalente), dobânda anuală efectivă, exprimă printr-un procent anual costul total al creditului: dobânzile, comisioanele și costurile pe care le plătești pentru el și prima unei asigurări atunci când este obligatorie pentru a-l obține. Legea stabilește cum se calculează, cu o formulă și câteva ipoteze (art. 32 și anexa I din Ley 16/2011).',
@@ -6374,9 +6373,9 @@ export const ro: Translation = {
     'Cu un card revolving rambursezi ce cheltuiești în rate lunare, fixe sau ca procent din datorie, iar ce rambursezi devine din nou disponibil. Dobânzile se percep la ce datorezi: cu o rată mică, poate dura ani până când datoria scade, sau poate să nu scadă deloc. Verificarea îți spune în câte luni ai plăti-o fără cumpărături noi.',
   'credit.guide.revolving.p2':
     'Pentru a-i calcula DAE (TAE), legea presupune că folosești toată limita și o rambursezi într-un an, în 12 rate (anexa I, partea a II-a). Ordinul privind transparența bancară (orden de transparencia bancaria) prevede ca, la un card revolving, să fii informat cel puțin o dată pe trimestru despre ce se datorează, rata dobânzii, rata lunară și când și cu cât ai termina de plătit (art. 33 quinquies) și ca, dacă ceri, să ți se dea în 5 zile lucrătoare ce s-a plătit și ce se datorează, defalcat, și un grafic de rambursare (art. 33 sexies); nu s-a verificat la ce instituții și la ce contracte anterioare se aplică.',
-  'credit.guide.law_change.title': 'Legea se va schimba',
+  'credit.guide.law_change.title': 'Legea se schimbă la 25-01-2027',
   'credit.guide.law_change.p1':
-    'Directiva (UE) 2023/2225, privind creditul de consum, se va aplica de la 20-11-2026, iar legea care o transpune în Spania este încă în curs de adoptare: există un anteproiect de lege (anteproyecto) din 7 ianuarie 2026. Până când nu este publicată, verificarea aplică Ley 16/2011 contractelor încheiate din 25-09-2011, când a intrat în vigoare (disposición final séptima și disposición transitoria), și nimic din ce prevede anteproiectul nu schimbă vreun rezultat.',
+    'Real Decreto-ley 44/2026, privind contractele de credit de consum, este deja publicat și validat de Congres. Intră în vigoare la 25-01-2027 și înlocuiește Ley 16/2011 pentru contractele încheiate din acea zi; celor anterioare nu li se aplică, cu excepția a ceea ce prevăd dispozițiile sale tranzitorii (disposiciones transitorias). De la 25-02-2027, contractele noi au un plafon general de 22 % TAE până la aprobarea regulamentului, iar de la prima perioadă de decontare de după această dată, dobânda anuală a cardurilor și a liniilor de credit fără dată de încheiere pe care le ai deja nu va putea depăși 22 %, cu excepția cazului în care creditorul le anulează. Verificarea aplică Ley 16/2011 contractelor încheiate din 25-09-2011, când a intrat în vigoare (disposición final séptima și disposición transitoria).',
   'credit.guide.channels.title': 'Unde te poți informa gratuit',
   'credit.guide.channels.p1':
     'Doar canale oficiale și gratuite: această pagină nu trimite către cabinete de avocatură sau către firme care se ocupă de cazuri.',
@@ -6402,7 +6401,7 @@ export const ro: Translation = {
     'Ley 16/2011 se aplică contractelor încheiate din 25-09-2011; cele anterioare erau reglementate de alte reguli, care aici nu se calculează. Unui card revolving anterior i se compară totuși DAE (TAE) cu rata medie, pentru că criteriul Curții Supreme (Tribunal Supremo) nu depinde de data contractului; dacă este anterior lunii iunie 2010, cu 19,32 % pe care instanța l-a luat ca reper pentru aceste contracte.',
   'credit.faq.new_law': 'Se va schimba legea creditului de consum?',
   'credit.faq.new_law_answer':
-    'Da. Directiva (UE) 2023/2225 se va aplica de la 20-11-2026, iar legea care o transpune în Spania este încă în curs de adoptare. Până când nu este publicată, verificarea aplică Ley 16/2011.',
+    'Da, la 25-01-2027. În acea zi intră în vigoare Real Decreto-ley 44/2026 pentru contractele încheiate de atunci înainte, iar de la 25-02-2027 contractele noi au un plafon general de 22 % TAE. Verificarea aplică Ley 16/2011.',
   'credit.faq.data': 'Ce se întâmplă cu datele pe care le scriu?',
   'credit.faq.data_answer':
     'Totul se calculează pe dispozitivul tău: ce scrii nu iese de pe el și nu se păstrează. Verificarea nu îți cere numele, DNI sau numărul de cont. Din vizita ta se măsoară, fără cookie-uri, doar prin ce pași treci și rezultatul, sub formă de coduri dintr-o listă închisă, niciodată cifrele tale, datele calendaristice pe care le introduci sau numele creditorului.',
@@ -6833,7 +6832,7 @@ export const ro: Translation = {
   'client.credit.calculation.information.card_payoff.never':
     'Cu o datorie de {balance}, dobânzile pe lună sunt de aproximativ {interest}: cu o rată de {payment}, datoria nu scade.',
   'client.credit.calculation.information.law_change':
-    'Legea creditului de consum se va schimba: noua directivă europeană se aplică de la 20-11-2026, iar legea care o transpune este încă în curs de adoptare. Aici se aplică legea în vigoare, Ley 16/2011.',
+    'Legea creditului de consum se schimbă la 25-01-2027: Real Decreto-ley 44/2026 se va aplica contractelor încheiate din acea zi. Aici se aplică Ley 16/2011.',
   'client.credit.info.contract_mentions': 'Ce trebuie să cuprindă contractul tău',
   'client.credit.info.linked_insurance': 'Asigurarea legată de credit',
   'client.credit.info.unused_premium': 'Prima neconsumată',
@@ -6841,7 +6840,7 @@ export const ro: Translation = {
   'client.credit.info.linked_credit': 'Dacă finanțează o cumpărare anume',
   'client.credit.info.revolving_info': 'Informațiile despre cardul tău',
   'client.credit.info.card_payoff': 'Cât ți-ar lua să plătești cardul',
-  'client.credit.info.law_change': 'Legea se va schimba',
+  'client.credit.info.law_change': 'Legea se schimbă la 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Dacă clauzele din contractul tău sunt clare și valabile',
   'client.credit.unchecked.insurance_required': 'Dacă o asigurare era cu adevărat obligatorie',

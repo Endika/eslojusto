@@ -6190,7 +6190,6 @@ export const gl: Translation = {
   'credit.guide.case_law_unverified':
     'criterio do Tribunal Supremo, sen comprobar no texto da sentenza',
   'credit.guide.official_data': 'dato oficial',
-  'credit.guide.draft': 'en tramitación: non se aplica',
   'credit.guide.apr.title': 'Que é a TAE e que entra nela',
   'credit.guide.apr.p1':
     'A TAE, a taxa anual equivalente, expresa nunha porcentaxe anual o custo total do crédito: os xuros, as comisións e gastos que pagas por el e a prima dun seguro cando é obrigatorio para obtelo. A lei fixa como se calcula, cunha fórmula e uns supostos (art. 32 e anexo I da Ley 16/2011).',
@@ -6229,9 +6228,9 @@ export const gl: Translation = {
     'Cunha tarxeta revolving devolves o que gastas en cotas mensuais, fixas ou nunha porcentaxe da débeda, e o que devolves volve estar dispoñible. Os xuros cóbranse sobre o que debes: cunha cota baixa, a débeda pode tardar anos en baixar, ou non baixar. A revisión dicche cantos meses tardarías en pagala sen novas compras.',
   'credit.guide.revolving.p2':
     'Para calcular a súa TAE, a lei supón que dispós de todo o límite e o devolves nun ano, en 12 cotas (anexo I, parte II). A orde de transparencia bancaria prevé que unha tarxeta revolving informe polo menos cada trimestre do que se debe, o tipo, a cota e cando e por canto acabarías de pagala (art. 33 quinquies), e que, se o pides, che dean en 5 días hábiles o pagado e o que se debe, coas partes detalladas, e un cadro de amortización (art. 33 sexies); non se comprobou a que entidades e contratos anteriores chega.',
-  'credit.guide.law_change.title': 'A lei vai cambiar',
+  'credit.guide.law_change.title': 'A lei cambia o 25-01-2027',
   'credit.guide.law_change.p1':
-    'A Directiva (UE) 2023/2225, de crédito ao consumo, aplicarase a partir do 20-11-2026, e a lei que a traspón a España aínda está en tramitación: hai un anteproxecto do 7 de xaneiro de 2026. Mentres non se publique, a revisión aplica a Ley 16/2011 aos contratos celebrados desde o 25-09-2011, cando entrou en vigor (disposición final sétima e disposición transitoria), e nada do que prevé o anteproxecto cambia un resultado.',
+    'O Real Decreto-ley 44/2026, de contratos de créditos ao consumo, xa está publicado e convalidado. Entra en vigor o 25-01-2027 e substitúe a Ley 16/2011 nos contratos celebrados desde ese día; aos anteriores non se lles aplica, salvo no que din as súas disposicións transitorias. Desde o 25-02-2027, os contratos novos teñen un tope xeral do 22 % TAE ata que se aprobe o regulamento, e, desde a primeira liquidación posterior a esa data, o xuro anual das tarxetas e liñas de crédito sen data de fin que xa teñas non poderá pasar do 22 %, salvo que o prestamista as cancele. A revisión aplica a Ley 16/2011 aos contratos celebrados desde o 25-09-2011, cando entrou en vigor (disposición final sétima e disposición transitoria).',
   'credit.guide.channels.title': 'Onde informarte de balde',
   'credit.guide.channels.p1':
     'Só canles oficiais e gratuítas: esta páxina non ofrece ligazóns a despachos nin a empresas que xestionan casos.',
@@ -6256,7 +6255,7 @@ export const gl: Translation = {
     'A Ley 16/2011 aplícase aos contratos celebrados desde o 25-09-2011; os anteriores rexíanos outras regras, que aquí non se calculan. A unha tarxeta revolving anterior si se lle compara a TAE co tipo medio, porque o criterio do Tribunal Supremo non depende da data do contrato; se é anterior a xuño de 2010, co 19,32 % que tomou o tribunal para eses contratos.',
   'credit.faq.new_law': 'Vai cambiar a lei de crédito ao consumo?',
   'credit.faq.new_law_answer':
-    'Si. A Directiva (UE) 2023/2225 aplicarase a partir do 20-11-2026 e a lei que a traspón a España aínda está en tramitación. Mentres non se publique, a revisión aplica a Ley 16/2011.',
+    'Si, o 25-01-2027. Ese día entra en vigor o Real Decreto-ley 44/2026 para os contratos celebrados desde entón, e desde o 25-02-2027 os contratos novos teñen un tope xeral do 22 % TAE. A revisión aplica a Ley 16/2011.',
   'credit.faq.data': 'Que pasa cos datos que escribo?',
   'credit.faq.data_answer':
     'Todo se calcula no teu dispositivo: o que escribes non sae del nin se garda. A revisión non pide o teu nome, o teu DNI nin o teu número de conta. Da túa visita só se mide, sen cookies, por que pasos pasas e o resultado en códigos dunha lista pechada, nunca as túas cifras, as túas datas nin o nome do prestamista.',
@@ -6679,7 +6678,7 @@ export const gl: Translation = {
   'client.credit.calculation.information.card_payoff.never':
     'Cunha débeda de {balance}, os xuros do mes son uns {interest}: cunha cota de {payment} a débeda non baixa.',
   'client.credit.calculation.information.law_change':
-    'A lei de crédito ao consumo vai cambiar: a nova directiva europea aplícase desde o 20-11-2026 e a lei que a traspón aínda está en tramitación. Aquí aplícase a lei vixente, a Ley 16/2011.',
+    'A lei de crédito ao consumo cambia o 25-01-2027: o Real Decreto-ley 44/2026 aplicarase aos contratos celebrados desde ese día. Aquí aplícase a Ley 16/2011.',
   'client.credit.info.contract_mentions': 'O que ten que dicir o teu contrato',
   'client.credit.info.linked_insurance': 'O seguro ligado ao crédito',
   'client.credit.info.unused_premium': 'A prima sen consumir',
@@ -6687,7 +6686,7 @@ export const gl: Translation = {
   'client.credit.info.linked_credit': 'Se financia unha compra concreta',
   'client.credit.info.revolving_info': 'A información da túa tarxeta',
   'client.credit.info.card_payoff': 'Canto tardarías en pagar a tarxeta',
-  'client.credit.info.law_change': 'A lei vai cambiar',
+  'client.credit.info.law_change': 'A lei cambia o 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Se as cláusulas do teu contrato son claras e válidas',
   'client.credit.unchecked.insurance_required': 'Se un seguro era de verdade obrigatorio',

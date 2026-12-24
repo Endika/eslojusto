@@ -1,9 +1,5 @@
 import type { NormReview, NormTable } from '../norms';
 
-const DCC_2023 = 'https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32023L2225';
-const CONSUMER_CREDIT_BILL =
-  'https://portal.mineco.gob.es/RecursosArticulo/mineco/ministerio/participacion_publica/audiencia/ficheros/ECO_TES_20260108_AP_APL_Credito_Consumo.pdf';
-
 const inForce = {
   inForceUntil: null,
   status: 'in_force',
@@ -55,40 +51,27 @@ export const CREDIT_NORMS: NormTable = {
     inForceSince: '1974-07-29',
     ...inForce,
   },
-  // Applies from 20-11-2026 but Spain has not transposed it: only a notice of the change to come.
-  dcc_2023: {
-    id: 'dcc_2023',
-    citation: 'Directiva (UE) 2023/2225, relativa a los contratos de crédito al consumo',
-    url: DCC_2023,
-    inForceSince: '2026-11-20',
+  // Final provision 14: in force two months after its publication on 25-11-2026; the caps on the cost
+  // of credit (arts. 70 to 72), three months after. Validated by the Congress on 22-12-2026.
+  rdl44_2026: {
+    id: 'rdl44_2026',
+    citation: 'Real Decreto-ley 44/2026, de 24 de noviembre, de contratos de créditos al consumo',
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2026-24702',
+    inForceSince: '2027-01-25',
     inForceUntil: null,
-    status: 'draft',
-    statusSince: null,
-    statusUrl: null,
-  },
-  // Approved by the Council of Ministers on 07-01-2026 and not yet passed. `inForceSince` holds that
-  // day only because a draft never applies; it becomes the day the law takes effect once published.
-  consumer_credit_bill: {
-    id: 'consumer_credit_bill',
-    citation: 'Anteproyecto de Ley de contratos de crédito al consumo, de 7 de enero de 2026',
-    url: CONSUMER_CREDIT_BILL,
-    inForceSince: '2026-01-07',
-    inForceUntil: null,
-    status: 'draft',
-    statusSince: null,
-    statusUrl: null,
+    status: 'in_force',
+    statusSince: '2026-12-22',
+    statusUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-27041',
   },
 };
 
 // Read in the BOE on 13-10-2026 and again in the BOE open data API on 24-11-2026, no article changed;
-// the directive (EUR-Lex refused the download) and the bill (its PDF would not download) have not
-// been read.
+// RDL 44/2026, on 24-12-2026.
 export const NORM_REVIEW: NormReview = {
   lcc: '2026-11-24',
   lcc_annex_2013: '2026-11-24',
   lru: '2026-11-24',
   oeha: '2026-11-24',
   cc: '2026-11-24',
-  dcc_2023: null,
-  consumer_credit_bill: null,
+  rdl44_2026: '2026-12-24',
 };

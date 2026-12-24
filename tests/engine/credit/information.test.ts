@@ -45,7 +45,7 @@ describe('information blocks', () => {
   const lawChange = [
     'law_change',
     phrases('information.law_change'),
-    ['directive_notice', 'repayment_under_500', 'withdrawal_cap_12m', 'tae_caps'],
+    ['repayment_under_500', 'withdrawal_cap_12m', 'tae_caps'],
   ];
   const cashOption = ['contract_mentions', 'cash_option'];
 

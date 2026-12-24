@@ -6245,7 +6245,6 @@ export const ca: Translation = {
   'credit.guide.case_law_unverified':
     'criteri del Tribunal Supremo, sense comprovar en el text de la sentència',
   'credit.guide.official_data': 'dada oficial',
-  'credit.guide.draft': 'en tramitació: no s’aplica',
   'credit.guide.apr.title': 'Què és la TAE i què hi entra',
   'credit.guide.apr.p1':
     'La TAE, la taxa anual equivalent, expressa en un percentatge anual el cost total del crèdit: els interessos, les comissions i despeses que pagues per ell i la prima d’una assegurança quan és obligatòria per obtenir-lo. La llei fixa com es calcula, amb una fórmula i uns supòsits (art. 32 i annex I de la Ley 16/2011).',
@@ -6284,9 +6283,9 @@ export const ca: Translation = {
     'Amb una targeta revolving retornes el que gastes en quotes mensuals, fixes o en un percentatge del deute, i el que retornes torna a estar disponible. Els interessos es cobren sobre el que deus: amb una quota baixa, el deute pot trigar anys a baixar, o no baixar. La revisió et diu quants mesos trigaries a pagar-lo sense noves compres.',
   'credit.guide.revolving.p2':
     'Per calcular-ne la TAE, la llei suposa que disposes de tot el límit i el retornes en un any, en 12 quotes (annex I, part II). L’ordre de transparència bancària preveu que una targeta revolving informi almenys cada trimestre del que es deu, el tipus, la quota i quan i per quant acabaries de pagar-la (art. 33 quinquies), i que, si ho demanes, et donin en 5 dies hàbils el que s’ha pagat i el que es deu, amb el seu desglossament, i un quadre d’amortització (art. 33 sexies); no s’ha comprovat a quines entitats i contractes anteriors arriba.',
-  'credit.guide.law_change.title': 'La llei canviarà',
+  'credit.guide.law_change.title': 'La llei canvia el 25-01-2027',
   'credit.guide.law_change.p1':
-    'La Directiva (UE) 2023/2225, de crèdit al consum, s’aplicarà a partir del 20-11-2026, i la llei que la transposa a Espanya encara està en tramitació: hi ha un avantprojecte de 7 de gener de 2026. Mentre no es publiqui, la revisió aplica la Ley 16/2011 als contractes subscrits des del 25-09-2011, quan va entrar en vigor (disposició final setena i disposició transitòria), i res del que preveu l’avantprojecte no canvia cap resultat.',
+    'El Real Decreto-ley 44/2026, de contractes de crèdits al consum, ja està publicat i convalidat. Entra en vigor el 25-01-2027 i substitueix la Ley 16/2011 en els contractes subscrits des d’aquest dia; als anteriors no se’ls aplica, tret del que diuen les seves disposicions transitòries. Des del 25-02-2027, els contractes nous tenen un topall general del 22 % TAE fins que s’aprovi el reglament, i, des de la primera liquidació posterior a aquesta data, l’interès anual de les targetes i línies de crèdit sense data de fi que ja tinguis no podrà passar del 22 %, tret que el prestador les cancel·li. La revisió aplica la Ley 16/2011 als contractes subscrits des del 25-09-2011, quan va entrar en vigor (disposició final setena i disposició transitòria).',
   'credit.guide.channels.title': 'On informar-te gratis',
   'credit.guide.channels.p1':
     'Només canals oficials i gratuïts: aquesta pàgina no enllaça a despatxos ni a empreses que gestionen casos.',
@@ -6311,7 +6310,7 @@ export const ca: Translation = {
     'La Ley 16/2011 s’aplica als contractes subscrits des del 25-09-2011; els anteriors els regien altres regles, que aquí no es calculen. A una targeta revolving anterior sí que se li compara la TAE amb el tipus mitjà, perquè el criteri del Tribunal Supremo no depèn de la data del contracte; si és anterior al juny de 2010, amb el 19,32 % que va prendre el tribunal per a aquests contractes.',
   'credit.faq.new_law': 'Canviarà la llei de crèdit al consum?',
   'credit.faq.new_law_answer':
-    'Sí. La Directiva (UE) 2023/2225 s’aplicarà a partir del 20-11-2026 i la llei que la transposa a Espanya encara està en tramitació. Mentre no es publiqui, la revisió aplica la Ley 16/2011.',
+    'Sí, el 25-01-2027. Aquest dia entra en vigor el Real Decreto-ley 44/2026 per als contractes subscrits des de llavors, i des del 25-02-2027 els contractes nous tenen un topall general del 22 % TAE. La revisió aplica la Ley 16/2011.',
   'credit.faq.data': 'Què passa amb les dades que escric?',
   'credit.faq.data_answer':
     'Tot es calcula al teu dispositiu: el que escrius no en surt ni es desa. La revisió no demana el teu nom, el teu DNI ni el teu número de compte. De la teva visita només es mesura, sense galetes, per quins fulls passes i el resultat en codis d’una llista tancada, mai les teves xifres, les teves dates ni el nom del prestador.',
@@ -6740,7 +6739,7 @@ export const ca: Translation = {
   'client.credit.calculation.information.card_payoff.never':
     'Si deus {balance}, els interessos del mes són uns {interest}: si pagues {payment} al mes, el deute no baixa.',
   'client.credit.calculation.information.law_change':
-    'La llei de crèdit al consum canviarà: la nova directiva europea s’aplica des del 20-11-2026 i la llei que la transposa encara està en tramitació. Aquí s’aplica la llei vigent, la Ley 16/2011.',
+    'La llei de crèdit al consum canvia el 25-01-2027: el Real Decreto-ley 44/2026 s’aplicarà als contractes subscrits des d’aquest dia. Aquí s’aplica la Ley 16/2011.',
   'client.credit.info.contract_mentions': 'El que ha de dir el teu contracte',
   'client.credit.info.linked_insurance': 'L’assegurança lligada al crèdit',
   'client.credit.info.unused_premium': 'La prima no consumida',
@@ -6748,7 +6747,7 @@ export const ca: Translation = {
   'client.credit.info.linked_credit': 'Si finança una compra concreta',
   'client.credit.info.revolving_info': 'La informació de la teva targeta',
   'client.credit.info.card_payoff': 'Quant trigaries a pagar la targeta',
-  'client.credit.info.law_change': 'La llei canviarà',
+  'client.credit.info.law_change': 'La llei canvia el 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Si les clàusules del teu contracte són clares i vàlides',
   'client.credit.unchecked.insurance_required': 'Si una assegurança era obligatòria de debò',
