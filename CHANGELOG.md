@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.125.0](https://github.com/Endika/eslojusto/compare/v1.124.0...v1.125.0) (2026-12-24)
+
+
+### Features
+
+* **credit:** apply the 2027 rules on withdrawing and repaying early ([219ebb6](https://github.com/Endika/eslojusto/commit/219ebb629ffc99ac8d871cc3b1bbbc9a79242d9b))
+
 ## [1.124.0](https://github.com/Endika/eslojusto/compare/v1.123.0...v1.124.0) (2026-12-24)
 
 
