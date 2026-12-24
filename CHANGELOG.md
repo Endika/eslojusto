@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.124.0](https://github.com/Endika/eslojusto/compare/v1.123.0...v1.124.0) (2026-12-24)
+
+
+### Features
+
+* **credit:** review each contract under the law of its day ([d4459b7](https://github.com/Endika/eslojusto/commit/d4459b7b0412b24a2835a1c14beabfec2ea4c5e4))
+
 ## [1.123.0](https://github.com/Endika/eslojusto/compare/v1.122.1...v1.123.0) (2026-12-24)
 
 
