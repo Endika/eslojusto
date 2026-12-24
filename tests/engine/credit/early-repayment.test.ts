@@ -145,11 +145,11 @@ describe('an early repayment under RDL 44/2026', () => {
   });
 
   it.each([
-    ['500 € repaid', small({ principalRepaid: 500, compensationCharged: 20 })],
-    ['nothing charged', small({ compensationCharged: 0 })],
-    ['a contract of the day before', small({ compensationCharged: 20 }, DAY_BEFORE)],
-  ])('says nothing of it for %s', (_, f) => {
-    expect(told(f)).toEqual([false, false]);
+    ['500 € repaid', { principalRepaid: 500, compensationCharged: 20 }, DAY],
+    ['nothing charged', { compensationCharged: 0 }, DAY],
+    ['a contract of the day before', { compensationCharged: 20 }, DAY_BEFORE],
+  ])('says nothing of it for %s', (_, change, agreedOn) => {
+    expect(told(small(change, agreedOn))).toEqual([false, false]);
   });
 
   it.each([

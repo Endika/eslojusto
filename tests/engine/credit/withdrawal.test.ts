@@ -92,7 +92,7 @@ describe('the withdrawal period under RDL 44/2026', () => {
     ['2028-03-14', 'review_it', ['withdrawal.outer_limit_passed']],
   ])('without the terms, on %s it is %s', (today, status, first) => {
     const f = withdraw({ ...feb28, infoReceived: false }, today);
-    expect(f).toMatchObject({ status, lastDay: null });
+    expect(f).toMatchObject({ id: 'withdrawal', status, lastDay: null });
     expect(keys(f)).toEqual([...first, 'withdrawal.effects', 'withdrawal.linked_purchase']);
     expect(f.calculation[first.length - 1]?.vars).toEqual(LIMIT);
     expect(f.sources.map((s) => s.id)).toEqual([
