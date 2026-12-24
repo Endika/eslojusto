@@ -1,10 +1,12 @@
 import { creditPhrase, type CreditCalculation, type CreditPhraseKey } from './calculation';
 import type { CivilDate } from '../date';
+import { round2 } from '../money';
 import { costCap } from './cost-cap';
 import { openingFeeGuide, unusedPremiumGuide } from './early-repayment';
 import { cardPayoff } from './indicator';
 import type { NormStatus, NormTable } from './norms';
-import { citing, contractLaw, type Cite, type StatuteRuleId } from './rules';
+import { citing, contractLaw, ruleApplies, type Cite, type StatuteRuleId } from './rules';
+import { nominalRateOf } from './tae';
 import type { NormSource } from '../law/sources';
 import { MENTION_LETTERS, type CreditInput, type MentionLetter } from './types';
 
@@ -20,6 +22,8 @@ export type InformationBlockId =
   | 'linked_credit'
   | 'revolving_info'
   | 'card_payoff'
+  | 'card_adaptation'
+  | 'late_interest'
   | 'law_change';
 
 export interface MentionCheck {
@@ -51,7 +55,9 @@ const block = (
 
 // Arts. 16.2 LCC and 31.2 RDL 44/2026 list what the contract must state; arts. 21 and 74, what
 // follows when it does not.
-function contractMentions(input: CreditInput, cite: Cite): InformationBlock {
+function contractMentions(input: CreditInput, norms: NormTable, cite: Cite): InformationBlock {
+  const decree = contractLaw(input.agreedOn, norms) === 'rdl44_2026';
+  const warnings = decree && input.product === 'revolving';
   const mentions = MENTION_LETTERS.map((letter) => ({
     letter,
     present: input.mentions[letter] ?? null,
@@ -62,9 +68,17 @@ function contractMentions(input: CreditInput, cite: Cite): InformationBlock {
     [
       'information.contract_mentions',
       ...(missing ? (['information.contract_mentions.missing'] as const) : []),
-      'information.contract_mentions.consequences',
+      ...(warnings ? (['information.contract_mentions.revolving'] as const) : []),
+      decree
+        ? 'information.contract_mentions.consequences_rdl44'
+        : 'information.contract_mentions.consequences',
     ],
-    ['contract_mentions', 'tae_missing', 'tae_inexact'],
+    [
+      'contract_mentions',
+      ...(warnings ? (['revolving_warnings'] as const) : []),
+      'tae_missing',
+      decree ? 'missing_mentions' : 'tae_inexact',
+    ],
     cite,
     mentions,
   );
@@ -167,6 +181,47 @@ function payoffBlock(input: CreditInput, cite: Cite): readonly InformationBlock[
   ];
 }
 
+// Art. 58.5 RDL 44/2026: interest on what is overdue, at the credit's rate plus three points at most.
+const LATE_POINTS = 3;
+
+// From the day the decree is in force, for contracts of any date.
+function lateInterest(
+  input: CreditInput,
+  today: CivilDate,
+  norms: NormTable,
+  cite: Cite,
+): readonly InformationBlock[] {
+  if (!ruleApplies('late_interest', today, norms)) return [];
+  const rate = nominalRateOf(input);
+  return [
+    block(
+      'late_interest',
+      [
+        creditPhrase('information.late_interest.rate', {
+          rate: { percent: rate },
+          max: { percent: round2(rate + LATE_POINTS) },
+        }),
+        'information.late_interest.charges',
+      ],
+      ['late_interest'],
+      cite,
+    ),
+  ];
+}
+
+// A card from before the decree, once it is in force. Whether it has an end date is not asked.
+const cardAdaptation = (
+  input: CreditInput,
+  today: CivilDate,
+  norms: NormTable,
+  cite: Cite,
+): readonly InformationBlock[] =>
+  input.product === 'revolving' &&
+  contractLaw(input.agreedOn, norms) === 'lcc' &&
+  ruleApplies('card_adaptation', today, norms)
+    ? [block('card_adaptation', ['information.card_adaptation'], ['card_adaptation'], cite)]
+    : [];
+
 // RDL 44/2026 replaces the consumer credit law for contracts concluded from 25-01-2027. A notice
 // only.
 const lawChange = (cite: Cite): InformationBlock =>
@@ -196,23 +251,30 @@ export function informationBlocks(
   const revolving = input.product === 'revolving';
   return [
     ...costCapBlock(input, today, norms, cite),
-    contractMentions(input, cite),
+    contractMentions(input, norms, cite),
     ...linkedInsurance(input, cite),
     ...openingFee(input, norms, cite),
     ...(input.product === 'car_loan' ? [cashPrice(cite)] : []),
     ...(input.product === 'personal_loan' ? [linkedCredit(cite)] : []),
     ...(revolving ? [revolvingInfo(cite), ...payoffBlock(input, cite)] : []),
+    ...cardAdaptation(input, today, norms, cite),
+    ...lateInterest(input, today, norms, cite),
     ...(contractLaw(input.agreedOn, norms) === 'lcc' ? [lawChange(cite)] : []),
   ];
 }
 
-// A revolving card concluded before the consumer credit law gets the indicator, the cap on its rate
-// and its statement arithmetic only.
+// A revolving card concluded before the consumer credit law gets the indicator, its statement
+// arithmetic and what the 2027 decree applies to earlier contracts.
 export function indicatorOnlyBlocks(
   input: CreditInput,
   today: CivilDate,
   norms: NormTable,
 ): readonly InformationBlock[] {
   const cite = citing(input.agreedOn, norms);
-  return [...costCapBlock(input, today, norms, cite), ...payoffBlock(input, cite)];
+  return [
+    ...costCapBlock(input, today, norms, cite),
+    ...payoffBlock(input, cite),
+    ...cardAdaptation(input, today, norms, cite),
+    ...lateInterest(input, today, norms, cite),
+  ];
 }

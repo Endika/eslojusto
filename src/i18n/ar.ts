@@ -6645,8 +6645,12 @@ export const ar: Translation = {
     'يعدّد القانون ما يلزم أن يذكره العقد، مثل سعر الفائدة، ومعدل الفائدة السنوي الفعلي \u2068(TAE)\u2069، والمبلغ الإجمالي، أو حق العدول \u2068(art. {art_menciones})\u2069.',
   'client.credit.calculation.information.contract_mentions.missing':
     'ذكرت أن عقدك ينقصه أحد هذه البيانات.',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    'ويجب أن ينبّه عقد البطاقة المتجددة أيضًا إلى أنك تسدّد في كل تسوية جزءًا من رأس المال، وأن القسط قد يتغيّر، وأنك مع الأقساط الأقل تستغرق وقتًا أطول في السداد وتدفع فوائد أكثر \u2068(art. 31.3)\u2069.',
   'client.credit.calculation.information.contract_mentions.consequences':
     'ما يترتّب على غياب أيٍّ منها تحدّده art. {art_faltas}.',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    'إذا غاب معدل TAE، تقتصر الفوائد على الفائدة القانونية \u2068(art. 74.2)\u2069. وإذا غاب بيان آخر، فقد تُخفَّض بحسب الضرر الذي يسبّبه لك، وعلى الأكثر إلى النصف أو إلى الفائدة القانونية إن كانت أعلى \u2068(art. 74.3)\u2069.',
   'client.credit.calculation.information.linked_insurance.apr':
     'يدخل قسط التأمين في معدل TAE عندما يكون التأمين إلزاميًا للحصول على الائتمان.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -6687,6 +6691,12 @@ export const ar: Translation = {
     'بدين قدره {balance} ودفع {payment} شهريًا دون مشتريات جديدة، تستغرق {months} لسداده وتدفع {interest} فوائد.',
   'client.credit.calculation.information.card_payoff.never':
     'بدين قدره {balance}، تبلغ فوائد الشهر نحو {interest}: وبقسط قدره {payment} لا ينخفض الدين.',
+  'client.credit.calculation.information.card_adaptation':
+    'إذا كانت بطاقتك بلا تاريخ انتهاء أو تتجدّد تلقائيًا، فيجب تكييف عقدها مع القانون الجديد خلال ثلاثة أشهر من 25-01-2027. ويرسل إليك المُقرِض التغييرات: فإذا مرّت ثلاثة أشهر دون أن تعترض وواصلت استخدام البطاقة، عُدّت مقبولة. وإذا لم تقبلها، تُلغى البطاقة وتسدّد ما تدين به بالشروط السابقة دون تكلفة إضافية \u2068(Real Decreto-ley 44/2026, disposición transitoria segunda)\u2069.',
+  'client.credit.calculation.information.late_interest.rate':
+    'إذا تأخرت في دفعة، فلا يجوز أن تتجاوز فائدة التأخير \u2068(interés de demora)\u2069 فائدة ائتمانك مضافًا إليها 3 نقاط: مع معدلك {rate}، الحد هو {max}. ولا تُحصَّل إلا على المبالغ المستحقة غير المدفوعة، ولا تُضاف إلى رأس المال \u2068(Real Decreto-ley 44/2026, art. 58.5)\u2069.',
+  'client.credit.calculation.information.late_interest.charges':
+    'ويجب أن تكون مصاريف المطالبة بهذه الدفعة منصوصًا عليها في العقد، ومطابقة للتكلفة الفعلية، وألا تُحصَّل إلا مرة واحدة عن كل تخلّف، وأن تُعلَن مسبقًا مع المهلة المتاحة لك للتسوية \u2068(art. 58.1)\u2069.',
   'client.credit.calculation.information.law_change':
     'قانون الائتمان الاستهلاكي يتغيّر في 25-01-2027: سيُطبَّق Real Decreto-ley 44/2026 على العقود المبرَمة منذ ذلك اليوم. وهنا يُطبَّق Ley 16/2011.',
   'client.credit.info.contract_mentions': 'ما الذي يلزم أن يذكره عقدك',
@@ -6698,6 +6708,8 @@ export const ar: Translation = {
   'client.credit.info.linked_credit': 'إذا كان يموّل شراءً محدّدًا',
   'client.credit.info.revolving_info': 'معلومات بطاقتك',
   'client.credit.info.card_payoff': 'كم تستغرق لسداد البطاقة',
+  'client.credit.info.card_adaptation': 'بطاقتك والقانون الجديد',
+  'client.credit.info.late_interest': 'إذا تأخرت في دفعة',
   'client.credit.info.law_change': 'القانون يتغيّر في 25-01-2027',
   'client.credit.unchecked.clause_transparency': 'هل بنود عقدك واضحة وصحيحة',
   'client.credit.unchecked.insurance_required': 'هل كان التأمين إلزاميًا حقًا',

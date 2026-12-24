@@ -6771,8 +6771,12 @@ export const en: Translation = {
     'The law lists what the contract has to state, such as the interest rate, the APR (TAE), the total amount or the right of withdrawal (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'You have indicated that your contract is missing one of them.',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    'A revolving card’s contract also has to warn that you repay part of the capital at each settlement, that the instalment may vary and that with lower instalments you take longer to pay and pay more interest (art. 31.3).',
   'client.credit.calculation.information.contract_mentions.consequences':
     'What happens if one is missing is set out in art. {art_faltas}.',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    'If the APR (TAE) is missing, the interest is reduced to the statutory interest (art. 74.2). If other data is missing, the interest may be lowered according to the harm it causes you, at most to half or to the statutory interest if that is higher (art. 74.3).',
   'client.credit.calculation.information.linked_insurance.apr':
     'An insurance premium goes into the APR (TAE) when the insurance is required to obtain the credit.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -6813,6 +6817,12 @@ export const en: Translation = {
     'With a debt of {balance} and paying {payment} a month without new purchases, it would take you {months} to pay it off and you would pay {interest} in interest.',
   'client.credit.calculation.information.card_payoff.never':
     'With a debt of {balance}, the interest for the month is about {interest}: with an instalment of {payment} the debt does not go down.',
+  'client.credit.calculation.information.card_adaptation':
+    'If your card has no end date or renews itself, its contract has to be adapted to the new law within three months from 25-01-2027. The lender sends you the changes: if three months go by without you objecting and you keep using the card, they count as accepted. If you do not accept them, the card is cancelled and you repay what you owe on the earlier terms, at no extra cost (Real Decreto-ley 44/2026, disposición transitoria segunda).',
+  'client.credit.calculation.information.late_interest.rate':
+    'If you are late with a payment, the late-payment interest (interés de demora) cannot exceed the rate of your credit plus 3 points: with your {rate}, {max}. It is only charged on what is overdue and unpaid, and it is not added to the capital (Real Decreto-ley 44/2026, art. 58.5).',
+  'client.credit.calculation.information.late_interest.charges':
+    'The charges for claiming that payment from you have to be in the contract, match what it really costs, be charged only once for each missed payment and be announced beforehand, with the time you have to catch up (art. 58.1).',
   'client.credit.calculation.information.law_change':
     'The consumer credit law changes on 25-01-2027: Real Decreto-ley 44/2026 will apply to contracts entered into from that day. Here Ley 16/2011 is applied.',
   'client.credit.info.contract_mentions': 'What your contract has to state',
@@ -6824,6 +6834,8 @@ export const en: Translation = {
   'client.credit.info.linked_credit': 'If it finances a specific purchase',
   'client.credit.info.revolving_info': 'The information about your card',
   'client.credit.info.card_payoff': 'How long it would take you to pay off the card',
+  'client.credit.info.card_adaptation': 'Your card and the new law',
+  'client.credit.info.late_interest': 'If you are late with a payment',
   'client.credit.info.law_change': 'The law changes on 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Whether the clauses in your contract are clear and valid',

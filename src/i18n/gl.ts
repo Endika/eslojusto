@@ -6670,8 +6670,12 @@ export const gl: Translation = {
     'A lei enumera o que ten que dicir o contrato, como o tipo de xuro, a TAE, o importe total ou o dereito a desistir (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Indicaches que ao teu contrato lle falta algunha.',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    'O dunha tarxeta revolving ten que avisar ademais de que en cada liquidación devolves unha parte do capital, de que a cota pode variar e de que con cotas máis baixas tardas máis en pagar e pagas máis xuros (art. 31.3).',
   'client.credit.calculation.information.contract_mentions.consequences':
     'O que pasa se falta algunha dio o art. {art_faltas}.',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    'Se falta a TAE, os xuros quedan no xuro legal (art. 74.2). Se falta outro dato, poden baixar segundo o prexuízo que che cause, como moito á metade ou ao xuro legal se é maior (art. 74.3).',
   'client.credit.calculation.information.linked_insurance.apr':
     'A prima dun seguro entra na TAE cando o seguro é obrigatorio para obter o crédito.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -6712,6 +6716,12 @@ export const gl: Translation = {
     'Cunha débeda de {balance} e pagando {payment} ao mes sen novas compras, tardarías {months} en pagala e pagarías {interest} de xuros.',
   'client.credit.calculation.information.card_payoff.never':
     'Cunha débeda de {balance}, os xuros do mes son uns {interest}: cunha cota de {payment} a débeda non baixa.',
+  'client.credit.calculation.information.card_adaptation':
+    'Se a túa tarxeta non ten data de fin ou se renova soa, o seu contrato ten que adaptarse á nova lei en tres meses desde o 25-01-2027. O prestamista mándache os cambios: se pasan tres meses sen que te opoñas e segues a usar a tarxeta, contan como aceptados. Se non os aceptas, a tarxeta cancélase e devolves o que debes coas condicións de antes, sen custo engadido (Real Decreto-ley 44/2026, disposición transitoria segunda).',
+  'client.credit.calculation.information.late_interest.rate':
+    'Se te atrasas nun pagamento, o xuro de mora non pode pasar do xuro do teu crédito máis 3 puntos: co teu {rate}, o {max}. Só se cobra sobre o vencido e sen pagar, e non se suma ao capital (Real Decreto-ley 44/2026, art. 58.5).',
+  'client.credit.calculation.information.late_interest.charges':
+    'Os gastos por reclamarche ese pagamento teñen que estar no contrato, corresponder ao que de verdade custa, cobrarse unha soa vez por cada falta de pagamento e anunciarse antes, co prazo para poñerte ao día (art. 58.1).',
   'client.credit.calculation.information.law_change':
     'A lei de crédito ao consumo cambia o 25-01-2027: o Real Decreto-ley 44/2026 aplicarase aos contratos celebrados desde ese día. Aquí aplícase a Ley 16/2011.',
   'client.credit.info.contract_mentions': 'O que ten que dicir o teu contrato',
@@ -6723,6 +6733,8 @@ export const gl: Translation = {
   'client.credit.info.linked_credit': 'Se financia unha compra concreta',
   'client.credit.info.revolving_info': 'A información da túa tarxeta',
   'client.credit.info.card_payoff': 'Canto tardarías en pagar a tarxeta',
+  'client.credit.info.card_adaptation': 'A túa tarxeta e a nova lei',
+  'client.credit.info.late_interest': 'Se te atrasas nun pagamento',
   'client.credit.info.law_change': 'A lei cambia o 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Se as cláusulas do teu contrato son claras e válidas',

@@ -6824,8 +6824,12 @@ export const ro: Translation = {
     'Legea enumeră ce trebuie să cuprindă contractul, cum ar fi rata dobânzii, DAE (TAE), suma totală sau dreptul de retragere (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Ai indicat că în contractul tău lipsește vreuna dintre ele.',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    'Contractul unui card revolving trebuie să avertizeze și că la fiecare decontare rambursezi o parte din capital, că rata poate varia și că, cu rate mai mici, plătești mai mult timp și mai multe dobânzi (art. 31.3).',
   'client.credit.calculation.information.contract_mentions.consequences':
     'Ce se întâmplă dacă lipsește vreuna spune art. {art_faltas}.',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    'Dacă lipsește DAE (TAE), dobânzile se reduc la dobânda legală (art. 74.2). Dacă lipsește altă informație, pot scădea în funcție de prejudiciul pe care ți-l cauzează, cel mult la jumătate sau la dobânda legală, dacă este mai mare (art. 74.3).',
   'client.credit.calculation.information.linked_insurance.apr':
     'Prima unei asigurări intră în DAE (TAE) atunci când asigurarea este obligatorie pentru a obține creditul.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -6866,6 +6870,12 @@ export const ro: Translation = {
     'Cu o datorie de {balance} și plătind {payment} pe lună fără cumpărături noi, ți-ar lua {months} să o plătești și ai plăti {interest} în dobânzi.',
   'client.credit.calculation.information.card_payoff.never':
     'Cu o datorie de {balance}, dobânzile pe lună sunt de aproximativ {interest}: cu o rată de {payment}, datoria nu scade.',
+  'client.credit.calculation.information.card_adaptation':
+    'Dacă cardul tău nu are dată de încheiere sau se reînnoiește singur, contractul lui trebuie adaptat la noua lege în trei luni de la 25-01-2027. Creditorul îți trimite modificările: dacă trec trei luni fără să te opui și continui să folosești cardul, se consideră acceptate. Dacă nu le accepți, cardul se anulează și rambursezi ce datorezi în condițiile dinainte, fără costuri suplimentare (Real Decreto-ley 44/2026, disposición transitoria segunda).',
+  'client.credit.calculation.information.late_interest.rate':
+    'Dacă întârzii cu o plată, dobânda penalizatoare (interés de demora) nu poate depăși dobânda creditului tău plus 3 puncte: la o dobândă de {rate}, {max}. Se percepe doar pentru ce este scadent și neplătit și nu se adaugă la capital (Real Decreto-ley 44/2026, art. 58.5).',
+  'client.credit.calculation.information.late_interest.charges':
+    'Cheltuielile pentru recuperarea acelei plăți trebuie să fie prevăzute în contract, să corespundă costului real, să fie percepute o singură dată pentru fiecare neplată și să fie anunțate înainte, cu termenul în care poți achita (art. 58.1).',
   'client.credit.calculation.information.law_change':
     'Legea creditului de consum se schimbă la 25-01-2027: Real Decreto-ley 44/2026 se va aplica contractelor încheiate din acea zi. Aici se aplică Ley 16/2011.',
   'client.credit.info.contract_mentions': 'Ce trebuie să cuprindă contractul tău',
@@ -6877,6 +6887,8 @@ export const ro: Translation = {
   'client.credit.info.linked_credit': 'Dacă finanțează o cumpărare anume',
   'client.credit.info.revolving_info': 'Informațiile despre cardul tău',
   'client.credit.info.card_payoff': 'Cât ți-ar lua să plătești cardul',
+  'client.credit.info.card_adaptation': 'Cardul tău și noua lege',
+  'client.credit.info.late_interest': 'Dacă întârzii cu o plată',
   'client.credit.info.law_change': 'Legea se schimbă la 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Dacă clauzele din contractul tău sunt clare și valabile',

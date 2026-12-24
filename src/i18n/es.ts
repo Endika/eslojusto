@@ -5358,8 +5358,12 @@ export const es = {
     'La ley lista lo que tiene que decir el contrato, como el tipo de interés, la TAE, el importe total o el derecho a desistir (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Has indicado que a tu contrato le falta alguna.',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    'El de una tarjeta revolving tiene que avisar además de que en cada liquidación devuelves una parte del capital, de que la cuota puede variar y de que con cuotas más bajas tardas más en pagar y pagas más intereses (art. 31.3).',
   'client.credit.calculation.information.contract_mentions.consequences':
     'Lo que pasa si falta alguna lo dice el art. {art_faltas}.',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    'Si falta la TAE, los intereses se quedan en el interés legal (art. 74.2). Si falta otro dato, pueden bajar según el perjuicio que te cause, como mucho a la mitad o al interés legal si es mayor (art. 74.3).',
   'client.credit.calculation.information.linked_insurance.apr':
     'La prima de un seguro entra en la TAE cuando el seguro es obligatorio para obtener el crédito.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -5400,6 +5404,12 @@ export const es = {
     'Con una deuda de {balance} y pagando {payment} al mes sin nuevas compras, tardarías {months} en pagarla y pagarías {interest} de intereses.',
   'client.credit.calculation.information.card_payoff.never':
     'Con una deuda de {balance}, los intereses del mes son unos {interest}: con una cuota de {payment} la deuda no baja.',
+  'client.credit.calculation.information.card_adaptation':
+    'Si tu tarjeta no tiene fecha de fin o se renueva sola, su contrato tiene que adaptarse a la nueva ley en tres meses desde el 25-01-2027. El prestamista te manda los cambios: si pasan tres meses sin que te opongas y sigues usando la tarjeta, cuentan como aceptados. Si no los aceptas, la tarjeta se cancela y devuelves lo que debes con las condiciones de antes, sin coste añadido (Real Decreto-ley 44/2026, disposición transitoria segunda).',
+  'client.credit.calculation.information.late_interest.rate':
+    'Si te retrasas en un pago, el interés de demora no puede pasar del interés de tu crédito más 3 puntos: con tu {rate}, el {max}. Solo se cobra sobre lo vencido y sin pagar, y no se suma al capital (Real Decreto-ley 44/2026, art. 58.5).',
+  'client.credit.calculation.information.late_interest.charges':
+    'Los gastos por gestionar ese impago tienen que estar en el contrato, corresponder a lo que de verdad cuesta, cobrarse una sola vez por cada impago y anunciarse antes, con el plazo para ponerte al día (art. 58.1).',
   'client.credit.calculation.information.law_change':
     'La ley de crédito al consumo cambia el 25-01-2027: el Real Decreto-ley 44/2026 se aplicará a los contratos celebrados desde ese día. Aquí se aplica la Ley 16/2011.',
 
@@ -5412,6 +5422,8 @@ export const es = {
   'client.credit.info.linked_credit': 'Si financia una compra concreta',
   'client.credit.info.revolving_info': 'La información de tu tarjeta',
   'client.credit.info.card_payoff': 'Cuánto tardarías en pagar la tarjeta',
+  'client.credit.info.card_adaptation': 'Tu tarjeta y la nueva ley',
+  'client.credit.info.late_interest': 'Si te retrasas en un pago',
   'client.credit.info.law_change': 'La ley cambia el 25-01-2027',
 
   'client.credit.unchecked.clause_transparency':
