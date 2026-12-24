@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.129.0](https://github.com/Endika/eslojusto/compare/v1.128.0...v1.129.0) (2026-12-24)
+
+
+### Features
+
+* **web:** explain the 2027 credit law in the guides ([cfc90cb](https://github.com/Endika/eslojusto/commit/cfc90cbfab92e531a8f228b14cfd034d14c9ed69))
+
 ## [1.128.0](https://github.com/Endika/eslojusto/compare/v1.127.0...v1.128.0) (2026-12-24)
 
 
