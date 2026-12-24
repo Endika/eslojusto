@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.127.0](https://github.com/Endika/eslojusto/compare/v1.126.0...v1.127.0) (2026-12-24)
+
+
+### Features
+
+* **credit:** tell what the new law asks of a contract and of late interest ([5342df1](https://github.com/Endika/eslojusto/commit/5342df181cbfafc8b8a56b68c224906c0ee23aa4))
+
 ## [1.126.0](https://github.com/Endika/eslojusto/compare/v1.125.0...v1.126.0) (2026-12-24)
 
 
