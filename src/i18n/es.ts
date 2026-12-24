@@ -4850,7 +4850,6 @@ export const es = {
   'credit.guide.case_law_unverified':
     'criterio del Tribunal Supremo, sin comprobar en el texto de la sentencia',
   'credit.guide.official_data': 'dato oficial',
-  'credit.guide.draft': 'en tramitación: no se aplica',
   'credit.guide.apr.title': 'Qué es la TAE y qué entra en ella',
   'credit.guide.apr.p1':
     'La TAE, la tasa anual equivalente, expresa en un porcentaje anual el coste total del crédito: los intereses, las comisiones y gastos que pagas por él y la prima de un seguro cuando es obligatorio para obtenerlo. La ley fija cómo se calcula, con una fórmula y unos supuestos (art. 32 y anexo I de la Ley 16/2011).',
@@ -4889,9 +4888,9 @@ export const es = {
     'Con una tarjeta revolving devuelves lo que gastas en cuotas mensuales, fijas o en un porcentaje de la deuda, y lo que devuelves vuelve a estar disponible. Los intereses se cobran sobre lo que debes: con una cuota baja, la deuda puede tardar años en bajar, o no bajar. La revisión te dice cuántos meses tardarías en pagarla sin nuevas compras.',
   'credit.guide.revolving.p2':
     'Para calcular su TAE, la ley supone que dispones de todo el límite y lo devuelves en un año, en 12 cuotas (anexo I, parte II). La orden de transparencia bancaria prevé que una tarjeta revolving informe al menos cada trimestre de lo que se debe, el tipo, la cuota y cuándo y por cuánto acabarías de pagarla (art. 33 quinquies), y que, si lo pides, te den en 5 días hábiles lo pagado y lo que se debe, con su desglose, y un cuadro de amortización (art. 33 sexies); no se ha comprobado a qué entidades y contratos anteriores llega.',
-  'credit.guide.law_change.title': 'La ley va a cambiar',
+  'credit.guide.law_change.title': 'La ley cambia el 25-01-2027',
   'credit.guide.law_change.p1':
-    'La Directiva (UE) 2023/2225, de crédito al consumo, se aplicará a partir del 20-11-2026, y la ley que la traspone a España aún está en tramitación: hay un anteproyecto de 7 de enero de 2026. Mientras no se publique, la revisión aplica la Ley 16/2011 a los contratos celebrados desde el 25-09-2011, cuando entró en vigor (disposición final séptima y disposición transitoria), y nada de lo que prevé el anteproyecto cambia un resultado.',
+    'El Real Decreto-ley 44/2026, de contratos de créditos al consumo, ya está publicado y convalidado. Entra en vigor el 25-01-2027 y sustituye a la Ley 16/2011 en los contratos celebrados desde ese día; a los anteriores no se les aplica, salvo en lo que dicen sus disposiciones transitorias. Desde el 25-02-2027, los contratos nuevos tienen un tope general del 22 % TAE hasta que se apruebe el reglamento, y, desde la primera liquidación posterior a esa fecha, el interés anual de las tarjetas y líneas de crédito sin fecha de fin que ya tengas no podrá pasar del 22 %, salvo que el prestamista las cancele. La revisión aplica la Ley 16/2011 a los contratos celebrados desde el 25-09-2011, cuando entró en vigor (disposición final séptima y disposición transitoria).',
   'credit.guide.channels.title': 'Dónde informarte gratis',
   'credit.guide.channels.p1':
     'Solo canales oficiales y gratuitos: esta página no enlaza a despachos ni a empresas que gestionan casos.',
@@ -4916,7 +4915,7 @@ export const es = {
     'La Ley 16/2011 se aplica a los contratos celebrados desde el 25-09-2011; los anteriores los regían otras reglas, que aquí no se calculan. A una tarjeta revolving anterior sí se le compara la TAE con el tipo medio, porque el criterio del Tribunal Supremo no depende de la fecha del contrato; si es anterior a junio de 2010, con el 19,32 % que tomó el tribunal para esos contratos.',
   'credit.faq.new_law': '¿Va a cambiar la ley de crédito al consumo?',
   'credit.faq.new_law_answer':
-    'Sí. La Directiva (UE) 2023/2225 se aplicará a partir del 20-11-2026 y la ley que la traspone a España aún está en tramitación. Mientras no se publique, la revisión aplica la Ley 16/2011.',
+    'Sí, el 25-01-2027. Ese día entra en vigor el Real Decreto-ley 44/2026 para los contratos celebrados desde entonces, y desde el 25-02-2027 los contratos nuevos tienen un tope general del 22 % TAE. La revisión aplica la Ley 16/2011.',
   'credit.faq.data': '¿Qué pasa con los datos que escribo?',
   'credit.faq.data_answer':
     'Todo se calcula en tu dispositivo: lo que escribes no sale de él ni se guarda. La revisión no pide tu nombre, tu DNI ni tu número de cuenta. De tu visita solo se mide, sin cookies, por qué hojas pasas y el resultado en códigos de una lista cerrada, nunca tus cifras, tus fechas ni el nombre del prestamista.',
@@ -5367,7 +5366,7 @@ export const es = {
   'client.credit.calculation.information.card_payoff.never':
     'Con una deuda de {balance}, los intereses del mes son unos {interest}: con una cuota de {payment} la deuda no baja.',
   'client.credit.calculation.information.law_change':
-    'La ley de crédito al consumo va a cambiar: la nueva directiva europea se aplica desde el 20-11-2026 y la ley que la traspone aún está en tramitación. Aquí se aplica la ley vigente, la Ley 16/2011.',
+    'La ley de crédito al consumo cambia el 25-01-2027: el Real Decreto-ley 44/2026 se aplicará a los contratos celebrados desde ese día. Aquí se aplica la Ley 16/2011.',
 
   'client.credit.info.contract_mentions': 'Lo que tiene que decir tu contrato',
   'client.credit.info.linked_insurance': 'El seguro ligado al crédito',
@@ -5376,7 +5375,7 @@ export const es = {
   'client.credit.info.linked_credit': 'Si financia una compra concreta',
   'client.credit.info.revolving_info': 'La información de tu tarjeta',
   'client.credit.info.card_payoff': 'Cuánto tardarías en pagar la tarjeta',
-  'client.credit.info.law_change': 'La ley va a cambiar',
+  'client.credit.info.law_change': 'La ley cambia el 25-01-2027',
 
   'client.credit.unchecked.clause_transparency':
     'Si las cláusulas de tu contrato son claras y válidas',

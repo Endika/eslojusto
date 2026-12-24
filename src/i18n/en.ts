@@ -6278,7 +6278,6 @@ export const en: Translation = {
   'credit.guide.case_law_unverified':
     'interpretation of the Tribunal Supremo (Supreme Court), not checked against the text of the ruling',
   'credit.guide.official_data': 'official data',
-  'credit.guide.draft': 'going through parliament: does not apply',
   'credit.guide.apr.title': 'What the APR (TAE) is and what goes into it',
   'credit.guide.apr.p1':
     'The APR (TAE, tasa anual equivalente) expresses the total cost of the credit as an annual percentage: the interest, the fees and costs you pay for it, and the premium of an insurance policy when it is required to obtain the credit. The law sets how it is calculated, with a formula and some assumptions (art. 32 and annex I of Ley 16/2011).',
@@ -6317,9 +6316,9 @@ export const en: Translation = {
     'With a revolving card you repay what you spend in monthly instalments, fixed or as a percentage of the debt, and what you repay becomes available again. Interest is charged on what you owe: with a low instalment, the debt can take years to go down, or not go down at all. The review tells you how many months it would take you to pay it off without new purchases.',
   'credit.guide.revolving.p2':
     'To calculate its APR (TAE), the law assumes that you draw down the whole limit and repay it in one year, in 12 instalments (annex I, part II). The banking transparency order (orden de transparencia bancaria) provides that a revolving card must report at least every quarter on what is owed, the rate, the instalment, and when and for how much you would finish paying it off (art. 33 quinquies), and that, if you ask, you must be given within 5 working days what has been paid and what is owed, broken down, and a repayment schedule (art. 33 sexies); it has not been checked which lenders and earlier contracts it covers.',
-  'credit.guide.law_change.title': 'The law is going to change',
+  'credit.guide.law_change.title': 'The law changes on 25-01-2027',
   'credit.guide.law_change.p1':
-    'Directive (EU) 2023/2225 on consumer credit will apply from 20-11-2026, and the law transposing it in Spain is still going through parliament: there is a draft bill (anteproyecto) of 7 January 2026. Until it is published, the review applies Ley 16/2011 to contracts entered into from 25-09-2011, when it came into force (seventh final provision and transitional provision), and nothing in the draft bill changes a result.',
+    'Real Decreto-ley 44/2026 on consumer credit contracts has been published and validated by Congress. It comes into force on 25-01-2027 and replaces Ley 16/2011 for contracts entered into from that day; it does not apply to earlier ones, except where its transitional provisions say so. From 25-02-2027, new contracts have a general cap of 22 % APR (TAE) until the implementing regulation is approved, and, from the first billing period after that date, the yearly interest on cards and credit lines with no end date that you already have cannot go over 22 %, unless the lender cancels them. The review applies Ley 16/2011 to contracts entered into from 25-09-2011, when it came into force (seventh final provision and transitional provision).',
   'credit.guide.channels.title': 'Where to find free information',
   'credit.guide.channels.p1':
     'Only official, free channels: this page does not link to law firms or to companies that handle cases.',
@@ -6344,7 +6343,7 @@ export const en: Translation = {
     "Ley 16/2011 applies to contracts entered into from 25-09-2011; earlier ones were governed by other rules, which are not calculated here. For an earlier revolving card the APR (TAE) is still compared with the average rate, because the Tribunal Supremo's interpretation does not depend on the date of the contract; if it is from before June 2010, with the 19,32 % the court took for those contracts.",
   'credit.faq.new_law': 'Is the consumer credit law going to change?',
   'credit.faq.new_law_answer':
-    'Yes. Directive (EU) 2023/2225 will apply from 20-11-2026 and the law transposing it in Spain is still going through parliament. Until it is published, the review applies Ley 16/2011.',
+    'Yes, on 25-01-2027. That day Real Decreto-ley 44/2026 comes into force for contracts entered into from then on, and from 25-02-2027 new contracts have a general cap of 22 % APR (TAE). The review applies Ley 16/2011.',
   'credit.faq.data': 'What happens to the data I enter?',
   'credit.faq.data_answer':
     "Everything is calculated on your device: what you enter does not leave it and is not stored. The review does not ask for your name, your DNI or your account number. Of your visit, only which sheets you go through and the result, as codes from a closed list, are measured, without cookies; never your figures, your dates or the lender's name.",
@@ -6780,7 +6779,7 @@ export const en: Translation = {
   'client.credit.calculation.information.card_payoff.never':
     'With a debt of {balance}, the interest for the month is about {interest}: with an instalment of {payment} the debt does not go down.',
   'client.credit.calculation.information.law_change':
-    'The consumer credit law is going to change: the new European directive applies from 20-11-2026 and the law transposing it is still going through parliament. Here the law in force, Ley 16/2011, is applied.',
+    'The consumer credit law changes on 25-01-2027: Real Decreto-ley 44/2026 will apply to contracts entered into from that day. Here Ley 16/2011 is applied.',
   'client.credit.info.contract_mentions': 'What your contract has to state',
   'client.credit.info.linked_insurance': 'The insurance linked to the credit',
   'client.credit.info.unused_premium': 'The unused premium',
@@ -6788,7 +6787,7 @@ export const en: Translation = {
   'client.credit.info.linked_credit': 'If it finances a specific purchase',
   'client.credit.info.revolving_info': 'The information about your card',
   'client.credit.info.card_payoff': 'How long it would take you to pay off the card',
-  'client.credit.info.law_change': 'The law is going to change',
+  'client.credit.info.law_change': 'The law changes on 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Whether the clauses in your contract are clear and valid',
   'client.credit.unchecked.insurance_required': 'Whether an insurance policy was really required',

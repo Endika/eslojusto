@@ -5876,7 +5876,6 @@ export const zh: Translation = {
   'credit.guide.case_law': '西班牙最高法院的判例',
   'credit.guide.case_law_unverified': '西班牙最高法院的判例，尚未对照判决原文核查',
   'credit.guide.official_data': '官方数据',
-  'credit.guide.draft': '正在审议中：不适用',
   'credit.guide.apr.title': '什么是 TAE，其中包括哪些费用',
   'credit.guide.apr.p1':
     'TAE，即年化实际利率（tasa anual equivalente），以年百分比表示贷款的总成本：利息、您为贷款支付的手续费和其他费用，以及在保险是获得贷款的必要条件时的保费。法律规定了它的计算方法，包括一个公式和若干假设（Ley 16/2011 的 art. 32 y anexo I）。',
@@ -5915,9 +5914,9 @@ export const zh: Translation = {
     '使用循环信用卡时，您按月分期偿还消费金额，每期金额固定或为欠款的一定百分比，已还的额度可以再次使用。利息按您的欠款计算：如果每期还款额较低，欠款可能要好几年才会减少，甚至不会减少。核查会告诉您，在不再消费的情况下需要多少个月才能还清。',
   'credit.guide.revolving.p2':
     '计算其 TAE 时，法律假设您用完全部额度，并在一年内分12期还清（anexo I, parte II）。银行透明度部令（orden de transparencia bancaria）规定，循环信用卡至少每季度告知欠款金额、利率、每期还款额，以及您何时、以多少金额还清（art. 33 quinquies）；如果您提出要求，须在5个工作日（hábiles）内提供已付款项和欠款金额及其明细，以及还款计划表（art. 33 sexies）。尚未核查这些规定适用于哪些机构和此前的合同。',
-  'credit.guide.law_change.title': '法律即将修改',
+  'credit.guide.law_change.title': '法律将于25-01-2027变更',
   'credit.guide.law_change.p1':
-    '关于消费信贷的 Directiva (UE) 2023/2225 将自20-11-2026起适用，而将其转化为西班牙法律的法案仍在审议中：已有一份2026年一月7日的法律草案初稿（anteproyecto）。在该法律公布之前，核查对自25-09-2011（该法生效之日）起签订的合同适用 Ley 16/2011（disposición final séptima y disposición transitoria），法律草案初稿中的任何规定都不会改变结果。',
+    '关于消费信贷合同的 Real Decreto-ley 44/2026 已经公布并获众议院确认。它自25-01-2027起生效，对自该日起签订的合同取代 Ley 16/2011；除其过渡条款（disposiciones transitorias）另有规定外，不适用于此前的合同。自25-02-2027起，在实施条例获批之前，新合同的一般上限为22 % TAE；自该日之后的首个结算期起，您已持有的无固定期限的信用卡和信贷额度，年利率不得超过22 %，除非贷款人将其取消。核查对自25-09-2011（该法生效之日）起签订的合同适用 Ley 16/2011（disposición final séptima y disposición transitoria）。',
   'credit.guide.channels.title': '免费咨询的渠道',
   'credit.guide.channels.p1':
     '只列出免费的官方渠道：本页面不链接到律师事务所，也不链接到代理案件的公司。',
@@ -5942,7 +5941,7 @@ export const zh: Translation = {
     'Ley 16/2011 适用于自25-09-2011起签订的合同；此前的合同受其他规则约束，这里不作计算。不过，对于此前的循环信用卡，核查仍会将其 TAE 与平均利率对比，因为西班牙最高法院的判例不取决于合同日期；如果早于2010年六月，则与法院为这类合同采用的19,32 %对比。',
   'credit.faq.new_law': '消费信贷法会修改吗？',
   'credit.faq.new_law_answer':
-    '会。Directiva (UE) 2023/2225 将自20-11-2026起适用，而将其转化为西班牙法律的法案仍在审议中。在该法律公布之前，核查适用 Ley 16/2011。',
+    '会，在25-01-2027。Real Decreto-ley 44/2026 自该日起对此后签订的合同生效；自25-02-2027起，新合同的一般上限为22 % TAE。核查适用 Ley 16/2011。',
   'credit.faq.data': '我填写的数据会怎样处理？',
   'credit.faq.data_answer':
     '一切都在您的设备上计算：您填写的内容不会离开设备，也不会保存。核查不要求您提供姓名、DNI 或账号。关于您的访问，只在不使用 cookie 的情况下统计您浏览了哪些表格，以及以固定列表中的代码表示的结果，绝不统计您的数字、日期或贷款方名称。',
@@ -6333,7 +6332,7 @@ export const zh: Translation = {
   'client.credit.calculation.information.card_payoff.never':
     '欠款为{balance}，每月的利息约为{interest}：每期还款{payment}的话，欠款不会减少。',
   'client.credit.calculation.information.law_change':
-    '消费信贷法即将修改：新的欧盟指令自20-11-2026起适用，而将其转化为西班牙法律的法案仍在审议中。这里适用现行法律，即 Ley 16/2011。',
+    '消费信贷法将于25-01-2027变更：Real Decreto-ley 44/2026 将适用于自该日起签订的合同。这里适用 Ley 16/2011。',
   'client.credit.info.contract_mentions': '您的合同必须写明的内容',
   'client.credit.info.linked_insurance': '与贷款捆绑的保险',
   'client.credit.info.unused_premium': '尚未使用的保费',
@@ -6341,7 +6340,7 @@ export const zh: Translation = {
   'client.credit.info.linked_credit': '如果贷款用于某一特定购买',
   'client.credit.info.revolving_info': '您信用卡的信息',
   'client.credit.info.card_payoff': '还清信用卡需要多长时间',
-  'client.credit.info.law_change': '法律即将修改',
+  'client.credit.info.law_change': '法律将于25-01-2027变更',
   'client.credit.unchecked.clause_transparency': '您合同中的条款是否清楚、是否有效',
   'client.credit.unchecked.insurance_required': '某项保险是否确实是必要条件',
   'client.credit.unchecked.default_charges': '逾期手续费',

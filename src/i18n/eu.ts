@@ -6317,7 +6317,6 @@ export const eu: Translation = {
   'credit.guide.case_law_unverified':
     'Tribunal Supremoaren irizpidea, epaiaren testuan egiaztatu gabe',
   'credit.guide.official_data': 'datu ofiziala',
-  'credit.guide.draft': 'izapidetzen: ez da aplikatzen',
   'credit.guide.apr.title': 'Zer den TAEa eta zer sartzen den haren barruan',
   'credit.guide.apr.p1':
     'TAEak, urteko tasa baliokideak, kredituaren kostu osoa adierazten du urteko ehuneko batean: interesak, haren truke ordaintzen dituzun komisioak eta gastuak, eta aseguru baten prima, kreditua lortzeko derrigorrezkoa denean. Legeak finkatzen du nola kalkulatzen den, formula batekin eta zenbait suposiziorekin (Ley 16/2011, art. 32 eta anexo I).',
@@ -6356,9 +6355,9 @@ export const eu: Translation = {
     'Revolving txartel batekin, gastatzen duzuna hileko kuotetan itzultzen duzu, kuota finkoetan edo zorraren ehuneko batean, eta itzultzen duzuna berriro erabilgarri geratzen da. Interesak zor duzunaren gainean kobratzen dira: kuota txiki batekin, zorrak urteak behar ditzake jaisteko, edo ez jaitsi inoiz. Berrikuspenak esaten dizu zenbat hilabete beharko zenituzkeen hura ordaintzeko, erosketa berririk gabe.',
   'credit.guide.revolving.p2':
     'Haren TAEa kalkulatzeko, legeak suposatzen du muga osoa erabiltzen duzula eta urtebetean itzultzen duzula, 12 kuotatan (anexo I, parte II). Banku-gardentasunaren aginduak aurreikusten du revolving txartel batek gutxienez hiru hilean behin jakinaraztea zer zor den, tasa, kuota eta noiz eta zenbatean amaituko zenukeen ordaintzen (art. 33 quinquies), eta, eskatzen baduzu, 5 egun baliodunean ordaindutakoa eta zor dena ematea, banakatuta, eta amortizazio-taula bat (art. 33 sexies); ez da egiaztatu zer erakundetara eta aurreko zer kontratutara iristen den.',
-  'credit.guide.law_change.title': 'Legea aldatu egingo da',
+  'credit.guide.law_change.title': 'Legea 25-01-2027an aldatuko da',
   'credit.guide.law_change.p1':
-    'Directiva (UE) 2023/2225 zuzentaraua, kontsumo-kredituari buruzkoa, 20-11-2026tik aurrera aplikatuko da, eta Espainiara transposatzen duen legea izapidetzen ari da oraindik: 2026ko urtarrilaren 7ko aurreproiektu bat dago. Argitaratzen ez den bitartean, berrikuspenak Ley 16/2011 legea aplikatzen die 25-09-2011tik aurrera egindako kontratuei, orduan sartu baitzen indarrean (disposición final séptima eta disposición transitoria), eta aurreproiektuak aurreikusten duenetik ezerk ez du emaitzarik aldatzen.',
+    'Real Decreto-ley 44/2026, kontsumo-kredituen kontratuei buruzkoa, argitaratuta eta baliozkotuta dago. 25-01-2027an sartuko da indarrean, eta Ley 16/2011 legea ordeztuko du egun horretatik aurrera egindako kontratuetan; aurrekoei ez zaie aplikatzen, bere xedapen iragankorrek (disposiciones transitorias) diotenean izan ezik. 25-02-2027tik aurrera, kontratu berriek 22 %-eko TAE muga orokorra izango dute erregelamendua onartu arte, eta, data horren ondorengo lehen likidaziotik aurrera, dagoeneko dituzun amaiera-datarik gabeko txartelen eta kreditu-lerroen urteko interesa ezin izango da 22 %-tik gorakoa izan, mailegu-emaileak bertan behera uzten ez baditu. Berrikuspenak Ley 16/2011 legea aplikatzen die 25-09-2011tik aurrera egindako kontratuei, orduan sartu baitzen indarrean (disposición final séptima eta disposición transitoria).',
   'credit.guide.channels.title': 'Non informatu doan',
   'credit.guide.channels.p1':
     'Kanal ofizialak eta doakoak bakarrik: orri honek ez du kasuak kudeatzen dituzten bulegoetarako edo enpresetarako estekarik jartzen.',
@@ -6383,7 +6382,7 @@ export const eu: Translation = {
     'Ley 16/2011 legea 25-09-2011tik aurrera egindako kontratuei aplikatzen zaie; aurrekoak beste arau batzuek arautzen zituzten, eta horiek ez dira hemen kalkulatzen. Aurreko revolving txartel bati, ordea, TAEa batez besteko tasarekin alderatzen zaio, Tribunal Supremoaren irizpidea ez baitago kontratuaren dataren mende; 2010eko ekaina baino lehenagokoa bada, auzitegiak kontratu horietarako hartu zuen 19,32 %-arekin.',
   'credit.faq.new_law': 'Aldatu egingo da kontsumo-kredituaren legea?',
   'credit.faq.new_law_answer':
-    'Bai. Directiva (UE) 2023/2225 zuzentaraua 20-11-2026tik aurrera aplikatuko da, eta Espainiara transposatzen duen legea izapidetzen ari da oraindik. Argitaratzen ez den bitartean, berrikuspenak Ley 16/2011 legea aplikatzen du.',
+    'Bai, 25-01-2027an. Egun horretan sartuko da indarrean Real Decreto-ley 44/2026, ordutik aurrera egindako kontratuentzat, eta 25-02-2027tik aurrera kontratu berriek 22 %-eko TAE muga orokorra izango dute. Berrikuspenak Ley 16/2011 legea aplikatzen du.',
   'credit.faq.data': 'Zer gertatzen da idazten ditudan datuekin?',
   'credit.faq.data_answer':
     'Dena zure gailuan kalkulatzen da: idazten duzuna ez da handik ateratzen, eta ez da gordetzen. Berrikuspenak ez dizu eskatzen zure izena, zure DNIa edo zure kontu-zenbakia. Zure bisitatik, cookierik gabe, zer urratsetatik igarotzen zaren eta emaitza bakarrik neurtzen dira, zerrenda itxi bateko kodeetan; inoiz ez zure zifrak, zure datak edo mailegu-emailearen izena.',
@@ -6819,7 +6818,7 @@ export const eu: Translation = {
   'client.credit.calculation.information.card_payoff.never':
     'Zorra {balance} izanik, hileko interesak {interest} ingurukoak dira: {payment} kuotarekin, zorra ez da jaisten.',
   'client.credit.calculation.information.law_change':
-    'Kontsumo-kredituaren legea aldatu egingo da: Europako zuzentarau berria 20-11-2026tik aurrera aplikatzen da, eta hura transposatzen duen legea izapidetzen ari da oraindik. Hemen indarrean dagoen legea aplikatzen da, Ley 16/2011 legea.',
+    'Kontsumo-kredituaren legea 25-01-2027an aldatuko da: Real Decreto-ley 44/2026 egun horretatik aurrera egindako kontratuei aplikatuko zaie. Hemen Ley 16/2011 legea aplikatzen da.',
   'client.credit.info.contract_mentions': 'Zure kontratuak esan behar duena',
   'client.credit.info.linked_insurance': 'Kredituari lotutako asegurua',
   'client.credit.info.unused_premium': 'Kontsumitu gabeko prima',
@@ -6827,7 +6826,7 @@ export const eu: Translation = {
   'client.credit.info.linked_credit': 'Erosketa zehatz bat finantzatzen badu',
   'client.credit.info.revolving_info': 'Zure txartelaren informazioa',
   'client.credit.info.card_payoff': 'Txartela ordaintzeko behar zenukeen denbora',
-  'client.credit.info.law_change': 'Legea aldatu egingo da',
+  'client.credit.info.law_change': 'Legea 25-01-2027an aldatuko da',
   'client.credit.unchecked.clause_transparency':
     'Zure kontratuko klausulak argiak eta baliozkoak diren ala ez',
   'client.credit.unchecked.insurance_required': 'Asegurua benetan derrigorrezkoa zen ala ez',

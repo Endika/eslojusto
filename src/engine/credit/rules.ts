@@ -29,7 +29,6 @@ export type StatuteRuleId =
   | 'revolving_info'
   | 'usury_law'
   | 'period_count'
-  | 'directive_notice'
   | 'repayment_under_500'
   | 'withdrawal_cap_12m'
   | 'tae_caps';
@@ -55,10 +54,9 @@ const CC = 'https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763';
 const LCC_ANNEX_2013 = 'https://www.boe.es/buscar/doc.php?id=BOE-A-2013-1338';
 const LRU = 'https://www.boe.es/buscar/act.php?id=BOE-A-1908-5579';
 const OEHA = 'https://www.boe.es/buscar/act.php?id=BOE-A-2011-17015';
-const DCC_2023 = 'https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32023L2225';
-const CONSUMER_CREDIT_BILL =
-  'https://portal.mineco.gob.es/RecursosArticulo/mineco/ministerio/participacion_publica/audiencia/ficheros/ECO_TES_20260108_AP_APL_Credito_Consumo.pdf';
-const BILL_SINCE = '2026-01-07';
+const RDL44 = 'https://www.boe.es/buscar/act.php?id=BOE-A-2026-24702';
+const RDL44_SINCE = '2027-01-25';
+const RDL44_CAPS_SINCE = '2027-02-25';
 
 const rule = (
   id: StatuteRuleId,
@@ -86,6 +84,22 @@ const lcc = (id: StatuteRuleId, article: string, output: RuleOutput): StatuteRul
     `Ley de contratos de crédito al consumo, art. ${article}`,
     `${LCC}#a${article.split(/[.\s]/)[0]}`,
     LCC_SINCE,
+    output,
+  );
+
+const rdl44 = (
+  id: StatuteRuleId,
+  article: string,
+  anchor: string,
+  from: string,
+  output: RuleOutput,
+): StatuteRule =>
+  rule(
+    id,
+    'rdl44_2026',
+    `Real Decreto-ley 44/2026, ${article}`,
+    `${RDL44}#${anchor}`,
+    from,
     output,
   );
 
@@ -155,44 +169,14 @@ export const STATUTE_RULES: Readonly<Record<StatuteRuleId, StatuteRule>> = {
   ),
   // Código Civil 5.1: days run from the day after; months run date to date.
   period_count: rule('period_count', 'cc', 'art. 5.1', `${CC}#art5`, LCC_SINCE, 'date'),
-  // The new consumer credit directive, not yet transposed: a notice, never a rule applied.
-  directive_notice: rule(
-    'directive_notice',
-    'dcc_2023',
-    'pendiente de transposición',
-    DCC_2023,
-    '2026-11-20',
-    'info',
-  ),
-  // The bill, never applied while it is a draft. 49.3.c: no compensation for early repayments under
-  // 500 € in 12 months.
-  repayment_under_500: rule(
-    'repayment_under_500',
-    'consumer_credit_bill',
-    'Anteproyecto de ley de contratos de crédito al consumo, art. 49.3.c',
-    CONSUMER_CREDIT_BILL,
-    BILL_SINCE,
-    'info',
-  ),
-  // 47: withdrawal ends 12 months and 14 days on when the information was never given.
-  withdrawal_cap_12m: rule(
-    'withdrawal_cap_12m',
-    'consumer_credit_bill',
-    'Anteproyecto de ley de contratos de crédito al consumo, art. 47',
-    CONSUMER_CREDIT_BILL,
-    BILL_SINCE,
-    'date',
-  ),
-  // 70 to 72: APR caps set by quarter and segment. The bill leaves the figures to a royal decree, so
-  // there is no table of caps and nothing is compared with one.
-  tae_caps: rule(
-    'tae_caps',
-    'consumer_credit_bill',
-    'Anteproyecto de ley de contratos de crédito al consumo, arts. 70 a 72',
-    CONSUMER_CREDIT_BILL,
-    BILL_SINCE,
-    'info',
-  ),
+  // 46.4.c: no compensation when the credit is repaid in full early for under 500 €.
+  repayment_under_500: rdl44('repayment_under_500', 'art. 46.4.c', 'a4-8', RDL44_SINCE, 'info'),
+  // 44.2: withdrawal ends 12 months and 14 days on when the terms never arrived, unless the
+  // consumer was not told of the right itself.
+  withdrawal_cap_12m: rdl44('withdrawal_cap_12m', 'art. 44.2', 'a4-6', RDL44_SINCE, 'date'),
+  // Third transitional provision: an APR of 22 % at most until the decree that develops arts. 70 to
+  // 72 is in force.
+  tae_caps: rdl44('tae_caps', 'disposición transitoria tercera', 'dt-3', RDL44_CAPS_SINCE, 'info'),
 };
 
 const criterion = (id: CriterionRuleId, source: CreditSourceId): CriterionRule => ({

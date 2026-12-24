@@ -6460,7 +6460,6 @@ export const fr: Translation = {
   'credit.guide.case_law_unverified':
     "jurisprudence (Cour suprême), non vérifiée dans le texte de l'arrêt",
   'credit.guide.official_data': 'donnée officielle',
-  'credit.guide.draft': "en cours d'adoption\u00a0: ne s'applique pas",
   'credit.guide.apr.title': "Ce qu'est le TAEG et ce qu'il comprend",
   'credit.guide.apr.p1':
     "Le TAEG (TAE), le taux annuel effectif global, exprime en pourcentage annuel le coût total du crédit\u00a0: les intérêts, les commissions et frais que vous payez pour l'obtenir et la prime d'une assurance lorsqu'elle est obligatoire pour l'obtenir. La loi fixe sa méthode de calcul, avec une formule et des hypothèses (art. 32 et annexe I de la Ley 16/2011).",
@@ -6499,9 +6498,9 @@ export const fr: Translation = {
     'Avec une carte renouvelable, vous remboursez ce que vous dépensez par mensualités, fixes ou en pourcentage de la dette, et ce que vous remboursez redevient disponible. Les intérêts sont calculés sur ce que vous devez\u00a0: avec une échéance faible, la dette peut mettre des années à baisser, ou ne pas baisser. La vérification vous indique combien de mois il vous faudrait pour la rembourser sans nouveaux achats.',
   'credit.guide.revolving.p2':
     "Pour calculer son TAEG, la loi suppose que vous utilisez toute la limite de crédit et la remboursez en un an, en 12 échéances (annexe I, partie II). L'arrêté sur la transparence bancaire (orden de transparencia bancaria) prévoit qu'une carte renouvelable informe au moins chaque trimestre de ce qui est dû, du taux, de l'échéance et de la date et du montant auxquels vous finiriez de la rembourser (art. 33 quinquies), et que, sur demande, on vous communique en 5 jours ouvrables (hábiles) ce qui a été payé et ce qui est dû, avec le détail, ainsi qu'un tableau d'amortissement (art. 33 sexies)\u00a0; on n'a pas vérifié à quels établissements et à quels contrats antérieurs cela s'étend.",
-  'credit.guide.law_change.title': 'La loi va changer',
+  'credit.guide.law_change.title': 'La loi change le 25-01-2027',
   'credit.guide.law_change.p1':
-    "La directive (UE) 2023/2225, sur le crédit à la consommation, s'appliquera à partir du 20-11-2026, et la loi qui la transpose en Espagne est encore en cours d'adoption\u00a0: il existe un avant-projet (anteproyecto) du 7 janvier 2026. Tant qu'elle n'est pas publiée, la vérification applique la Ley 16/2011 aux contrats conclus depuis le 25-09-2011, date de son entrée en vigueur (disposition finale septième et disposition transitoire), et rien de ce que prévoit l'avant-projet ne modifie un résultat.",
+    "Le Real Decreto-ley 44/2026, sur les contrats de crédit à la consommation, est publié et validé par le Congrès. Il entre en vigueur le 25-01-2027 et remplace la Ley 16/2011 pour les contrats conclus à partir de ce jour\u00a0; il ne s'applique pas aux contrats antérieurs, sauf dans ce que prévoient ses dispositions transitoires. À partir du 25-02-2027, les nouveaux contrats ont un plafond général de 22 % TAE jusqu'à l'adoption du règlement, et, dès la première période de décompte suivant cette date, l'intérêt annuel des cartes et lignes de crédit sans date de fin que vous avez déjà ne pourra pas dépasser 22 %, sauf si le prêteur les résilie. La vérification applique la Ley 16/2011 aux contrats conclus depuis le 25-09-2011, date de son entrée en vigueur (disposition finale septième et disposition transitoire).",
   'credit.guide.channels.title': 'Où vous informer gratuitement',
   'credit.guide.channels.p1':
     'Uniquement des canaux officiels et gratuits\u00a0: cette page ne renvoie ni à des cabinets ni à des entreprises qui gèrent des dossiers.',
@@ -6528,7 +6527,7 @@ export const fr: Translation = {
     "La Ley 16/2011 s'applique aux contrats conclus depuis le 25-09-2011\u00a0; les contrats antérieurs relevaient d'autres règles, qui ne sont pas calculées ici. Pour une carte renouvelable antérieure, le TAEG est tout de même comparé au taux moyen, car le critère de la Cour suprême ne dépend pas de la date du contrat\u00a0; si elle est antérieure à juin 2010, avec les 19,32 % retenus par la Cour pour ces contrats.",
   'credit.faq.new_law': 'La loi sur le crédit à la consommation va-t-elle changer\u00a0?',
   'credit.faq.new_law_answer':
-    "Oui. La directive (UE) 2023/2225 s'appliquera à partir du 20-11-2026 et la loi qui la transpose en Espagne est encore en cours d'adoption. Tant qu'elle n'est pas publiée, la vérification applique la Ley 16/2011.",
+    'Oui, le 25-01-2027. Ce jour-là, le Real Decreto-ley 44/2026 entre en vigueur pour les contrats conclus à partir de cette date, et à partir du 25-02-2027 les nouveaux contrats ont un plafond général de 22 % TAE. La vérification applique la Ley 16/2011.',
   'credit.faq.data': 'Que deviennent les données que je saisis\u00a0?',
   'credit.faq.data_answer':
     "Tout est calculé sur votre appareil\u00a0: ce que vous saisissez n'en sort pas et n'est pas conservé. La vérification ne demande ni votre nom, ni votre DNI, ni votre numéro de compte. De votre visite, seuls sont mesurés, sans cookies, les fiches par lesquelles vous passez et le résultat sous forme de codes d'une liste fermée, jamais vos chiffres, vos dates ni le nom du prêteur.",
@@ -6969,7 +6968,7 @@ export const fr: Translation = {
   'client.credit.calculation.information.card_payoff.never':
     "Avec une dette de {balance}, les intérêts du mois sont d'environ {interest}\u00a0: avec une échéance de {payment}, la dette ne baisse pas.",
   'client.credit.calculation.information.law_change':
-    "La loi sur le crédit à la consommation va changer\u00a0: la nouvelle directive européenne s'applique à partir du 20-11-2026 et la loi qui la transpose est encore en cours d'adoption. C'est la loi en vigueur, la Ley 16/2011, qui est appliquée ici.",
+    "La loi sur le crédit à la consommation change le 25-01-2027\u00a0: le Real Decreto-ley 44/2026 s'appliquera aux contrats conclus à partir de ce jour. C'est la Ley 16/2011 qui est appliquée ici.",
   'client.credit.info.contract_mentions': 'Ce que doit indiquer votre contrat',
   'client.credit.info.linked_insurance': "L'assurance liée au crédit",
   'client.credit.info.unused_premium': 'La part de prime non consommée',
@@ -6977,7 +6976,7 @@ export const fr: Translation = {
   'client.credit.info.linked_credit': "S'il finance un achat précis",
   'client.credit.info.revolving_info': "L'information sur votre carte",
   'client.credit.info.card_payoff': 'Combien de temps il vous faudrait pour rembourser la carte',
-  'client.credit.info.law_change': 'La loi va changer',
+  'client.credit.info.law_change': 'La loi change le 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Si les clauses de votre contrat sont claires et valables',
   'client.credit.unchecked.insurance_required': 'Si une assurance était réellement obligatoire',

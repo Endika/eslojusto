@@ -128,14 +128,13 @@ describe('credit review properties', () => {
     }
   });
 
-  it('changes nothing for contracts concluded before the bill would take effect', SLOW, () => {
+  it('changes nothing for contracts concluded before RDL 44/2026 takes effect', SLOW, () => {
     const g = prng(2026);
     const since = '2020-01-01';
     const enacted = {
       ...CREDIT_NORMS,
-      consumer_credit_bill: {
-        ...CREDIT_NORMS.consumer_credit_bill,
-        status: 'in_force' as const,
+      rdl44_2026: {
+        ...CREDIT_NORMS.rdl44_2026,
         inForceSince: since,
       },
     };

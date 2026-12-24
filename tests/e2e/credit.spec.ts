@@ -494,7 +494,7 @@ test('the page has its title, heading, canonical, JSON-LD, guide and questions',
     'STS 258/2023, de 15 de febrero (Pleno) · criterio del Tribunal Supremo',
   );
   await expect(guide).toContainText('STS 366/2026, de 9 de marzo · criterio del Tribunal Supremo');
-  await expect(guide).toContainText('en tramitación: no se aplica');
+  await expect(guide).toContainText('Entra en vigor el 25-01-2027');
   await expect(guide).toContainText('El Servicio de Reclamaciones del Banco de España.');
   await guide.getByText('¿Cuánto me pueden cobrar por devolver el préstamo antes?').click();
   await expect(page.locator('#faq-credito-amortizar')).toContainText('art. 30.2');

@@ -144,13 +144,13 @@ function payoffBlock(input: CreditInput, norms: NormTable): readonly Information
   ];
 }
 
-// The consumer credit law is about to change: the directive applies from 20-11-2026 and the bill
-// that would transpose it is not law. A notice only.
+// RDL 44/2026 replaces the consumer credit law for contracts concluded from 25-01-2027. A notice
+// only.
 const lawChange = (norms: NormTable): InformationBlock =>
   block(
     'law_change',
     ['information.law_change'],
-    ['directive_notice', 'repayment_under_500', 'withdrawal_cap_12m', 'tae_caps'],
+    ['repayment_under_500', 'withdrawal_cap_12m', 'tae_caps'],
     norms,
   );
 
