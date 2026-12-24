@@ -21,6 +21,7 @@ export type BillsNormId =
   | 'rdl25_2026'
   | 'rdl25_2026_november'
   | 'rdl25_2026_december'
+  | 'rdl49_2026'
   | 'order_iet1491_2013'
   | 'rd897_2017'
   | 'rd88_2026'

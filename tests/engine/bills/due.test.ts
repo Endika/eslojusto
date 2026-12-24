@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { BILLS_NORMS } from '../../../src/engine/bills/data/norms';
 import { BILLS_TABLES } from '../../../src/engine/bills/data/tables';
 import { billsDue, uncoveredOn, type DueDeps, type DueItem } from '../../../src/engine/bills/due';
-import { TABLE_NAMES } from '../../../src/engine/bills/tables';
 import { parseDate, toIso, type CivilDate } from '../../../src/engine/date';
 import { NORMS_BEFORE_FIGURE } from './norms-before-figure';
 
@@ -80,13 +79,12 @@ describe('the bills due list', () => {
         charges: BILLS_TABLES.charges.map((r) => ({ ...r, until: lastDay.charges })),
       },
     });
-    expect(items).toEqual([
+    expect(items.filter((i) => i.kind === 'table_ends')).toEqual([
       { kind: 'table_ends', table: 'charges', lastDay: lastDay.charges },
-      ...TABLE_NAMES.filter((t) => t !== 'meter' && t !== 'charges').map((table) => ({
-        kind: 'table_ends',
-        table,
-        lastDay: '2026-12-31',
-      })),
+      ...(['tolls', 'pvpcMargin', 'socialBonusFunding', 'electricityTax', 'vat'] as const).map(
+        (table) => ({ kind: 'table_ends', table, lastDay: '2026-12-31' }),
+      ),
+      { kind: 'table_ends', table: 'socialBonusDiscount', lastDay: '2027-01-31' },
     ]);
   });
 
@@ -134,8 +132,10 @@ describe('the bills due list', () => {
       billsDue(parseDate('2026-10-09'), beforeFigure).filter(
         (i) => i.kind === 'validation_pending',
       ),
-    ).toEqual([{ kind: 'validation_pending', norm: 'rdl25_2026', since: '2026-10-01' }]);
-    expect(items.some((i) => i.kind === 'validation_pending')).toBe(false);
+    ).toContainEqual({ kind: 'validation_pending', norm: 'rdl25_2026', since: '2026-10-01' });
+    expect(items).not.toContainEqual(
+      expect.objectContaining({ kind: 'validation_pending', norm: 'rdl25_2026' }),
+    );
     expect(items.some((i) => i.kind === 'holidays_missing')).toBe(false);
     expect(billsDue(parseDate('2027-01-04'), deps)).toContainEqual({
       kind: 'holidays_missing',
@@ -195,8 +195,6 @@ describe('the tables a bill needs', () => {
       'socialBonusFunding',
       'electricityTax',
       'vat',
-      'socialBonusDiscount',
-      'socialBonusCaps',
       'holidays',
     ]);
   });

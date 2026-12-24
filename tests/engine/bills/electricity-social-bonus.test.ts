@@ -68,11 +68,42 @@ describe('a social bonus that cannot be checked', () => {
     }
   });
 
-  it('in 2027 is pending an official figure', () => {
+  it('in February 2027 is pending an official figure', () => {
     const f = only(
-      check({}, { readingFrom: parseDate('2026-12-15'), readingTo: parseDate('2027-01-14') }),
+      check({}, { readingFrom: parseDate('2027-01-15'), readingTo: parseDate('2027-02-14') }),
     );
     expect(f.status).toBe('pending_official_data');
+  });
+});
+
+// Art. 17 RDL 49/2026 takes the discounts of 2026 to 31-01-2027.
+describe('a social bonus in January 2027', () => {
+  const january = (status: 'pending_validation' | 'in_force') => {
+    const norms = { ...BILLS_NORMS, rdl49_2026: { ...BILLS_NORMS.rdl49_2026, status } };
+    const item = checkSocialBonus(
+      juneBill({
+        readingFrom: parseDate('2026-12-31'),
+        readingTo: parseDate('2027-01-30'),
+        socialBonus: bonus({}),
+      }),
+      { ...deps, norms },
+    );
+    if (item === null) throw new Error('no social bonus item');
+    return only(item);
+  };
+
+  it('is not checked while the Congress has not validated the decree', () => {
+    const f = january('pending_validation');
+    expect(f).toMatchObject({ status: 'not_checkable', amount: null });
+    expect(f.calculation).toEqual([say('official.pending')]);
+  });
+
+  it('keeps the 42,5 % and the caps of annex I once validated', () => {
+    const f = january('in_force');
+    expect(f.status).toBe('matches');
+    expect(f.calculation).toContainEqual(
+      say('bonus.lowest', { percent: { percent: 42.5 }, euros: { euros: 10.83 } }),
+    );
   });
 });
 
