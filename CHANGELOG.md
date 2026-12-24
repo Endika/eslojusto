@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.123.0](https://github.com/Endika/eslojusto/compare/v1.122.1...v1.123.0) (2026-12-24)
+
+
+### Features
+
+* **credit:** load the Bank of Spain's September and October rates ([a13f827](https://github.com/Endika/eslojusto/commit/a13f82781983f49b81f86975344939d09dd97470))
+
 ## [1.122.1](https://github.com/Endika/eslojusto/compare/v1.122.0...v1.122.1) (2026-12-24)
 
 
