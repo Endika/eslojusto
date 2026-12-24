@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.122.1](https://github.com/Endika/eslojusto/compare/v1.122.0...v1.122.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **credit:** cite the consumer credit decree already published ([e36bda0](https://github.com/Endika/eslojusto/commit/e36bda08f9cd58835010e82167e5eb513d200279))
+
 ## [1.122.0](https://github.com/Endika/eslojusto/compare/v1.121.1...v1.122.0) (2026-12-24)
 
 
