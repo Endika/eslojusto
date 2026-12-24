@@ -6576,7 +6576,8 @@ export const en: Translation = {
     'To review: the APR (TAE) in your contract is higher than the one that comes from its figures ({declarada} against {calculada})',
   'client.credit.status.contract_missing': 'Your contract does not state the APR (TAE)',
   'client.credit.status.unsolvable': 'To review: these figures do not produce an APR (TAE)',
-  'client.credit.status.above_general_cap': 'Above the general cap in art. 30 ({importe})',
+  'client.credit.status.above_general_cap':
+    'Above the general cap in art. {art_reembolso} ({importe})',
   'client.credit.status.within_cap': 'Within the cap',
   'client.credit.status.charged_without_basis': 'Charged in excess ({importe})',
   'client.credit.status.nothing_charged':
@@ -6616,11 +6617,13 @@ export const en: Translation = {
   'client.credit.calculation.scope.mortgage':
     'This review is for consumer credit without a mortgage: a loan secured by a mortgage has other rules, which are not calculated here.',
   'client.credit.calculation.scope.lease_without_purchase':
-    'The consumer credit law excludes leasing (renting) with no obligation to buy the goods at the end (art. 3), so it is not calculated here.',
+    'The consumer credit law excludes leasing (renting) with no obligation to buy the goods at the end (Ley 16/2011, art. 3; Real Decreto-ley 44/2026, art. 4.g), so it is not calculated here.',
   'client.credit.calculation.scope.business':
-    'The consumer credit law is for people who take out credit for purposes outside their business or profession (art. 2): credit for your business falls outside this review.',
+    'The consumer credit law is for people who take out credit for purposes outside their business or profession (Ley 16/2011, art. 2; Real Decreto-ley 44/2026, art. 2.c): credit for your business falls outside this review.',
   'client.credit.calculation.scope.under_200':
-    'The consumer credit law excludes credit of less than 200 € (art. 3), so it is not calculated here.',
+    'The consumer credit law excludes credit of less than 200 € (Ley 16/2011, art. 3), so it is not calculated here.',
+  'client.credit.calculation.scope.over_100k':
+    'From 25-01-2027, the law excludes credit of more than 100.000 € (Real Decreto-ley 44/2026, art. 4.c), except credit for renovating a home with no security over property. That case is not told apart here, so it is not calculated.',
   'client.credit.calculation.scope.before_lcc':
     'You took it out before 25-09-2011, when Ley 16/2011 on consumer credit contracts came into force: it was governed by other rules, which are not calculated here.',
   'client.credit.calculation.scope.indicator_only':
@@ -6633,10 +6636,12 @@ export const en: Translation = {
     'Your contract states {declared}: it matches to one decimal place the one that comes from its figures.',
   'client.credit.calculation.apr.contract_lower':
     'Your contract states {declared}, less than the one that comes from its figures ({apr}). If a cost or insurance is missing from what you have entered, the figure changes. The law deals with this case in its art. 21.4, which says that its consequences will be adjusted (se modularán); no amount is calculated here.',
+  'client.credit.calculation.apr.contract_lower_rdl44':
+    'Your contract states {declared}, less than the one that comes from its figures ({apr}). If a cost or insurance is missing from what you have entered, the figure changes. Real Decreto-ley 44/2026 requires the contract to state the TAE (art. 31.2.g), but it does not say what follows if the one stated is lower than the real one; no amount is calculated here.',
   'client.credit.calculation.apr.contract_higher':
     'Your contract states {declared}, more than the one that comes from its figures ({apr}). It may be due to a cost or insurance missing from what you have entered.',
   'client.credit.calculation.apr.contract_missing':
-    'You have indicated that your contract does not state the APR (TAE). For that case, the law says that your obligation is reduced to paying the statutory interest (interés legal) in the agreed instalments (art. 21.2); no figure is calculated here.',
+    'You have indicated that your contract does not state the APR (TAE). For that case, the law says that your obligation is reduced to paying the statutory interest (interés legal) in the agreed instalments (art. {art_sin_tae}); no figure is calculated here.',
   'client.credit.calculation.apr.unsolvable':
     'These figures do not produce a single APR (TAE): there may be an error in the amounts or dates you have entered.',
   'client.credit.calculation.apr.one_decimal':
@@ -6712,31 +6717,31 @@ export const en: Translation = {
   'client.credit.calculation.indicator.channels':
     'You can get free information from the Banco de España and from the consumer services of your region or your town council.',
   'client.credit.calculation.early_repayment.paid_by_insurance':
-    'It was paid by an insurance policy: in that case the law does not allow a compensation to be charged (art. 30.3).',
+    'It was paid by an insurance policy: in that case the law does not allow a compensation to be charged (art. {art_seguro}).',
   'client.credit.calculation.early_repayment.variable_rate':
-    'Your loan has a variable interest rate: in a period without a fixed rate the law does not allow a compensation to be charged (art. 30.3.c). If it started with a fixed-rate stretch and you repaid it within that stretch, that is not the case: then the caps in art. 30.2 apply, and this review does not know which stretch you were in.',
+    'Your loan has a variable interest rate: in a period without a fixed rate the law does not allow a compensation to be charged (art. {art_variable}). If it started with a fixed-rate stretch and you repaid it within that stretch, that is not the case: then the caps in art. {art_tope} apply, and this review does not know which stretch you were in.',
   'client.credit.calculation.early_repayment.nothing_charged':
     'You were not charged anything for it.',
   'client.credit.calculation.early_repayment.charged_without_basis':
     'You were charged {charged} as compensation, which the law does not allow in this case.',
   'client.credit.calculation.early_repayment.over_a_year':
-    'Between the day you repaid it ({on}) and the agreed end date ({end}) more than a year was left, counted from date to date: the cap is 1 % of the amount repaid (art. 30.2).',
+    'Between the day you repaid it ({on}) and the agreed end date ({end}) more than a year was left, counted from date to date: the cap is 1 % of the amount repaid (art. {art_tope}).',
   'client.credit.calculation.early_repayment.up_to_a_year':
-    'Between the day you repaid it ({on}) and the agreed end date ({end}) a year or less was left, counted from date to date: the cap is 0,5 % of the amount repaid (art. 30.2).',
+    'Between the day you repaid it ({on}) and the agreed end date ({end}) a year or less was left, counted from date to date: the cap is 0,5 % of the amount repaid (art. {art_tope}).',
   'client.credit.calculation.early_repayment.base_with_interest':
     "On {base}, the capital plus that day's interest, {rate} gives {cap}.",
   'client.credit.calculation.early_repayment.base_principal':
     'On {base}, the capital repaid, {rate} gives {cap}.',
   'client.credit.calculation.early_repayment.interest_cap':
-    'In addition, it can never exceed the interest that was still to be paid (art. 30.5): the cap is {cap}.',
+    'In addition, it can never exceed the interest that was still to be paid (art. {art_intereses}): the cap is {cap}.',
   'client.credit.calculation.early_repayment.above_general_cap':
     'You were charged {charged}: {over} above that cap.',
   'client.credit.calculation.early_repayment.losses':
-    'The lender can only charge more if it proves that the repayment caused it a loss greater than that cap (art. 30.4).',
+    'The lender can only charge more if it proves that the repayment caused it a loss greater than that cap (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'You were charged {charged}: it does not exceed that cap.',
   'client.credit.calculation.dealer_discount.review_it':
-    "What the dealer charges for losing a discount given for financing is not the lender's compensation, so it is not compared with the cap in art. 30. The contract has to state the cash price (art. 16.2), and you can choose not to finance the purchase and pay for it as you agreed with the seller (art. 26.3). What happens with that discount depends on what your contract says.",
+    "What the dealer charges for losing a discount given for financing is not the lender's compensation, so it is not compared with the cap in art. {art_reembolso}. The contract has to state the cash price (art. {art_menciones}), and you can choose not to finance the purchase and pay for it as you agreed with the seller (art. {art_opcion}). What happens with that discount depends on what your contract says.",
   'client.credit.calculation.withdrawal.start':
     'It is 14 calendar days from the day you took it out, {day}, not counting that day.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6749,29 +6754,29 @@ export const en: Translation = {
   'client.credit.calculation.withdrawal.receipt_unknown':
     'You do not know whether you received the contract and its information later, so it is counted from the day you took it out; if they arrived later, the time limit ends later.',
   'client.credit.calculation.withdrawal.send_by':
-    'It is enough to send your notice by that last day at the latest, on paper or on another durable medium (art. 28.2).',
+    'It is enough to send your notice by that last day at the latest, on paper or on another durable medium (art. {art_desistir_plazo}).',
   'client.credit.calculation.withdrawal.effects':
-    'If you withdraw, you repay the capital and the interest for the days you had it within 30 days at most, and ancillary services linked to the credit, such as insurance, cease to have effect (art. 28).',
+    'If you withdraw, you repay the capital and the interest for the days you had it within 30 days at most, and ancillary services linked to the credit, such as insurance, cease to have effect (art. {art_desistir}).',
   'client.credit.calculation.information.contract_mentions':
-    'The law lists what the contract has to state, such as the interest rate, the APR (TAE), the total amount or the right of withdrawal (art. 16.2).',
+    'The law lists what the contract has to state, such as the interest rate, the APR (TAE), the total amount or the right of withdrawal (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'You have indicated that your contract is missing one of them.',
   'client.credit.calculation.information.contract_mentions.consequences':
-    'What happens if one is missing is set out in art. 21.',
+    'What happens if one is missing is set out in art. {art_faltas}.',
   'client.credit.calculation.information.linked_insurance.apr':
     'An insurance premium goes into the APR (TAE) when the insurance is required to obtain the credit.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
-    'If you withdraw from the credit, the ancillary insurance ceases to have effect (art. 28.3).',
+    'If you withdraw from the credit, the ancillary insurance ceases to have effect (art. {art_desistir_seguro}).',
   'client.credit.calculation.information.linked_insurance.unused_premium':
-    'If you repay it early, art. 30.6 deals with the part of the premium that has not been used up.',
+    'If you repay it early, art. {art_prima} deals with the part of the premium that has not been used up.',
   'client.credit.calculation.information.unused_premium.guide':
     'As a guide, spreading the premium equally over the days of the loan, the unused part would be about {euros}. It is only a guide: your policy sets the method.',
   'client.credit.calculation.information.cash_price':
-    'In a financed purchase, the contract has to state the goods and their cash price (art. 16.2).',
+    'In a financed purchase, the contract has to state the goods and their cash price (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
-    'If the loan serves only to pay for the purchase of specific goods or a specific service and forms a single unit with that purchase, it is a linked credit (crédito vinculado) (art. 29.1). In that case the contract has to state the goods and their cash price (art. 16.2.e); if you withdraw from the purchase, the loan stops binding you without penalty (art. 29.2); and if the goods do not arrive or do not conform, in some cases those rights also apply against the lender (art. 29.3).',
+    'If the loan serves only to pay for the purchase of specific goods or a specific service and forms a single unit with that purchase, it is a linked credit (crédito vinculado) (art. {art_vinculado}). In that case the contract has to state the goods and their cash price (art. {art_precio}); if you withdraw from the purchase, the loan stops binding you without penalty (art. {art_vinculado_desistir}); and if the goods do not arrive or do not conform, in some cases those rights also apply against the lender (art. {art_vinculado_prestamista}).',
   'client.credit.calculation.information.cash_option':
-    'And you can choose not to finance the purchase and pay for it as you agreed with the seller (art. 26.3).',
+    'And you can choose not to finance the purchase and pay for it as you agreed with the seller (art. {art_opcion}).',
   'client.credit.calculation.information.revolving_info':
     'The banking transparency order (orden de transparencia bancaria) provides that a revolving card must report at least every quarter on what is owed, the rate, the instalment, and when and for how much you would finish paying it off (art. 33 quinquies), and that, if you ask, you must be given within 5 working days what has been paid and what is owed, broken down, and a repayment schedule (art. 33 sexies). It has not been checked which lenders and earlier contracts it covers, so it is not stated that yours is bound by it.',
   'client.credit.calculation.information.card_payoff.months':
@@ -6834,7 +6839,7 @@ export const en: Translation = {
     'I am writing to you about my deferred payment (revolving) card, which I took out on {fecha}.',
   'client.credit.letter.information.title': 'Request for information about my credit',
   'client.credit.letter.information.schedule':
-    'Art. 16.2.i of Ley 16/2011, on consumer credit contracts, sets out the right to receive, on request, free of charge and at any time during the contract, a statement in the form of a repayment schedule. I ask you for the repayment schedule of my credit.',
+    'Art. {art_cuadro} ({ley}) sets out the right to receive, on request, free of charge and at any time during the contract, a statement in the form of a repayment schedule. I ask you for the repayment schedule of my credit.',
   'client.credit.letter.information.breakdown':
     'I ask you for a breakdown of what I have paid to date, with the part that has gone to interest, to fees and to capital, and of what remains to be paid. The banking transparency order (orden de transparencia bancaria) provides for this breakdown for deferred payment cards.',
   'client.credit.letter.information.reply':
@@ -6845,23 +6850,23 @@ export const en: Translation = {
   'client.credit.letter.repayment.body':
     'On {fecha} I repaid {capital} of capital early and you charged me {cobrado} as compensation for that early repayment. The agreed end date of the credit was {fin}.',
   'client.credit.letter.repayment.over_a_year':
-    'Between that day and the agreed end date more than a year was left, counted from date to date, so the law sets as a cap 1 % of the amount repaid (art. 30.2 of Ley 16/2011, on consumer credit contracts).',
+    'Between that day and the agreed end date more than a year was left, counted from date to date, so the law sets as a cap 1 % of the amount repaid (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.up_to_a_year':
-    'Between that day and the agreed end date a year or less was left, counted from date to date, so the law sets as a cap 0,5 % of the amount repaid (art. 30.2 of Ley 16/2011, on consumer credit contracts).',
+    'Between that day and the agreed end date a year or less was left, counted from date to date, so the law sets as a cap 0,5 % of the amount repaid (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.base_with_interest':
     'On {base}, the capital plus the interest settled that day, the cap is {tope}.',
   'client.credit.letter.repayment.base_principal':
     'On {base}, the capital repaid, the cap is {tope}.',
   'client.credit.letter.repayment.interest_cap':
-    'In addition, the compensation cannot exceed the interest that was still to be paid (art. 30.5): the cap is {tope}.',
+    'In addition, the compensation cannot exceed the interest that was still to be paid (art. {art_intereses}): the cap is {tope}.',
   'client.credit.letter.repayment.over':
     'The compensation charged exceeds that cap by {diferencia}.',
   'client.credit.letter.repayment.ask':
-    'I ask you to review this compensation or, if it is based on a greater loss caused by the repayment, to justify it to me, as provided for in art. 30.4.',
+    'I ask you to review this compensation or, if it is based on a greater loss caused by the repayment, to justify it to me, as provided for in art. {art_perdidas}.',
   'client.credit.letter.repayment.paid_by_insurance':
-    'The repayment was paid by an insurance policy, and for that case the law does not allow a compensation to be charged (art. 30.3 of Ley 16/2011, on consumer credit contracts).',
+    'The repayment was paid by an insurance policy, and for that case the law does not allow a compensation to be charged (art. {art_seguro}, {ley}).',
   'client.credit.letter.repayment.variable_rate':
-    'In that period the interest rate was not fixed, and for that case the law does not allow a compensation to be charged (art. 30.3 of Ley 16/2011, on consumer credit contracts).',
+    'In that period the interest rate was not fixed, and for that case the law does not allow a compensation to be charged (art. {art_variable}, {ley}).',
   'client.credit.letter.repayment.ask_no_basis': 'I ask you to review this charge.',
   'client.credit.letter.repayment.lowest':
     'Which amount the cap is calculated on allows two readings: these figures are those of the reading that gives the smaller difference.',
@@ -6916,11 +6921,11 @@ export const en: Translation = {
   'client.credit.report.summary_none':
     'This review does not count any amount charged above a legal cap.',
   'client.credit.report.summary':
-    'For repaying early, you were charged {importe} above the caps in art. 30.',
+    'For repaying early, you were charged {importe} above the caps in art. {art_reembolso}.',
   'client.credit.report.summary_up_to':
-    'For repaying early, you were charged {importe} above the caps in art. 30, and up to {maximo} depending on how one detail is read.',
+    'For repaying early, you were charged {importe} above the caps in art. {art_reembolso}, and up to {maximo} depending on how one detail is read.',
   'client.credit.report.summary_doubtful':
-    'For repaying early, depending on how one detail is read, the compensation would exceed the caps in art. 30 by up to {maximo}; it is not counted because it does not do so under every reading.',
+    'For repaying early, depending on how one detail is read, the compensation would exceed the caps in art. {art_reembolso} by up to {maximo}; it is not counted because it does not do so under every reading.',
   'client.credit.report.items': 'Item by item',
   'client.credit.report.how': 'How it is calculated',
   'client.credit.report.flows.normalised_months':

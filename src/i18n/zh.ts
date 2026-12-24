@@ -6154,7 +6154,7 @@ export const zh: Translation = {
     '需要核查：您合同中的 TAE 高于根据其数字得出的 TAE（{declarada}，对比{calculada}）',
   'client.credit.status.contract_missing': '您的合同没有写明 TAE',
   'client.credit.status.unsolvable': '需要核查：根据这些数字算不出 TAE',
-  'client.credit.status.above_general_cap': '超出 art. 30 的一般上限（{importe}）',
+  'client.credit.status.above_general_cap': '超出 art. {art_reembolso} 的一般上限（{importe}）',
   'client.credit.status.within_cap': '在上限之内',
   'client.credit.status.charged_without_basis': '多收（{importe}）',
   'client.credit.status.nothing_charged': '不得收取补偿费，也没有向您收取',
@@ -6188,11 +6188,13 @@ export const zh: Translation = {
   'client.credit.calculation.scope.mortgage':
     '本核查适用于无抵押的消费贷：有抵押担保的贷款适用其他规则，这里不作计算。',
   'client.credit.calculation.scope.lease_without_purchase':
-    '消费信贷法不涵盖到期时无须购买该商品的长租（renting）（art. 3），因此这里不作计算。',
+    '消费信贷法不涵盖到期时无须购买该商品的长租（renting）（Ley 16/2011, art. 3; Real Decreto-ley 44/2026, art. 4.g），因此这里不作计算。',
   'client.credit.calculation.scope.business':
-    '消费信贷法适用于为与其生意或职业无关的目的申请贷款的人（art. 2）：用于您生意的贷款不在本核查范围内。',
+    '消费信贷法适用于为与其生意或职业无关的目的申请贷款的人（Ley 16/2011, art. 2; Real Decreto-ley 44/2026, art. 2.c）：用于您生意的贷款不在本核查范围内。',
   'client.credit.calculation.scope.under_200':
-    '消费信贷法不涵盖低于200 €的贷款（art. 3），因此这里不作计算。',
+    '消费信贷法不涵盖低于200 €的贷款（Ley 16/2011, art. 3），因此这里不作计算。',
+  'client.credit.calculation.scope.over_100k':
+    '自25-01-2027起，法律不涵盖超过100.000 €的贷款（Real Decreto-ley 44/2026, art. 4.c），但用于翻修住宅且没有不动产担保的贷款除外。这里无法区分这种情况，因此不作计算。',
   'client.credit.calculation.scope.before_lcc':
     '您在25-09-2011之前签订了这笔贷款，即关于消费信贷合同的 Ley 16/2011 生效之前：当时适用其他规则，这里不作计算。',
   'client.credit.calculation.scope.indicator_only':
@@ -6203,10 +6205,12 @@ export const zh: Translation = {
     '您的合同写的是{declared}：精确到一位小数时，与根据其数字得出的 TAE 一致。',
   'client.credit.calculation.apr.contract_lower':
     '您的合同写的是{declared}，低于根据其数字得出的 TAE（{apr}）。如果您填写的内容缺少某项费用或保险，数字就会变化。法律在 art. 21.4 中处理这种情况，规定将对其后果作出相应调整；这里不计算任何金额。',
+  'client.credit.calculation.apr.contract_lower_rdl44':
+    '您的合同写的是{declared}，低于根据其数字得出的 TAE（{apr}）。如果您填写的内容缺少某项费用或保险，数字就会变化。Real Decreto-ley 44/2026 要求合同写明 TAE（art. 31.2.g），但没有规定所写的 TAE 低于实际值时会怎样；这里不计算任何金额。',
   'client.credit.calculation.apr.contract_higher':
     '您的合同写的是{declared}，高于根据其数字得出的 TAE（{apr}）。原因可能是您填写的内容缺少某项费用或保险。',
   'client.credit.calculation.apr.contract_missing':
-    '您表示合同没有写明 TAE。对于这种情况，法律规定您的义务减为在约定的期限内按法定利率支付利息（art. 21.2）；这里不计算任何数字。',
+    '您表示合同没有写明 TAE。对于这种情况，法律规定您的义务减为在约定的期限内按法定利率支付利息（art. {art_sin_tae}）；这里不计算任何数字。',
   'client.credit.calculation.apr.unsolvable':
     '根据这些数字算不出唯一的 TAE：您填写的金额或日期可能有误。',
   'client.credit.calculation.apr.one_decimal':
@@ -6267,29 +6271,29 @@ export const zh: Translation = {
   'client.credit.calculation.indicator.channels':
     '您可以在西班牙银行以及您所在自治区或市政府的消费者服务机构免费咨询。',
   'client.credit.calculation.early_repayment.paid_by_insurance':
-    '由保险支付：这种情况下，法律不允许收取补偿费（art. 30.3）。',
+    '由保险支付：这种情况下，法律不允许收取补偿费（art. {art_seguro}）。',
   'client.credit.calculation.early_repayment.variable_rate':
-    '您的贷款是浮动利率：在利率不固定的期间，法律不允许收取补偿费（art. 30.3.c）。如果贷款开始时有一段固定利率期，且您是在这段期间内提前还款的，则不是这样：这时适用 art. 30.2 的上限，而本核查不知道您当时处于哪个阶段。',
+    '您的贷款是浮动利率：在利率不固定的期间，法律不允许收取补偿费（art. {art_variable}）。如果贷款开始时有一段固定利率期，且您是在这段期间内提前还款的，则不是这样：这时适用 art. {art_tope} 的上限，而本核查不知道您当时处于哪个阶段。',
   'client.credit.calculation.early_repayment.nothing_charged': '没有为此向您收取任何费用。',
   'client.credit.calculation.early_repayment.charged_without_basis':
     '向您收取了{charged}的补偿费，而在这种情况下法律不允许收取。',
   'client.credit.calculation.early_repayment.over_a_year':
-    '从您提前还款之日（{on}）到约定的到期日（{end}），按日期对日期计算，还有一年以上：上限为提前偿还金额的1 %（art. 30.2）。',
+    '从您提前还款之日（{on}）到约定的到期日（{end}），按日期对日期计算，还有一年以上：上限为提前偿还金额的1 %（art. {art_tope}）。',
   'client.credit.calculation.early_repayment.up_to_a_year':
-    '从您提前还款之日（{on}）到约定的到期日（{end}），按日期对日期计算，还有一年或不到一年：上限为提前偿还金额的0,5 %（art. 30.2）。',
+    '从您提前还款之日（{on}）到约定的到期日（{end}），按日期对日期计算，还有一年或不到一年：上限为提前偿还金额的0,5 %（art. {art_tope}）。',
   'client.credit.calculation.early_repayment.base_with_interest':
     '以{base}（本金加当天利息）为基数，按{rate}计算为{cap}。',
   'client.credit.calculation.early_repayment.base_principal':
     '以{base}（偿还的本金）为基数，按{rate}计算为{cap}。',
   'client.credit.calculation.early_repayment.interest_cap':
-    '此外，补偿费绝不能超过尚未支付的剩余利息（art. 30.5）：上限为{cap}。',
+    '此外，补偿费绝不能超过尚未支付的剩余利息（art. {art_intereses}）：上限为{cap}。',
   'client.credit.calculation.early_repayment.above_general_cap':
     '向您收取了{charged}：超出该上限{over}。',
   'client.credit.calculation.early_repayment.losses':
-    '只有在贷款方证明提前还款给其造成的损失超过该上限时，才可以收取更多（art. 30.4）。',
+    '只有在贷款方证明提前还款给其造成的损失超过该上限时，才可以收取更多（art. {art_perdidas}）。',
   'client.credit.calculation.early_repayment.within_cap': '向您收取了{charged}：没有超出该上限。',
   'client.credit.calculation.dealer_discount.review_it':
-    '汽车经销商因您失去贷款购车折扣而收取的费用，不是贷款方的补偿费，因此不与 art. 30 的上限对比。合同必须写明现金价格（art. 16.2），而且您也可以不贷款，按与卖方约定的方式付款（art. 26.3）。这项折扣如何处理，取决于您合同的约定。',
+    '汽车经销商因您失去贷款购车折扣而收取的费用，不是贷款方的补偿费，因此不与 art. {art_reembolso} 的上限对比。合同必须写明现金价格（art. {art_menciones}），而且您也可以不贷款，按与卖方约定的方式付款（art. {art_opcion}）。这项折扣如何处理，取决于您合同的约定。',
   'client.credit.calculation.withdrawal.start':
     '期限为14个自然日，从您签订贷款之日（{day}）起算，当天不计入。',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6302,29 +6306,29 @@ export const zh: Translation = {
   'client.credit.calculation.withdrawal.receipt_unknown':
     '您不知道是否在签订之后才收到合同及其信息，因此从签订贷款之日起算；如果是之后才收到的，期限会更晚结束。',
   'client.credit.calculation.withdrawal.send_by':
-    '只需在最后一天之前（含当天）以纸质或其他持久性载体发出您的通知即可（art. 28.2）。',
+    '只需在最后一天之前（含当天）以纸质或其他持久性载体发出您的通知即可（art. {art_desistir_plazo}）。',
   'client.credit.calculation.withdrawal.effects':
-    '如果您撤回，须在最多30天内归还本金以及持有期间的利息，而与贷款相关的附加服务，例如保险，随之失效（art. 28）。',
+    '如果您撤回，须在最多30天内归还本金以及持有期间的利息，而与贷款相关的附加服务，例如保险，随之失效（art. {art_desistir}）。',
   'client.credit.calculation.information.contract_mentions':
-    '法律列出了合同必须写明的内容，例如利率、TAE、总金额或撤回权（art. 16.2）。',
+    '法律列出了合同必须写明的内容，例如利率、TAE、总金额或撤回权（art. {art_menciones}）。',
   'client.credit.calculation.information.contract_mentions.missing':
     '您表示您的合同缺少其中某一项。',
   'client.credit.calculation.information.contract_mentions.consequences':
-    '缺少其中某一项时会怎样，由 art. 21 规定。',
+    '缺少其中某一项时会怎样，由 art. {art_faltas} 规定。',
   'client.credit.calculation.information.linked_insurance.apr':
     '当保险是获得贷款的必要条件时，保费计入 TAE。',
   'client.credit.calculation.information.linked_insurance.withdrawal':
-    '如果您撤回贷款，附加的保险随之失效（art. 28.3）。',
+    '如果您撤回贷款，附加的保险随之失效（art. {art_desistir_seguro}）。',
   'client.credit.calculation.information.linked_insurance.unused_premium':
-    '如果您提前还款，art. 30.6 规定了保费中尚未使用部分的处理。',
+    '如果您提前还款，art. {art_prima} 规定了保费中尚未使用部分的处理。',
   'client.credit.calculation.information.unused_premium.guide':
     '作为参考，如果将保费按贷款天数平均分摊，尚未使用的部分约为{euros}。这只是参考：计算方法以您的保单为准。',
   'client.credit.calculation.information.cash_price':
-    '贷款购物时，合同必须写明该商品及其现金价格（art. 16.2）。',
+    '贷款购物时，合同必须写明该商品及其现金价格（art. {art_menciones}）。',
   'client.credit.calculation.information.linked_credit':
-    '如果贷款仅用于支付某一特定商品或服务的购买，并与该购买构成一个整体，则属于关联贷款（crédito vinculado）（art. 29.1）。此时，合同必须写明该商品及其现金价格（art. 16.2.e）；如果您撤回购买，贷款对您不再具有约束力，且无需支付违约金（art. 29.2）；如果商品未交付或不符合约定，在某些情况下，这些权利也可以向贷款方主张（art. 29.3）。',
+    '如果贷款仅用于支付某一特定商品或服务的购买，并与该购买构成一个整体，则属于关联贷款（crédito vinculado）（art. {art_vinculado}）。此时，合同必须写明该商品及其现金价格（art. {art_precio}）；如果您撤回购买，贷款对您不再具有约束力，且无需支付违约金（art. {art_vinculado_desistir}）；如果商品未交付或不符合约定，在某些情况下，这些权利也可以向贷款方主张（art. {art_vinculado_prestamista}）。',
   'client.credit.calculation.information.cash_option':
-    '而且您也可以不贷款，按与卖方约定的方式付款（art. 26.3）。',
+    '而且您也可以不贷款，按与卖方约定的方式付款（art. {art_opcion}）。',
   'client.credit.calculation.information.revolving_info':
     '银行透明度部令（orden de transparencia bancaria）规定，循环信用卡至少每季度告知欠款金额、利率、每期还款额，以及您何时、以多少金额还清（art. 33 quinquies）；如果您提出要求，须在5个工作日（hábiles）内提供已付款项和欠款金额及其明细，以及还款计划表（art. 33 sexies）。尚未核查这些规定适用于哪些机构和此前的合同，因此不断言您的发卡机构必须这样做。',
   'client.credit.calculation.information.card_payoff.months':
@@ -6384,7 +6388,7 @@ export const zh: Translation = {
     '本人就于{fecha}签订的延期付款信用卡（revolving）致函贵机构。',
   'client.credit.letter.information.title': '索取本人贷款的相关信息',
   'client.credit.letter.information.schedule':
-    '关于消费信贷合同的 Ley 16/2011 的 art. 16.2.i 规定，借款人有权在合同期内随时提出要求，免费获得一份还款计划表形式的对账单。请您提供本人贷款的还款计划表。',
+    'art. {art_cuadro}（{ley}）规定，借款人有权在合同期内随时提出要求，免费获得一份还款计划表形式的对账单。请您提供本人贷款的还款计划表。',
   'client.credit.letter.information.breakdown':
     '请您提供截至今日本人已支付款项的明细，列明其中用于利息、手续费和本金的部分，以及尚待支付的金额。银行透明度部令（orden de transparencia bancaria）为延期付款信用卡规定了这种明细。',
   'client.credit.letter.information.reply':
@@ -6394,21 +6398,21 @@ export const zh: Translation = {
   'client.credit.letter.repayment.body':
     '本人于{fecha}提前偿还了本金{capital}，贵机构就此次提前还款向本人收取了{cobrado}的补偿费。贷款约定的到期日为{fin}。',
   'client.credit.letter.repayment.over_a_year':
-    '从该日到约定的到期日，按日期对日期计算，还有一年以上，因此法律规定的上限为提前偿还金额的1 %（关于消费信贷合同的 Ley 16/2011 的 art. 30.2）。',
+    '从该日到约定的到期日，按日期对日期计算，还有一年以上，因此法律规定的上限为提前偿还金额的1 %（{ley}，art. {art_tope}）。',
   'client.credit.letter.repayment.up_to_a_year':
-    '从该日到约定的到期日，按日期对日期计算，还有一年或不到一年，因此法律规定的上限为提前偿还金额的0,5 %（关于消费信贷合同的 Ley 16/2011 的 art. 30.2）。',
+    '从该日到约定的到期日，按日期对日期计算，还有一年或不到一年，因此法律规定的上限为提前偿还金额的0,5 %（{ley}，art. {art_tope}）。',
   'client.credit.letter.repayment.base_with_interest':
     '以{base}（本金加当天结算的利息）为基数，上限为{tope}。',
   'client.credit.letter.repayment.base_principal': '以{base}（偿还的本金）为基数，上限为{tope}。',
   'client.credit.letter.repayment.interest_cap':
-    '此外，补偿费不得超过尚未支付的剩余利息（art. 30.5）：上限为{tope}。',
+    '此外，补偿费不得超过尚未支付的剩余利息（art. {art_intereses}）：上限为{tope}。',
   'client.credit.letter.repayment.over': '所收取的补偿费超出该上限{diferencia}。',
   'client.credit.letter.repayment.ask':
-    '请您核查这笔补偿费；如果其依据是提前还款造成了更大的损失，请按照 art. 30.4 的规定向本人提供证明。',
+    '请您核查这笔补偿费；如果其依据是提前还款造成了更大的损失，请按照 art. {art_perdidas} 的规定向本人提供证明。',
   'client.credit.letter.repayment.paid_by_insurance':
-    '此次提前还款由保险支付，而这种情况下法律不允许收取补偿费（关于消费信贷合同的 Ley 16/2011 的 art. 30.3）。',
+    '此次提前还款由保险支付，而这种情况下法律不允许收取补偿费（{ley}，art. {art_seguro}）。',
   'client.credit.letter.repayment.variable_rate':
-    '在该期间利率不是固定的，而这种情况下法律不允许收取补偿费（关于消费信贷合同的 Ley 16/2011 的 art. 30.3）。',
+    '在该期间利率不是固定的，而这种情况下法律不允许收取补偿费（{ley}，art. {art_variable}）。',
   'client.credit.letter.repayment.ask_no_basis': '请您核查这笔收费。',
   'client.credit.letter.repayment.lowest':
     '上限按什么金额计算有两种理解：这些数字采用的是差额较小的那种。',
@@ -6461,11 +6465,12 @@ export const zh: Translation = {
   'client.credit.report.agreed_end': '约定的到期日',
   'client.credit.report.summary_title': '摘要',
   'client.credit.report.summary_none': '本核查没有计算出任何超出法定上限的收费金额。',
-  'client.credit.report.summary': '因提前还款，向您收取的费用超出 art. 30 的上限{importe}。',
+  'client.credit.report.summary':
+    '因提前还款，向您收取的费用超出 art. {art_reembolso} 的上限{importe}。',
   'client.credit.report.summary_up_to':
-    '因提前还款，向您收取的费用超出 art. 30 的上限{importe}；根据对某项数据的理解，最多可达{maximo}。',
+    '因提前还款，向您收取的费用超出 art. {art_reembolso} 的上限{importe}；根据对某项数据的理解，最多可达{maximo}。',
   'client.credit.report.summary_doubtful':
-    '因提前还款，根据对某项数据的理解，补偿费最多可能超出 art. 30 的上限{maximo}；由于并非在所有计算方式下都超出，这里不计入。',
+    '因提前还款，根据对某项数据的理解，补偿费最多可能超出 art. {art_reembolso} 的上限{maximo}；由于并非在所有计算方式下都超出，这里不计入。',
   'client.credit.report.items': '逐项列出',
   'client.credit.report.how': '计算方法',
   'client.credit.report.flows.normalised_months':

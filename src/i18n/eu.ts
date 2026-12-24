@@ -6618,7 +6618,8 @@ export const eu: Translation = {
     'Berrikusteko: zure kontratuaren TAEa haren zifretatik ateratzen dena baino altuagoa da (kontratuan: {declarada}; zifretatik: {calculada})',
   'client.credit.status.contract_missing': 'Zure kontratuak ez du TAEa adierazten',
   'client.credit.status.unsolvable': 'Berrikusteko: zifra hauekin ez da TAErik ateratzen',
-  'client.credit.status.above_general_cap': 'Art. 30eko muga orokorraren gainetik ({importe})',
+  'client.credit.status.above_general_cap':
+    'Art. {art_reembolso}eko muga orokorraren gainetik ({importe})',
   'client.credit.status.within_cap': 'Mugaren barruan',
   'client.credit.status.charged_without_basis': 'Gehiegi kobratua ({importe})',
   'client.credit.status.nothing_charged': 'Ez dago konpentsaziorik, eta ez zizuten kobratu',
@@ -6657,11 +6658,13 @@ export const eu: Translation = {
   'client.credit.calculation.scope.mortgage':
     'Berrikuspen hau hipotekarik gabeko kontsumo-kredituetarako da: berme hipotekarioa duen mailegu batek beste arau batzuk ditu, eta hemen ez dira kalkulatzen.',
   'client.credit.calculation.scope.lease_without_purchase':
-    'Kontsumo-kredituaren legeak kanpoan uzten du amaieran ondasuna erosteko betebeharrik gabeko rentinga (art. 3); beraz, hemen ez da kalkulatzen.',
+    'Kontsumo-kredituaren legeak kanpoan uzten du amaieran ondasuna erosteko betebeharrik gabeko rentinga (Ley 16/2011, art. 3; Real Decreto-ley 44/2026, art. 4.g); beraz, hemen ez da kalkulatzen.',
   'client.credit.calculation.scope.business':
-    'Kontsumo-kredituaren legea kreditua bere negoziotik edo lanbidetik kanpoko helburuetarako eskatzen duenarentzat da (art. 2): zure negoziorako kreditu bat berrikuspen honetatik kanpo geratzen da.',
+    'Kontsumo-kredituaren legea kreditua bere negoziotik edo lanbidetik kanpoko helburuetarako eskatzen duenarentzat da (Ley 16/2011, art. 2; Real Decreto-ley 44/2026, art. 2.c): zure negoziorako kreditu bat berrikuspen honetatik kanpo geratzen da.',
   'client.credit.calculation.scope.under_200':
-    'Kontsumo-kredituaren legeak kanpoan uzten ditu 200 € baino gutxiagoko kredituak (art. 3); beraz, hemen ez da kalkulatzen.',
+    'Kontsumo-kredituaren legeak kanpoan uzten ditu 200 € baino gutxiagoko kredituak (Ley 16/2011, art. 3); beraz, hemen ez da kalkulatzen.',
+  'client.credit.calculation.scope.over_100k':
+    '25-01-2027tik aurrera, legeak kanpoan uzten ditu 100.000 € baino gehiagoko kredituak (Real Decreto-ley 44/2026, art. 4.c), etxebizitza bat berritzeko direnak eta higiezin baten gaineko bermerik ez dutenak izan ezik. Hemen ez da kasu hori bereizten; beraz, ez da kalkulatzen.',
   'client.credit.calculation.scope.before_lcc':
     '25-09-2011 baino lehen kontratatu zenuen, Ley 16/2011 legea, kontsumo-kreditu kontratuei buruzkoa, indarrean sartu aurretik: beste arau batzuek arautzen zuten, eta horiek ez dira hemen kalkulatzen.',
   'client.credit.calculation.scope.indicator_only':
@@ -6672,10 +6675,12 @@ export const eu: Translation = {
     'Zure kontratuak {declared} dio: haren zifretatik ateratzen denarekin bat dator, hamartar batera.',
   'client.credit.calculation.apr.contract_lower':
     'Zure kontratuak {declared} dio, haren zifretatik ateratzen dena ({apr}) baino gutxiago. Sartu duzunean gasturen bat edo asegururen bat falta bada, zifra aldatu egiten da. Legeak kasu hau art. 21.4an jasotzen du, eta haren ondorioak modulatu egingo direla dio; hemen ez da zenbatekorik kalkulatzen.',
+  'client.credit.calculation.apr.contract_lower_rdl44':
+    'Zure kontratuak {declared} dio, haren zifretatik ateratzen dena ({apr}) baino gutxiago. Sartu duzunean gasturen bat edo asegururen bat falta bada, zifra aldatu egiten da. Real Decreto-ley 44/2026 dekretuak kontratuak TAE esatera behartzen du (art. 31.2.g), baina ez du esaten zer gertatzen den esaten duena benetakoa baino txikiagoa bada; hemen ez da zenbatekorik kalkulatzen.',
   'client.credit.calculation.apr.contract_higher':
     'Zure kontratuak {declared} dio, haren zifretatik ateratzen dena ({apr}) baino gehiago. Baliteke sartu duzunean falta den gasturen edo asegururen baten ondorioa izatea.',
   'client.credit.calculation.apr.contract_missing':
-    'Adierazi duzu zure kontratuak ez duela TAEa esaten. Kasu horretarako, legeak dio zure betebeharra legezko interesa adostutako epeetan ordaintzera murrizten dela (art. 21.2); hemen ez da zifrarik kalkulatzen.',
+    'Adierazi duzu zure kontratuak ez duela TAEa esaten. Kasu horretarako, legeak dio zure betebeharra legezko interesa adostutako epeetan ordaintzera murrizten dela (art. {art_sin_tae}); hemen ez da zifrarik kalkulatzen.',
   'client.credit.calculation.apr.unsolvable':
     'Zifra hauekin ez da TAE bakar bat ateratzen: baliteke sartu dituzun zenbatekoetan edo datetan akatsen bat egotea.',
   'client.credit.calculation.apr.one_decimal':
@@ -6751,31 +6756,31 @@ export const eu: Translation = {
   'client.credit.calculation.indicator.channels':
     'Doan informa zaitezke Banco de España erakundean eta zure erkidegoko edo udaleko kontsumo-zerbitzuetan.',
   'client.credit.calculation.early_repayment.paid_by_insurance':
-    'Aseguru batek ordaindu zuen: kasu horretan, legeak ez du onartzen konpentsaziorik kobratzea (art. 30.3).',
+    'Aseguru batek ordaindu zuen: kasu horretan, legeak ez du onartzen konpentsaziorik kobratzea (art. {art_seguro}).',
   'client.credit.calculation.early_repayment.variable_rate':
-    'Zure maileguak interes aldakorra du: tasa finkorik gabeko aldi batean, legeak ez du onartzen konpentsaziorik kobratzea (art. 30.3.c). Tasa finkoko tarte batekin hasi bazen eta tarte horren barruan itzuli bazenuen, ez da horrela: orduan art. 30.2ko mugak aplikatzen dira, eta berrikuspen honek ez daki zer tartetan zeunden.',
+    'Zure maileguak interes aldakorra du: tasa finkorik gabeko aldi batean, legeak ez du onartzen konpentsaziorik kobratzea (art. {art_variable}). Tasa finkoko tarte batekin hasi bazen eta tarte horren barruan itzuli bazenuen, ez da horrela: orduan art. {art_tope}ko mugak aplikatzen dira, eta berrikuspen honek ez daki zer tartetan zeunden.',
   'client.credit.calculation.early_repayment.nothing_charged':
     'Ez zizuten ezer kobratu horregatik.',
   'client.credit.calculation.early_repayment.charged_without_basis':
     'Konpentsazio gisa {charged} kobratu zizuten, eta kasu honetan legeak ez du hori onartzen.',
   'client.credit.calculation.early_repayment.over_a_year':
-    'Itzuli zenuen egunaren ({on}) eta adostutako amaieraren ({end}) artean urtebete baino gehiago geratzen zen, datatik datara zenbatuta: muga itzulitakoaren 1 % da (art. 30.2).',
+    'Itzuli zenuen egunaren ({on}) eta adostutako amaieraren ({end}) artean urtebete baino gehiago geratzen zen, datatik datara zenbatuta: muga itzulitakoaren 1 % da (art. {art_tope}).',
   'client.credit.calculation.early_repayment.up_to_a_year':
-    'Itzuli zenuen egunaren ({on}) eta adostutako amaieraren ({end}) artean urtebete edo gutxiago geratzen zen, datatik datara zenbatuta: muga itzulitakoaren 0,5 % da (art. 30.2).',
+    'Itzuli zenuen egunaren ({on}) eta adostutako amaieraren ({end}) artean urtebete edo gutxiago geratzen zen, datatik datara zenbatuta: muga itzulitakoaren 0,5 % da (art. {art_tope}).',
   'client.credit.calculation.early_repayment.base_with_interest':
     '{base} zenbatekoaren gainean (kapitala gehi egun horretako interesak), {rate} tasak {cap} ematen du.',
   'client.credit.calculation.early_repayment.base_principal':
     '{base} zenbatekoaren gainean (itzulitako kapitala), {rate} tasak {cap} ematen du.',
   'client.credit.calculation.early_repayment.interest_cap':
-    'Gainera, ezin ditu inoiz gainditu ordaintzeko geratzen ziren interesak (art. 30.5); beraz, muga hau da: {cap}.',
+    'Gainera, ezin ditu inoiz gainditu ordaintzeko geratzen ziren interesak (art. {art_intereses}); beraz, muga hau da: {cap}.',
   'client.credit.calculation.early_repayment.above_general_cap':
     '{charged} kobratu zizuten: {over} muga horren gainetik.',
   'client.credit.calculation.early_repayment.losses':
-    'Mailegu-emaileak gehiago kobra dezake, itzulketak muga hori baino galera handiagoa eragin ziola frogatzen badu bakarrik (art. 30.4).',
+    'Mailegu-emaileak gehiago kobra dezake, itzulketak muga hori baino galera handiagoa eragin ziola frogatzen badu bakarrik (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     '{charged} kobratu zizuten: ez du muga hori gainditzen.',
   'client.credit.calculation.dealer_discount.review_it':
-    'Kontzesionarioak finantzatzeagatiko deskontu bat galtzeagatik kobratzen duena ez da mailegu-emailearen konpentsazioa; beraz, ez da art. 30eko mugarekin alderatzen. Kontratuak eskudiruzko prezioa esan behar du (art. 16.2), eta erosketa ez finantzatzea eta saltzailearekin adostu zenuen bezala ordaintzea aukera dezakezu (art. 26.3). Deskontu horrekin zer gertatzen den zure kontratuak dioenaren araberakoa da.',
+    'Kontzesionarioak finantzatzeagatiko deskontu bat galtzeagatik kobratzen duena ez da mailegu-emailearen konpentsazioa; beraz, ez da art. {art_reembolso}eko mugarekin alderatzen. Kontratuak eskudiruzko prezioa esan behar du (art. {art_menciones}), eta erosketa ez finantzatzea eta saltzailearekin adostu zenuen bezala ordaintzea aukera dezakezu (art. {art_opcion}). Deskontu horrekin zer gertatzen den zure kontratuak dioenaren araberakoa da.',
   'client.credit.calculation.withdrawal.start':
     '14 egun natural dira, kontratatu zenuen egunetik aurrera ({day}), egun hori zenbatu gabe.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6788,29 +6793,29 @@ export const eu: Translation = {
   'client.credit.calculation.withdrawal.receipt_unknown':
     'Ez dakizu kontratua eta haren informazioa geroago jaso zenituen; beraz, kontratatu zenuen egunetik aurrera zenbatzen da; geroago iritsi baziren, epea beranduago amaitzen da.',
   'client.credit.calculation.withdrawal.send_by':
-    'Nahikoa da zure jakinarazpena beranduenez azken egun horretan bidaltzea, paperean edo beste euskarri iraunkor batean (art. 28.2).',
+    'Nahikoa da zure jakinarazpena beranduenez azken egun horretan bidaltzea, paperean edo beste euskarri iraunkor batean (art. {art_desistir_plazo}).',
   'client.credit.calculation.withdrawal.effects':
-    'Atzera egiten baduzu, kapitala eta eduki zenuen egunetako interesak itzultzen dituzu, gehienez 30 egunean, eta kredituari lotutako zerbitzu osagarriak, asegurua adibidez, ondoriorik gabe geratzen dira (art. 28).',
+    'Atzera egiten baduzu, kapitala eta eduki zenuen egunetako interesak itzultzen dituzu, gehienez 30 egunean, eta kredituari lotutako zerbitzu osagarriak, asegurua adibidez, ondoriorik gabe geratzen dira (art. {art_desistir}).',
   'client.credit.calculation.information.contract_mentions':
-    'Legeak zerrendatzen du kontratuak zer esan behar duen, hala nola interes-tasa, TAEa, zenbateko osoa edo atzera egiteko eskubidea (art. 16.2).',
+    'Legeak zerrendatzen du kontratuak zer esan behar duen, hala nola interes-tasa, TAEa, zenbateko osoa edo atzera egiteko eskubidea (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Adierazi duzu zure kontratuari horietakoren bat falta zaiola.',
   'client.credit.calculation.information.contract_mentions.consequences':
-    'Horietakoren bat falta bada zer gertatzen den, art. 21ean jasotzen da.',
+    'Horietakoren bat falta bada zer gertatzen den, art. {art_faltas}ean jasotzen da.',
   'client.credit.calculation.information.linked_insurance.apr':
     'Aseguru baten prima TAEan sartzen da, asegurua kreditua lortzeko derrigorrezkoa denean.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
-    'Kreditutik atzera egiten baduzu, aseguru osagarria ondoriorik gabe geratzen da (art. 28.3).',
+    'Kreditutik atzera egiten baduzu, aseguru osagarria ondoriorik gabe geratzen da (art. {art_desistir_seguro}).',
   'client.credit.calculation.information.linked_insurance.unused_premium':
-    'Aurretik itzultzen baduzu, art. 30.6 primaren kontsumitu gabeko zatiaz arduratzen da.',
+    'Aurretik itzultzen baduzu, art. {art_prima} primaren kontsumitu gabeko zatiaz arduratzen da.',
   'client.credit.calculation.information.unused_premium.guide':
     'Orientazio gisa, prima maileguaren egunen artean zati berdinetan banatuta, kontsumitu gabeko zatia {euros} ingurukoa izango litzateke. Orientagarria da: zure polizak finkatzen du metodoa.',
   'client.credit.calculation.information.cash_price':
-    'Finantzatutako erosketa batean, kontratuak ondasuna eta haren eskudiruzko prezioa esan behar ditu (art. 16.2).',
+    'Finantzatutako erosketa batean, kontratuak ondasuna eta haren eskudiruzko prezioa esan behar ditu (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
-    'Maileguak ondasun edo zerbitzu zehatz baten erosketa ordaintzeko bakarrik balio badu eta erosketa horrekin unitate bat osatzen badu, kreditu lotua da (art. 29.1). Orduan, kontratuak ondasuna eta haren eskudiruzko prezioa esan behar ditu (art. 16.2.e); erosketatik atzera egiten baduzu, maileguak ez zaitu gehiago behartzen, zigorrik gabe (art. 29.2); eta ondasuna iristen ez bada edo adostutakoarekin bat ez badator, kasu batzuetan eskubide horiek mailegu-emailearen aurrean ere balio dute (art. 29.3).',
+    'Maileguak ondasun edo zerbitzu zehatz baten erosketa ordaintzeko bakarrik balio badu eta erosketa horrekin unitate bat osatzen badu, kreditu lotua da (art. {art_vinculado}). Orduan, kontratuak ondasuna eta haren eskudiruzko prezioa esan behar ditu (art. {art_precio}); erosketatik atzera egiten baduzu, maileguak ez zaitu gehiago behartzen, zigorrik gabe (art. {art_vinculado_desistir}); eta ondasuna iristen ez bada edo adostutakoarekin bat ez badator, kasu batzuetan eskubide horiek mailegu-emailearen aurrean ere balio dute (art. {art_vinculado_prestamista}).',
   'client.credit.calculation.information.cash_option':
-    'Eta erosketa ez finantzatzea eta saltzailearekin adostu zenuen bezala ordaintzea aukera dezakezu (art. 26.3).',
+    'Eta erosketa ez finantzatzea eta saltzailearekin adostu zenuen bezala ordaintzea aukera dezakezu (art. {art_opcion}).',
   'client.credit.calculation.information.revolving_info':
     'Banku-gardentasunaren aginduak aurreikusten du revolving txartel batek gutxienez hiru hilean behin jakinaraztea zer zor den, tasa, kuota eta noiz eta zenbatean amaituko zenukeen ordaintzen (art. 33 quinquies), eta, eskatzen baduzu, 5 egun baliodunean ordaindutakoa eta zor dena ematea, banakatuta, eta amortizazio-taula bat (art. 33 sexies). Ez da egiaztatu zer erakundetara eta aurreko zer kontratutara iristen den; beraz, ez da baieztatzen zurea horretara behartuta dagoenik.',
   'client.credit.calculation.information.card_payoff.months':
@@ -6874,7 +6879,7 @@ export const eu: Translation = {
     '{fecha} datan kontratatu nuen geroratutako ordainketako txartelari (revolving) buruz idazten dizuet.',
   'client.credit.letter.information.title': 'Nire kredituari buruzko informazio-eskaera',
   'client.credit.letter.information.schedule':
-    'Ley 16/2011 legeak, kontsumo-kreditu kontratuei buruzkoak, art. 16.2.i atalean jasotzen du eskubidea, eskatuz gero, doan eta kontratuaren edozein unetan, amortizazio-taula moduko laburpen bat jasotzeko. Nire kredituaren amortizazio-taula eskatzen dizuet.',
+    'Art. {art_cuadro} atalak ({ley}) jasotzen du eskubidea, eskatuz gero, doan eta kontratuaren edozein unetan, amortizazio-taula moduko laburpen bat jasotzeko. Nire kredituaren amortizazio-taula eskatzen dizuet.',
   'client.credit.letter.information.breakdown':
     'Gaur arte ordaindu dudanaren banakapena eskatzen dizuet, interesetara, komisioetara eta kapitalera joan den zatiarekin, eta ordaintzeko geratzen denarena. Banku-gardentasunaren aginduak banakapen hori aurreikusten du geroratutako ordainketako txarteletarako.',
   'client.credit.letter.information.reply':
@@ -6885,23 +6890,23 @@ export const eu: Translation = {
   'client.credit.letter.repayment.body':
     '{fecha} datan, epea baino lehen kapital hau itzuli nuen: {capital}; eta aurretiazko itzulketa horren konpentsazio gisa, zenbateko hau kobratu zenidaten: {cobrado}. Kredituaren adostutako amaiera {fin} zen.',
   'client.credit.letter.repayment.over_a_year':
-    'Egun horren eta adostutako amaieraren artean urtebete baino gehiago geratzen zen, datatik datara zenbatuta; beraz, legeak itzulitako zenbatekoaren 1 % finkatzen du muga gisa (Ley 16/2011, kontsumo-kreditu kontratuei buruzkoa, art. 30.2).',
+    'Egun horren eta adostutako amaieraren artean urtebete baino gehiago geratzen zen, datatik datara zenbatuta; beraz, legeak itzulitako zenbatekoaren 1 % finkatzen du muga gisa ({ley}, art. {art_tope}).',
   'client.credit.letter.repayment.up_to_a_year':
-    'Egun horren eta adostutako amaieraren artean urtebete edo gutxiago geratzen zen, datatik datara zenbatuta; beraz, legeak itzulitako zenbatekoaren 0,5 % finkatzen du muga gisa (Ley 16/2011, kontsumo-kreditu kontratuei buruzkoa, art. 30.2).',
+    'Egun horren eta adostutako amaieraren artean urtebete edo gutxiago geratzen zen, datatik datara zenbatuta; beraz, legeak itzulitako zenbatekoaren 0,5 % finkatzen du muga gisa ({ley}, art. {art_tope}).',
   'client.credit.letter.repayment.base_with_interest':
     '{base} zenbatekoaren gainean (kapitala gehi egun horretan likidatutako interesak), muga hau da: {tope}.',
   'client.credit.letter.repayment.base_principal':
     '{base} zenbatekoaren gainean (itzulitako kapitala), muga hau da: {tope}.',
   'client.credit.letter.repayment.interest_cap':
-    'Gainera, konpentsazioak ezin ditu gainditu ordaintzeko geratzen ziren interesak (art. 30.5); beraz, muga hau da: {tope}.',
+    'Gainera, konpentsazioak ezin ditu gainditu ordaintzeko geratzen ziren interesak (art. {art_intereses}); beraz, muga hau da: {tope}.',
   'client.credit.letter.repayment.over':
     'Kobratutako konpentsazioak muga hori gainditzen du, zenbateko honetan: {diferencia}.',
   'client.credit.letter.repayment.ask':
-    'Konpentsazio hau berrikus dezazuen eskatzen dizuet, edo, itzulketak eragindako galera handiago batean oinarritzen bada, justifika diezadazuen, art. 30.4k aurreikusten duen bezala.',
+    'Konpentsazio hau berrikus dezazuen eskatzen dizuet, edo, itzulketak eragindako galera handiago batean oinarritzen bada, justifika diezadazuen, art. {art_perdidas}k aurreikusten duen bezala.',
   'client.credit.letter.repayment.paid_by_insurance':
-    'Itzulketa aseguru batek ordaindu zuen, eta kasu horretarako legeak ez du onartzen konpentsaziorik kobratzea (Ley 16/2011, kontsumo-kreditu kontratuei buruzkoa, art. 30.3).',
+    'Itzulketa aseguru batek ordaindu zuen, eta kasu horretarako legeak ez du onartzen konpentsaziorik kobratzea ({ley}, art. {art_seguro}).',
   'client.credit.letter.repayment.variable_rate':
-    'Aldi horretan interes-tasa ez zen finkoa, eta kasu horretarako legeak ez du onartzen konpentsaziorik kobratzea (Ley 16/2011, kontsumo-kreditu kontratuei buruzkoa, art. 30.3).',
+    'Aldi horretan interes-tasa ez zen finkoa, eta kasu horretarako legeak ez du onartzen konpentsaziorik kobratzea ({ley}, art. {art_variable}).',
   'client.credit.letter.repayment.ask_no_basis': 'Kobrantza hau berrikus dezazuen eskatzen dizuet.',
   'client.credit.letter.repayment.lowest':
     'Muga zer zenbatekoren gainean kalkulatzen den, horrek bi interpretazio onartzen ditu: zifra hauek alde txikiena ematen duen interpretazioarenak dira.',
@@ -6957,11 +6962,11 @@ export const eu: Translation = {
   'client.credit.report.summary_none':
     'Berrikuspen honek ez du lege-muga baten gainetik kobratutako zenbatekorik zenbatzen.',
   'client.credit.report.summary':
-    'Aurretik itzultzeagatik, art. 30eko mugen gainetik kobratu zizuten zenbatekoa: {importe}.',
+    'Aurretik itzultzeagatik, art. {art_reembolso}eko mugen gainetik kobratu zizuten zenbatekoa: {importe}.',
   'client.credit.report.summary_up_to':
-    'Aurretik itzultzeagatik, art. 30eko mugen gainetik kobratu zizuten zenbatekoa: {importe}; eta {maximo} arte, datu bat nola interpretatzen den kontuan hartuta.',
+    'Aurretik itzultzeagatik, art. {art_reembolso}eko mugen gainetik kobratu zizuten zenbatekoa: {importe}; eta {maximo} arte, datu bat nola interpretatzen den kontuan hartuta.',
   'client.credit.report.summary_doubtful':
-    'Aurretik itzultzeagatik, datu bat nola interpretatzen den kontuan hartuta, konpentsazioak art. 30eko mugak gaindituko lituzke, gehienez zenbateko honetan: {maximo}; ez da zenbatzen, interpretazio guztietan ez delako gertatzen.',
+    'Aurretik itzultzeagatik, datu bat nola interpretatzen den kontuan hartuta, konpentsazioak art. {art_reembolso}eko mugak gaindituko lituzke, gehienez zenbateko honetan: {maximo}; ez da zenbatzen, interpretazio guztietan ez delako gertatzen.',
   'client.credit.report.items': 'Kontzeptuz kontzeptu',
   'client.credit.report.how': 'Nola kalkulatzen den',
   'client.credit.report.flows.normalised_months':

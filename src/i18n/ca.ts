@@ -6541,7 +6541,8 @@ export const ca: Translation = {
     'Per revisar: la TAE del teu contracte és més alta que la que surt de les seves xifres ({declarada} davant de {calculada})',
   'client.credit.status.contract_missing': 'El teu contracte no indica la TAE',
   'client.credit.status.unsolvable': 'Per revisar: amb aquestes xifres no surt una TAE',
-  'client.credit.status.above_general_cap': 'Per sobre del límit general de l’art. 30 ({importe})',
+  'client.credit.status.above_general_cap':
+    'Per sobre del límit general de l’art. {art_reembolso} ({importe})',
   'client.credit.status.within_cap': 'Dins del límit',
   'client.credit.status.charged_without_basis': 'Cobrament de més ({importe})',
   'client.credit.status.nothing_charged': 'No es pot cobrar compensació i no te la van cobrar',
@@ -6578,11 +6579,13 @@ export const ca: Translation = {
   'client.credit.calculation.scope.mortgage':
     'Aquesta revisió és per a crèdits al consum sense hipoteca: un préstec amb garantia hipotecària té altres regles, que aquí no es calculen.',
   'client.credit.calculation.scope.lease_without_purchase':
-    'La llei de crèdit al consum deixa fora el rènting sense obligació de comprar el bé al final (art. 3), així que aquí no es calcula.',
+    'La llei de crèdit al consum deixa fora el rènting sense obligació de comprar el bé al final (Ley 16/2011, art. 3; Real Decreto-ley 44/2026, art. 4.g), així que aquí no es calcula.',
   'client.credit.calculation.scope.business':
-    'La llei de crèdit al consum és per a qui demana el crèdit per a finalitats alienes al seu negoci o la seva professió (art. 2): un crèdit per al teu negoci queda fora d’aquesta revisió.',
+    'La llei de crèdit al consum és per a qui demana el crèdit per a finalitats alienes al seu negoci o la seva professió (Ley 16/2011, art. 2; Real Decreto-ley 44/2026, art. 2.c): un crèdit per al teu negoci queda fora d’aquesta revisió.',
   'client.credit.calculation.scope.under_200':
-    'La llei de crèdit al consum deixa fora els crèdits de menys de 200 € (art. 3), així que aquí no es calcula.',
+    'La llei de crèdit al consum deixa fora els crèdits de menys de 200 € (Ley 16/2011, art. 3), així que aquí no es calcula.',
+  'client.credit.calculation.scope.over_100k':
+    'Des del 25-01-2027, la llei deixa fora els crèdits de més de 100.000 € (Real Decreto-ley 44/2026, art. 4.c), tret dels que són per reformar un habitatge i no tenen garantia sobre un immoble. Aquí no es distingeix aquest cas, així que no es calcula.',
   'client.credit.calculation.scope.before_lcc':
     'El vas contractar abans del 25-09-2011, quan va entrar en vigor la Ley 16/2011, de contratos de crédito al consumo: el regien altres regles, que aquí no es calculen.',
   'client.credit.calculation.scope.indicator_only':
@@ -6595,10 +6598,12 @@ export const ca: Translation = {
     'El teu contracte diu {declared}: coincideix a un decimal amb la que surt de les seves xifres.',
   'client.credit.calculation.apr.contract_lower':
     'El teu contracte diu {declared}, menys que la que surt de les seves xifres ({apr}). Si falta alguna despesa o assegurança en el que has introduït, la xifra canvia. La llei tracta aquest cas en el seu art. 21.4, que diu que les seves conseqüències es modularan; aquí no es calcula cap import.',
+  'client.credit.calculation.apr.contract_lower_rdl44':
+    'El teu contracte diu {declared}, menys que la que surt de les seves xifres ({apr}). Si falta alguna despesa o assegurança en el que has introduït, la xifra canvia. El Real Decreto-ley 44/2026 obliga que el contracte digui la TAE (art. 31.2.g), però no diu què passa si la que diu és més baixa que la real; aquí no es calcula cap import.',
   'client.credit.calculation.apr.contract_higher':
     'El teu contracte diu {declared}, més que la que surt de les seves xifres ({apr}). Pot ser per alguna despesa o assegurança que falta en el que has introduït.',
   'client.credit.calculation.apr.contract_missing':
-    'Has indicat que el teu contracte no diu la TAE. Per a aquest cas, la llei diu que la teva obligació es redueix a pagar l’interès legal en els terminis convinguts (art. 21.2); aquí no es calcula cap xifra.',
+    'Has indicat que el teu contracte no diu la TAE. Per a aquest cas, la llei diu que la teva obligació es redueix a pagar l’interès legal en els terminis convinguts (art. {art_sin_tae}); aquí no es calcula cap xifra.',
   'client.credit.calculation.apr.unsolvable':
     'Amb aquestes xifres no surt una sola TAE: hi pot haver algun error en els imports o les dates que has introduït.',
   'client.credit.calculation.apr.one_decimal':
@@ -6673,30 +6678,30 @@ export const ca: Translation = {
   'client.credit.calculation.indicator.channels':
     'Pots informar-te gratis al Banco de España i als serveis de consum de la teva comunitat o el teu ajuntament.',
   'client.credit.calculation.early_repayment.paid_by_insurance':
-    'El va pagar una assegurança: en aquest cas la llei no permet cobrar compensació (art. 30.3).',
+    'El va pagar una assegurança: en aquest cas la llei no permet cobrar compensació (art. {art_seguro}).',
   'client.credit.calculation.early_repayment.variable_rate':
-    'El teu préstec té interès variable: en un període sense tipus fix la llei no permet cobrar compensació (art. 30.3.c). Si començava amb un tram a tipus fix i el vas retornar dins d’aquest tram, no és així: aleshores compten els límits de l’art. 30.2, i aquesta revisió no sap en quin tram eres.',
+    'El teu préstec té interès variable: en un període sense tipus fix la llei no permet cobrar compensació (art. {art_variable}). Si començava amb un tram a tipus fix i el vas retornar dins d’aquest tram, no és així: aleshores compten els límits de l’art. {art_tope}, i aquesta revisió no sap en quin tram eres.',
   'client.credit.calculation.early_repayment.nothing_charged': 'No et van cobrar res per això.',
   'client.credit.calculation.early_repayment.charged_without_basis':
     'Et van cobrar {charged} com a compensació, que en aquest cas la llei no permet.',
   'client.credit.calculation.early_repayment.over_a_year':
-    'Entre el dia en què el vas retornar ({on}) i el final pactat ({end}) quedava més d’un any, comptat de data a data: el límit és l’1 % del que s’ha reemborsat (art. 30.2).',
+    'Entre el dia en què el vas retornar ({on}) i el final pactat ({end}) quedava més d’un any, comptat de data a data: el límit és l’1 % del que s’ha reemborsat (art. {art_tope}).',
   'client.credit.calculation.early_repayment.up_to_a_year':
-    'Entre el dia en què el vas retornar ({on}) i el final pactat ({end}) quedava un any o menys, comptat de data a data: el límit és el 0,5 % del que s’ha reemborsat (art. 30.2).',
+    'Entre el dia en què el vas retornar ({on}) i el final pactat ({end}) quedava un any o menys, comptat de data a data: el límit és el 0,5 % del que s’ha reemborsat (art. {art_tope}).',
   'client.credit.calculation.early_repayment.base_with_interest':
     'Sobre {base}, el capital més els interessos d’aquell dia, un {rate} dona {cap}.',
   'client.credit.calculation.early_repayment.base_principal':
     'Sobre {base}, el capital retornat, un {rate} dona {cap}.',
   'client.credit.calculation.early_repayment.interest_cap':
-    'A més, mai no pot passar dels interessos que quedaven per pagar (art. 30.5): el límit queda en {cap}.',
+    'A més, mai no pot passar dels interessos que quedaven per pagar (art. {art_intereses}): el límit queda en {cap}.',
   'client.credit.calculation.early_repayment.above_general_cap':
     'Et van cobrar {charged}: {over} per sobre d’aquest límit.',
   'client.credit.calculation.early_repayment.losses':
-    'El prestador només pot cobrar més si demostra que el reemborsament li va fer perdre més que aquest límit (art. 30.4).',
+    'El prestador només pot cobrar més si demostra que el reemborsament li va fer perdre més que aquest límit (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'Et van cobrar {charged}: no passa d’aquest límit.',
   'client.credit.calculation.dealer_discount.review_it':
-    'El que cobra el concessionari per perdre un descompte per finançar no és la compensació del prestador, així que no es compara amb el límit de l’art. 30. El contracte ha de dir el preu al comptat (art. 16.2), i pots no finançar la compra i pagar-la com vas acordar amb el venedor (art. 26.3). El que passi amb aquest descompte depèn del que digui el teu contracte.',
+    'El que cobra el concessionari per perdre un descompte per finançar no és la compensació del prestador, així que no es compara amb el límit de l’art. {art_reembolso}. El contracte ha de dir el preu al comptat (art. {art_menciones}), i pots no finançar la compra i pagar-la com vas acordar amb el venedor (art. {art_opcion}). El que passi amb aquest descompte depèn del que digui el teu contracte.',
   'client.credit.calculation.withdrawal.start':
     'Són 14 dies naturals des del dia en què el vas contractar, el dia {day}, sense comptar aquest dia.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6709,29 +6714,29 @@ export const ca: Translation = {
   'client.credit.calculation.withdrawal.receipt_unknown':
     'No saps si vas rebre el contracte i la seva informació després, així que es compta des del dia en què el vas contractar; si van arribar després, el termini acaba més tard.',
   'client.credit.calculation.withdrawal.send_by':
-    'N’hi ha prou d’enviar la teva comunicació com a molt tard aquest últim dia, en paper o en un altre suport durador (art. 28.2).',
+    'N’hi ha prou d’enviar la teva comunicació com a molt tard aquest últim dia, en paper o en un altre suport durador (art. {art_desistir_plazo}).',
   'client.credit.calculation.withdrawal.effects':
-    'Si desisteixes, retornes el capital i els interessos dels dies que el vas tenir en 30 dies com a màxim, i els serveis accessoris lligats al crèdit, com una assegurança, queden sense efecte (art. 28).',
+    'Si desisteixes, retornes el capital i els interessos dels dies que el vas tenir en 30 dies com a màxim, i els serveis accessoris lligats al crèdit, com una assegurança, queden sense efecte (art. {art_desistir}).',
   'client.credit.calculation.information.contract_mentions':
-    'La llei enumera el que ha de dir el contracte, com el tipus d’interès, la TAE, l’import total o el dret a desistir (art. 16.2).',
+    'La llei enumera el que ha de dir el contracte, com el tipus d’interès, la TAE, l’import total o el dret a desistir (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Has indicat que al teu contracte li’n falta alguna.',
   'client.credit.calculation.information.contract_mentions.consequences':
-    'El que passa si en falta alguna ho diu l’art. 21.',
+    'El que passa si en falta alguna ho diu l’art. {art_faltas}.',
   'client.credit.calculation.information.linked_insurance.apr':
     'La prima d’una assegurança entra en la TAE quan l’assegurança és obligatòria per obtenir el crèdit.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
-    'Si desisteixes del crèdit, l’assegurança accessòria queda sense efecte (art. 28.3).',
+    'Si desisteixes del crèdit, l’assegurança accessòria queda sense efecte (art. {art_desistir_seguro}).',
   'client.credit.calculation.information.linked_insurance.unused_premium':
-    'Si el retornes abans, l’art. 30.6 s’ocupa de la part de la prima que no s’ha consumit.',
+    'Si el retornes abans, l’art. {art_prima} s’ocupa de la part de la prima que no s’ha consumit.',
   'client.credit.calculation.information.unused_premium.guide':
     'Com a orientació, repartint la prima a parts iguals entre els dies del préstec, la part no consumida seria d’uns {euros}. És orientativa: la teva pòlissa fixa el mètode.',
   'client.credit.calculation.information.cash_price':
-    'En una compra finançada, el contracte ha de dir el bé i el seu preu al comptat (art. 16.2).',
+    'En una compra finançada, el contracte ha de dir el bé i el seu preu al comptat (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
-    'Si el préstec serveix només per pagar la compra d’un bé o un servei concrets i forma una unitat amb aquesta compra, és un crèdit vinculat (art. 29.1). Aleshores el contracte ha de dir el bé i el seu preu al comptat (art. 16.2.e); si desisteixes de la compra, el préstec deixa d’obligar-te sense penalització (art. 29.2); i si el bé no arriba o no és conforme, en alguns casos aquests drets valen també davant del prestador (art. 29.3).',
+    'Si el préstec serveix només per pagar la compra d’un bé o un servei concrets i forma una unitat amb aquesta compra, és un crèdit vinculat (art. {art_vinculado}). Aleshores el contracte ha de dir el bé i el seu preu al comptat (art. {art_precio}); si desisteixes de la compra, el préstec deixa d’obligar-te sense penalització (art. {art_vinculado_desistir}); i si el bé no arriba o no és conforme, en alguns casos aquests drets valen també davant del prestador (art. {art_vinculado_prestamista}).',
   'client.credit.calculation.information.cash_option':
-    'I pots no finançar la compra i pagar-la com vas acordar amb el venedor (art. 26.3).',
+    'I pots no finançar la compra i pagar-la com vas acordar amb el venedor (art. {art_opcion}).',
   'client.credit.calculation.information.revolving_info':
     'L’ordre de transparència bancària preveu que una targeta revolving informi almenys cada trimestre del que es deu, el tipus, la quota i quan i per quant acabaries de pagar-la (art. 33 quinquies), i que, si ho demanes, et donin en 5 dies hàbils el que s’ha pagat i el que es deu, amb el seu desglossament, i un quadre d’amortització (art. 33 sexies). No s’ha comprovat a quines entitats i contractes anteriors arriba, així que no s’afirma que la teva hi estigui obligada.',
   'client.credit.calculation.information.card_payoff.months':
@@ -6794,7 +6799,7 @@ export const ca: Translation = {
     'Els escric per la meva targeta de pagament ajornat (revolving), que vaig contractar en data {fecha}.',
   'client.credit.letter.information.title': 'Sol·licitud d’informació del meu crèdit',
   'client.credit.letter.information.schedule':
-    'L’art. 16.2.i de la Ley 16/2011, de contratos de crédito al consumo, recull el dret a rebre, si es demana, de manera gratuïta i en qualsevol moment del contracte, un extracte en forma de quadre d’amortització. Els demano el quadre d’amortització del meu crèdit.',
+    'L’art. {art_cuadro} ({ley}) recull el dret a rebre, si es demana, de manera gratuïta i en qualsevol moment del contracte, un extracte en forma de quadre d’amortització. Els demano el quadre d’amortització del meu crèdit.',
   'client.credit.letter.information.breakdown':
     'Els demano el desglossament del que he pagat fins avui, amb la part que ha anat a interessos, a comissions i a capital, i del que queda per pagar. L’ordre de transparència bancària preveu aquest desglossament per a les targetes de pagament ajornat.',
   'client.credit.letter.information.reply':
@@ -6805,23 +6810,23 @@ export const ca: Translation = {
   'client.credit.letter.repayment.body':
     'En data {fecha} vaig retornar anticipadament {capital} de capital i em van cobrar {cobrado} com a compensació per aquest reemborsament anticipat. El final pactat del crèdit era en data {fin}.',
   'client.credit.letter.repayment.over_a_year':
-    'Entre aquell dia i el final pactat quedava més d’un any, comptat de data a data, així que la llei fixa com a límit l’1 % de l’import reemborsat (art. 30.2 de la Ley 16/2011, de contratos de crédito al consumo).',
+    'Entre aquell dia i el final pactat quedava més d’un any, comptat de data a data, així que la llei fixa com a límit l’1 % de l’import reemborsat (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.up_to_a_year':
-    'Entre aquell dia i el final pactat quedava un any o menys, comptat de data a data, així que la llei fixa com a límit el 0,5 % de l’import reemborsat (art. 30.2 de la Ley 16/2011, de contratos de crédito al consumo).',
+    'Entre aquell dia i el final pactat quedava un any o menys, comptat de data a data, així que la llei fixa com a límit el 0,5 % de l’import reemborsat (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.base_with_interest':
     'Sobre {base}, el capital més els interessos liquidats aquell dia, el límit és {tope}.',
   'client.credit.letter.repayment.base_principal':
     'Sobre {base}, el capital retornat, el límit és {tope}.',
   'client.credit.letter.repayment.interest_cap':
-    'A més, la compensació no pot passar dels interessos que quedaven per pagar (art. 30.5): el límit queda en {tope}.',
+    'A més, la compensació no pot passar dels interessos que quedaven per pagar (art. {art_intereses}): el límit queda en {tope}.',
   'client.credit.letter.repayment.over':
     'La compensació cobrada passa d’aquest límit en {diferencia}.',
   'client.credit.letter.repayment.ask':
-    'Els demano que revisin aquesta compensació o, si es basa en una pèrdua més gran pel reemborsament, que me la justifiquin, com preveu l’art. 30.4.',
+    'Els demano que revisin aquesta compensació o, si es basa en una pèrdua més gran pel reemborsament, que me la justifiquin, com preveu l’art. {art_perdidas}.',
   'client.credit.letter.repayment.paid_by_insurance':
-    'El reemborsament el va pagar una assegurança, i per a aquest cas la llei no permet cobrar compensació (art. 30.3 de la Ley 16/2011, de contratos de crédito al consumo).',
+    'El reemborsament el va pagar una assegurança, i per a aquest cas la llei no permet cobrar compensació (art. {art_seguro}, {ley}).',
   'client.credit.letter.repayment.variable_rate':
-    'En aquell període el tipus d’interès no era fix, i per a aquest cas la llei no permet cobrar compensació (art. 30.3 de la Ley 16/2011, de contratos de crédito al consumo).',
+    'En aquell període el tipus d’interès no era fix, i per a aquest cas la llei no permet cobrar compensació (art. {art_variable}, {ley}).',
   'client.credit.letter.repayment.ask_no_basis': 'Els demano que revisin aquest cobrament.',
   'client.credit.letter.repayment.lowest':
     'Sobre quin import es calcula el límit admet dues interpretacions: aquestes xifres són les del càlcul que dona menys diferència.',
@@ -6877,11 +6882,11 @@ export const ca: Translation = {
   'client.credit.report.summary_none':
     'Aquesta revisió no compta cap import cobrat per sobre d’un límit legal.',
   'client.credit.report.summary':
-    'Per retornar-lo abans, et van cobrar {importe} per sobre dels límits de l’art. 30.',
+    'Per retornar-lo abans, et van cobrar {importe} per sobre dels límits de l’art. {art_reembolso}.',
   'client.credit.report.summary_up_to':
-    'Per retornar-lo abans, et van cobrar {importe} per sobre dels límits de l’art. 30, i fins a {maximo} segons com s’interpreti una dada.',
+    'Per retornar-lo abans, et van cobrar {importe} per sobre dels límits de l’art. {art_reembolso}, i fins a {maximo} segons com s’interpreti una dada.',
   'client.credit.report.summary_doubtful':
-    'Per retornar-lo abans, segons com s’interpreti una dada, la compensació passaria dels límits de l’art. 30 fins en {maximo}; no es compta perquè no passa en tots els càlculs.',
+    'Per retornar-lo abans, segons com s’interpreti una dada, la compensació passaria dels límits de l’art. {art_reembolso} fins en {maximo}; no es compta perquè no passa en tots els càlculs.',
   'client.credit.report.items': 'Partida per partida',
   'client.credit.report.how': 'Com es calcula',
   'client.credit.report.flows.normalised_months':

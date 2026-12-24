@@ -2,11 +2,12 @@ import type { CreditFigure, CreditPhraseKey } from '../engine/credit/calculation
 import { findingsOf, type CreditFinding } from '../engine/credit/finding';
 import type { NormTable } from '../engine/credit/norms';
 import type { CreditReview } from '../engine/credit/review';
-import { ruleSource } from '../engine/credit/rules';
+import { citing } from '../engine/credit/rules';
 import { formatEuros } from '../sheets/number';
 import { detailLine, placeAndDate, type LetterDetails, type LetterKind } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { ClientKey, Translate } from '../i18n/client';
+import { citingLaw } from './articles';
 import type { CompletedCreditReview } from './ports';
 import { civilDayText as day } from './render';
 
@@ -73,18 +74,22 @@ const opening = ({ input }: CompletedCreditReview, tr: Translate): Block => ({
   text: tr(`client.credit.letter.about.${input.product}`, { fecha: day(input.agreedOn) }),
 });
 
-// Asks the lender for the amortisation schedule art. 16.2.i LCC gives a right to at any time, free,
+// Asks the lender for the amortisation schedule the law gives a right to at any time, free,
 // in a credit of fixed duration; for a revolving card, for the breakdown of what was paid and what
 // is owed, told as what the transparency order provides, never as what this lender owes.
 export function informationLetter(
   r: CompletedCreditReview,
   norms: NormTable,
   details: LetterDetails,
-  tr: Translate,
+  translate: Translate,
 ): DocumentModel {
+  const tr = citingLaw(translate, r.review.law);
   const title = tr('client.credit.letter.information.title');
   const revolving = r.input.product === 'revolving';
-  const source = ruleSource(revolving ? 'revolving_info' : 'contract_mentions', norms);
+  const source = citing(
+    r.input.agreedOn,
+    norms,
+  )(revolving ? 'revolving_info' : 'contract_mentions');
   return {
     title,
     footer: null,
@@ -114,7 +119,8 @@ const euros = (f: CreditFigure | undefined): string =>
 
 const has = (f: CreditFinding, key: CreditPhraseKey) => f.calculation.some((p) => p.key === key);
 
-// The cap of art. 30.2 and, when it binds, of 30.5, with the figures the review worked out.
+// The general cap and, when it binds, the one on the interest left, with the figures the review
+// worked out.
 function capBlocks(f: CreditFinding, tr: Translate): Block[] {
   const withInterest = has(f, 'early_repayment.base_with_interest');
   const baseKey = withInterest
@@ -156,7 +162,7 @@ function capBlocks(f: CreditFinding, tr: Translate): Block[] {
   ];
 }
 
-// 30.3: no compensation for a repayment an insurance paid, or in a period without a fixed rate.
+// No compensation for a repayment an insurance paid, or in a period without a fixed rate.
 function noBasisBlocks(f: CreditFinding, tr: Translate): Block[] {
   const reason: ClientKey = has(f, 'early_repayment.paid_by_insurance')
     ? 'client.credit.letter.repayment.paid_by_insurance'
@@ -168,12 +174,13 @@ function noBasisBlocks(f: CreditFinding, tr: Translate): Block[] {
 }
 
 // Asks the lender to look again at the compensation charged for an early repayment above the caps
-// of art. 30 LCC, with the amount repaid, the time left, the cap and the difference.
+// of the law, with the amount repaid, the time left, the cap and the difference.
 export function repaymentLetter(
   r: CompletedCreditReview,
   details: LetterDetails,
-  tr: Translate,
+  translate: Translate,
 ): DocumentModel {
+  const tr = citingLaw(translate, r.review.law);
   const title = tr('client.credit.letter.repayment.title');
   const line = repaymentLine(r.review);
   const repayment = r.input.earlyRepayment;

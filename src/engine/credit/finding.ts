@@ -2,8 +2,8 @@ import { daysBetween, toIso, type CivilDate } from '../date';
 import type { Across } from '../law/readings';
 import type { NormSource } from '../law/sources';
 import type { CreditCalculation } from './calculation';
-import type { NormStatus, NormTable } from './norms';
-import { ruleSource, type StatuteRuleId } from './rules';
+import type { NormStatus } from './norms';
+import type { Cite, StatuteRuleId } from './rules';
 import type { BalloonReading } from './tae';
 import type { AprDetail, InsuranceReading } from './tae-check';
 
@@ -66,7 +66,7 @@ export function creditFinding(
   status: FindingStatus,
   calculation: CreditCalculation,
   rules: readonly StatuteRuleId[],
-  norms: NormTable,
+  cite: Cite,
   extras: FindingExtras = {},
 ): CreditFinding {
   const deadline = extras.deadline ?? null;
@@ -79,7 +79,7 @@ export function creditFinding(
       deadline === null || status !== 'open' ? null : daysBetween(deadline.today, deadline.lastDay),
     detail: extras.detail ?? null,
     calculation,
-    sources: [...new Set(rules)].map((rule) => ruleSource(rule, norms)),
+    sources: [...new Set(rules)].map(cite),
   };
 }
 

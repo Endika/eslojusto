@@ -6765,7 +6765,8 @@ export const fr: Translation = {
   'client.credit.status.contract_missing': "Votre contrat n'indique pas le TAEG",
   'client.credit.status.unsolvable':
     "À vérifier\u00a0: ces chiffres ne permettent pas d'obtenir un TAEG",
-  'client.credit.status.above_general_cap': "Au-dessus du plafond général de l'art. 30 ({importe})",
+  'client.credit.status.above_general_cap':
+    "Au-dessus du plafond général de l'art. {art_reembolso} ({importe})",
   'client.credit.status.within_cap': 'Dans la limite du plafond',
   'client.credit.status.charged_without_basis': 'Facturé en trop ({importe})',
   'client.credit.status.nothing_charged':
@@ -6804,11 +6805,13 @@ export const fr: Translation = {
   'client.credit.calculation.scope.mortgage':
     "Cette vérification concerne les crédits à la consommation sans hypothèque\u00a0: un prêt garanti par une hypothèque relève d'autres règles, qui ne sont pas calculées ici.",
   'client.credit.calculation.scope.lease_without_purchase':
-    "La loi sur le crédit à la consommation exclut la location longue durée (renting) sans obligation d'acheter le bien à la fin (art. 3)\u00a0; elle n'est donc pas calculée ici.",
+    "La loi sur le crédit à la consommation exclut la location longue durée (renting) sans obligation d'acheter le bien à la fin (Ley 16/2011, art. 3; Real Decreto-ley 44/2026, art. 4.g)\u00a0; elle n'est donc pas calculée ici.",
   'client.credit.calculation.scope.business':
-    'La loi sur le crédit à la consommation vise la personne qui demande le crédit à des fins étrangères à son activité ou à sa profession (art. 2)\u00a0: un crédit pour votre activité sort du champ de cette vérification.',
+    'La loi sur le crédit à la consommation vise la personne qui demande le crédit à des fins étrangères à son activité ou à sa profession (Ley 16/2011, art. 2; Real Decreto-ley 44/2026, art. 2.c)\u00a0: un crédit pour votre activité sort du champ de cette vérification.',
   'client.credit.calculation.scope.under_200':
-    "La loi sur le crédit à la consommation exclut les crédits de moins de 200 € (art. 3)\u00a0; il n'est donc pas calculé ici.",
+    "La loi sur le crédit à la consommation exclut les crédits de moins de 200 € (Ley 16/2011, art. 3)\u00a0; il n'est donc pas calculé ici.",
+  'client.credit.calculation.scope.over_100k':
+    "À partir du 25-01-2027, la loi exclut les crédits de plus de 100.000 € (Real Decreto-ley 44/2026, art. 4.c), sauf ceux destinés à rénover un logement et sans garantie sur un immeuble. Ce cas n'est pas distingué ici\u00a0; il n'est donc pas calculé.",
   'client.credit.calculation.scope.before_lcc':
     "Vous l'avez souscrit avant le 25-09-2011, date d'entrée en vigueur de la Ley 16/2011, sur les contrats de crédit à la consommation\u00a0: il relevait d'autres règles, qui ne sont pas calculées ici.",
   'client.credit.calculation.scope.indicator_only':
@@ -6821,10 +6824,12 @@ export const fr: Translation = {
     'Votre contrat indique {declared}\u00a0: il correspond, à une décimale près, à celui qui ressort de ses chiffres.',
   'client.credit.calculation.apr.contract_lower':
     "Votre contrat indique {declared}, moins que celui qui ressort de ses chiffres ({apr}). S'il manque des frais ou une assurance dans ce que vous avez saisi, le chiffre change. La loi traite ce cas à son art. 21.4, qui dit que ses conséquences seront modulées\u00a0; aucun montant n'est calculé ici.",
+  'client.credit.calculation.apr.contract_lower_rdl44':
+    "Votre contrat indique {declared}, moins que celui qui ressort de ses chiffres ({apr}). S'il manque des frais ou une assurance dans ce que vous avez saisi, le chiffre change. Le Real Decreto-ley 44/2026 oblige le contrat à indiquer le TAE (art. 31.2.g), mais ne dit pas ce qui se passe si celui qu'il indique est inférieur au taux réel\u00a0; aucun montant n'est calculé ici.",
   'client.credit.calculation.apr.contract_higher':
     'Votre contrat indique {declared}, plus que celui qui ressort de ses chiffres ({apr}). Cela peut tenir à des frais ou à une assurance qui manquent dans ce que vous avez saisi.',
   'client.credit.calculation.apr.contract_missing':
-    "Vous avez indiqué que votre contrat ne mentionne pas le TAEG. Dans ce cas, la loi dit que votre obligation se réduit au paiement de l'intérêt au taux légal aux échéances convenues (art. 21.2)\u00a0; aucun chiffre n'est calculé ici.",
+    "Vous avez indiqué que votre contrat ne mentionne pas le TAEG. Dans ce cas, la loi dit que votre obligation se réduit au paiement de l'intérêt au taux légal aux échéances convenues (art. {art_sin_tae})\u00a0; aucun chiffre n'est calculé ici.",
   'client.credit.calculation.apr.unsolvable':
     "Ces chiffres ne permettent pas d'obtenir un TAEG unique\u00a0: il peut y avoir une erreur dans les montants ou les dates que vous avez saisis.",
   'client.credit.calculation.apr.one_decimal':
@@ -6900,31 +6905,31 @@ export const fr: Translation = {
   'client.credit.calculation.indicator.channels':
     'Vous pouvez vous informer gratuitement auprès du Banco de España et des services de consommation de votre communauté autonome ou de votre mairie.',
   'client.credit.calculation.early_repayment.paid_by_insurance':
-    "Il a été payé par une assurance\u00a0: dans ce cas, la loi ne permet pas de facturer d'indemnité (art. 30.3).",
+    "Il a été payé par une assurance\u00a0: dans ce cas, la loi ne permet pas de facturer d'indemnité (art. {art_seguro}).",
   'client.credit.calculation.early_repayment.variable_rate':
-    "Votre prêt est à taux variable\u00a0: pendant une période sans taux fixe, la loi ne permet pas de facturer d'indemnité (art. 30.3.c). S'il commençait par une période à taux fixe et que vous l'avez remboursé pendant celle-ci, ce n'est pas le cas\u00a0: les plafonds de l'art. 30.2 s'appliquent alors, et cette vérification ne sait pas dans quelle période vous étiez.",
+    "Votre prêt est à taux variable\u00a0: pendant une période sans taux fixe, la loi ne permet pas de facturer d'indemnité (art. {art_variable}). S'il commençait par une période à taux fixe et que vous l'avez remboursé pendant celle-ci, ce n'est pas le cas\u00a0: les plafonds de l'art. {art_tope} s'appliquent alors, et cette vérification ne sait pas dans quelle période vous étiez.",
   'client.credit.calculation.early_repayment.nothing_charged':
     'Rien ne vous a été facturé pour cela.',
   'client.credit.calculation.early_repayment.charged_without_basis':
     "On vous a facturé {charged} d'indemnité, ce que la loi ne permet pas dans ce cas.",
   'client.credit.calculation.early_repayment.over_a_year':
-    "Entre la date du remboursement ({on}) et le terme convenu ({end}), il restait plus d'un an, compté de date à date\u00a0: le plafond est de 1 % du montant remboursé (art. 30.2).",
+    "Entre la date du remboursement ({on}) et le terme convenu ({end}), il restait plus d'un an, compté de date à date\u00a0: le plafond est de 1 % du montant remboursé (art. {art_tope}).",
   'client.credit.calculation.early_repayment.up_to_a_year':
-    'Entre la date du remboursement ({on}) et le terme convenu ({end}), il restait un an ou moins, compté de date à date\u00a0: le plafond est de 0,5 % du montant remboursé (art. 30.2).',
+    'Entre la date du remboursement ({on}) et le terme convenu ({end}), il restait un an ou moins, compté de date à date\u00a0: le plafond est de 0,5 % du montant remboursé (art. {art_tope}).',
   'client.credit.calculation.early_repayment.base_with_interest':
     'Sur {base}, le capital plus les intérêts de ce jour-là, {rate} donne {cap}.',
   'client.credit.calculation.early_repayment.base_principal':
     'Sur {base}, le capital remboursé, {rate} donne {cap}.',
   'client.credit.calculation.early_repayment.interest_cap':
-    "En outre, elle ne peut jamais dépasser les intérêts qui restaient à payer (art. 30.5)\u00a0: le plafond s'établit à {cap}.",
+    "En outre, elle ne peut jamais dépasser les intérêts qui restaient à payer (art. {art_intereses})\u00a0: le plafond s'établit à {cap}.",
   'client.credit.calculation.early_repayment.above_general_cap':
     'On vous a facturé {charged}\u00a0: {over} au-dessus de ce plafond.',
   'client.credit.calculation.early_repayment.losses':
-    "Le prêteur ne peut facturer davantage que s'il prouve que le remboursement lui a fait perdre plus que ce plafond (art. 30.4).",
+    "Le prêteur ne peut facturer davantage que s'il prouve que le remboursement lui a fait perdre plus que ce plafond (art. {art_perdidas}).",
   'client.credit.calculation.early_repayment.within_cap':
     'On vous a facturé {charged}\u00a0: cela ne dépasse pas ce plafond.',
   'client.credit.calculation.dealer_discount.review_it':
-    "Ce que facture le concessionnaire pour la perte d'une remise accordée pour le financement n'est pas l'indemnité du prêteur\u00a0; ce n'est donc pas comparé au plafond de l'art. 30. Le contrat doit indiquer le prix au comptant (art. 16.2), et vous pouvez ne pas financer l'achat et le payer comme convenu avec le vendeur (art. 26.3). Le sort de cette remise dépend de ce que dit votre contrat.",
+    "Ce que facture le concessionnaire pour la perte d'une remise accordée pour le financement n'est pas l'indemnité du prêteur\u00a0; ce n'est donc pas comparé au plafond de l'art. {art_reembolso}. Le contrat doit indiquer le prix au comptant (art. {art_menciones}), et vous pouvez ne pas financer l'achat et le payer comme convenu avec le vendeur (art. {art_opcion}). Le sort de cette remise dépend de ce que dit votre contrat.",
   'client.credit.calculation.withdrawal.start':
     'Le délai est de 14 jours calendaires à compter du jour de la souscription, le {day}, sans compter ce jour.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6938,29 +6943,29 @@ export const fr: Translation = {
   'client.credit.calculation.withdrawal.receipt_unknown':
     "Vous ne savez pas si vous avez reçu le contrat et ses informations plus tard\u00a0; le délai se compte donc à partir du jour de la souscription\u00a0; s'ils sont arrivés plus tard, il se termine plus tard.",
   'client.credit.calculation.withdrawal.send_by':
-    "Il suffit d'envoyer votre communication au plus tard ce dernier jour, sur papier ou sur un autre support durable (art. 28.2).",
+    "Il suffit d'envoyer votre communication au plus tard ce dernier jour, sur papier ou sur un autre support durable (art. {art_desistir_plazo}).",
   'client.credit.calculation.withdrawal.effects':
-    'Si vous vous rétractez, vous restituez le capital et les intérêts des jours où vous en avez disposé dans un délai de 30 jours au maximum, et les services accessoires liés au crédit, comme une assurance, cessent de produire effet (art. 28).',
+    'Si vous vous rétractez, vous restituez le capital et les intérêts des jours où vous en avez disposé dans un délai de 30 jours au maximum, et les services accessoires liés au crédit, comme une assurance, cessent de produire effet (art. {art_desistir}).',
   'client.credit.calculation.information.contract_mentions':
-    "La loi énumère ce que doit indiquer le contrat, comme le taux d'intérêt, le TAEG, le montant total ou le droit de rétractation (art. 16.2).",
+    "La loi énumère ce que doit indiquer le contrat, comme le taux d'intérêt, le TAEG, le montant total ou le droit de rétractation (art. {art_menciones}).",
   'client.credit.calculation.information.contract_mentions.missing':
     "Vous avez indiqué qu'il manque l'une de ces mentions dans votre contrat.",
   'client.credit.calculation.information.contract_mentions.consequences':
-    "Ce qui se passe s'il en manque une est prévu à l'art. 21.",
+    "Ce qui se passe s'il en manque une est prévu à l'art. {art_faltas}.",
   'client.credit.calculation.information.linked_insurance.apr':
     "La prime d'une assurance entre dans le TAEG lorsque l'assurance est obligatoire pour obtenir le crédit.",
   'client.credit.calculation.information.linked_insurance.withdrawal':
-    "Si vous vous rétractez du crédit, l'assurance accessoire cesse de produire effet (art. 28.3).",
+    "Si vous vous rétractez du crédit, l'assurance accessoire cesse de produire effet (art. {art_desistir_seguro}).",
   'client.credit.calculation.information.linked_insurance.unused_premium':
-    "Si vous le remboursez par anticipation, l'art. 30.6 traite de la part de la prime non consommée.",
+    "Si vous le remboursez par anticipation, l'art. {art_prima} traite de la part de la prime non consommée.",
   'client.credit.calculation.information.unused_premium.guide':
     "À titre indicatif, en répartissant la prime à parts égales sur les jours du prêt, la part non consommée serait d'environ {euros}. C'est indicatif\u00a0: votre contrat d'assurance (póliza) fixe la méthode.",
   'client.credit.calculation.information.cash_price':
-    'Pour un achat financé, le contrat doit indiquer le bien et son prix au comptant (art. 16.2).',
+    'Pour un achat financé, le contrat doit indiquer le bien et son prix au comptant (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
-    "Si le prêt sert uniquement à payer l'achat d'un bien ou d'un service précis et forme un tout avec cet achat, c'est un crédit affecté (crédito vinculado, art. 29.1). Le contrat doit alors indiquer le bien et son prix au comptant (art. 16.2.e)\u00a0; si vous vous rétractez de l'achat, le prêt cesse de vous engager sans pénalité (art. 29.2)\u00a0; et si le bien n'est pas livré ou n'est pas conforme, ces droits valent aussi dans certains cas à l'égard du prêteur (art. 29.3).",
+    "Si le prêt sert uniquement à payer l'achat d'un bien ou d'un service précis et forme un tout avec cet achat, c'est un crédit affecté (crédito vinculado, art. {art_vinculado}). Le contrat doit alors indiquer le bien et son prix au comptant (art. {art_precio})\u00a0; si vous vous rétractez de l'achat, le prêt cesse de vous engager sans pénalité (art. {art_vinculado_desistir})\u00a0; et si le bien n'est pas livré ou n'est pas conforme, ces droits valent aussi dans certains cas à l'égard du prêteur (art. {art_vinculado_prestamista}).",
   'client.credit.calculation.information.cash_option':
-    "Et vous pouvez ne pas financer l'achat et le payer comme convenu avec le vendeur (art. 26.3).",
+    "Et vous pouvez ne pas financer l'achat et le payer comme convenu avec le vendeur (art. {art_opcion}).",
   'client.credit.calculation.information.revolving_info':
     "L'arrêté sur la transparence bancaire (orden de transparencia bancaria) prévoit qu'une carte renouvelable informe au moins chaque trimestre de ce qui est dû, du taux, de l'échéance et de la date et du montant auxquels vous finiriez de la rembourser (art. 33 quinquies), et que, sur demande, on vous communique en 5 jours ouvrables (hábiles) ce qui a été payé et ce qui est dû, avec le détail, ainsi qu'un tableau d'amortissement (art. 33 sexies). On n'a pas vérifié à quels établissements et à quels contrats antérieurs cela s'étend\u00a0; on n'affirme donc pas que le vôtre y soit tenu.",
   'client.credit.calculation.information.card_payoff.months':
@@ -7028,7 +7033,7 @@ export const fr: Translation = {
     'Je vous écris au sujet de ma carte de crédit renouvelable (revolving), souscrite le {fecha}.',
   'client.credit.letter.information.title': "Demande d'informations sur mon crédit",
   'client.credit.letter.information.schedule':
-    "L'art. 16.2.i de la Ley 16/2011, sur les contrats de crédit à la consommation, prévoit le droit de recevoir, sur demande, gratuitement et à tout moment du contrat, un relevé sous forme de tableau d'amortissement. Je vous demande le tableau d'amortissement de mon crédit.",
+    "L'art. {art_cuadro} ({ley}) prévoit le droit de recevoir, sur demande, gratuitement et à tout moment du contrat, un relevé sous forme de tableau d'amortissement. Je vous demande le tableau d'amortissement de mon crédit.",
   'client.credit.letter.information.breakdown':
     "Je vous demande le détail de ce que j'ai payé à ce jour, avec la part affectée aux intérêts, aux commissions et au capital, et de ce qui reste à payer. L'arrêté sur la transparence bancaire (orden de transparencia bancaria) prévoit ce détail pour les cartes de crédit renouvelable.",
   'client.credit.letter.information.reply':
@@ -7039,22 +7044,22 @@ export const fr: Translation = {
   'client.credit.letter.repayment.body':
     "Le {fecha}, j'ai remboursé par anticipation {capital} de capital et vous m'avez facturé {cobrado} à titre d'indemnité pour ce remboursement anticipé. Le terme convenu du crédit était le {fin}.",
   'client.credit.letter.repayment.over_a_year':
-    "Entre ce jour et le terme convenu, il restait plus d'un an, compté de date à date\u00a0; la loi fixe donc comme plafond 1 % du montant remboursé (art. 30.2 de la Ley 16/2011, sur les contrats de crédit à la consommation).",
+    "Entre ce jour et le terme convenu, il restait plus d'un an, compté de date à date\u00a0; la loi fixe donc comme plafond 1 % du montant remboursé (art. {art_tope}, {ley}).",
   'client.credit.letter.repayment.up_to_a_year':
-    'Entre ce jour et le terme convenu, il restait un an ou moins, compté de date à date\u00a0; la loi fixe donc comme plafond 0,5 % du montant remboursé (art. 30.2 de la Ley 16/2011, sur les contrats de crédit à la consommation).',
+    'Entre ce jour et le terme convenu, il restait un an ou moins, compté de date à date\u00a0; la loi fixe donc comme plafond 0,5 % du montant remboursé (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.base_with_interest':
     'Sur {base}, le capital plus les intérêts liquidés ce jour-là, le plafond est de {tope}.',
   'client.credit.letter.repayment.base_principal':
     'Sur {base}, le capital remboursé, le plafond est de {tope}.',
   'client.credit.letter.repayment.interest_cap':
-    "En outre, l'indemnité ne peut pas dépasser les intérêts qui restaient à payer (art. 30.5)\u00a0: le plafond s'établit à {tope}.",
+    "En outre, l'indemnité ne peut pas dépasser les intérêts qui restaient à payer (art. {art_intereses})\u00a0: le plafond s'établit à {tope}.",
   'client.credit.letter.repayment.over': "L'indemnité facturée dépasse ce plafond de {diferencia}.",
   'client.credit.letter.repayment.ask':
-    "Je vous demande de réexaminer cette indemnité ou, si elle repose sur une perte plus importante due au remboursement, de me la justifier, comme le prévoit l'art. 30.4.",
+    "Je vous demande de réexaminer cette indemnité ou, si elle repose sur une perte plus importante due au remboursement, de me la justifier, comme le prévoit l'art. {art_perdidas}.",
   'client.credit.letter.repayment.paid_by_insurance':
-    "Le remboursement a été payé par une assurance et, dans ce cas, la loi ne permet pas de facturer d'indemnité (art. 30.3 de la Ley 16/2011, sur les contrats de crédit à la consommation).",
+    "Le remboursement a été payé par une assurance et, dans ce cas, la loi ne permet pas de facturer d'indemnité (art. {art_seguro}, {ley}).",
   'client.credit.letter.repayment.variable_rate':
-    "Pendant cette période, le taux d'intérêt n'était pas fixe et, dans ce cas, la loi ne permet pas de facturer d'indemnité (art. 30.3 de la Ley 16/2011, sur les contrats de crédit à la consommation).",
+    "Pendant cette période, le taux d'intérêt n'était pas fixe et, dans ce cas, la loi ne permet pas de facturer d'indemnité (art. {art_variable}, {ley}).",
   'client.credit.letter.repayment.ask_no_basis': 'Je vous demande de réexaminer cette facturation.',
   'client.credit.letter.repayment.lowest':
     "Le montant sur lequel se calcule le plafond admet deux interprétations\u00a0: ces chiffres sont ceux de l'interprétation qui donne la différence la plus faible.",
@@ -7109,11 +7114,11 @@ export const fr: Translation = {
   'client.credit.report.summary_none':
     "Cette vérification ne relève aucun montant facturé au-dessus d'un plafond légal.",
   'client.credit.report.summary':
-    "Pour le remboursement anticipé, on vous a facturé {importe} au-dessus des plafonds de l'art. 30.",
+    "Pour le remboursement anticipé, on vous a facturé {importe} au-dessus des plafonds de l'art. {art_reembolso}.",
   'client.credit.report.summary_up_to':
-    "Pour le remboursement anticipé, on vous a facturé {importe} au-dessus des plafonds de l'art. 30, et jusqu'à {maximo} selon la façon de comprendre une donnée.",
+    "Pour le remboursement anticipé, on vous a facturé {importe} au-dessus des plafonds de l'art. {art_reembolso}, et jusqu'à {maximo} selon la façon de comprendre une donnée.",
   'client.credit.report.summary_doubtful':
-    "Pour le remboursement anticipé, selon la façon de comprendre une donnée, l'indemnité dépasserait les plafonds de l'art. 30, jusqu'à {maximo} de plus\u00a0; ce montant n'est pas compté, car le dépassement n'apparaît pas dans tous les calculs.",
+    "Pour le remboursement anticipé, selon la façon de comprendre une donnée, l'indemnité dépasserait les plafonds de l'art. {art_reembolso}, jusqu'à {maximo} de plus\u00a0; ce montant n'est pas compté, car le dépassement n'apparaît pas dans tous les calculs.",
   'client.credit.report.items': 'Poste par poste',
   'client.credit.report.how': "Comment c'est calculé",
   'client.credit.report.flows.normalised_months':

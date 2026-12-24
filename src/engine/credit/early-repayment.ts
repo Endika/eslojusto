@@ -4,10 +4,10 @@ import { round2 } from '../money';
 import { creditPhrase, type CreditPhrase } from './calculation';
 import { creditFinding, dayOf, single, type CreditFinding, type CreditItem } from './finding';
 import type { NormTable } from './norms';
-import type { StatuteRuleId } from './rules';
+import { citing, type StatuteRuleId } from './rules';
 import type { CreditInput, EarlyRepayment } from './types';
 
-// Art. 30.2 LCC: 1 % of the amount repaid when more than a year is left to the agreed end, 0,5 %
+// Art. 30.2 LCC and art. 46.2 RDL 44/2026: 1 % of the amount repaid when more than a year is left to the agreed end, 0,5 %
 // otherwise; the year runs date to date (Código Civil, art. 5.1).
 const OVER_A_YEAR = 0.01;
 const UP_TO_A_YEAR = 0.005;
@@ -36,9 +36,12 @@ function capReading(
     calculation: readonly CreditPhrase[],
     rules: readonly StatuteRuleId[],
     amount: number | null = null,
-  ) => creditFinding('early_repayment', status, calculation, rules, norms, { amount });
+  ) =>
+    creditFinding('early_repayment', status, calculation, rules, citing(input.agreedOn, norms), {
+      amount,
+    });
 
-  // 30.3: nothing may be charged for a repayment an insurance pays or made in a period without a
+  // 30.3 LCC; 46.2 and 46.4.a RDL 44/2026: nothing may be charged for a repayment an insurance pays or made in a period without a
   // fixed rate.
   const noBasis = repayment.paidByInsurance
     ? 'early_repayment.paid_by_insurance'
@@ -71,7 +74,7 @@ function capReading(
     : repayment.principalRepaid + (repayment.interestSettled ?? 0);
   const general = round2(amount * rate);
   const remaining = repayment.remainingInterest;
-  // 30.5: never more than the interest the schedule had left to pay.
+  // 30.5 LCC and 46.5 RDL 44/2026: never more than the interest the schedule had left to pay.
   const interestBinds = remaining !== null && remaining < general;
   const cap = interestBinds ? round2(remaining) : general;
   const rules: StatuteRuleId[] = ['early_repayment_cap', 'period_count'];
@@ -114,7 +117,7 @@ function capReading(
   );
 }
 
-// Item 3: the compensation charged for an early repayment against the caps of art. 30. Without
+// Item 3: the compensation charged for an early repayment against the caps of its law. Without
 // one (the person repaid nothing early, or a card, which the form does not ask) there is no item.
 export function checkEarlyRepayment(input: CreditInput, norms: NormTable): CreditItem | null {
   const repayment = input.earlyRepayment;
@@ -136,12 +139,12 @@ export function checkDealerDiscount(input: CreditInput, norms: NormTable): Credi
       'review_it',
       [creditPhrase('dealer_discount.review_it')],
       ['contract_mentions', 'early_repayment_cap'],
-      norms,
+      citing(input.agreedOn, norms),
     ),
   );
 }
 
-// Art. 30.6: the part of a linked insurance premium not yet used, as a straight-line share of the
+// Arts. 30.6 LCC and 46.6 RDL 44/2026: the part of a linked insurance premium not yet used, as a straight-line share of the
 // term left. Only a guide, labelled as such: the policy sets the method. Never in a total.
 export function unusedPremiumGuide(input: CreditInput): number | null {
   const repayment = input.earlyRepayment;

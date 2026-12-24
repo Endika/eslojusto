@@ -78,7 +78,7 @@ describe('the request for the credit information', () => {
     const all = text(model);
     expect(model.title).toBe('Petición de información de mi crédito');
     expect(all).toContain('Te escribo por mi préstamo personal, que contraté el 15-02-2019.');
-    expect(all).toContain('El art. 16.2.i de la Ley 16/2011');
+    expect(all).toContain('El art. 16.2.i (Ley 16/2011, de contratos de crédito al consumo)');
     expect(all).toContain('cuadro de amortización');
     expect(all).not.toContain('desglose');
     expect(model.blocks).toContainEqual({

@@ -46,6 +46,7 @@ const CREDIT_OUT_OF_SCOPE_REASONS = [
   'lease_without_purchase',
   'business',
   'under_200',
+  'over_100k',
   'before_lcc',
 ] as const satisfies readonly CreditOutOfScopeReason[];
 const _allCreditReasons: CoversAll<

@@ -12,6 +12,7 @@ import { longDate } from '../documents/letter';
 import type { Block, DocumentModel } from '../documents/ports';
 import type { Translate } from '../i18n/client';
 import type { CompletedCreditReview } from './ports';
+import { citingLaw } from './articles';
 import {
   calculationLines,
   civilDayText as day,
@@ -250,10 +251,11 @@ function norms(r: CompletedCreditReview): NormSource<NormStatus>[] {
 // confirmed it, dated the day it is made.
 export function creditReport(
   r: CompletedCreditReview,
-  tr: Translate,
+  translate: Translate,
   today: CivilDate,
 ): DocumentModel {
   const { review, input } = r;
+  const tr = citingLaw(translate, review.law);
   const scopeNote = scopePhrases(review.scope).map((p) => phraseText(p, tr));
   return {
     title: tr('client.credit.report.title'),

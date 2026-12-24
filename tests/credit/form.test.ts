@@ -94,7 +94,7 @@ describe('the door', () => {
       reason: 'lease_without_purchase',
     });
     expect(scopeOf({ purpose: 'business' })).toEqual({ inScope: false, reason: 'business' });
-    expect(scopeOf({ principal: '199,99', agreedOn: '' })).toEqual({
+    expect(scopeOf({ principal: '199,99', agreedOn: '2026-10-01' })).toEqual({
       inScope: false,
       reason: 'under_200',
     });
