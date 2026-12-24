@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.122.0](https://github.com/Endika/eslojusto/compare/v1.121.1...v1.122.0) (2026-12-24)
+
+
+### Features
+
+* **bills:** extend the social bonus discounts to January 2027 ([425a1b6](https://github.com/Endika/eslojusto/commit/425a1b6c01878353ab2253af7c8ee0b85decd90c))
+
 ## [1.121.1](https://github.com/Endika/eslojusto/compare/v1.121.0...v1.121.1) (2026-12-24)
 
 
