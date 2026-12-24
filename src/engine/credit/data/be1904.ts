@@ -4,9 +4,9 @@ import type { DataSeries, SeriesValue } from '../rates';
 // operations. `npm run bde:write` regenerates this file from the CSV; `npm run bde:check` compares
 // it with the published one.
 const CSV = 'https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be1904.csv';
-const RETRIEVED_ON = '2026-10-09';
-const LAST_MODIFIED = '2026-10-01';
-const COVERED_UNTIL = '2026-08';
+const RETRIEVED_ON = '2026-12-24';
+const LAST_MODIFIED = '2026-12-02';
+const COVERED_UNTIL = '2026-10';
 
 export type Be1904Alias = 'BE_19_4.7' | 'BE_19_4.8' | 'BE_19_4.9' | 'BE_19_4.10' | 'BE_19_4.11';
 
@@ -226,7 +226,9 @@ export const BE1904: Readonly<Record<Be1904Alias, DataSeries>> = {
     ['2026-05', 18.207],
     ['2026-06', 18.2957],
     ['2026-07', 18.2565],
-    ['2026-08', 18.2578],
+    ['2026-08', 18.2205],
+    ['2026-09', 18.2305],
+    ['2026-10', 18.2671],
   ]),
   'BE_19_4.8': series('BE_19_4.8', 'DN_1TI2T0007', '2003-01', [
     ['2003-01', 8.2362],
@@ -513,6 +515,8 @@ export const BE1904: Readonly<Record<Be1904Alias, DataSeries>> = {
     ['2026-06', 6.8318],
     ['2026-07', 6.9566],
     ['2026-08', 7.1614],
+    ['2026-09', 6.8359],
+    ['2026-10', 6.8505],
   ]),
   'BE_19_4.9': series('BE_19_4.9', 'DN_1TI2T0008', '2003-01', [
     ['2003-01', 8.7801],
@@ -799,6 +803,8 @@ export const BE1904: Readonly<Record<Be1904Alias, DataSeries>> = {
     ['2026-06', 4.2457],
     ['2026-07', 4.6222],
     ['2026-08', 5.0073],
+    ['2026-09', 4.2161],
+    ['2026-10', 4.5301],
   ]),
   'BE_19_4.10': series('BE_19_4.10', 'DN_1TI2T0009', '2003-01', [
     ['2003-01', 8.086],
@@ -1085,6 +1091,8 @@ export const BE1904: Readonly<Record<Be1904Alias, DataSeries>> = {
     ['2026-06', 6.685],
     ['2026-07', 6.8043],
     ['2026-08', 6.972],
+    ['2026-09', 6.6509],
+    ['2026-10', 6.448],
   ]),
   'BE_19_4.11': series('BE_19_4.11', 'DN_1TI2T0010', '2003-01', [
     ['2003-01', 7.5062],
@@ -1371,5 +1379,7 @@ export const BE1904: Readonly<Record<Be1904Alias, DataSeries>> = {
     ['2026-06', 7.4503],
     ['2026-07', 7.5422],
     ['2026-08', 7.7714],
+    ['2026-09', 7.4747],
+    ['2026-10', 7.6755],
   ]),
 };

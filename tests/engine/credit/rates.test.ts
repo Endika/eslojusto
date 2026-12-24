@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BE1904 } from '../../../src/engine/credit/data/be1904';
+import { RATES_TO_AUGUST } from './rates-to-august';
 import { rateFor, type DataSeries } from '../../../src/engine/credit/rates';
 
 const REVOLVING = BE1904['BE_19_4.7'];
@@ -21,17 +22,15 @@ describe('Bank of Spain table 19.4', () => {
     });
     expect(rateFor(REVOLVING, '2010-12')).toEqual({ kind: 'ok', month: '2010-12', value: 19.3205 });
     expect(rateFor(REVOLVING, '2010-06')).toEqual({ kind: 'ok', month: '2010-06', value: 19.1504 });
-    expect(rateFor(REVOLVING, '2026-08')).toEqual({ kind: 'ok', month: '2026-08', value: 18.2578 });
+    expect(rateFor(REVOLVING, '2026-08')).toEqual({ kind: 'ok', month: '2026-08', value: 18.2205 });
   });
 
   it('has no revolving figure before June 2010', () => {
     expect(rateFor(REVOLVING, '2010-05')).toEqual({ kind: 'no_data' });
   });
 
-  it.each(Object.keys(BE1904))('%s has not published September 2026 yet', (alias) => {
-    expect(rateFor(BE1904[alias as keyof typeof BE1904], '2026-09')).toEqual({
-      kind: 'not_published',
-    });
+  it.each(Object.entries(RATES_TO_AUGUST))('%s to August has not published September', (_, s) => {
+    expect(rateFor(s, '2026-09')).toEqual({ kind: 'not_published' });
   });
 
   it('gives each published month its own figure, never a neighbour', () => {

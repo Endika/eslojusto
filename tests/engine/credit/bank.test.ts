@@ -7,7 +7,7 @@ import type {
   ExpectedCreditPoint,
   ExpectedCreditReview,
 } from '../../../api/eval/credit-schema';
-import { BE1904 } from '../../../src/engine/credit/data/be1904';
+import { RATES_TO_AUGUST } from './rates-to-august';
 import { CREDIT_NORMS } from '../../../src/engine/credit/data/norms';
 import { CREDIT_SOURCES } from '../../../src/engine/credit/data/sources';
 import type { CreditFinding, CreditItem } from '../../../src/engine/credit/finding';
@@ -85,7 +85,8 @@ const asExpected = (r: CreditReview): ExpectedCreditReview => ({
   offerPass: r.offerPass,
 });
 
-const DEPS = { norms: CREDIT_NORMS, sources: CREDIT_SOURCES, rates: BE1904 };
+// Every case is reviewed on 09-10-2026, when August was the last month published.
+const DEPS = { norms: CREDIT_NORMS, sources: CREDIT_SOURCES, rates: RATES_TO_AUGUST };
 
 describe('the synthetic bank of credit packs', () => {
   it('holds 24 cases', () => {
