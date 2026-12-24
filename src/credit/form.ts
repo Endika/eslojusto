@@ -2,7 +2,7 @@ import { parseAmount } from '../sheets/number';
 import { pick } from '../sheets/review-form';
 import { dateOf } from '../documents/read';
 import { compareDates, type CivilDate } from '../engine/date';
-import { MIN_PRINCIPAL, scope } from '../engine/credit/scope';
+import { scope } from '../engine/credit/scope';
 import type {
   Balloon,
   Card,
@@ -100,6 +100,7 @@ export type FieldError = AnswerError<CreditFormField, FieldErrorCode>;
 const LOANS: readonly ProductAnswer[] = ['personal_loan', 'car_loan'];
 // Any day: the scope reads it only once the earlier reasons are settled.
 const NO_DATE: CivilDate = { y: 1, m: 1, d: 1 };
+const ANY_PRINCIPAL = 1_000;
 
 // The answers the door reads: what the credit is, what for, how much and when. Null until the
 // sheets before it have answers that read.
@@ -111,7 +112,7 @@ function doorScope(text: (field: CreditFormField) => string | null): Scope | nul
     purpose: 'personal' as const,
     secured: product === 'mortgage' ? ('mortgage' as const) : ('none' as const),
     leaseWithoutPurchase: product === 'lease',
-    principal: MIN_PRINCIPAL,
+    principal: ANY_PRINCIPAL,
     agreedOn: NO_DATE,
   };
   if (product === 'mortgage' || product === 'lease') return scope(door);
@@ -120,13 +121,12 @@ function doorScope(text: (field: CreditFormField) => string | null): Scope | nul
   if (purpose === 'business') return scope({ ...door, purpose });
   const principal = parseAmount(text(product === 'revolving' ? 'cardLimit' : 'principal') ?? '');
   if (principal === null || Number.isNaN(principal) || principal <= 0) return null;
-  if (principal < MIN_PRINCIPAL) return scope({ ...door, principal });
   const agreedOn = dateOf(text('agreedOn')?.trim() ?? '');
   if (agreedOn === null) return null;
   return scope({ ...door, product, principal, agreedOn });
 }
 
-// The reach of the review once the door's answers read: consumer credit under the 2011 law, or a
+// The reach of the review once the door's answers read: consumer credit from the 2011 law on, or a
 // revolving card of any date for the indicator alone. Null until it can be told.
 export const formScope = (form: HTMLFormElement): Scope | null =>
   doorScope(formAnswers<CreditFormField, FieldErrorCode>(form).text);

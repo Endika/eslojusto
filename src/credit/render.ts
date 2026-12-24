@@ -27,6 +27,7 @@ import { scopePhrases } from '../engine/credit/scope';
 import type { Scope } from '../engine/credit/types';
 import type { LawSource, NormSource } from '../engine/law/sources';
 import type { ClientKey, Translate } from '../i18n/client';
+import { citingLaw } from './articles';
 import type { FieldError } from './form';
 import { monthYear } from '../i18n/dates';
 
@@ -421,8 +422,9 @@ export function renderCreditResult(
   root: HTMLElement,
   review: CreditReview,
   locked: boolean,
-  tr: Translate,
+  translate: Translate,
 ): void {
+  const tr = citingLaw(translate, review.law);
   find(root, '[data-out-of-scope]').hidden = true;
   for (const el of inScopeParts(root)) el.hidden = false;
   const unnamed = locked && review.offerPass;

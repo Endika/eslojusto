@@ -2,20 +2,22 @@ import { addDays, compareDates, max, daysBetween, type CivilDate } from '../date
 import { creditPhrase, type CreditPhrase } from './calculation';
 import { creditFinding, dayOf, single, type CreditItem } from './finding';
 import type { NormTable } from './norms';
+import { citing } from './rules';
 import type { CreditInput } from './types';
 
-// Art. 28 LCC: fourteen calendar days, the first left out and holidays counted (Código Civil,
+// Art. 28 LCC and art. 44 RDL 44/2026: fourteen calendar days, the first left out and holidays counted (Código Civil,
 // art. 5.1), from the contract or, if later, from the day its terms and information arrive.
 const WITHDRAWAL_DAYS = 14;
 
 // Item 4: the last day to withdraw. Sending the notice in a durable medium that day is enough
-// (art. 28.2.a). While the terms have not arrived the period has not started.
+// (arts. 28.2.a and 44.1.a). While the terms have not arrived the period has not started.
 export function checkWithdrawal(
   input: CreditInput,
   today: CivilDate,
   norms: NormTable,
 ): CreditItem {
   const rules = ['withdrawal', 'period_count'] as const;
+  const cite = citing(input.agreedOn, norms);
   if (input.infoReceived === false)
     return single(
       creditFinding(
@@ -23,7 +25,7 @@ export function checkWithdrawal(
         'not_started',
         [creditPhrase('withdrawal.not_started'), creditPhrase('withdrawal.effects')],
         rules,
-        norms,
+        cite,
       ),
     );
   const received = input.infoReceivedOn;
@@ -49,7 +51,7 @@ export function checkWithdrawal(
     creditPhrase('withdrawal.effects'),
   ];
   return single(
-    creditFinding('withdrawal', open ? 'open' : 'ended', calculation, rules, norms, {
+    creditFinding('withdrawal', open ? 'open' : 'ended', calculation, rules, cite, {
       deadline: { lastDay, today },
     }),
   );

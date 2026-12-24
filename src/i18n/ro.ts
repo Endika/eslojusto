@@ -6632,7 +6632,8 @@ export const ro: Translation = {
     'De verificat: DAE (TAE) din contractul tău este mai mare decât cea care rezultă din cifrele lui ({declarada} față de {calculada})',
   'client.credit.status.contract_missing': 'Contractul tău nu indică DAE (TAE)',
   'client.credit.status.unsolvable': 'De verificat: cu aceste cifre nu rezultă o DAE (TAE)',
-  'client.credit.status.above_general_cap': 'Peste plafonul general din art. 30 ({importe})',
+  'client.credit.status.above_general_cap':
+    'Peste plafonul general din art. {art_reembolso} ({importe})',
   'client.credit.status.within_cap': 'În limita plafonului',
   'client.credit.status.charged_without_basis': 'Perceput în plus ({importe})',
   'client.credit.status.nothing_charged': 'Nu se poate percepe compensație și nu ți s-a perceput',
@@ -6669,11 +6670,13 @@ export const ro: Translation = {
   'client.credit.calculation.scope.mortgage':
     'Această verificare este pentru credite de consum fără ipotecă: un împrumut cu garanție ipotecară are alte reguli, care aici nu se calculează.',
   'client.credit.calculation.scope.lease_without_purchase':
-    'Legea creditului de consum exclude leasingul operațional (renting) fără obligația de a cumpăra bunul la final (art. 3), așa că aici nu se calculează.',
+    'Legea creditului de consum exclude leasingul operațional (renting) fără obligația de a cumpăra bunul la final (Ley 16/2011, art. 3; Real Decreto-ley 44/2026, art. 4.g), așa că aici nu se calculează.',
   'client.credit.calculation.scope.business':
-    'Legea creditului de consum se aplică celor care iau creditul în scopuri care nu țin de afacerea sau profesia lor (art. 2): un credit pentru afacerea ta nu intră în această verificare.',
+    'Legea creditului de consum se aplică celor care iau creditul în scopuri care nu țin de afacerea sau profesia lor (Ley 16/2011, art. 2; Real Decreto-ley 44/2026, art. 2.c): un credit pentru afacerea ta nu intră în această verificare.',
   'client.credit.calculation.scope.under_200':
-    'Legea creditului de consum exclude creditele sub 200 € (art. 3), așa că aici nu se calculează.',
+    'Legea creditului de consum exclude creditele sub 200 € (Ley 16/2011, art. 3), așa că aici nu se calculează.',
+  'client.credit.calculation.scope.over_100k':
+    'De la 25-01-2027, legea exclude creditele de peste 100.000 € (Real Decreto-ley 44/2026, art. 4.c), cu excepția celor pentru renovarea unei locuințe și fără garanție asupra unui imobil. Aici nu se distinge acest caz, așa că nu se calculează.',
   'client.credit.calculation.scope.before_lcc':
     'L-ai contractat înainte de 25-09-2011, când a intrat în vigoare Ley 16/2011, privind contractele de credit de consum: era reglementat de alte reguli, care aici nu se calculează.',
   'client.credit.calculation.scope.indicator_only':
@@ -6686,10 +6689,12 @@ export const ro: Translation = {
     'Contractul tău indică {declared}: coincide la o zecimală cu cea care rezultă din cifrele lui.',
   'client.credit.calculation.apr.contract_lower':
     'Contractul tău indică {declared}, mai puțin decât cea care rezultă din cifrele lui ({apr}). Dacă lipsește vreun cost sau vreo asigurare din ce ai introdus, cifra se schimbă. Legea tratează acest caz în art. 21.4, care spune că efectele acestui fapt vor fi ajustate (se modularán); aici nu se calculează nicio sumă.',
+  'client.credit.calculation.apr.contract_lower_rdl44':
+    'Contractul tău indică {declared}, mai puțin decât cea care rezultă din cifrele lui ({apr}). Dacă lipsește vreun cost sau vreo asigurare din ce ai introdus, cifra se schimbă. Real Decreto-ley 44/2026 obligă contractul să indice TAE (art. 31.2.g), dar nu spune ce se întâmplă dacă cea indicată este mai mică decât cea reală; aici nu se calculează nicio sumă.',
   'client.credit.calculation.apr.contract_higher':
     'Contractul tău indică {declared}, mai mult decât cea care rezultă din cifrele lui ({apr}). Poate fi din cauza unui cost sau a unei asigurări care lipsește din ce ai introdus.',
   'client.credit.calculation.apr.contract_missing':
-    'Ai indicat că în contractul tău nu apare DAE (TAE). Pentru acest caz, legea spune că obligația ta se reduce la plata dobânzii legale (interés legal) la scadențele convenite (art. 21.2); aici nu se calculează nicio cifră.',
+    'Ai indicat că în contractul tău nu apare DAE (TAE). Pentru acest caz, legea spune că obligația ta se reduce la plata dobânzii legale (interés legal) la scadențele convenite (art. {art_sin_tae}); aici nu se calculează nicio cifră.',
   'client.credit.calculation.apr.unsolvable':
     'Cu aceste cifre nu rezultă o singură DAE (TAE): poate exista o greșeală în sumele sau datele pe care le-ai introdus.',
   'client.credit.calculation.apr.one_decimal':
@@ -6765,31 +6770,31 @@ export const ro: Translation = {
   'client.credit.calculation.indicator.channels':
     'Te poți informa gratuit la Banca Spaniei (Banco de España) și la serviciile pentru consumatori ale comunității tale autonome sau ale primăriei tale.',
   'client.credit.calculation.early_repayment.paid_by_insurance':
-    'A plătit o asigurare: în acest caz legea nu permite perceperea unei compensații (art. 30.3).',
+    'A plătit o asigurare: în acest caz legea nu permite perceperea unei compensații (art. {art_seguro}).',
   'client.credit.calculation.early_repayment.variable_rate':
-    'Împrumutul tău are dobândă variabilă: într-o perioadă fără dobândă fixă legea nu permite perceperea unei compensații (art. 30.3.c). Dacă începea cu o perioadă cu dobândă fixă și l-ai rambursat în acea perioadă, nu este așa: atunci se aplică plafoanele din art. 30.2, iar această verificare nu știe în ce perioadă erai.',
+    'Împrumutul tău are dobândă variabilă: într-o perioadă fără dobândă fixă legea nu permite perceperea unei compensații (art. {art_variable}). Dacă începea cu o perioadă cu dobândă fixă și l-ai rambursat în acea perioadă, nu este așa: atunci se aplică plafoanele din art. {art_tope}, iar această verificare nu știe în ce perioadă erai.',
   'client.credit.calculation.early_repayment.nothing_charged':
     'Nu ți s-a perceput nimic pentru asta.',
   'client.credit.calculation.early_repayment.charged_without_basis':
     'Ți s-au perceput {charged} drept compensație, pe care în acest caz legea nu o permite.',
   'client.credit.calculation.early_repayment.over_a_year':
-    'Între data la care l-ai rambursat ({on}) și termenul final convenit ({end}) rămânea mai mult de un an, socotit de la dată la dată: plafonul este 1 % din suma rambursată (art. 30.2).',
+    'Între data la care l-ai rambursat ({on}) și termenul final convenit ({end}) rămânea mai mult de un an, socotit de la dată la dată: plafonul este 1 % din suma rambursată (art. {art_tope}).',
   'client.credit.calculation.early_repayment.up_to_a_year':
-    'Între data la care l-ai rambursat ({on}) și termenul final convenit ({end}) rămânea un an sau mai puțin, socotit de la dată la dată: plafonul este 0,5 % din suma rambursată (art. 30.2).',
+    'Între data la care l-ai rambursat ({on}) și termenul final convenit ({end}) rămânea un an sau mai puțin, socotit de la dată la dată: plafonul este 0,5 % din suma rambursată (art. {art_tope}).',
   'client.credit.calculation.early_repayment.base_with_interest':
     'Aplicat la {base}, capitalul plus dobânzile din acea zi, {rate} înseamnă {cap}.',
   'client.credit.calculation.early_repayment.base_principal':
     'Aplicat la {base}, capitalul rambursat, {rate} înseamnă {cap}.',
   'client.credit.calculation.early_repayment.interest_cap':
-    'În plus, nu poate depăși niciodată dobânzile care mai erau de plătit (art. 30.5): plafonul ajunge la {cap}.',
+    'În plus, nu poate depăși niciodată dobânzile care mai erau de plătit (art. {art_intereses}): plafonul ajunge la {cap}.',
   'client.credit.calculation.early_repayment.above_general_cap':
     'Ți s-au perceput {charged}: {over} peste acest plafon.',
   'client.credit.calculation.early_repayment.losses':
-    'Creditorul poate percepe mai mult doar dacă dovedește că rambursarea i-a produs o pierdere mai mare decât acest plafon (art. 30.4).',
+    'Creditorul poate percepe mai mult doar dacă dovedește că rambursarea i-a produs o pierdere mai mare decât acest plafon (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'Ți s-au perceput {charged}: nu depășește acest plafon.',
   'client.credit.calculation.dealer_discount.review_it':
-    'Ce percepe dealerul pentru pierderea unei reduceri acordate pentru finanțare nu este compensația creditorului, așa că nu se compară cu plafonul din art. 30. Contractul trebuie să indice prețul în numerar (precio al contado) (art. 16.2), iar tu poți să nu finanțezi cumpărarea și să o plătești așa cum ai convenit cu vânzătorul (art. 26.3). Ce se întâmplă cu această reducere depinde de ce spune contractul tău.',
+    'Ce percepe dealerul pentru pierderea unei reduceri acordate pentru finanțare nu este compensația creditorului, așa că nu se compară cu plafonul din art. {art_reembolso}. Contractul trebuie să indice prețul în numerar (precio al contado) (art. {art_menciones}), iar tu poți să nu finanțezi cumpărarea și să o plătești așa cum ai convenit cu vânzătorul (art. {art_opcion}). Ce se întâmplă cu această reducere depinde de ce spune contractul tău.',
   'client.credit.calculation.withdrawal.start':
     'Sunt 14 zile calendaristice din ziua în care l-ai contractat, {day}, fără a socoti acea zi.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6802,29 +6807,29 @@ export const ro: Translation = {
   'client.credit.calculation.withdrawal.receipt_unknown':
     'Nu știi dacă ai primit contractul și informațiile lui mai târziu, așa că se socotește din ziua în care l-ai contractat; dacă au sosit mai târziu, termenul se încheie mai târziu.',
   'client.credit.calculation.withdrawal.send_by':
-    'Este suficient să trimiți comunicarea cel târziu în acea ultimă zi, pe hârtie sau pe alt suport durabil (art. 28.2).',
+    'Este suficient să trimiți comunicarea cel târziu în acea ultimă zi, pe hârtie sau pe alt suport durabil (art. {art_desistir_plazo}).',
   'client.credit.calculation.withdrawal.effects':
-    'Dacă te retragi, restitui capitalul și dobânzile pentru zilele în care l-ai avut în cel mult 30 de zile, iar serviciile accesorii legate de credit, cum ar fi o asigurare, își încetează efectele (art. 28).',
+    'Dacă te retragi, restitui capitalul și dobânzile pentru zilele în care l-ai avut în cel mult 30 de zile, iar serviciile accesorii legate de credit, cum ar fi o asigurare, își încetează efectele (art. {art_desistir}).',
   'client.credit.calculation.information.contract_mentions':
-    'Legea enumeră ce trebuie să cuprindă contractul, cum ar fi rata dobânzii, DAE (TAE), suma totală sau dreptul de retragere (art. 16.2).',
+    'Legea enumeră ce trebuie să cuprindă contractul, cum ar fi rata dobânzii, DAE (TAE), suma totală sau dreptul de retragere (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Ai indicat că în contractul tău lipsește vreuna dintre ele.',
   'client.credit.calculation.information.contract_mentions.consequences':
-    'Ce se întâmplă dacă lipsește vreuna spune art. 21.',
+    'Ce se întâmplă dacă lipsește vreuna spune art. {art_faltas}.',
   'client.credit.calculation.information.linked_insurance.apr':
     'Prima unei asigurări intră în DAE (TAE) atunci când asigurarea este obligatorie pentru a obține creditul.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
-    'Dacă te retragi din credit, asigurarea accesorie își încetează efectele (art. 28.3).',
+    'Dacă te retragi din credit, asigurarea accesorie își încetează efectele (art. {art_desistir_seguro}).',
   'client.credit.calculation.information.linked_insurance.unused_premium':
-    'Dacă îl rambursezi anticipat, art. 30.6 se ocupă de partea din primă care nu a fost consumată.',
+    'Dacă îl rambursezi anticipat, art. {art_prima} se ocupă de partea din primă care nu a fost consumată.',
   'client.credit.calculation.information.unused_premium.guide':
     'Orientativ, repartizând prima în mod egal pe zilele împrumutului, partea neconsumată ar fi de aproximativ {euros}. Este doar orientativ: polița ta stabilește metoda.',
   'client.credit.calculation.information.cash_price':
-    'La o cumpărare finanțată, contractul trebuie să indice bunul și prețul lui în numerar (precio al contado) (art. 16.2).',
+    'La o cumpărare finanțată, contractul trebuie să indice bunul și prețul lui în numerar (precio al contado) (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
-    'Dacă împrumutul servește doar la plata cumpărării unui bun sau a unui serviciu anume și formează o unitate cu acea cumpărare, este un credit legat (crédito vinculado) (art. 29.1). Atunci contractul trebuie să indice bunul și prețul lui în numerar (art. 16.2.e); dacă te retragi din cumpărare, împrumutul nu te mai obligă, fără penalitate (art. 29.2); iar dacă bunul nu sosește sau nu este conform, în unele cazuri aceste drepturi se pot exercita și față de creditor (art. 29.3).',
+    'Dacă împrumutul servește doar la plata cumpărării unui bun sau a unui serviciu anume și formează o unitate cu acea cumpărare, este un credit legat (crédito vinculado) (art. {art_vinculado}). Atunci contractul trebuie să indice bunul și prețul lui în numerar (art. {art_precio}); dacă te retragi din cumpărare, împrumutul nu te mai obligă, fără penalitate (art. {art_vinculado_desistir}); iar dacă bunul nu sosește sau nu este conform, în unele cazuri aceste drepturi se pot exercita și față de creditor (art. {art_vinculado_prestamista}).',
   'client.credit.calculation.information.cash_option':
-    'Și poți să nu finanțezi cumpărarea și să o plătești așa cum ai convenit cu vânzătorul (art. 26.3).',
+    'Și poți să nu finanțezi cumpărarea și să o plătești așa cum ai convenit cu vânzătorul (art. {art_opcion}).',
   'client.credit.calculation.information.revolving_info':
     'Ordinul privind transparența bancară (orden de transparencia bancaria) prevede ca, la un card revolving, să fii informat cel puțin o dată pe trimestru despre ce se datorează, rata dobânzii, rata lunară și când și cu cât ai termina de plătit (art. 33 quinquies) și ca, dacă ceri, să ți se dea în 5 zile lucrătoare ce s-a plătit și ce se datorează, defalcat, și un grafic de rambursare (art. 33 sexies). Nu s-a verificat la ce instituții și la ce contracte anterioare se aplică, așa că nu se afirmă că se aplică și cardului tău.',
   'client.credit.calculation.information.card_payoff.months':
@@ -6887,7 +6892,7 @@ export const ro: Translation = {
     'Vă scriu în legătură cu cardul meu cu plată amânată (revolving), pe care l-am contractat la {fecha}.',
   'client.credit.letter.information.title': 'Cerere de informații privind creditul meu',
   'client.credit.letter.information.schedule':
-    'Art. 16.2.i din Ley 16/2011, privind contractele de credit de consum, prevede dreptul de a primi, la cerere, gratuit și în orice moment pe durata contractului, un extras sub forma unui grafic de rambursare. Vă cer graficul de rambursare al creditului meu.',
+    'Art. {art_cuadro} ({ley}) prevede dreptul de a primi, la cerere, gratuit și în orice moment pe durata contractului, un extras sub forma unui grafic de rambursare. Vă cer graficul de rambursare al creditului meu.',
   'client.credit.letter.information.breakdown':
     'Vă cer defalcarea a ceea ce am plătit până astăzi, cu partea care a mers la dobânzi, la comisioane și la capital, și a ceea ce mai rămâne de plătit. Ordinul privind transparența bancară (orden de transparencia bancaria) prevede această defalcare pentru cardurile cu plată amânată.',
   'client.credit.letter.information.reply':
@@ -6898,23 +6903,23 @@ export const ro: Translation = {
   'client.credit.letter.repayment.body':
     'Pe {fecha} am rambursat anticipat {capital} din capital și mi-ați perceput {cobrado} drept compensație pentru această rambursare anticipată. Termenul final convenit al creditului era {fin}.',
   'client.credit.letter.repayment.over_a_year':
-    'Între acea zi și termenul final convenit rămânea mai mult de un an, socotit de la dată la dată, așa că legea stabilește ca plafon 1 % din suma rambursată (art. 30.2 din Ley 16/2011, privind contractele de credit de consum).',
+    'Între acea zi și termenul final convenit rămânea mai mult de un an, socotit de la dată la dată, așa că legea stabilește ca plafon 1 % din suma rambursată (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.up_to_a_year':
-    'Între acea zi și termenul final convenit rămânea un an sau mai puțin, socotit de la dată la dată, așa că legea stabilește ca plafon 0,5 % din suma rambursată (art. 30.2 din Ley 16/2011, privind contractele de credit de consum).',
+    'Între acea zi și termenul final convenit rămânea un an sau mai puțin, socotit de la dată la dată, așa că legea stabilește ca plafon 0,5 % din suma rambursată (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.base_with_interest':
     'Aplicat la {base}, capitalul plus dobânzile decontate în acea zi, plafonul este de {tope}.',
   'client.credit.letter.repayment.base_principal':
     'Aplicat la {base}, capitalul rambursat, plafonul este de {tope}.',
   'client.credit.letter.repayment.interest_cap':
-    'În plus, compensația nu poate depăși dobânzile care mai erau de plătit (art. 30.5): plafonul ajunge la {tope}.',
+    'În plus, compensația nu poate depăși dobânzile care mai erau de plătit (art. {art_intereses}): plafonul ajunge la {tope}.',
   'client.credit.letter.repayment.over':
     'Compensația percepută depășește acest plafon cu {diferencia}.',
   'client.credit.letter.repayment.ask':
-    'Vă cer să verificați această compensație sau, dacă se bazează pe o pierdere mai mare cauzată de rambursare, să mi-o justificați, așa cum prevede art. 30.4.',
+    'Vă cer să verificați această compensație sau, dacă se bazează pe o pierdere mai mare cauzată de rambursare, să mi-o justificați, așa cum prevede art. {art_perdidas}.',
   'client.credit.letter.repayment.paid_by_insurance':
-    'Rambursarea a fost plătită de o asigurare, iar pentru acest caz legea nu permite perceperea unei compensații (art. 30.3 din Ley 16/2011, privind contractele de credit de consum).',
+    'Rambursarea a fost plătită de o asigurare, iar pentru acest caz legea nu permite perceperea unei compensații (art. {art_seguro}, {ley}).',
   'client.credit.letter.repayment.variable_rate':
-    'În acea perioadă dobânda nu era fixă, iar pentru acest caz legea nu permite perceperea unei compensații (art. 30.3 din Ley 16/2011, privind contractele de credit de consum).',
+    'În acea perioadă dobânda nu era fixă, iar pentru acest caz legea nu permite perceperea unei compensații (art. {art_variable}, {ley}).',
   'client.credit.letter.repayment.ask_no_basis': 'Vă cer să verificați această sumă percepută.',
   'client.credit.letter.repayment.lowest':
     'Suma la care se calculează plafonul admite două interpretări: aceste cifre sunt cele ale variantei care dă diferența cea mai mică.',
@@ -6969,11 +6974,11 @@ export const ro: Translation = {
   'client.credit.report.summary_none':
     'Această verificare nu socotește nicio sumă percepută peste un plafon legal.',
   'client.credit.report.summary':
-    'Pentru rambursarea anticipată, ți s-au perceput {importe} peste plafoanele din art. 30.',
+    'Pentru rambursarea anticipată, ți s-au perceput {importe} peste plafoanele din art. {art_reembolso}.',
   'client.credit.report.summary_up_to':
-    'Pentru rambursarea anticipată, ți s-au perceput {importe} peste plafoanele din art. 30 și până la {maximo}, în funcție de cum se interpretează o informație.',
+    'Pentru rambursarea anticipată, ți s-au perceput {importe} peste plafoanele din art. {art_reembolso} și până la {maximo}, în funcție de cum se interpretează o informație.',
   'client.credit.report.summary_doubtful':
-    'Pentru rambursarea anticipată, în funcție de cum se interpretează o informație, compensația ar depăși plafoanele din art. 30 cu până la {maximo}; nu se socotește pentru că nu le depășește în toate variantele.',
+    'Pentru rambursarea anticipată, în funcție de cum se interpretează o informație, compensația ar depăși plafoanele din art. {art_reembolso} cu până la {maximo}; nu se socotește pentru că nu le depășește în toate variantele.',
   'client.credit.report.items': 'Componentă cu componentă',
   'client.credit.report.how': 'Cum se calculează',
   'client.credit.report.flows.normalised_months':

@@ -128,7 +128,7 @@ export interface CreditInput {
 }
 
 export type OutOfScopeReason =
-  'mortgage' | 'lease_without_purchase' | 'business' | 'under_200' | 'before_lcc';
+  'mortgage' | 'lease_without_purchase' | 'business' | 'under_200' | 'over_100k' | 'before_lcc';
 
 // A revolving card concluded before the consumer credit law gets only the indicator against the
 // average rate, which the case law applies to contracts of any date.

@@ -5,9 +5,10 @@ import { CREDIT_SOURCES } from '../../../src/engine/credit/data/sources';
 import type { CreditNormId, Norm, NormTable } from '../../../src/engine/credit/norms';
 import {
   activeRules,
+  citing,
+  contractLaw,
   CRITERION_RULES,
   criterionSource,
-  ruleSource,
   RULES,
   STATUTE_RULES,
 } from '../../../src/engine/credit/rules';
@@ -77,8 +78,9 @@ describe('credit rule table', () => {
     const norm = CREDIT_NORMS[r.norm];
     expect(r.from >= norm.inForceSince).toBe(true);
     expect(r.url.startsWith(norm.url)).toBe(true);
-    expect(r.until).toBeNull();
-    expect(r.supersededBy).toBeNull();
+    expect([r.until, r.supersededBy]).toEqual(
+      `${id}_rdl44` in STATUTE_RULES ? ['2027-01-24', `${id}_rdl44`] : [null, null],
+    );
   });
 
   it('each rule of the consumer credit law links to its article in the consolidated BOE text', () => {
@@ -105,23 +107,77 @@ describe('credit rule table', () => {
     });
   });
 
-  it('only the early repayment caps of art. 30 yield euros', () => {
+  it('each rule that replaces one of the 2011 law links to its own article', () => {
+    const replacing = Object.values(STATUTE_RULES).filter((r) => r.id.endsWith('_rdl44'));
+    expect(
+      Object.fromEntries(
+        replacing.map((r) => [
+          r.id.replace('_rdl44', ''),
+          [r.article.replace('Real Decreto-ley 44/2026, ', ''), r.url.split('#')[1]],
+        ]),
+      ),
+    ).toEqual({
+      consumer: ['art. 2.c', 'a2'],
+      exclusions: ['art. 4', 'a4'],
+      tae_missing: ['art. 74.2', 'a7-6'],
+      tae_inexact: ['art. 31.2.g', 'a3-3'],
+      contract_mentions: ['art. 31.2', 'a3-3'],
+      cash_option: ['art. 43.4', 'a4-5'],
+      linked_credit: ['art. 39', 'a3-11'],
+      withdrawal: ['art. 44', 'a4-6'],
+      early_repayment_cap: ['art. 46.2', 'a4-8'],
+      early_repayment_none: ['art. 46.2 y 46.4', 'a4-8'],
+      early_repayment_losses: ['art. 46.3', 'a4-8'],
+      early_repayment_interest_cap: ['art. 46.5', 'a4-8'],
+      unused_premium: ['art. 46.6', 'a4-8'],
+    });
+    for (const r of replacing)
+      expect(r.output).toBe(STATUTE_RULES[r.id.replace('_rdl44', '') as typeof r.id].output);
+  });
+
+  it('only the early repayment caps yield euros', () => {
     expect(
       Object.values(RULES)
         .filter((r) => r.output === 'amount')
         .map((r) => r.id),
-    ).toEqual(['early_repayment_cap', 'early_repayment_none', 'early_repayment_interest_cap']);
+    ).toEqual([
+      'early_repayment_cap',
+      'early_repayment_none',
+      'early_repayment_interest_cap',
+      'early_repayment_cap_rdl44',
+      'early_repayment_none_rdl44',
+      'early_repayment_interest_cap_rdl44',
+    ]);
   });
 
   it('a rule source carries the article, the norm and its status', () => {
-    expect(ruleSource('early_repayment_cap', CREDIT_NORMS)).toMatchObject({
+    const cite = (day: string) => citing(parseDate(day), CREDIT_NORMS);
+    expect(cite('2027-01-24')('early_repayment_cap')).toMatchObject({
       id: 'early_repayment_cap',
       citation:
         'Ley de contratos de crédito al consumo, art. 30.2 (Ley 16/2011, de 24 de junio, de contratos de crédito al consumo)',
       url: `${LCC}#a30`,
       inForceSince: '2011-09-25',
+      inForceUntil: '2027-01-24',
       status: 'in_force',
     });
+    expect(cite('2027-01-25')('early_repayment_cap')).toMatchObject({
+      id: 'early_repayment_cap_rdl44',
+      inForceSince: '2027-01-25',
+      inForceUntil: null,
+    });
+    expect(cite('2027-01-25')('tae_formula').id).toBe('tae_formula');
+  });
+
+  it('a contract answers to one law, and to the 2011 one while the decree is not in force', () => {
+    const law = (day: string, norms = CREDIT_NORMS) => contractLaw(parseDate(day), norms);
+    expect(law('2027-01-24')).toBe('lcc');
+    expect(law('2027-01-25')).toBe('rdl44_2026');
+    expect(law('2027-01-25', withNorm('rdl44_2026', { status: 'draft' }))).toBe('lcc');
+    for (const day of ['2027-01-24', '2027-01-25']) {
+      const ids = active(day);
+      for (const id of ids) expect(ids).not.toContain(`${id}_rdl44`);
+    }
   });
 });
 

@@ -4,7 +4,7 @@ import { round2 } from '../money';
 import { creditPhrase, type CreditPhrase } from './calculation';
 import { creditFinding, single, type CreditFinding, type CreditItem } from './finding';
 import type { NormTable } from './norms';
-import { ruleApplies, type StatuteRuleId } from './rules';
+import { citing, contractLaw, ruleApplies, type StatuteRuleId } from './rules';
 import {
   aprFlows,
   solveApr,
@@ -108,7 +108,7 @@ function detailOf(input: CreditInput, flows: AprFlows, exact: number, world: Apr
 }
 
 // The rules a reading of the APR rests on: the equation always, the assumptions of part II for a
-// revolving card, and art. 21 for a missing or a lower declared APR.
+// revolving card, and the law's own article for a missing or a lower declared APR.
 function rulesFor(input: CreditInput, status: CreditFinding['status']): readonly StatuteRuleId[] {
   const rules: StatuteRuleId[] = ['tae_formula'];
   if (input.product === 'revolving') rules.push('tae_assumptions');
@@ -125,7 +125,15 @@ function aprReading(input: CreditInput, world: AprWorld, norms: NormTable): Cred
     status: CreditFinding['status'],
     calculation: readonly CreditPhrase[],
     detail: AprDetail | null = null,
-  ) => creditFinding('apr', status, calculation, rulesFor(input, status), norms, { detail });
+  ) =>
+    creditFinding(
+      'apr',
+      status,
+      calculation,
+      rulesFor(input, status),
+      citing(input.agreedOn, norms),
+      { detail },
+    );
   if (flows === null) return finding('not_entered', [creditPhrase('item.not_entered')]);
   const exact = solve(flows);
   if (exact === null) return finding('unsolvable', [creditPhrase('apr.unsolvable')]);
@@ -140,6 +148,11 @@ function aprReading(input: CreditInput, world: AprWorld, norms: NormTable): Cred
         : oneDecimal(declared) > oneDecimal(exact)
           ? 'contract_higher'
           : 'matches';
+  // The 2011 law names an APR stated lower than the real one; RDL 44/2026 does not.
+  const statusKey =
+    status === 'contract_lower' && contractLaw(input.agreedOn, norms) === 'rdl44_2026'
+      ? 'apr.contract_lower_rdl44'
+      : (`apr.${status}` as const);
   const insurancePhrases =
     input.insurance === null
       ? []
@@ -155,9 +168,10 @@ function aprReading(input: CreditInput, world: AprWorld, norms: NormTable): Cred
         ? [creditPhrase('apr.revolving_assumption', { limit: { euros: detail.received } })]
         : []),
       creditPhrase('apr.recomputed', { apr }),
-      ...(declared === null
-        ? [creditPhrase('apr.contract_missing')]
-        : [creditPhrase(`apr.${status}` as const, { apr, declared: { percent: declared } })]),
+      creditPhrase(
+        statusKey,
+        declared === null ? undefined : { apr, declared: { percent: declared } },
+      ),
       creditPhrase('apr.one_decimal'),
       ...insurancePhrases,
       ...balloonPhrases,
@@ -202,7 +216,7 @@ export function checkApr(input: CreditInput, norms: NormTable): CreditItem {
         'review_it',
         [creditPhrase('apr.revolving_before_2013')],
         ['tae_formula', 'tae_assumptions'],
-        norms,
+        citing(input.agreedOn, norms),
       ),
     );
   const required = input.insurance?.required;

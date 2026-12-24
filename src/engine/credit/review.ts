@@ -11,6 +11,7 @@ import {
 } from './indicator';
 import { indicatorOnlyBlocks, informationBlocks, type InformationBlock } from './information';
 import type { NormTable, SourceTable } from './norms';
+import { contractLaw, type ContractLaw } from './rules';
 import { scope } from './scope';
 import { checkApr } from './tae-check';
 import { balloonDue, monthlyDue, type BalloonReading } from './tae';
@@ -38,7 +39,7 @@ interface Total {
 }
 
 export interface CreditTotals {
-  // Compensation for an early repayment charged over the caps of art. 30.
+  // Compensation for an early repayment charged over the caps of its law.
   readonly overCharged: Total;
 }
 
@@ -49,6 +50,8 @@ export interface CreditDeps {
 }
 
 export interface CreditReview {
+  // The law the contract answers to, by the day it was concluded.
+  readonly law: ContractLaw;
   readonly scope: Scope;
   // The APR, the early repayment, the dealer's discount and the withdrawal period, in that order.
   readonly items: readonly CreditItem[];
@@ -130,6 +133,7 @@ export function reviewCredit(input: CreditInput, today: CivilDate, deps: CreditD
   if (errors.length > 0) return { ok: false, errors };
   const { norms } = deps;
   const reach = scope(input);
+  const law = contractLaw(input.agreedOn, norms);
   const review = (
     items: readonly CreditItem[],
     indicator: Indicator | null,
@@ -140,6 +144,7 @@ export function reviewCredit(input: CreditInput, today: CivilDate, deps: CreditD
     return {
       ok: true,
       review: {
+        law,
         scope: reach,
         items,
         indicator,
@@ -152,7 +157,7 @@ export function reviewCredit(input: CreditInput, today: CivilDate, deps: CreditD
       },
     };
   };
-  if (!reach.inScope) return { ok: true, review: emptyReview(reach) };
+  if (!reach.inScope) return { ok: true, review: emptyReview(reach, law) };
   const term = indicatorTerm(input);
   if (reach.indicatorOnly)
     return review(
@@ -177,7 +182,8 @@ export function reviewCredit(input: CreditInput, today: CivilDate, deps: CreditD
   );
 }
 
-const emptyReview = (reach: Scope): CreditReview => ({
+const emptyReview = (reach: Scope, law: ContractLaw): CreditReview => ({
+  law,
   scope: reach,
   items: [],
   indicator: null,

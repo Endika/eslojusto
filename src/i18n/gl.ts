@@ -6482,7 +6482,8 @@ export const gl: Translation = {
     'Para revisar: a TAE do teu contrato é máis alta que a que sae das súas cifras ({declarada} fronte a {calculada})',
   'client.credit.status.contract_missing': 'O teu contrato non indica a TAE',
   'client.credit.status.unsolvable': 'Para revisar: con estas cifras non sae unha TAE',
-  'client.credit.status.above_general_cap': 'Por riba do límite xeral do art. 30 ({importe})',
+  'client.credit.status.above_general_cap':
+    'Por riba do límite xeral do art. {art_reembolso} ({importe})',
   'client.credit.status.within_cap': 'Dentro do límite',
   'client.credit.status.charged_without_basis': 'Cobramento de máis ({importe})',
   'client.credit.status.nothing_charged': 'Non é posible a compensación e non cha cobraron',
@@ -6519,11 +6520,13 @@ export const gl: Translation = {
   'client.credit.calculation.scope.mortgage':
     'Esta revisión é para créditos ao consumo sen hipoteca: un préstamo con garantía hipotecaria ten outras regras, que aquí non se calculan.',
   'client.credit.calculation.scope.lease_without_purchase':
-    'A lei de crédito ao consumo deixa fóra o renting sen obriga de comprar o ben ao final (art. 3), así que aquí non se calcula.',
+    'A lei de crédito ao consumo deixa fóra o renting sen obriga de comprar o ben ao final (Ley 16/2011, art. 3; Real Decreto-ley 44/2026, art. 4.g), así que aquí non se calcula.',
   'client.credit.calculation.scope.business':
-    'A lei de crédito ao consumo é para quen pide o crédito para fins alleos ao seu negocio ou á súa profesión (art. 2): un crédito para o teu negocio queda fóra desta revisión.',
+    'A lei de crédito ao consumo é para quen pide o crédito para fins alleos ao seu negocio ou á súa profesión (Ley 16/2011, art. 2; Real Decreto-ley 44/2026, art. 2.c): un crédito para o teu negocio queda fóra desta revisión.',
   'client.credit.calculation.scope.under_200':
-    'A lei de crédito ao consumo deixa fóra os créditos de menos de 200 € (art. 3), así que aquí non se calcula.',
+    'A lei de crédito ao consumo deixa fóra os créditos de menos de 200 € (Ley 16/2011, art. 3), así que aquí non se calcula.',
+  'client.credit.calculation.scope.over_100k':
+    'Desde o 25-01-2027, a lei deixa fóra os créditos de máis de 100.000 € (Real Decreto-ley 44/2026, art. 4.c), salvo os que son para reformar unha vivenda e non teñen garantía sobre un inmoble. Aquí non se distingue ese caso, así que non se calcula.',
   'client.credit.calculation.scope.before_lcc':
     'Contratáchelo antes do 25-09-2011, cando entrou en vigor a Ley 16/2011, de contratos de crédito al consumo: rexíano outras regras, que aquí non se calculan.',
   'client.credit.calculation.scope.indicator_only':
@@ -6535,10 +6538,12 @@ export const gl: Translation = {
     'O teu contrato di {declared}: coincide a un decimal coa que sae das súas cifras.',
   'client.credit.calculation.apr.contract_lower':
     'O teu contrato di {declared}, menos que a que sae das súas cifras ({apr}). Se falta algún gasto ou seguro no que introduciches, a cifra cambia. A lei trata este caso no seu art. 21.4, que di que as súas consecuencias se modularán; aquí non se calcula ningún importe.',
+  'client.credit.calculation.apr.contract_lower_rdl44':
+    'O teu contrato di {declared}, menos que a que sae das súas cifras ({apr}). Se falta algún gasto ou seguro no que introduciches, a cifra cambia. O Real Decreto-ley 44/2026 obriga a que o contrato diga a TAE (art. 31.2.g), pero non di que pasa se a que di é máis baixa que a real; aquí non se calcula ningún importe.',
   'client.credit.calculation.apr.contract_higher':
     'O teu contrato di {declared}, máis que a que sae das súas cifras ({apr}). Pode deberse a algún gasto ou seguro que falta no que introduciches.',
   'client.credit.calculation.apr.contract_missing':
-    'Indicaches que o teu contrato non di a TAE. Para ese caso, a lei di que a túa obriga se reduce a pagar o xuro legal nos prazos acordados (art. 21.2); aquí non se calcula ningunha cifra.',
+    'Indicaches que o teu contrato non di a TAE. Para ese caso, a lei di que a túa obriga se reduce a pagar o xuro legal nos prazos acordados (art. {art_sin_tae}); aquí non se calcula ningunha cifra.',
   'client.credit.calculation.apr.unsolvable':
     'Con estas cifras non sae unha soa TAE: pode haber algún erro nos importes ou nas datas que introduciches.',
   'client.credit.calculation.apr.one_decimal':
@@ -6612,30 +6617,30 @@ export const gl: Translation = {
   'client.credit.calculation.indicator.channels':
     'Podes informarte de balde no Banco de España e nos servizos de consumo da túa comunidade ou do teu concello.',
   'client.credit.calculation.early_repayment.paid_by_insurance':
-    'Pagouno un seguro: nese caso a lei non permite cobrar compensación (art. 30.3).',
+    'Pagouno un seguro: nese caso a lei non permite cobrar compensación (art. {art_seguro}).',
   'client.credit.calculation.early_repayment.variable_rate':
-    'O teu préstamo ten xuro variable: nun período sen tipo fixo a lei non permite cobrar compensación (art. 30.3.c). Se empezaba cun tramo a tipo fixo e o devolviches dentro dese tramo, non é así: entón contan os límites do art. 30.2, e esta revisión non sabe en que tramo estabas.',
+    'O teu préstamo ten xuro variable: nun período sen tipo fixo a lei non permite cobrar compensación (art. {art_variable}). Se empezaba cun tramo a tipo fixo e o devolviches dentro dese tramo, non é así: entón contan os límites do art. {art_tope}, e esta revisión non sabe en que tramo estabas.',
   'client.credit.calculation.early_repayment.nothing_charged': 'Non che cobraron nada por iso.',
   'client.credit.calculation.early_repayment.charged_without_basis':
     'Cobráronche {charged} de compensación, que neste caso a lei non permite.',
   'client.credit.calculation.early_repayment.over_a_year':
-    'Entre o día en que o devolviches ({on}) e o final pactado ({end}) quedaba máis dun ano, contado de data a data: o límite é o 1 % do reembolsado (art. 30.2).',
+    'Entre o día en que o devolviches ({on}) e o final pactado ({end}) quedaba máis dun ano, contado de data a data: o límite é o 1 % do reembolsado (art. {art_tope}).',
   'client.credit.calculation.early_repayment.up_to_a_year':
-    'Entre o día en que o devolviches ({on}) e o final pactado ({end}) quedaba un ano ou menos, contado de data a data: o límite é o 0,5 % do reembolsado (art. 30.2).',
+    'Entre o día en que o devolviches ({on}) e o final pactado ({end}) quedaba un ano ou menos, contado de data a data: o límite é o 0,5 % do reembolsado (art. {art_tope}).',
   'client.credit.calculation.early_repayment.base_with_interest':
     'Sobre {base}, o capital máis os xuros dese día, o {rate} dá {cap}.',
   'client.credit.calculation.early_repayment.base_principal':
     'Sobre {base}, o capital devolto, o {rate} dá {cap}.',
   'client.credit.calculation.early_repayment.interest_cap':
-    'Ademais, nunca pode pasar dos xuros que quedaban por pagar (art. 30.5): o límite queda en {cap}.',
+    'Ademais, nunca pode pasar dos xuros que quedaban por pagar (art. {art_intereses}): o límite queda en {cap}.',
   'client.credit.calculation.early_repayment.above_general_cap':
     'Cobráronche {charged}: {over} por riba dese límite.',
   'client.credit.calculation.early_repayment.losses':
-    'O prestamista só pode cobrar máis se demostra que o reembolso lle fixo perder máis que ese límite (art. 30.4).',
+    'O prestamista só pode cobrar máis se demostra que o reembolso lle fixo perder máis que ese límite (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'Cobráronche {charged}: non pasa dese límite.',
   'client.credit.calculation.dealer_discount.review_it':
-    'O que cobra o concesionario por perder un desconto por financiar non é a compensación do prestamista, así que non se compara co límite do art. 30. O contrato ten que dicir o prezo ao contado (art. 16.2), e podes non financiar a compra e pagala como acordaches co vendedor (art. 26.3). O que pase con ese desconto depende do que diga o teu contrato.',
+    'O que cobra o concesionario por perder un desconto por financiar non é a compensación do prestamista, así que non se compara co límite do art. {art_reembolso}. O contrato ten que dicir o prezo ao contado (art. {art_menciones}), e podes non financiar a compra e pagala como acordaches co vendedor (art. {art_opcion}). O que pase con ese desconto depende do que diga o teu contrato.',
   'client.credit.calculation.withdrawal.start':
     'Son 14 días naturais desde o día en que o contrataches, o {day}, sen contar ese día.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6648,29 +6653,29 @@ export const gl: Translation = {
   'client.credit.calculation.withdrawal.receipt_unknown':
     'Non sabes se recibiches o contrato e a súa información despois, así que se conta desde o día en que o contrataches; se chegaron despois, o prazo remata máis tarde.',
   'client.credit.calculation.withdrawal.send_by':
-    'Abonda con enviar a túa comunicación como tarde ese último día, en papel ou noutro soporte duradeiro (art. 28.2).',
+    'Abonda con enviar a túa comunicación como tarde ese último día, en papel ou noutro soporte duradeiro (art. {art_desistir_plazo}).',
   'client.credit.calculation.withdrawal.effects':
-    'Se desistes, devolves o capital e os xuros dos días que o tiveches en 30 días como moito, e os servizos accesorios ligados ao crédito, como un seguro, quedan sen efecto (art. 28).',
+    'Se desistes, devolves o capital e os xuros dos días que o tiveches en 30 días como moito, e os servizos accesorios ligados ao crédito, como un seguro, quedan sen efecto (art. {art_desistir}).',
   'client.credit.calculation.information.contract_mentions':
-    'A lei enumera o que ten que dicir o contrato, como o tipo de xuro, a TAE, o importe total ou o dereito a desistir (art. 16.2).',
+    'A lei enumera o que ten que dicir o contrato, como o tipo de xuro, a TAE, o importe total ou o dereito a desistir (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Indicaches que ao teu contrato lle falta algunha.',
   'client.credit.calculation.information.contract_mentions.consequences':
-    'O que pasa se falta algunha dio o art. 21.',
+    'O que pasa se falta algunha dio o art. {art_faltas}.',
   'client.credit.calculation.information.linked_insurance.apr':
     'A prima dun seguro entra na TAE cando o seguro é obrigatorio para obter o crédito.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
-    'Se desistes do crédito, o seguro accesorio queda sen efecto (art. 28.3).',
+    'Se desistes do crédito, o seguro accesorio queda sen efecto (art. {art_desistir_seguro}).',
   'client.credit.calculation.information.linked_insurance.unused_premium':
-    'Se o devolves antes, o art. 30.6 ocúpase da parte da prima que non se consumiu.',
+    'Se o devolves antes, o art. {art_prima} ocúpase da parte da prima que non se consumiu.',
   'client.credit.calculation.information.unused_premium.guide':
     'Como orientación, repartindo a prima a partes iguais polos días do préstamo, a parte sen consumir sería duns {euros}. É orientativa: a túa póliza fixa o método.',
   'client.credit.calculation.information.cash_price':
-    'Nunha compra financiada, o contrato ten que dicir o ben e o seu prezo ao contado (art. 16.2).',
+    'Nunha compra financiada, o contrato ten que dicir o ben e o seu prezo ao contado (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
-    'Se o préstamo serve só para pagar a compra dun ben ou dun servizo concretos e forma unha unidade con esa compra, é un crédito vinculado (art. 29.1). Entón o contrato ten que dicir o ben e o seu prezo ao contado (art. 16.2.e); se desistes da compra, o préstamo deixa de obrigarte sen penalización (art. 29.2); e se o ben non chega ou non é conforme, nalgúns casos eses dereitos valen tamén fronte ao prestamista (art. 29.3).',
+    'Se o préstamo serve só para pagar a compra dun ben ou dun servizo concretos e forma unha unidade con esa compra, é un crédito vinculado (art. {art_vinculado}). Entón o contrato ten que dicir o ben e o seu prezo ao contado (art. {art_precio}); se desistes da compra, o préstamo deixa de obrigarte sen penalización (art. {art_vinculado_desistir}); e se o ben non chega ou non é conforme, nalgúns casos eses dereitos valen tamén fronte ao prestamista (art. {art_vinculado_prestamista}).',
   'client.credit.calculation.information.cash_option':
-    'E podes non financiar a compra e pagala como acordaches co vendedor (art. 26.3).',
+    'E podes non financiar a compra e pagala como acordaches co vendedor (art. {art_opcion}).',
   'client.credit.calculation.information.revolving_info':
     'A orde de transparencia bancaria prevé que unha tarxeta revolving informe polo menos cada trimestre do que se debe, o tipo, a cota e cando e por canto acabarías de pagala (art. 33 quinquies), e que, se o pides, che dean en 5 días hábiles o pagado e o que se debe, coas partes detalladas, e un cadro de amortización (art. 33 sexies). Non se comprobou a que entidades e contratos anteriores chega, así que non se afirma que a túa o deba.',
   'client.credit.calculation.information.card_payoff.months':
@@ -6733,7 +6738,7 @@ export const gl: Translation = {
     'Escríbolle pola miña tarxeta de pagamento aprazado (revolving), que contratei o {fecha}.',
   'client.credit.letter.information.title': 'Petición de información do meu crédito',
   'client.credit.letter.information.schedule':
-    'O art. 16.2.i da Ley 16/2011, de contratos de crédito al consumo, recolle o dereito a recibir, se se pide, de forma gratuíta e en calquera momento do contrato, un extracto en forma de cadro de amortización. Pídolle o cadro de amortización do meu crédito.',
+    'O art. {art_cuadro} ({ley}) recolle o dereito a recibir, se se pide, de forma gratuíta e en calquera momento do contrato, un extracto en forma de cadro de amortización. Pídolle o cadro de amortización do meu crédito.',
   'client.credit.letter.information.breakdown':
     'Pídolle o detalle do que paguei ata hoxe, coa parte que foi a xuros, a comisións e a capital, e do que queda por pagar. A orde de transparencia bancaria prevé este detalle para as tarxetas de pagamento aprazado.',
   'client.credit.letter.information.reply':
@@ -6743,22 +6748,22 @@ export const gl: Translation = {
   'client.credit.letter.repayment.body':
     'O {fecha} devolvín antes de tempo {capital} de capital e cobroume {cobrado} como compensación por ese reembolso anticipado. O final pactado do crédito era o {fin}.',
   'client.credit.letter.repayment.over_a_year':
-    'Entre ese día e o final pactado quedaba máis dun ano, contado de data a data, así que a lei fixa como límite o 1 % do importe reembolsado (art. 30.2 da Ley 16/2011, de contratos de crédito al consumo).',
+    'Entre ese día e o final pactado quedaba máis dun ano, contado de data a data, así que a lei fixa como límite o 1 % do importe reembolsado (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.up_to_a_year':
-    'Entre ese día e o final pactado quedaba un ano ou menos, contado de data a data, así que a lei fixa como límite o 0,5 % do importe reembolsado (art. 30.2 da Ley 16/2011, de contratos de crédito al consumo).',
+    'Entre ese día e o final pactado quedaba un ano ou menos, contado de data a data, así que a lei fixa como límite o 0,5 % do importe reembolsado (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.base_with_interest':
     'Sobre {base}, o capital máis os xuros liquidados ese día, o límite é de {tope}.',
   'client.credit.letter.repayment.base_principal':
     'Sobre {base}, o capital devolto, o límite é de {tope}.',
   'client.credit.letter.repayment.interest_cap':
-    'Ademais, a compensación non pode pasar dos xuros que quedaban por pagar (art. 30.5): o límite queda en {tope}.',
+    'Ademais, a compensación non pode pasar dos xuros que quedaban por pagar (art. {art_intereses}): o límite queda en {tope}.',
   'client.credit.letter.repayment.over': 'A compensación cobrada pasa dese límite en {diferencia}.',
   'client.credit.letter.repayment.ask':
-    'Pídolle que revise esta compensación ou, se se basea nunha perda maior polo reembolso, que ma xustifique, como prevé o art. 30.4.',
+    'Pídolle que revise esta compensación ou, se se basea nunha perda maior polo reembolso, que ma xustifique, como prevé o art. {art_perdidas}.',
   'client.credit.letter.repayment.paid_by_insurance':
-    'O reembolso pagouno un seguro, e para ese caso a lei non permite cobrar compensación (art. 30.3 da Ley 16/2011, de contratos de crédito al consumo).',
+    'O reembolso pagouno un seguro, e para ese caso a lei non permite cobrar compensación (art. {art_seguro}, {ley}).',
   'client.credit.letter.repayment.variable_rate':
-    'Nese período o tipo de xuro non era fixo, e para ese caso a lei non permite cobrar compensación (art. 30.3 da Ley 16/2011, de contratos de crédito al consumo).',
+    'Nese período o tipo de xuro non era fixo, e para ese caso a lei non permite cobrar compensación (art. {art_variable}, {ley}).',
   'client.credit.letter.repayment.ask_no_basis': 'Pídolle que revise este cobramento.',
   'client.credit.letter.repayment.lowest':
     'Sobre que importe se calcula o límite admite dúas interpretacións: estas cifras son as do cálculo que dá menos diferenza.',
@@ -6813,11 +6818,11 @@ export const gl: Translation = {
   'client.credit.report.summary_none':
     'Esta revisión non conta ningún importe cobrado por riba dun límite legal.',
   'client.credit.report.summary':
-    'Por devolvelo antes, cobráronche {importe} por riba dos límites do art. 30.',
+    'Por devolvelo antes, cobráronche {importe} por riba dos límites do art. {art_reembolso}.',
   'client.credit.report.summary_up_to':
-    'Por devolvelo antes, cobráronche {importe} por riba dos límites do art. 30, e ata {maximo} segundo como se interprete un dato.',
+    'Por devolvelo antes, cobráronche {importe} por riba dos límites do art. {art_reembolso}, e ata {maximo} segundo como se interprete un dato.',
   'client.credit.report.summary_doubtful':
-    'Por devolvelo antes, segundo como se interprete un dato, a compensación pasaría dos límites do art. 30 ata en {maximo}; non se conta porque non pasa en todos os cálculos.',
+    'Por devolvelo antes, segundo como se interprete un dato, a compensación pasaría dos límites do art. {art_reembolso} ata en {maximo}; non se conta porque non pasa en todos os cálculos.',
   'client.credit.report.items': 'Partida por partida',
   'client.credit.report.how': 'Como se calcula',
   'client.credit.report.flows.normalised_months':

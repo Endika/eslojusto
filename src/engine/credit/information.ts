@@ -2,7 +2,7 @@ import { creditPhrase, type CreditCalculation, type CreditPhraseKey } from './ca
 import { unusedPremiumGuide } from './early-repayment';
 import { cardPayoff } from './indicator';
 import type { NormStatus, NormTable } from './norms';
-import { ruleSource, type StatuteRuleId } from './rules';
+import { citing, contractLaw, type Cite, type StatuteRuleId } from './rules';
 import type { NormSource } from '../law/sources';
 import { MENTION_LETTERS, type CreditInput, type MentionLetter } from './types';
 
@@ -28,7 +28,7 @@ export interface InformationBlock {
   readonly id: InformationBlockId;
   readonly calculation: CreditCalculation;
   readonly sources: readonly NormSource<NormStatus>[];
-  // The mentions of art. 16.2, for the contract mentions block only.
+  // The mentions the law asks for, for the contract mentions block only.
   readonly mentions: readonly MentionCheck[] | null;
 }
 
@@ -36,17 +36,18 @@ const block = (
   id: InformationBlockId,
   keys: readonly (CreditPhraseKey | CreditCalculation[number])[],
   rules: readonly StatuteRuleId[],
-  norms: NormTable,
+  cite: Cite,
   mentions: readonly MentionCheck[] | null = null,
 ): InformationBlock => ({
   id,
   calculation: keys.map((k) => (typeof k === 'string' ? creditPhrase(k) : k)),
-  sources: rules.map((rule) => ruleSource(rule, norms)),
+  sources: rules.map(cite),
   mentions,
 });
 
-// Art. 16.2 lists what the contract must state; art. 21 says what follows when it does not.
-function contractMentions(input: CreditInput, norms: NormTable): InformationBlock {
+// Arts. 16.2 LCC and 31.2 RDL 44/2026 list what the contract must state; arts. 21 and 74, what
+// follows when it does not.
+function contractMentions(input: CreditInput, cite: Cite): InformationBlock {
   const mentions = MENTION_LETTERS.map((letter) => ({
     letter,
     present: input.mentions[letter] ?? null,
@@ -60,12 +61,12 @@ function contractMentions(input: CreditInput, norms: NormTable): InformationBloc
       'information.contract_mentions.consequences',
     ],
     ['contract_mentions', 'tae_missing', 'tae_inexact'],
-    norms,
+    cite,
     mentions,
   );
 }
 
-function linkedInsurance(input: CreditInput, norms: NormTable): readonly InformationBlock[] {
+function linkedInsurance(input: CreditInput, cite: Cite): readonly InformationBlock[] {
   if (input.insurance === null) return [];
   const blocks = [
     block(
@@ -76,7 +77,7 @@ function linkedInsurance(input: CreditInput, norms: NormTable): readonly Informa
         'information.linked_insurance.unused_premium',
       ],
       ['tae_formula', 'withdrawal', 'unused_premium'],
-      norms,
+      cite,
     ),
   ];
   const guide = unusedPremiumGuide(input);
@@ -86,39 +87,39 @@ function linkedInsurance(input: CreditInput, norms: NormTable): readonly Informa
         'unused_premium',
         [creditPhrase('information.unused_premium.guide', { euros: { euros: guide } })],
         ['unused_premium'],
-        norms,
+        cite,
       ),
     );
   return blocks;
 }
 
-// What the contract owes a person who finances a car: the cash price of the goods (art. 16.2), and
-// the option, at all times, of not taking the credit and paying as agreed with the seller (art. 26.3).
-const cashPrice = (norms: NormTable): InformationBlock =>
+// What the contract owes a person who finances a car: the cash price of the goods and the
+// option, at all times, of not taking the credit and paying as agreed with the seller.
+const cashPrice = (cite: Cite): InformationBlock =>
   block(
     'cash_price',
     ['information.cash_price', 'information.cash_option'],
     ['contract_mentions', 'cash_option'],
-    norms,
+    cite,
   );
 
 // A personal loan may pay for one purchase: the form does not ask, so the rules are given as «si».
-const linkedCredit = (norms: NormTable): InformationBlock =>
+const linkedCredit = (cite: Cite): InformationBlock =>
   block(
     'linked_credit',
     ['information.linked_credit', 'information.cash_option'],
     ['linked_credit', 'contract_mentions', 'cash_option'],
-    norms,
+    cite,
   );
 
 // The statement and the breakdown a revolving card owes under the transparency order. Which
 // lenders and which earlier contracts the order reaches has not been read, so it is told as what
 // the order provides, not as what a given lender owes.
-const revolvingInfo = (norms: NormTable): InformationBlock =>
-  block('revolving_info', ['information.revolving_info'], ['revolving_info'], norms);
+const revolvingInfo = (cite: Cite): InformationBlock =>
+  block('revolving_info', ['information.revolving_info'], ['revolving_info'], cite);
 
 // How long the card's balance takes to clear with the payment entered and no new purchases.
-function payoffBlock(input: CreditInput, norms: NormTable): readonly InformationBlock[] {
+function payoffBlock(input: CreditInput, cite: Cite): readonly InformationBlock[] {
   const card = input.card;
   if (card === null || card.balance === 0) return [];
   const payoff = cardPayoff(card.balance, card.nominalRate, card.minimumPayment);
@@ -139,33 +140,34 @@ function payoffBlock(input: CreditInput, norms: NormTable): readonly Information
             }),
       ],
       [],
-      norms,
+      cite,
     ),
   ];
 }
 
 // RDL 44/2026 replaces the consumer credit law for contracts concluded from 25-01-2027. A notice
 // only.
-const lawChange = (norms: NormTable): InformationBlock =>
+const lawChange = (cite: Cite): InformationBlock =>
   block(
     'law_change',
     ['information.law_change'],
     ['repayment_under_500', 'withdrawal_cap_12m', 'tae_caps'],
-    norms,
+    cite,
   );
 
 export function informationBlocks(
   input: CreditInput,
   norms: NormTable,
 ): readonly InformationBlock[] {
+  const cite = citing(input.agreedOn, norms);
   const revolving = input.product === 'revolving';
   return [
-    contractMentions(input, norms),
-    ...linkedInsurance(input, norms),
-    ...(input.product === 'car_loan' ? [cashPrice(norms)] : []),
-    ...(input.product === 'personal_loan' ? [linkedCredit(norms)] : []),
-    ...(revolving ? [revolvingInfo(norms), ...payoffBlock(input, norms)] : []),
-    lawChange(norms),
+    contractMentions(input, cite),
+    ...linkedInsurance(input, cite),
+    ...(input.product === 'car_loan' ? [cashPrice(cite)] : []),
+    ...(input.product === 'personal_loan' ? [linkedCredit(cite)] : []),
+    ...(revolving ? [revolvingInfo(cite), ...payoffBlock(input, cite)] : []),
+    ...(contractLaw(input.agreedOn, norms) === 'lcc' ? [lawChange(cite)] : []),
   ];
 }
 
@@ -175,5 +177,5 @@ export function indicatorOnlyBlocks(
   input: CreditInput,
   norms: NormTable,
 ): readonly InformationBlock[] {
-  return payoffBlock(input, norms);
+  return payoffBlock(input, citing(input.agreedOn, norms));
 }

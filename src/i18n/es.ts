@@ -5161,7 +5161,8 @@ export const es = {
     'Para revisar: la TAE de tu contrato es más alta que la que sale de sus cifras ({declarada} frente a {calculada})',
   'client.credit.status.contract_missing': 'Tu contrato no indica la TAE',
   'client.credit.status.unsolvable': 'Para revisar: con estas cifras no sale una TAE',
-  'client.credit.status.above_general_cap': 'Por encima del tope general del art. 30 ({importe})',
+  'client.credit.status.above_general_cap':
+    'Por encima del tope general del art. {art_reembolso} ({importe})',
   'client.credit.status.within_cap': 'Dentro del tope',
   'client.credit.status.charged_without_basis': 'Cobro de más ({importe})',
   'client.credit.status.nothing_charged': 'No cabe compensación y no te la cobraron',
@@ -5201,11 +5202,13 @@ export const es = {
   'client.credit.calculation.scope.mortgage':
     'Esta revisión es para créditos al consumo sin hipoteca: un préstamo con garantía hipotecaria tiene otras reglas, que aquí no se calculan.',
   'client.credit.calculation.scope.lease_without_purchase':
-    'La ley de crédito al consumo deja fuera el renting sin obligación de comprar el bien al final (art. 3), así que aquí no se calcula.',
+    'La ley de crédito al consumo deja fuera el renting sin obligación de comprar el bien al final (Ley 16/2011, art. 3; Real Decreto-ley 44/2026, art. 4.g), así que aquí no se calcula.',
   'client.credit.calculation.scope.business':
-    'La ley de crédito al consumo es para quien pide el crédito para fines ajenos a su negocio o su profesión (art. 2): un crédito para tu negocio queda fuera de esta revisión.',
+    'La ley de crédito al consumo es para quien pide el crédito para fines ajenos a su negocio o su profesión (Ley 16/2011, art. 2; Real Decreto-ley 44/2026, art. 2.c): un crédito para tu negocio queda fuera de esta revisión.',
   'client.credit.calculation.scope.under_200':
-    'La ley de crédito al consumo deja fuera los créditos de menos de 200 € (art. 3), así que aquí no se calcula.',
+    'La ley de crédito al consumo deja fuera los créditos de menos de 200 € (Ley 16/2011, art. 3), así que aquí no se calcula.',
+  'client.credit.calculation.scope.over_100k':
+    'Desde el 25-01-2027, la ley deja fuera los créditos de más de 100.000 € (Real Decreto-ley 44/2026, art. 4.c), salvo los que son para reformar una vivienda y no tienen garantía sobre un inmueble. Aquí no se distingue ese caso, así que no se calcula.',
   'client.credit.calculation.scope.before_lcc':
     'Lo contrataste antes del 25-09-2011, cuando entró en vigor la Ley 16/2011, de contratos de crédito al consumo: lo regían otras reglas, que aquí no se calculan.',
   'client.credit.calculation.scope.indicator_only':
@@ -5217,10 +5220,12 @@ export const es = {
     'Tu contrato dice {declared}: coincide a un decimal con la que sale de sus cifras.',
   'client.credit.calculation.apr.contract_lower':
     'Tu contrato dice {declared}, menos que la que sale de sus cifras ({apr}). Si falta algún gasto o seguro en lo que has metido, la cifra cambia. La ley trata este caso en su art. 21.4, que dice que sus consecuencias se modularán; aquí no se calcula ningún importe.',
+  'client.credit.calculation.apr.contract_lower_rdl44':
+    'Tu contrato dice {declared}, menos que la que sale de sus cifras ({apr}). Si falta algún gasto o seguro en lo que has metido, la cifra cambia. El Real Decreto-ley 44/2026 obliga a que el contrato diga la TAE (art. 31.2.g), pero no dice qué pasa si la que dice es más baja que la real; aquí no se calcula ningún importe.',
   'client.credit.calculation.apr.contract_higher':
     'Tu contrato dice {declared}, más que la que sale de sus cifras ({apr}). Puede deberse a algún gasto o seguro que falta en lo que has metido.',
   'client.credit.calculation.apr.contract_missing':
-    'Has indicado que tu contrato no dice la TAE. Para ese caso, la ley dice que tu obligación se reduce a pagar el interés legal en los plazos convenidos (art. 21.2); aquí no se calcula ninguna cifra.',
+    'Has indicado que tu contrato no dice la TAE. Para ese caso, la ley dice que tu obligación se reduce a pagar el interés legal en los plazos convenidos (art. {art_sin_tae}); aquí no se calcula ninguna cifra.',
   'client.credit.calculation.apr.unsolvable':
     'Con estas cifras no sale una sola TAE: puede haber algún error en los importes o las fechas que has metido.',
   'client.credit.calculation.apr.one_decimal':
@@ -5298,30 +5303,30 @@ export const es = {
     'Puedes informarte gratis en el Banco de España y en los servicios de consumo de tu comunidad o tu ayuntamiento.',
 
   'client.credit.calculation.early_repayment.paid_by_insurance':
-    'Lo pagó un seguro: en ese caso la ley no permite cobrar compensación (art. 30.3).',
+    'Lo pagó un seguro: en ese caso la ley no permite cobrar compensación (art. {art_seguro}).',
   'client.credit.calculation.early_repayment.variable_rate':
-    'Tu préstamo tiene interés variable: en un periodo sin tipo fijo la ley no permite cobrar compensación (art. 30.3.c). Si empezaba con un tramo a tipo fijo y lo devolviste dentro de ese tramo, no es así: entonces cuentan los topes del art. 30.2, y esta revisión no sabe en qué tramo estabas.',
+    'Tu préstamo tiene interés variable: en un periodo sin tipo fijo la ley no permite cobrar compensación (art. {art_variable}). Si empezaba con un tramo a tipo fijo y lo devolviste dentro de ese tramo, no es así: entonces cuentan los topes del art. {art_tope}, y esta revisión no sabe en qué tramo estabas.',
   'client.credit.calculation.early_repayment.nothing_charged': 'No te cobraron nada por ello.',
   'client.credit.calculation.early_repayment.charged_without_basis':
     'Te cobraron {charged} de compensación, que en este caso la ley no permite.',
   'client.credit.calculation.early_repayment.over_a_year':
-    'Entre el día en que lo devolviste ({on}) y el final pactado ({end}) quedaba más de un año, contado de fecha a fecha: el tope es el 1 % de lo reembolsado (art. 30.2).',
+    'Entre el día en que lo devolviste ({on}) y el final pactado ({end}) quedaba más de un año, contado de fecha a fecha: el tope es el 1 % de lo reembolsado (art. {art_tope}).',
   'client.credit.calculation.early_repayment.up_to_a_year':
-    'Entre el día en que lo devolviste ({on}) y el final pactado ({end}) quedaba un año o menos, contado de fecha a fecha: el tope es el 0,5 % de lo reembolsado (art. 30.2).',
+    'Entre el día en que lo devolviste ({on}) y el final pactado ({end}) quedaba un año o menos, contado de fecha a fecha: el tope es el 0,5 % de lo reembolsado (art. {art_tope}).',
   'client.credit.calculation.early_repayment.base_with_interest':
     'Sobre {base}, el capital más los intereses de ese día, el {rate} da {cap}.',
   'client.credit.calculation.early_repayment.base_principal':
     'Sobre {base}, el capital devuelto, el {rate} da {cap}.',
   'client.credit.calculation.early_repayment.interest_cap':
-    'Además, nunca puede pasar de los intereses que quedaban por pagar (art. 30.5): el tope queda en {cap}.',
+    'Además, nunca puede pasar de los intereses que quedaban por pagar (art. {art_intereses}): el tope queda en {cap}.',
   'client.credit.calculation.early_repayment.above_general_cap':
     'Te cobraron {charged}: {over} por encima de ese tope.',
   'client.credit.calculation.early_repayment.losses':
-    'El prestamista solo puede cobrar más si demuestra que el reembolso le hizo perder más que ese tope (art. 30.4).',
+    'El prestamista solo puede cobrar más si demuestra que el reembolso le hizo perder más que ese tope (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'Te cobraron {charged}: no pasa de ese tope.',
   'client.credit.calculation.dealer_discount.review_it':
-    'Lo que cobra el concesionario por perder un descuento por financiar no es la compensación del prestamista, así que no se compara con el tope del art. 30. El contrato tiene que decir el precio al contado (art. 16.2), y puedes no financiar la compra y pagarla como acordaste con el vendedor (art. 26.3). Lo que pase con ese descuento depende de lo que diga tu contrato.',
+    'Lo que cobra el concesionario por perder un descuento por financiar no es la compensación del prestamista, así que no se compara con el tope del art. {art_reembolso}. El contrato tiene que decir el precio al contado (art. {art_menciones}), y puedes no financiar la compra y pagarla como acordaste con el vendedor (art. {art_opcion}). Lo que pase con ese descuento depende de lo que diga tu contrato.',
 
   'client.credit.calculation.withdrawal.start':
     'Son 14 días naturales desde el día en que lo contrataste, el {day}, sin contar ese día.',
@@ -5335,30 +5340,30 @@ export const es = {
   'client.credit.calculation.withdrawal.receipt_unknown':
     'No sabes si recibiste el contrato y su información después, así que se cuenta desde el día en que lo contrataste; si llegaron después, el plazo acaba más tarde.',
   'client.credit.calculation.withdrawal.send_by':
-    'Basta con enviar tu comunicación como tarde ese último día, en papel o en otro soporte duradero (art. 28.2).',
+    'Basta con enviar tu comunicación como tarde ese último día, en papel o en otro soporte duradero (art. {art_desistir_plazo}).',
   'client.credit.calculation.withdrawal.effects':
-    'Si desistes, devuelves el capital y los intereses de los días que lo tuviste en 30 días como mucho, y los servicios accesorios ligados al crédito, como un seguro, quedan sin efecto (art. 28).',
+    'Si desistes, devuelves el capital y los intereses de los días que lo tuviste en 30 días como mucho, y los servicios accesorios ligados al crédito, como un seguro, quedan sin efecto (art. {art_desistir}).',
 
   'client.credit.calculation.information.contract_mentions':
-    'La ley lista lo que tiene que decir el contrato, como el tipo de interés, la TAE, el importe total o el derecho a desistir (art. 16.2).',
+    'La ley lista lo que tiene que decir el contrato, como el tipo de interés, la TAE, el importe total o el derecho a desistir (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Has indicado que a tu contrato le falta alguna.',
   'client.credit.calculation.information.contract_mentions.consequences':
-    'Lo que pasa si falta alguna lo dice el art. 21.',
+    'Lo que pasa si falta alguna lo dice el art. {art_faltas}.',
   'client.credit.calculation.information.linked_insurance.apr':
     'La prima de un seguro entra en la TAE cuando el seguro es obligatorio para obtener el crédito.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
-    'Si desistes del crédito, el seguro accesorio queda sin efecto (art. 28.3).',
+    'Si desistes del crédito, el seguro accesorio queda sin efecto (art. {art_desistir_seguro}).',
   'client.credit.calculation.information.linked_insurance.unused_premium':
-    'Si lo devuelves antes, el art. 30.6 se ocupa de la parte de la prima que no se ha consumido.',
+    'Si lo devuelves antes, el art. {art_prima} se ocupa de la parte de la prima que no se ha consumido.',
   'client.credit.calculation.information.unused_premium.guide':
     'Como orientación, repartiendo la prima a partes iguales por los días del préstamo, la parte sin consumir sería de unos {euros}. Es orientativa: tu póliza fija el método.',
   'client.credit.calculation.information.cash_price':
-    'En una compra financiada, el contrato tiene que decir el bien y su precio al contado (art. 16.2).',
+    'En una compra financiada, el contrato tiene que decir el bien y su precio al contado (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
-    'Si el préstamo sirve solo para pagar la compra de un bien o un servicio concretos y forma una unidad con esa compra, es un crédito vinculado (art. 29.1). Entonces el contrato tiene que decir el bien y su precio al contado (art. 16.2.e); si desistes de la compra, el préstamo deja de obligarte sin penalización (art. 29.2); y si el bien no llega o no es conforme, en algunos casos esos derechos valen también frente al prestamista (art. 29.3).',
+    'Si el préstamo sirve solo para pagar la compra de un bien o un servicio concretos y forma una unidad con esa compra, es un crédito vinculado (art. {art_vinculado}). Entonces el contrato tiene que decir el bien y su precio al contado (art. {art_precio}); si desistes de la compra, el préstamo deja de obligarte sin penalización (art. {art_vinculado_desistir}); y si el bien no llega o no es conforme, en algunos casos esos derechos valen también frente al prestamista (art. {art_vinculado_prestamista}).',
   'client.credit.calculation.information.cash_option':
-    'Y puedes no financiar la compra y pagarla como acordaste con el vendedor (art. 26.3).',
+    'Y puedes no financiar la compra y pagarla como acordaste con el vendedor (art. {art_opcion}).',
   'client.credit.calculation.information.revolving_info':
     'La orden de transparencia bancaria prevé que una tarjeta revolving informe al menos cada trimestre de lo que se debe, el tipo, la cuota y cuándo y por cuánto acabarías de pagarla (art. 33 quinquies), y que, si lo pides, te den en 5 días hábiles lo pagado y lo que se debe, con su desglose, y un cuadro de amortización (art. 33 sexies). No se ha comprobado a qué entidades y contratos anteriores llega, así que no se afirma que la tuya lo deba.',
   'client.credit.calculation.information.card_payoff.months':
@@ -5427,7 +5432,7 @@ export const es = {
     'Te escribo por mi tarjeta de pago aplazado (revolving), que contraté el {fecha}.',
   'client.credit.letter.information.title': 'Petición de información de mi crédito',
   'client.credit.letter.information.schedule':
-    'El art. 16.2.i de la Ley 16/2011, de contratos de crédito al consumo, recoge el derecho a recibir, si se pide, de forma gratuita y en cualquier momento del contrato, un extracto en forma de cuadro de amortización. Te pido el cuadro de amortización de mi crédito.',
+    'El art. {art_cuadro} ({ley}) recoge el derecho a recibir, si se pide, de forma gratuita y en cualquier momento del contrato, un extracto en forma de cuadro de amortización. Te pido el cuadro de amortización de mi crédito.',
   'client.credit.letter.information.breakdown':
     'Te pido el desglose de lo que he pagado hasta hoy, con la parte que ha ido a intereses, a comisiones y a capital, y de lo que queda por pagar. La orden de transparencia bancaria prevé este desglose para las tarjetas de pago aplazado.',
   'client.credit.letter.information.reply':
@@ -5438,23 +5443,23 @@ export const es = {
   'client.credit.letter.repayment.body':
     'El {fecha} devolví antes de tiempo {capital} de capital y me cobraste {cobrado} como compensación por ese reembolso anticipado. El final pactado del crédito era el {fin}.',
   'client.credit.letter.repayment.over_a_year':
-    'Entre ese día y el final pactado quedaba más de un año, contado de fecha a fecha, así que la ley fija como tope el 1 % del importe reembolsado (art. 30.2 de la Ley 16/2011, de contratos de crédito al consumo).',
+    'Entre ese día y el final pactado quedaba más de un año, contado de fecha a fecha, así que la ley fija como tope el 1 % del importe reembolsado (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.up_to_a_year':
-    'Entre ese día y el final pactado quedaba un año o menos, contado de fecha a fecha, así que la ley fija como tope el 0,5 % del importe reembolsado (art. 30.2 de la Ley 16/2011, de contratos de crédito al consumo).',
+    'Entre ese día y el final pactado quedaba un año o menos, contado de fecha a fecha, así que la ley fija como tope el 0,5 % del importe reembolsado (art. {art_tope}, {ley}).',
   'client.credit.letter.repayment.base_with_interest':
     'Sobre {base}, el capital más los intereses liquidados ese día, el tope es de {tope}.',
   'client.credit.letter.repayment.base_principal':
     'Sobre {base}, el capital devuelto, el tope es de {tope}.',
   'client.credit.letter.repayment.interest_cap':
-    'Además, la compensación no puede pasar de los intereses que quedaban por pagar (art. 30.5): el tope queda en {tope}.',
+    'Además, la compensación no puede pasar de los intereses que quedaban por pagar (art. {art_intereses}): el tope queda en {tope}.',
   'client.credit.letter.repayment.over':
     'La compensación cobrada pasa de ese tope en {diferencia}.',
   'client.credit.letter.repayment.ask':
-    'Te pido que revises esta compensación o, si se basa en una pérdida mayor por el reembolso, que me la justifiques, como prevé el art. 30.4.',
+    'Te pido que revises esta compensación o, si se basa en una pérdida mayor por el reembolso, que me la justifiques, como prevé el art. {art_perdidas}.',
   'client.credit.letter.repayment.paid_by_insurance':
-    'El reembolso lo pagó un seguro, y para ese caso la ley no permite cobrar compensación (art. 30.3 de la Ley 16/2011, de contratos de crédito al consumo).',
+    'El reembolso lo pagó un seguro, y para ese caso la ley no permite cobrar compensación (art. {art_seguro}, {ley}).',
   'client.credit.letter.repayment.variable_rate':
-    'En ese periodo el tipo de interés no era fijo, y para ese caso la ley no permite cobrar compensación (art. 30.3 de la Ley 16/2011, de contratos de crédito al consumo).',
+    'En ese periodo el tipo de interés no era fijo, y para ese caso la ley no permite cobrar compensación (art. {art_variable}, {ley}).',
   'client.credit.letter.repayment.ask_no_basis': 'Te pido que revises este cobro.',
   'client.credit.letter.repayment.lowest':
     'Sobre qué importe se calcula el tope admite dos lecturas: estas cifras son las de la que da menos diferencia.',
@@ -5510,11 +5515,11 @@ export const es = {
   'client.credit.report.summary_none':
     'Esta revisión no cuenta ningún importe cobrado por encima de un tope legal.',
   'client.credit.report.summary':
-    'Por devolverlo antes, te cobraron {importe} por encima de los topes del art. 30.',
+    'Por devolverlo antes, te cobraron {importe} por encima de los topes del art. {art_reembolso}.',
   'client.credit.report.summary_up_to':
-    'Por devolverlo antes, te cobraron {importe} por encima de los topes del art. 30, y hasta {maximo} según cómo se lea un dato.',
+    'Por devolverlo antes, te cobraron {importe} por encima de los topes del art. {art_reembolso}, y hasta {maximo} según cómo se lea un dato.',
   'client.credit.report.summary_doubtful':
-    'Por devolverlo antes, según cómo se lea un dato, la compensación pasaría de los topes del art. 30 hasta en {maximo}; no se cuenta porque no pasa en todas las lecturas.',
+    'Por devolverlo antes, según cómo se lea un dato, la compensación pasaría de los topes del art. {art_reembolso} hasta en {maximo}; no se cuenta porque no pasa en todas las lecturas.',
   'client.credit.report.items': 'Partida por partida',
   'client.credit.report.how': 'Cómo se calcula',
   'client.credit.report.flows.normalised_months':

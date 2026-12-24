@@ -284,7 +284,7 @@ describe('the blocks of the report', () => {
         ),
       ).toHaveLength(2);
       const norm = sources.find((s) => s.text.includes('art. 30.2'));
-      expect(norm?.text).toMatch(/ · con efectos desde el 25-09-2011 · en vigor$/);
+      expect(norm?.text).toMatch(/ · con efectos del 25-09-2011 al 24-01-2027$/);
       expect(norm?.url).toMatch(/^https:/);
       const indicator = report(loan())
         .blocks.flatMap((b) => (b.type === 'source' ? [b] : []))
