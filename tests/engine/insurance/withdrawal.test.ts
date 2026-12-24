@@ -196,3 +196,65 @@ describe('withdrawal from a policy contracted at a distance (art. 10 Ley 22/2007
     });
   });
 });
+
+describe('withdrawal from a policy contracted at a distance from 25-01-2027 (art. 108 ter TRLGDCU)', () => {
+  const DAY = parseDate('2027-01-25');
+  const DAY_BEFORE = parseDate('2027-01-24');
+  const LIMIT = { day: { date: '2028-02-08' } };
+  const RULES = ['distance_withdrawal_rdl44', 'distance_withdrawal_limit'];
+
+  it('fourteen days as before, resting on the consumer law', () => {
+    const [f] = distanceWithdrawal(online({ concludedOn: DAY }), DAY, INSURANCE_NORMS);
+    expect(f).toMatchObject({ status: 'open', lastDay: '2027-02-08', daysLeft: 14 });
+    expect(f?.sources).toMatchObject([
+      {
+        id: 'distance_withdrawal_rdl44',
+        citation: expect.stringMatching(
+          /Consumidores y Usuarios, art\. 108 ter\.1 \(Real Decreto-ley/,
+        ),
+      },
+    ]);
+  });
+
+  it.each([
+    [
+      '2028-02-08',
+      'not_started',
+      [{ key: 'withdrawal.not_started' }, { key: 'withdrawal.limit', vars: LIMIT }],
+    ],
+    ['2028-02-09', 'review_it', [{ key: 'withdrawal.limit_passed', vars: LIMIT }]],
+  ])('without the terms, on %s it is %s', (today, status, calculation) => {
+    const change = { concludedOn: DAY, policyReceived: false };
+    expect(summary(today, change)).toMatchObject([{ status, lastDay: null }]);
+    expect(phrases(today, change)).toEqual([{ calculation, sources: RULES }]);
+  });
+
+  it.each([
+    [DAY, '2028-02-08', 'open', '2028-02-22'],
+    [DAY, '2028-02-09', 'review_it', null],
+    [DAY_BEFORE, '2028-02-09', 'open', '2028-02-23'],
+  ])('a policy of %o whose terms arrived on %s', (concludedOn, received, status, lastDay) => {
+    const change = { concludedOn, policyReceivedOn: parseDate(received) };
+    expect(summary('2028-02-10', change)).toMatchObject([{ status, lastDay }]);
+  });
+
+  it('has no limit for a policy of the day before', () => {
+    const change = { concludedOn: DAY_BEFORE, policyReceived: false };
+    expect(phrases('2030-01-01', change)).toEqual([
+      { calculation: [{ key: 'withdrawal.not_started' }], sources: ['distance_withdrawal'] },
+    ]);
+  });
+
+  it('cites the exclusion of the law of the policy', () => {
+    const cited = (concludedOn: typeof DAY) =>
+      phrases('2027-06-01', { concludedOn, line: 'car', carCover: 'compulsory_only' })[0]?.sources;
+    expect(cited(DAY)).toEqual(['distance_withdrawal_excluded_rdl44']);
+    expect(cited(DAY_BEFORE)).toEqual(['distance_withdrawal_excluded']);
+  });
+
+  it('reads a policy with no day of conclusion under the law of today', () => {
+    const cited = (today: string) => phrases(today, { concludedOn: null })[0]?.sources;
+    expect(cited('2027-01-24')).toEqual(['distance_withdrawal']);
+    expect(cited('2027-01-25')).toEqual(['distance_withdrawal_rdl44']);
+  });
+});

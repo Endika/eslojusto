@@ -81,6 +81,21 @@ export interface ActiveRule<
   readonly doubt: RuleDoubtOf<Status> | null;
 }
 
+// The rule that governs on `date`: the one named, or the one that took its place.
+export function governingRule<
+  RuleId extends string,
+  NormId extends string,
+  Status extends NormStatus,
+>(
+  rules: RuleTable<RuleId, NormId>,
+  id: RuleId,
+  date: CivilDate,
+  norms: NormTable<NormId, Status>,
+): RuleId {
+  const next = rules[id].supersededBy;
+  return activeRules(rules, date, norms).find(({ rule }) => rule.id === next)?.rule.id ?? id;
+}
+
 export function activeRules<
   RuleId extends string,
   NormId extends string,

@@ -1,6 +1,7 @@
 import type { CivilDate } from '../date';
 import {
   activeRules as lawActiveRules,
+  governingRule,
   ruleSource as lawRuleSource,
   type ActiveRule as LawActiveRule,
   type Rule as LawRule,
@@ -326,19 +327,13 @@ export function activeRules(date: CivilDate, norms: NormTable): readonly ActiveR
 export const ruleApplies = (id: StatuteRuleId, date: CivilDate, norms: NormTable): boolean =>
   activeRules(date, norms).some(({ rule: r }) => r.id === id);
 
-// The rule that governs a contract concluded on `date`: the one named, or the one that replaced it.
-const governing = (id: StatuteRuleId, date: CivilDate, norms: NormTable): StatuteRuleId => {
-  const next = STATUTE_RULES[id].supersededBy;
-  return activeRules(date, norms).find(({ rule: r }) => r.id === next)?.rule.id ?? id;
-};
-
 // The norm and article a contract's finding rests on.
 export type Cite = (id: StatuteRuleId) => NormSource<NormStatus>;
 
 export const citing =
   (date: CivilDate, norms: NormTable): Cite =>
   (id) =>
-    lawRuleSource(STATUTE_RULES, governing(id, date, norms), norms);
+    lawRuleSource(STATUTE_RULES, governingRule(STATUTE_RULES, id, date, norms), norms);
 
 // The consumer credit law a contract concluded on `date` answers to.
 export type ContractLaw = 'lcc' | 'rdl44_2026';

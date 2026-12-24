@@ -7719,6 +7719,10 @@ export const en: Translation = {
   'client.insurance.calculation.withdrawal.ended': 'The time limit ended on {day}.',
   'client.insurance.calculation.withdrawal.not_started':
     'It is 14 calendar days from when you receive the contract terms. As you have not received them yet, the time limit has not started yet.',
+  'client.insurance.calculation.withdrawal.limit':
+    'In any case, it ends on {day}, 12 months and 14 days after you took it out, unless you were not told that you could withdraw.',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    'The limit of 12 months and 14 days from when you took it out passed on {day}. You could still withdraw only if you were not told that you had that right, and that is not asked here.',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     'The law excludes from withdrawal insurance with which you meet an obligation to be insured, such as compulsory car insurance.',
   'client.insurance.calculation.withdrawal.voluntary_unverified':

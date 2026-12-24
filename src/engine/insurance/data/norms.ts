@@ -1,3 +1,4 @@
+import { RDL44_2026 } from '../../law/data/rdl44';
 import type { NormReview, NormTable } from '../norms';
 
 const inForce = {
@@ -18,8 +19,7 @@ export const INSURANCE_NORMS: NormTable = {
     inForceSince: '1981-04-17',
     ...inForce,
   },
-  // Arts. 10 and 11. The consumer credit bill of 07-01-2026 would repeal it; until a law does,
-  // it stays in force.
+  // Arts. 10 and 11, for contracts concluded before RDL 44/2026, which repeals it.
   law22_2007: {
     id: 'law22_2007',
     citation:
@@ -28,10 +28,13 @@ export const INSURANCE_NORMS: NormTable = {
     inForceSince: '2007-10-12',
     ...inForce,
   },
+  // Its fourth final provision takes distance financial services into the consumer law (TRLGDCU).
+  rdl44_2026: RDL44_2026,
 };
 
-// Read again in the BOE open data API on 24-11-2026: no article changed.
+// Read again in the BOE open data API on 24-11-2026: no article changed; RDL 44/2026, on 24-12-2026.
 export const NORM_REVIEW: NormReview = {
   lcs: '2026-11-24',
   law22_2007: '2026-11-24',
+  rdl44_2026: '2026-12-24',
 };

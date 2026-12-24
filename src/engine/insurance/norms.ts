@@ -1,6 +1,6 @@
 import type { EnactedStatus, Norm as LawNorm, NormTable as LawNormTable } from '../law/norms';
 
-export type InsuranceNormId = 'lcs' | 'law22_2007';
+export type InsuranceNormId = 'lcs' | 'law22_2007' | 'rdl44_2026';
 
 export type Norm = LawNorm<InsuranceNormId, EnactedStatus>;
 

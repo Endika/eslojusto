@@ -7933,6 +7933,10 @@ export const fr: Translation = {
   'client.insurance.calculation.withdrawal.ended': 'Le délai a pris fin le {day}.',
   'client.insurance.calculation.withdrawal.not_started':
     "Le délai est de 14 jours calendaires à compter de la réception des conditions du contrat. Comme vous ne les avez pas encore reçues, il n'a pas encore commencé.",
+  'client.insurance.calculation.withdrawal.limit':
+    "Dans tous les cas, il prend fin le {day}, 12 mois et 14 jours après la conclusion du contrat, sauf si l'on ne vous a pas informé que vous pouviez vous rétracter.",
+  'client.insurance.calculation.withdrawal.limit_passed':
+    "La limite de 12 mois et 14 jours à compter de la conclusion du contrat est passée le {day}. Vous ne pourriez encore vous rétracter que si l'on ne vous a pas informé de ce droit, et cela n'est pas demandé ici.",
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     "La loi exclut de la rétractation les assurances par lesquelles vous remplissez une obligation de vous assurer, comme l'assurance automobile obligatoire.",
   'client.insurance.calculation.withdrawal.voluntary_unverified':

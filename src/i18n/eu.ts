@@ -7761,6 +7761,10 @@ export const eu: Translation = {
   'client.insurance.calculation.withdrawal.ended': 'Epea {day} datan amaitu zen.',
   'client.insurance.calculation.withdrawal.not_started':
     '14 egun natural dira kontratuaren baldintzak jasotzen dituzunetik. Oraindik jaso ez dituzunez, epea ez da oraindik hasi.',
+  'client.insurance.calculation.withdrawal.limit':
+    'Nolanahi ere, {day} egunean amaitzen da, kontratatu eta 12 hilabete eta 14 egunera, atzera egin zenezakeela jakinarazi ez bazizuten izan ezik.',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    'Kontratatu zenuenetik 12 hilabete eta 14 eguneko muga {day} egunean igaro zen. Oraindik atzera egin zenezake soilik eskubide hori zenuela jakinarazi ez bazizuten, eta hori ez da hemen galdetzen.',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     'Legeak atzera egiteko eskubidetik kanpo uzten ditu aseguratzeko betebehar bat betetzeko erabiltzen dituzun aseguruak, autoaren derrigorrezko asegurua adibidez.',
   'client.insurance.calculation.withdrawal.voluntary_unverified':

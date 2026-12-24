@@ -37,8 +37,9 @@ describe('insurance rule table', () => {
     const norm = INSURANCE_NORMS[r.norm];
     expect(r.from >= norm.inForceSince).toBe(true);
     expect(r.url.startsWith(norm.url)).toBe(true);
-    expect(r.until).toBeNull();
-    expect(r.supersededBy).toBeNull();
+    expect([r.until, r.supersededBy]).toEqual(
+      `${id}_rdl44` in RULES ? ['2027-01-24', `${id}_rdl44`] : [null, null],
+    );
   });
 
   // The consolidated LCS names its blocks in words, Ley 22/2007 in figures.
@@ -54,6 +55,9 @@ describe('insurance rule table', () => {
       overinsurance: 'atreintayuno',
       distance_withdrawal: 'a10',
       distance_withdrawal_excluded: 'a10',
+      distance_withdrawal_rdl44: 'df-4',
+      distance_withdrawal_excluded_rdl44: 'df-4',
+      distance_withdrawal_limit: 'df-4',
     });
   });
 
@@ -66,6 +70,8 @@ describe('insurance rule table', () => {
       );
     expect(applies('2007-10-11')).toBe(false);
     expect(applies('2007-10-12')).toBe(true);
+    expect(applies('2027-01-24')).toBe(true);
+    expect(applies('2027-01-25')).toBe(false);
   });
 
   it('no rule yields euros', () => {
@@ -99,7 +105,7 @@ describe('insurance rule table', () => {
       statusSince: '2027-06-30',
       statusUrl: `${BOE}diario_boe/txt.php?id=BOE-A-2027-99999`,
     });
-    const doubtful = activeRules(parseDate('2027-03-01'), repealed)
+    const doubtful = activeRules(parseDate('2027-01-24'), repealed)
       .filter(({ doubt }) => doubt !== null)
       .map(({ rule }) => rule.id);
     expect(doubtful).toEqual(['distance_withdrawal', 'distance_withdrawal_excluded']);
