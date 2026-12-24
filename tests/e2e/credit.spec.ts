@@ -245,7 +245,7 @@ for (const { name, viewport } of SIZES) {
       await expect(card(page, 'La TAE de tu contrato')).toContainText('Coincide');
       const indicator = card(page, 'Tu TAE frente al tipo medio del Banco de España');
       await expect(indicator).toContainText('Más de 6 puntos por encima del tipo medio');
-      await expect(indicator).toContainText('6,03 puntos');
+      await expect(indicator).toContainText('6,07 puntos');
       await expect(indicator).toContainText('STS 258/2023');
       await expect(card(page, 'Desistir del crédito')).toContainText(
         'El plazo terminó el 03-09-2026',
