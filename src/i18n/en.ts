@@ -6783,6 +6783,24 @@ export const en: Translation = {
     'As a guide, spreading the premium equally over the days of the loan, the unused part would be about {euros}. It is only a guide: your policy sets the method.',
   'client.credit.calculation.information.opening_fee.guide':
     'When you repay the credit early, the part of the opening fee above 150 €, which here is {over}, is reduced in proportion to the term (disposición adicional sexta). As a guide, if you repaid it in full it would be about {euros}.',
+  'client.credit.calculation.information.cost_cap.limit':
+    'A credit taken out from {since} cannot have an APR (TAE) of more than {cap}, counting accessory services such as insurance, until a regulation sets another cap (art. 70.1 and disposición transitoria tercera).',
+  'client.credit.calculation.information.cost_cap.within':
+    'The one that comes from your contract is {apr}: it does not exceed the cap.',
+  'client.credit.calculation.information.cost_cap.above':
+    'The one that comes from your contract is {apr}: it exceeds the cap.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'Depending on the day the final payment falls on, the one that comes from your contract is {lowest}, which does not exceed the cap, or {highest}, which does.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'If the credit paid for a purchase in monthly instalments, it may cost more: the total cost can reach the greater of two amounts, the one the maximum APR (TAE) gives or 7% of the credit, which here is {allowance}. Yours costs {cost}.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'If a credit exceeds the cap, you only have to repay the capital on the agreed dates with interest of {rate}, half the cap, unless the lender corrects it and gives back what it overcharged before you complain (art. 75).',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'High-cost credits from lenders authorised to grant them have their own caps (art. 72), and this review does not look at them.',
+  'client.credit.calculation.information.cost_cap.card':
+    'If your card has no end date or renews itself, the nominal rate (TIN) on what you owe cannot exceed {cap} from the first settlement period after {since} (Real Decreto-ley 44/2026, disposición transitoria segunda). The one you have entered is {rate}.',
+  'client.credit.calculation.information.cost_cap.card_above':
+    'It exceeds the cap. The lender could cancel the card at the start of that period and keep the earlier rate for what you already owed; if it did not notify the cancellation, the cap applies to your card.',
   'client.credit.calculation.information.cash_price':
     'In a financed purchase, the contract has to state the goods and their cash price (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6798,6 +6816,7 @@ export const en: Translation = {
   'client.credit.calculation.information.law_change':
     'The consumer credit law changes on 25-01-2027: Real Decreto-ley 44/2026 will apply to contracts entered into from that day. Here Ley 16/2011 is applied.',
   'client.credit.info.contract_mentions': 'What your contract has to state',
+  'client.credit.info.cost_cap': 'The cap on what a credit costs',
   'client.credit.info.linked_insurance': 'The insurance linked to the credit',
   'client.credit.info.unused_premium': 'The unused premium',
   'client.credit.info.opening_fee': 'The opening fee',

@@ -163,7 +163,7 @@ export function reviewCredit(input: CreditInput, today: CivilDate, deps: CreditD
     return review(
       [],
       averageRateIndicator(input, term, comparedApr(input, null), deps),
-      indicatorOnlyBlocks(input, norms),
+      indicatorOnlyBlocks(input, today, norms),
     );
 
   const apr = checkApr(input, norms);
@@ -178,7 +178,7 @@ export function reviewCredit(input: CreditInput, today: CivilDate, deps: CreditD
   return review(
     items,
     averageRateIndicator(input, term, comparedApr(input, recalculatedApr(apr)), deps),
-    informationBlocks(input, norms),
+    informationBlocks(input, today, norms),
   );
 }
 

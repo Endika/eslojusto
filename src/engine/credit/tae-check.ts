@@ -60,7 +60,8 @@ interface AprWorld {
   readonly balloon: BalloonReading;
 }
 
-const solve = (flows: AprFlows | null): number | null => {
+// The APR of some cash flows, in %.
+export const solve = (flows: AprFlows | null): number | null => {
   // Stryker disable next-line ConditionalExpression: aprFlows has no flows only without instalments, and then no reading gets here
   if (flows === null) return null;
   const solution = solveApr(flows.flows);
@@ -200,7 +201,7 @@ const INSURANCE_WORLDS: Readonly<Record<InsuranceReading, boolean>> = {
   insurance_left_out: false,
 };
 const INSURANCE_READINGS = ['insurance_counted', 'insurance_left_out'] as const;
-const BALLOON_READINGS = ['balloon_with_last', 'balloon_month_after'] as const;
+export const BALLOON_READINGS = ['balloon_with_last', 'balloon_month_after'] as const;
 // The reading is read only for a balloon with no day; with it dated, or none, any one will do.
 // Stryker disable next-line StringLiteral: balloonDue reads any reading but balloon_with_last as a month after
 const UNUSED_BALLOON: BalloonReading = 'balloon_month_after';

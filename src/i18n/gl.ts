@@ -6682,6 +6682,24 @@ export const gl: Translation = {
     'Como orientación, repartindo a prima a partes iguais polos días do préstamo, a parte sen consumir sería duns {euros}. É orientativa: a túa póliza fixa o método.',
   'client.credit.calculation.information.opening_fee.guide':
     'Ao devolver o crédito antes, a parte da comisión de apertura que pasa de 150 €, que aquí son {over}, redúcese en proporción ao prazo (disposición adicional sexta). Como orientación, se o devolviches enteiro serían uns {euros}.',
+  'client.credit.calculation.information.cost_cap.limit':
+    'Un crédito contratado desde o {since} non pode ter unha TAE de máis do {cap}, contando os servizos accesorios como un seguro, mentres un regulamento non fixe outro límite (art. 70.1 e disposición transitoria terceira).',
+  'client.credit.calculation.information.cost_cap.within':
+    'A que sae do teu contrato é {apr}: non pasa do límite.',
+  'client.credit.calculation.information.cost_cap.above':
+    'A que sae do teu contrato é {apr}: pasa do límite.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'Segundo o día en que se pague a cota final, a que sae do teu contrato é {lowest}, que non pasa do límite, ou {highest}, que si pasa.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'Se o crédito pagou unha compra en cotas mensuais, pode custar máis: o custo total pode chegar ao maior de dous importes, o que sae coa TAE máxima ou o 7 % do crédito, que aquí son {allowance}. O teu custa {cost}.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'Se un crédito pasa do límite, só tes que devolver o capital nos prazos acordados cun xuro do {rate}, a metade do límite, salvo que o prestamista o corrixa e che devolva o cobrado de máis antes de que presentes unha queixa (art. 75).',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'Os créditos de alto custo de prestamistas autorizados para dalos teñen os seus propios límites (art. 72), e esta revisión non os mira.',
+  'client.credit.calculation.information.cost_cap.card':
+    'Se a túa tarxeta non ten data de fin ou se renova soa, o xuro nominal (TIN) polo que debes non pode pasar do {cap} desde o primeiro período de liquidación posterior ao {since} (Real Decreto-ley 44/2026, disposición transitoria segunda). O que puxeches é {rate}.',
+  'client.credit.calculation.information.cost_cap.card_above':
+    'Pasa do límite. O prestamista podía cancelar a tarxeta ao comezar ese período e manter o xuro de antes para o que xa debías; se non comunicou a cancelación, o límite vale para a túa tarxeta.',
   'client.credit.calculation.information.cash_price':
     'Nunha compra financiada, o contrato ten que dicir o ben e o seu prezo ao contado (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6697,6 +6715,7 @@ export const gl: Translation = {
   'client.credit.calculation.information.law_change':
     'A lei de crédito ao consumo cambia o 25-01-2027: o Real Decreto-ley 44/2026 aplicarase aos contratos celebrados desde ese día. Aquí aplícase a Ley 16/2011.',
   'client.credit.info.contract_mentions': 'O que ten que dicir o teu contrato',
+  'client.credit.info.cost_cap': 'O límite do que custa un crédito',
   'client.credit.info.linked_insurance': 'O seguro ligado ao crédito',
   'client.credit.info.unused_premium': 'A prima sen consumir',
   'client.credit.info.opening_fee': 'A comisión de apertura',

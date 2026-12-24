@@ -6846,6 +6846,24 @@ export const uk: Translation = {
     'Орієнтовно, якщо розподілити страховий внесок порівну на всі дні позики, невикористана частина становила б приблизно {euros}. Це лише орієнтир: метод визначає ваш страховий договір (póliza).',
   'client.credit.calculation.information.opening_fee.guide':
     'У разі дострокового погашення частина комісії за відкриття понад 150 €, тут це {over}, зменшується пропорційно строку (disposición adicional sexta). Орієнтовно, якщо ви погасили його повністю, це було б близько {euros}.',
+  'client.credit.calculation.information.cost_cap.limit':
+    'Кредит, укладений з {since}, не може мати TAE понад {cap}, враховуючи додаткові послуги, як-от страхування, доки підзаконний акт не встановить іншого граничного рівня (art. 70.1 і disposición transitoria tercera).',
+  'client.credit.calculation.information.cost_cap.within':
+    'За вашим договором виходить {apr}: граничний рівень не перевищено.',
+  'client.credit.calculation.information.cost_cap.above':
+    'За вашим договором виходить {apr}: граничний рівень перевищено.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'Залежно від дня сплати останнього платежу, за вашим договором виходить {lowest}, що не перевищує граничного рівня, або {highest}, що перевищує.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'Якщо кредит оплатив покупку щомісячними платежами, він може коштувати більше: загальна вартість може сягати більшої з двох сум, тієї, що виходить за максимальною TAE, або 7 % кредиту, тут це {allowance}. Ваш коштує {cost}.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'Якщо кредит перевищує граничний рівень, ви маєте повернути лише основну суму в погоджені строки з відсотками {rate}, половиною граничного рівня, якщо тільки кредитор не виправить це й не поверне зайве стягнуте до вашої скарги (art. 75).',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'Кредити з високою вартістю від кредиторів, які мають на них дозвіл, мають власні граничні рівні (art. 72), і ця перевірка їх не розглядає.',
+  'client.credit.calculation.information.cost_cap.card':
+    'Якщо ваша картка не має кінцевої дати або поновлюється автоматично, номінальна ставка (TIN) на ваш борг не може перевищувати {cap} з першого розрахункового періоду після {since} (Real Decreto-ley 44/2026, disposición transitoria segunda). Введена вами ставка: {rate}.',
+  'client.credit.calculation.information.cost_cap.card_above':
+    'Вона перевищує граничний рівень. Кредитор міг закрити картку на початку цього періоду й зберегти попередню ставку на вже наявний борг; якщо він не повідомив про закриття, граничний рівень діє і для вашої картки.',
   'client.credit.calculation.information.cash_price':
     'У разі фінансованої купівлі в договорі має бути зазначено товар і його ціну при оплаті готівкою (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6861,6 +6879,7 @@ export const uk: Translation = {
   'client.credit.calculation.information.law_change':
     'Закон про споживчий кредит змінюється 25-01-2027: Real Decreto-ley 44/2026 застосовуватиметься до договорів, укладених з цього дня. Тут застосовується Ley 16/2011.',
   'client.credit.info.contract_mentions': 'Що має бути зазначено у вашому договорі',
+  'client.credit.info.cost_cap': 'Граничний рівень вартості кредиту',
   'client.credit.info.linked_insurance': 'Страхування, пов’язане з кредитом',
   'client.credit.info.unused_premium': 'Невикористаний страховий внесок',
   'client.credit.info.opening_fee': 'Комісія за відкриття',

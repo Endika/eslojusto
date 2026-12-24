@@ -6836,6 +6836,24 @@ export const ro: Translation = {
     'Orientativ, repartizând prima în mod egal pe zilele împrumutului, partea neconsumată ar fi de aproximativ {euros}. Este doar orientativ: polița ta stabilește metoda.',
   'client.credit.calculation.information.opening_fee.guide':
     'Când rambursezi creditul înainte de termen, partea din comisionul de acordare care depășește 150 €, adică aici {over}, se reduce proporțional cu durata (disposición adicional sexta). Orientativ, dacă l-ai rambursat integral, ar fi circa {euros}.',
+  'client.credit.calculation.information.cost_cap.limit':
+    'Un credit contractat din {since} nu poate avea o DAE (TAE) mai mare de {cap}, incluzând serviciile accesorii, cum ar fi o asigurare, cât timp un regulament nu stabilește alt plafon (art. 70.1 și disposición transitoria tercera).',
+  'client.credit.calculation.information.cost_cap.within':
+    'Cea care rezultă din contractul tău este {apr}: nu depășește plafonul.',
+  'client.credit.calculation.information.cost_cap.above':
+    'Cea care rezultă din contractul tău este {apr}: depășește plafonul.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'În funcție de ziua în care se plătește rata finală, cea care rezultă din contractul tău este {lowest}, care nu depășește plafonul, sau {highest}, care îl depășește.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'Dacă creditul a plătit o cumpărătură în rate lunare, poate costa mai mult: costul total poate ajunge la cea mai mare dintre două sume, cea care rezultă din DAE (TAE) maximă sau 7 % din credit, adică aici {allowance}. Al tău costă {cost}.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'Dacă un credit depășește plafonul, trebuie să rambursezi doar capitalul la termenele convenite, cu o dobândă de {rate}, jumătate din plafon, cu excepția cazului în care creditorul corectează și îți restituie ce a perceput în plus înainte să depui o plângere (art. 75).',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'Creditele cu cost ridicat ale creditorilor autorizați să le acorde au propriile plafoane (art. 72), iar această verificare nu le analizează.',
+  'client.credit.calculation.information.cost_cap.card':
+    'Dacă cardul tău nu are dată de încheiere sau se reînnoiește singur, rata nominală (TIN) pentru ce datorezi nu poate depăși {cap} de la prima perioadă de decontare de după {since} (Real Decreto-ley 44/2026, disposición transitoria segunda). Cea pe care ai introdus-o este {rate}.',
+  'client.credit.calculation.information.cost_cap.card_above':
+    'Depășește plafonul. Creditorul putea anula cardul la începutul acelei perioade și păstra dobânda dinainte pentru ce datorai deja; dacă nu a comunicat anularea, plafonul se aplică și cardului tău.',
   'client.credit.calculation.information.cash_price':
     'La o cumpărare finanțată, contractul trebuie să indice bunul și prețul lui în numerar (precio al contado) (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6851,6 +6869,7 @@ export const ro: Translation = {
   'client.credit.calculation.information.law_change':
     'Legea creditului de consum se schimbă la 25-01-2027: Real Decreto-ley 44/2026 se va aplica contractelor încheiate din acea zi. Aici se aplică Ley 16/2011.',
   'client.credit.info.contract_mentions': 'Ce trebuie să cuprindă contractul tău',
+  'client.credit.info.cost_cap': 'Plafonul costului unui credit',
   'client.credit.info.linked_insurance': 'Asigurarea legată de credit',
   'client.credit.info.unused_premium': 'Prima neconsumată',
   'client.credit.info.opening_fee': 'Comisionul de acordare',

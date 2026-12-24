@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { CREDIT_NORMS } from '../../../src/engine/credit/data/norms';
 import { informationBlocks } from '../../../src/engine/credit/information';
 import type { CreditInput } from '../../../src/engine/credit/types';
-import { loan, repayment } from './input';
+import { loan, repayment, TODAY } from './input';
 
-const blocks = (change: Partial<CreditInput> = {}) => informationBlocks(loan(change), CREDIT_NORMS);
+const blocks = (change: Partial<CreditInput> = {}) =>
+  informationBlocks(loan(change), TODAY, CREDIT_NORMS);
 const ids = (change: Partial<CreditInput> = {}) => blocks(change).map((b) => b.id);
 
 const card = {

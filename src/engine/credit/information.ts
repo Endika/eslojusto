@@ -1,4 +1,6 @@
 import { creditPhrase, type CreditCalculation, type CreditPhraseKey } from './calculation';
+import type { CivilDate } from '../date';
+import { costCap } from './cost-cap';
 import { openingFeeGuide, unusedPremiumGuide } from './early-repayment';
 import { cardPayoff } from './indicator';
 import type { NormStatus, NormTable } from './norms';
@@ -9,6 +11,7 @@ import { MENTION_LETTERS, type CreditInput, type MentionLetter } from './types';
 // Blocks shown beside the review with their source and no verdict. Their figures never reach a
 // total.
 export type InformationBlockId =
+  | 'cost_cap'
   | 'contract_mentions'
   | 'linked_insurance'
   | 'unused_premium'
@@ -174,13 +177,25 @@ const lawChange = (cite: Cite): InformationBlock =>
     cite,
   );
 
+function costCapBlock(
+  input: CreditInput,
+  today: CivilDate,
+  norms: NormTable,
+  cite: Cite,
+): readonly InformationBlock[] {
+  const cap = costCap(input, today, norms);
+  return cap === null ? [] : [block('cost_cap', cap.calculation, cap.rules, cite)];
+}
+
 export function informationBlocks(
   input: CreditInput,
+  today: CivilDate,
   norms: NormTable,
 ): readonly InformationBlock[] {
   const cite = citing(input.agreedOn, norms);
   const revolving = input.product === 'revolving';
   return [
+    ...costCapBlock(input, today, norms, cite),
     contractMentions(input, cite),
     ...linkedInsurance(input, cite),
     ...openingFee(input, norms, cite),
@@ -191,11 +206,13 @@ export function informationBlocks(
   ];
 }
 
-// A revolving card concluded before the consumer credit law gets the indicator and its statement
-// arithmetic only.
+// A revolving card concluded before the consumer credit law gets the indicator, the cap on its rate
+// and its statement arithmetic only.
 export function indicatorOnlyBlocks(
   input: CreditInput,
+  today: CivilDate,
   norms: NormTable,
 ): readonly InformationBlock[] {
-  return payoffBlock(input, citing(input.agreedOn, norms));
+  const cite = citing(input.agreedOn, norms);
+  return [...costCapBlock(input, today, norms, cite), ...payoffBlock(input, cite)];
 }

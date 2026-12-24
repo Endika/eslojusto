@@ -6822,6 +6822,24 @@ export const eu: Translation = {
     'Orientazio gisa, prima maileguaren egunen artean zati berdinetan banatuta, kontsumitu gabeko zatia {euros} ingurukoa izango litzateke. Orientagarria da: zure polizak finkatzen du metodoa.',
   'client.credit.calculation.information.opening_fee.guide':
     'Kreditua lehenago itzultzean, irekiera-komisioaren 150 € gaindiko zatia, hemen {over}, epearen proportzioan murrizten da (disposición adicional sexta). Orientazio gisa, osorik itzuli bazenuen, {euros} inguru lirateke.',
+  'client.credit.calculation.information.cost_cap.limit':
+    '{since} egunetik aurrera kontratatutako kreditu batek ezin du izan muga hau baino TAE handiagoa: {cap}, zerbitzu osagarriak, hala nola asegurua, zenbatuta, erregelamendu batek beste muga bat finkatu arte (art. 70.1 eta disposición transitoria tercera).',
+  'client.credit.calculation.information.cost_cap.within':
+    'Zure kontratutik ateratzen dena hau da: {apr}. Ez du muga gainditzen.',
+  'client.credit.calculation.information.cost_cap.above':
+    'Zure kontratutik ateratzen dena hau da: {apr}. Muga gainditzen du.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'Azken kuota ordaintzen den egunaren arabera, zure kontratutik ateratzen dena {lowest} da, muga gainditzen ez duena, edo {highest}, gainditzen duena.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'Kredituak hileko kuotatan erosketa bat ordaindu bazuen, gehiago kosta daiteke: kostu osoa bi zenbatekotan handienera irits daiteke, gehieneko TAEarekin ateratzen denera edo kredituaren % 7ra, hemen {allowance}. Zureak {cost} balio du.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'Kreditu batek muga gainditzen badu, kapitala bakarrik itzuli behar duzu adostutako epeetan, mugaren erdiko interesarekin, {rate}, salbu eta mailegu-emaileak zuzendu eta gehiegi kobratutakoa itzultzen badizu zuk kexa aurkeztu aurretik (art. 75).',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'Kostu handiko kredituek, horiek emateko baimena duten mailegu-emaileenek, beren mugak dituzte (art. 72), eta berrikuspen honek ez ditu begiratzen.',
+  'client.credit.calculation.information.cost_cap.card':
+    'Zure txartelak amaiera-datarik ez badu edo berez berritzen bada, zor duzunaren interes nominalak (TIN) ezin du muga hau gainditu: {cap}, {since} ondorengo lehen likidazio-alditik aurrera (Real Decreto-ley 44/2026, disposición transitoria segunda). Zuk jarri duzuna hau da: {rate}.',
+  'client.credit.calculation.information.cost_cap.card_above':
+    'Muga gainditzen du. Mailegu-emaileak txartela bertan behera utz zezakeen aldi hori hastean, eta lehengo interesa mantendu ordurako zor zenuenarentzat; bertan behera utzi izana jakinarazi ez bazuen, mugak zure txartelerako balio du.',
   'client.credit.calculation.information.cash_price':
     'Finantzatutako erosketa batean, kontratuak ondasuna eta haren eskudiruzko prezioa esan behar ditu (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6837,6 +6855,7 @@ export const eu: Translation = {
   'client.credit.calculation.information.law_change':
     'Kontsumo-kredituaren legea 25-01-2027an aldatuko da: Real Decreto-ley 44/2026 egun horretatik aurrera egindako kontratuei aplikatuko zaie. Hemen Ley 16/2011 legea aplikatzen da.',
   'client.credit.info.contract_mentions': 'Zure kontratuak esan behar duena',
+  'client.credit.info.cost_cap': 'Kreditu baten kostuaren muga',
   'client.credit.info.linked_insurance': 'Kredituari lotutako asegurua',
   'client.credit.info.unused_premium': 'Kontsumitu gabeko prima',
   'client.credit.info.opening_fee': 'Irekiera-komisioa',
