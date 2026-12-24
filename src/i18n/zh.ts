@@ -6292,8 +6292,12 @@ export const zh: Translation = {
   'client.credit.calculation.early_repayment.losses':
     '只有在贷款方证明提前还款给其造成的损失超过该上限时，才可以收取更多（art. {art_perdidas}）。',
   'client.credit.calculation.early_repayment.within_cap': '向您收取了{charged}：没有超出该上限。',
+  'client.credit.calculation.early_repayment.under_500':
+    '如果您通过这笔付款还清了全部贷款，法律不允许收取任何补偿费，因为金额低于500 €（art. 46.4.c）。',
   'client.credit.calculation.dealer_discount.review_it':
     '汽车经销商因您失去贷款购车折扣而收取的费用，不是贷款方的补偿费，因此不与 art. {art_reembolso} 的上限对比。合同必须写明现金价格（art. {art_menciones}），而且您也可以不贷款，按与卖方约定的方式付款（art. {art_opcion}）。这项折扣如何处理，取决于您合同的约定。',
+  'client.credit.calculation.dealer_discount.shared_cap':
+    '经销商因您失去贷款购车折扣而收取的费用，与贷款人的补偿费合并计算：两者合计不得超过提前还款的上限（art. 46.7）。请把双方各自收取的金额相加，再与该上限比较。只有贷款人证明损失更大时，才可以超过上限（art. 46.3）。',
   'client.credit.calculation.withdrawal.start':
     '期限为14个自然日，从您签订贷款之日（{day}）起算，当天不计入。',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6303,6 +6307,12 @@ export const zh: Translation = {
   'client.credit.calculation.withdrawal.ended': '期限已于{day}届满。',
   'client.credit.calculation.withdrawal.not_started':
     '期限为从您收到合同及其信息之日起14个自然日。由于您还没有收到，期限尚未开始。',
+  'client.credit.calculation.withdrawal.outer_limit':
+    '无论如何，该期限于{day}结束，即签订合同后12个月零14天（art. 44.2），除非没有人告知您可以撤回。',
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    '自签订合同起12个月零14天的最长期限已于{day}届满（art. 44.2）。只有在没有人告知您享有该权利的情况下，您才仍可撤回，而这里不询问这一点。',
+  'client.credit.calculation.withdrawal.linked_purchase':
+    '如果贷款用于购买某件商品，您必须退还该商品，并最迟在退还后5个工作日内凭退还凭证通知贷款人；如果商店保证在超过14天的期限内全额退款，该期限也适用于撤回贷款（art. 44.3）。',
   'client.credit.calculation.withdrawal.receipt_unknown':
     '您不知道是否在签订之后才收到合同及其信息，因此从签订贷款之日起算；如果是之后才收到的，期限会更晚结束。',
   'client.credit.calculation.withdrawal.send_by':
@@ -6323,6 +6333,8 @@ export const zh: Translation = {
     '如果您提前还款，art. {art_prima} 规定了保费中尚未使用部分的处理。',
   'client.credit.calculation.information.unused_premium.guide':
     '作为参考，如果将保费按贷款天数平均分摊，尚未使用的部分约为{euros}。这只是参考：计算方法以您的保单为准。',
+  'client.credit.calculation.information.opening_fee.guide':
+    '提前还清贷款时，开办手续费中超过150 €的部分（这里为{over}）按期限比例减少（disposición adicional sexta）。仅供参考，如果您全部还清，约为{euros}。',
   'client.credit.calculation.information.cash_price':
     '贷款购物时，合同必须写明该商品及其现金价格（art. {art_menciones}）。',
   'client.credit.calculation.information.linked_credit':
@@ -6340,6 +6352,7 @@ export const zh: Translation = {
   'client.credit.info.contract_mentions': '您的合同必须写明的内容',
   'client.credit.info.linked_insurance': '与贷款捆绑的保险',
   'client.credit.info.unused_premium': '尚未使用的保费',
+  'client.credit.info.opening_fee': '开办手续费',
   'client.credit.info.cash_price': '如果您贷款购物',
   'client.credit.info.linked_credit': '如果贷款用于某一特定购买',
   'client.credit.info.revolving_info': '您信用卡的信息',

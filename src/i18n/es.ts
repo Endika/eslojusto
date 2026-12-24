@@ -5325,8 +5325,12 @@ export const es = {
     'El prestamista solo puede cobrar más si demuestra que el reembolso le hizo perder más que ese tope (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'Te cobraron {charged}: no pasa de ese tope.',
+  'client.credit.calculation.early_repayment.under_500':
+    'Si con ese pago lo devolviste entero, la ley no permite cobrar ninguna compensación, porque es menos de 500 € (art. 46.4.c).',
   'client.credit.calculation.dealer_discount.review_it':
     'Lo que cobra el concesionario por perder un descuento por financiar no es la compensación del prestamista, así que no se compara con el tope del art. {art_reembolso}. El contrato tiene que decir el precio al contado (art. {art_menciones}), y puedes no financiar la compra y pagarla como acordaste con el vendedor (art. {art_opcion}). Lo que pase con ese descuento depende de lo que diga tu contrato.',
+  'client.credit.calculation.dealer_discount.shared_cap':
+    'Lo que te cobra el concesionario por perder un descuento por financiar cuenta junto con la compensación del prestamista: entre los dos no pueden pasar del tope por devolver el crédito antes (art. 46.7). Suma lo que te cobró cada uno y compáralo con ese tope. Solo puede ser más si el prestamista demuestra pérdidas mayores (art. 46.3).',
 
   'client.credit.calculation.withdrawal.start':
     'Son 14 días naturales desde el día en que lo contrataste, el {day}, sin contar ese día.',
@@ -5337,6 +5341,12 @@ export const es = {
   'client.credit.calculation.withdrawal.ended': 'El plazo terminó el {day}.',
   'client.credit.calculation.withdrawal.not_started':
     'Son 14 días naturales desde que recibes el contrato y su información. Como aún no los has recibido, el plazo aún no ha empezado.',
+  'client.credit.calculation.withdrawal.outer_limit':
+    'En cualquier caso, el plazo acaba el {day}, 12 meses y 14 días después de contratarlo (art. 44.2), salvo que no te informaran de que podías desistir.',
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    'El límite de 12 meses y 14 días desde que lo contrataste pasó el {day} (art. 44.2). Solo podrías desistir aún si no te informaron de que tenías ese derecho, y eso no se pregunta aquí.',
+  'client.credit.calculation.withdrawal.linked_purchase':
+    'Si el préstamo paga la compra de un bien, tienes que devolver el bien y comunicarlo al prestamista, con el justificante, en 5 días hábiles como mucho desde la devolución; y si la tienda garantiza el reembolso durante más de 14 días, ese plazo vale también para desistir del crédito (art. 44.3).',
   'client.credit.calculation.withdrawal.receipt_unknown':
     'No sabes si recibiste el contrato y su información después, así que se cuenta desde el día en que lo contrataste; si llegaron después, el plazo acaba más tarde.',
   'client.credit.calculation.withdrawal.send_by':
@@ -5358,6 +5368,8 @@ export const es = {
     'Si lo devuelves antes, el art. {art_prima} se ocupa de la parte de la prima que no se ha consumido.',
   'client.credit.calculation.information.unused_premium.guide':
     'Como orientación, repartiendo la prima a partes iguales por los días del préstamo, la parte sin consumir sería de unos {euros}. Es orientativa: tu póliza fija el método.',
+  'client.credit.calculation.information.opening_fee.guide':
+    'Al devolver el crédito antes, la parte de la comisión de apertura que pasa de 150 €, que aquí son {over}, se reduce en proporción al plazo (disposición adicional sexta). Como orientación, si lo devolviste entero serían unos {euros}.',
   'client.credit.calculation.information.cash_price':
     'En una compra financiada, el contrato tiene que decir el bien y su precio al contado (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -5376,6 +5388,7 @@ export const es = {
   'client.credit.info.contract_mentions': 'Lo que tiene que decir tu contrato',
   'client.credit.info.linked_insurance': 'El seguro ligado al crédito',
   'client.credit.info.unused_premium': 'La prima sin consumir',
+  'client.credit.info.opening_fee': 'La comisión de apertura',
   'client.credit.info.cash_price': 'Si financias una compra',
   'client.credit.info.linked_credit': 'Si financia una compra concreta',
   'client.credit.info.revolving_info': 'La información de tu tarjeta',

@@ -6825,7 +6825,7 @@ export const fr: Translation = {
   'client.credit.calculation.apr.contract_lower':
     "Votre contrat indique {declared}, moins que celui qui ressort de ses chiffres ({apr}). S'il manque des frais ou une assurance dans ce que vous avez saisi, le chiffre change. La loi traite ce cas à son art. 21.4, qui dit que ses conséquences seront modulées\u00a0; aucun montant n'est calculé ici.",
   'client.credit.calculation.apr.contract_lower_rdl44':
-    "Votre contrat indique {declared}, moins que celui qui ressort de ses chiffres ({apr}). S'il manque des frais ou une assurance dans ce que vous avez saisi, le chiffre change. Le Real Decreto-ley 44/2026 oblige le contrat à indiquer le TAE (art. 31.2.g), mais ne dit pas ce qui se passe si celui qu'il indique est inférieur au taux réel\u00a0; aucun montant n'est calculé ici.",
+    "Votre contrat indique {declared}, moins que celui qui ressort de ses chiffres ({apr}). S'il manque des frais ou une assurance dans ce que vous avez saisi, le chiffre change. Le Real Decreto-ley 44/2026 oblige le contrat à indiquer le TAEG (art. 31.2.g), mais ne dit pas ce qui se passe si celui qu'il indique est inférieur au taux réel\u00a0; aucun montant n'est calculé ici.",
   'client.credit.calculation.apr.contract_higher':
     'Votre contrat indique {declared}, plus que celui qui ressort de ses chiffres ({apr}). Cela peut tenir à des frais ou à une assurance qui manquent dans ce que vous avez saisi.',
   'client.credit.calculation.apr.contract_missing':
@@ -6928,8 +6928,12 @@ export const fr: Translation = {
     "Le prêteur ne peut facturer davantage que s'il prouve que le remboursement lui a fait perdre plus que ce plafond (art. {art_perdidas}).",
   'client.credit.calculation.early_repayment.within_cap':
     'On vous a facturé {charged}\u00a0: cela ne dépasse pas ce plafond.',
+  'client.credit.calculation.early_repayment.under_500':
+    "Si ce paiement l'a remboursé en totalité, la loi ne permet de facturer aucune indemnité, car il s'agit de moins de 500 € (art. 46.4.c).",
   'client.credit.calculation.dealer_discount.review_it':
     "Ce que facture le concessionnaire pour la perte d'une remise accordée pour le financement n'est pas l'indemnité du prêteur\u00a0; ce n'est donc pas comparé au plafond de l'art. {art_reembolso}. Le contrat doit indiquer le prix au comptant (art. {art_menciones}), et vous pouvez ne pas financer l'achat et le payer comme convenu avec le vendeur (art. {art_opcion}). Le sort de cette remise dépend de ce que dit votre contrat.",
+  'client.credit.calculation.dealer_discount.shared_cap':
+    "Ce que le concessionnaire vous facture pour la perte d'une remise liée au financement s'ajoute à l'indemnité du prêteur\u00a0: à eux deux, ils ne peuvent pas dépasser le plafond du remboursement anticipé (art. 46.7). Additionnez ce que chacun vous a facturé et comparez-le à ce plafond. Le montant ne peut être supérieur que si le prêteur prouve des pertes plus élevées (art. 46.3).",
   'client.credit.calculation.withdrawal.start':
     'Le délai est de 14 jours calendaires à compter du jour de la souscription, le {day}, sans compter ce jour.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6940,6 +6944,12 @@ export const fr: Translation = {
   'client.credit.calculation.withdrawal.ended': 'Le délai a pris fin le {day}.',
   'client.credit.calculation.withdrawal.not_started':
     "Le délai est de 14 jours calendaires à compter de la réception du contrat et de ses informations. Comme vous ne les avez pas encore reçus, il n'a pas encore commencé.",
+  'client.credit.calculation.withdrawal.outer_limit':
+    "Dans tous les cas, le délai prend fin le {day}, 12 mois et 14 jours après la conclusion du contrat (art. 44.2), sauf si l'on ne vous a pas informé que vous pouviez vous rétracter.",
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    "La limite de 12 mois et 14 jours à compter de la conclusion du contrat est passée le {day} (art. 44.2). Vous ne pourriez encore vous rétracter que si l'on ne vous a pas informé de ce droit, et cela n'est pas demandé ici.",
+  'client.credit.calculation.withdrawal.linked_purchase':
+    "Si le prêt paie l'achat d'un bien, vous devez restituer le bien et le communiquer au prêteur, avec le justificatif, dans les 5 jours ouvrables au plus après la restitution\u00a0; et si le magasin garantit le remboursement pendant plus de 14 jours, ce délai vaut aussi pour la rétractation du crédit (art. 44.3).",
   'client.credit.calculation.withdrawal.receipt_unknown':
     "Vous ne savez pas si vous avez reçu le contrat et ses informations plus tard\u00a0; le délai se compte donc à partir du jour de la souscription\u00a0; s'ils sont arrivés plus tard, il se termine plus tard.",
   'client.credit.calculation.withdrawal.send_by':
@@ -6960,6 +6970,8 @@ export const fr: Translation = {
     "Si vous le remboursez par anticipation, l'art. {art_prima} traite de la part de la prime non consommée.",
   'client.credit.calculation.information.unused_premium.guide':
     "À titre indicatif, en répartissant la prime à parts égales sur les jours du prêt, la part non consommée serait d'environ {euros}. C'est indicatif\u00a0: votre contrat d'assurance (póliza) fixe la méthode.",
+  'client.credit.calculation.information.opening_fee.guide':
+    "En cas de remboursement anticipé, la part de la commission d'ouverture qui dépasse 150 €, soit ici {over}, est réduite en proportion de la durée (disposición adicional sexta). À titre indicatif, si vous l'avez remboursé en totalité, ce serait environ {euros}.",
   'client.credit.calculation.information.cash_price':
     'Pour un achat financé, le contrat doit indiquer le bien et son prix au comptant (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6977,6 +6989,7 @@ export const fr: Translation = {
   'client.credit.info.contract_mentions': 'Ce que doit indiquer votre contrat',
   'client.credit.info.linked_insurance': "L'assurance liée au crédit",
   'client.credit.info.unused_premium': 'La part de prime non consommée',
+  'client.credit.info.opening_fee': "La commission d'ouverture",
   'client.credit.info.cash_price': 'Si vous financez un achat',
   'client.credit.info.linked_credit': "S'il finance un achat précis",
   'client.credit.info.revolving_info': "L'information sur votre carte",

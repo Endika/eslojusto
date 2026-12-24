@@ -6637,7 +6637,7 @@ export const en: Translation = {
   'client.credit.calculation.apr.contract_lower':
     'Your contract states {declared}, less than the one that comes from its figures ({apr}). If a cost or insurance is missing from what you have entered, the figure changes. The law deals with this case in its art. 21.4, which says that its consequences will be adjusted (se modularán); no amount is calculated here.',
   'client.credit.calculation.apr.contract_lower_rdl44':
-    'Your contract states {declared}, less than the one that comes from its figures ({apr}). If a cost or insurance is missing from what you have entered, the figure changes. Real Decreto-ley 44/2026 requires the contract to state the TAE (art. 31.2.g), but it does not say what follows if the one stated is lower than the real one; no amount is calculated here.',
+    'Your contract states {declared}, less than the one that comes from its figures ({apr}). If a cost or insurance is missing from what you have entered, the figure changes. Real Decreto-ley 44/2026 requires the contract to state the APR (TAE) (art. 31.2.g), but it does not say what follows if the one stated is lower than the real one; no amount is calculated here.',
   'client.credit.calculation.apr.contract_higher':
     'Your contract states {declared}, more than the one that comes from its figures ({apr}). It may be due to a cost or insurance missing from what you have entered.',
   'client.credit.calculation.apr.contract_missing':
@@ -6740,8 +6740,12 @@ export const en: Translation = {
     'The lender can only charge more if it proves that the repayment caused it a loss greater than that cap (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'You were charged {charged}: it does not exceed that cap.',
+  'client.credit.calculation.early_repayment.under_500':
+    'If that payment repaid it in full, the law does not allow any compensation to be charged, because it is less than 500 € (art. 46.4.c).',
   'client.credit.calculation.dealer_discount.review_it':
     "What the dealer charges for losing a discount given for financing is not the lender's compensation, so it is not compared with the cap in art. {art_reembolso}. The contract has to state the cash price (art. {art_menciones}), and you can choose not to finance the purchase and pay for it as you agreed with the seller (art. {art_opcion}). What happens with that discount depends on what your contract says.",
+  'client.credit.calculation.dealer_discount.shared_cap':
+    'What the dealer charges you for losing a discount for financing counts together with the lender’s compensation: between them they cannot exceed the cap for repaying the credit early (art. 46.7). Add up what each one charged you and compare it with that cap. It can only be more if the lender proves greater losses (art. 46.3).',
   'client.credit.calculation.withdrawal.start':
     'It is 14 calendar days from the day you took it out, {day}, not counting that day.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6751,6 +6755,12 @@ export const en: Translation = {
   'client.credit.calculation.withdrawal.ended': 'The time limit ended on {day}.',
   'client.credit.calculation.withdrawal.not_started':
     'It is 14 calendar days from when you receive the contract and its information. As you have not received them yet, the time limit has not started yet.',
+  'client.credit.calculation.withdrawal.outer_limit':
+    'In any case, the period ends on {day}, 12 months and 14 days after you took it out (art. 44.2), unless you were not told that you could withdraw.',
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    'The limit of 12 months and 14 days from when you took it out passed on {day} (art. 44.2). You could still withdraw only if you were not told that you had that right, and that is not asked here.',
+  'client.credit.calculation.withdrawal.linked_purchase':
+    'If the loan pays for the purchase of goods, you have to return the goods and tell the lender, with the proof of return, within 5 working days of returning them at most; and if the shop guarantees a refund for more than 14 days, that period also applies to withdrawing from the credit (art. 44.3).',
   'client.credit.calculation.withdrawal.receipt_unknown':
     'You do not know whether you received the contract and its information later, so it is counted from the day you took it out; if they arrived later, the time limit ends later.',
   'client.credit.calculation.withdrawal.send_by':
@@ -6771,6 +6781,8 @@ export const en: Translation = {
     'If you repay it early, art. {art_prima} deals with the part of the premium that has not been used up.',
   'client.credit.calculation.information.unused_premium.guide':
     'As a guide, spreading the premium equally over the days of the loan, the unused part would be about {euros}. It is only a guide: your policy sets the method.',
+  'client.credit.calculation.information.opening_fee.guide':
+    'When you repay the credit early, the part of the opening fee above 150 €, which here is {over}, is reduced in proportion to the term (disposición adicional sexta). As a guide, if you repaid it in full it would be about {euros}.',
   'client.credit.calculation.information.cash_price':
     'In a financed purchase, the contract has to state the goods and their cash price (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6788,6 +6800,7 @@ export const en: Translation = {
   'client.credit.info.contract_mentions': 'What your contract has to state',
   'client.credit.info.linked_insurance': 'The insurance linked to the credit',
   'client.credit.info.unused_premium': 'The unused premium',
+  'client.credit.info.opening_fee': 'The opening fee',
   'client.credit.info.cash_price': 'If you finance a purchase',
   'client.credit.info.linked_credit': 'If it finances a specific purchase',
   'client.credit.info.revolving_info': 'The information about your card',

@@ -92,6 +92,20 @@ describe('the law a contract answers to', () => {
     expect(completed('2027-01-25').review.information.map((b) => b.id)).not.toContain('law_change');
   });
 
+  it('tells what an early repayment takes off the opening fee, under the decree only', () => {
+    const fee = (day: string) => ({
+      charges: [{ kind: 'opening', amount: 611.25, paidOn: parseDate(day), how: 'paid' }] as const,
+    });
+    const block = (day: string) =>
+      completed(day, fee(day)).review.information.find((b) => b.id === 'opening_fee');
+    expect(block('2027-01-24')).toBeUndefined();
+    expect(block('2027-01-25')).toMatchObject({
+      calculation: [{ vars: { over: { euros: 461.25 }, euros: { euros: 346.02 } } }],
+      sources: [{ id: 'opening_fee_reduction' }],
+    });
+    expect(papers('2027-01-25', fee('2027-01-25'))).toContain('aquí son 461,25 €');
+  });
+
   it('takes the same euros over the cap under either law', () => {
     const over = (day: string) =>
       completed(day)

@@ -6803,8 +6803,12 @@ export const uk: Translation = {
     'Кредитор може стягнути більше, лише якщо доведе, що через погашення втратив більше, ніж цей граничний рівень (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'З вас стягнули {charged}: це не перевищує граничного рівня.',
+  'client.credit.calculation.early_repayment.under_500':
+    'Якщо цим платежем ви погасили її повністю, закон не дозволяє стягувати жодної компенсації, бо це менше 500 € (art. 46.4.c).',
   'client.credit.calculation.dealer_discount.review_it':
     'Те, що автосалон стягує за втрату знижки, наданої за фінансування, не є компенсацією кредитора, тому це не порівнюється з граничним рівнем за art. {art_reembolso}. У договорі має бути зазначено ціну при оплаті готівкою (art. {art_menciones}), і ви можете не фінансувати купівлю, а оплатити її так, як домовилися з продавцем (art. {art_opcion}). Що відбувається з цією знижкою, залежить від того, що встановлює ваш договір.',
+  'client.credit.calculation.dealer_discount.shared_cap':
+    'Те, що автосалон стягує з вас за втрату знижки за фінансування, рахується разом із компенсацією кредитора: разом вони не можуть перевищувати загальний граничний рівень за дострокове погашення (art. 46.7). Додайте, скільки стягнув кожен, і порівняйте з цим рівнем. Більше може бути лише тоді, коли кредитор доведе більші збитки (art. 46.3).',
   'client.credit.calculation.withdrawal.start':
     'Це 14 календарних днів від дня, коли ви його оформили, {day}, не враховуючи цей день.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6814,6 +6818,12 @@ export const uk: Translation = {
   'client.credit.calculation.withdrawal.ended': 'Строк закінчився {day}.',
   'client.credit.calculation.withdrawal.not_started':
     'Це 14 календарних днів від дня, коли ви отримуєте договір і інформацію до нього. Оскільки ви їх ще не отримали, строк ще не почався.',
+  'client.credit.calculation.withdrawal.outer_limit':
+    'У будь-якому разі строк закінчується {day}, через 12 місяців і 14 днів після укладення договору (art. 44.2), якщо тільки вас не забули повідомити, що ви можете відмовитися.',
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    'Граничний строк у 12 місяців і 14 днів від укладення договору минув {day} (art. 44.2). Відмовитися ще можна лише тоді, якщо вам не повідомили про це право, а тут про це не запитується.',
+  'client.credit.calculation.withdrawal.linked_purchase':
+    'Якщо позика оплачує купівлю товару, ви маєте повернути товар і повідомити про це кредитора з підтвердженням не пізніше ніж за 5 робочих днів після повернення; а якщо магазин гарантує повернення грошей протягом понад 14 днів, цей строк діє і для відмови від кредиту (art. 44.3).',
   'client.credit.calculation.withdrawal.receipt_unknown':
     'Ви не знаєте, чи отримали договір і інформацію до нього пізніше, тому строк відлічується від дня, коли ви його оформили; якщо їх надали пізніше, строк закінчується пізніше.',
   'client.credit.calculation.withdrawal.send_by':
@@ -6834,6 +6844,8 @@ export const uk: Translation = {
     'Якщо ви погашаєте кредит достроково, art. {art_prima} регулює ту частину страхового внеску, яку не використано.',
   'client.credit.calculation.information.unused_premium.guide':
     'Орієнтовно, якщо розподілити страховий внесок порівну на всі дні позики, невикористана частина становила б приблизно {euros}. Це лише орієнтир: метод визначає ваш страховий договір (póliza).',
+  'client.credit.calculation.information.opening_fee.guide':
+    'У разі дострокового погашення частина комісії за відкриття понад 150 €, тут це {over}, зменшується пропорційно строку (disposición adicional sexta). Орієнтовно, якщо ви погасили його повністю, це було б близько {euros}.',
   'client.credit.calculation.information.cash_price':
     'У разі фінансованої купівлі в договорі має бути зазначено товар і його ціну при оплаті готівкою (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6851,6 +6863,7 @@ export const uk: Translation = {
   'client.credit.info.contract_mentions': 'Що має бути зазначено у вашому договорі',
   'client.credit.info.linked_insurance': 'Страхування, пов’язане з кредитом',
   'client.credit.info.unused_premium': 'Невикористаний страховий внесок',
+  'client.credit.info.opening_fee': 'Комісія за відкриття',
   'client.credit.info.cash_price': 'Якщо ви фінансуєте купівлю',
   'client.credit.info.linked_credit': 'Якщо кредит фінансує конкретну купівлю',
   'client.credit.info.revolving_info': 'Інформація про вашу картку',

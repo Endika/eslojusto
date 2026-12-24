@@ -6700,8 +6700,12 @@ export const ca: Translation = {
     'El prestador només pot cobrar més si demostra que el reemborsament li va fer perdre més que aquest límit (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'Et van cobrar {charged}: no passa d’aquest límit.',
+  'client.credit.calculation.early_repayment.under_500':
+    'Si amb aquest pagament el vas retornar sencer, la llei no permet cobrar cap compensació, perquè és menys de 500 € (art. 46.4.c).',
   'client.credit.calculation.dealer_discount.review_it':
     'El que cobra el concessionari per perdre un descompte per finançar no és la compensació del prestador, així que no es compara amb el límit de l’art. {art_reembolso}. El contracte ha de dir el preu al comptat (art. {art_menciones}), i pots no finançar la compra i pagar-la com vas acordar amb el venedor (art. {art_opcion}). El que passi amb aquest descompte depèn del que digui el teu contracte.',
+  'client.credit.calculation.dealer_discount.shared_cap':
+    'El que et cobra el concessionari per perdre un descompte per finançar compta juntament amb la compensació del prestador: entre tots dos no poden passar del límit general per retornar el crèdit abans (art. 46.7). Suma el que et va cobrar cadascun i compara-ho amb aquest límit. Només pot ser més si el prestador demostra pèrdues més grans (art. 46.3).',
   'client.credit.calculation.withdrawal.start':
     'Són 14 dies naturals des del dia en què el vas contractar, el dia {day}, sense comptar aquest dia.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6711,6 +6715,12 @@ export const ca: Translation = {
   'client.credit.calculation.withdrawal.ended': 'El termini va acabar el dia {day}.',
   'client.credit.calculation.withdrawal.not_started':
     'Són 14 dies naturals des que reps el contracte i la seva informació. Com que encara no els has rebut, el termini encara no ha començat.',
+  'client.credit.calculation.withdrawal.outer_limit':
+    'En qualsevol cas, el termini s’acaba el {day}, 12 mesos i 14 dies després de contractar-lo (art. 44.2), tret que no t’informessin que podies desistir.',
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    'El límit de 12 mesos i 14 dies des que el vas contractar va passar el {day} (art. 44.2). Només podries desistir encara si no et van informar que tenies aquest dret, i això aquí no es pregunta.',
+  'client.credit.calculation.withdrawal.linked_purchase':
+    'Si el préstec paga la compra d’un bé, has de retornar el bé i comunicar-ho al prestador, amb el justificant, en 5 dies hàbils com a màxim des de la devolució; i si la botiga garanteix el reemborsament durant més de 14 dies, aquest termini val també per desistir del crèdit (art. 44.3).',
   'client.credit.calculation.withdrawal.receipt_unknown':
     'No saps si vas rebre el contracte i la seva informació després, així que es compta des del dia en què el vas contractar; si van arribar després, el termini acaba més tard.',
   'client.credit.calculation.withdrawal.send_by':
@@ -6731,6 +6741,8 @@ export const ca: Translation = {
     'Si el retornes abans, l’art. {art_prima} s’ocupa de la part de la prima que no s’ha consumit.',
   'client.credit.calculation.information.unused_premium.guide':
     'Com a orientació, repartint la prima a parts iguals entre els dies del préstec, la part no consumida seria d’uns {euros}. És orientativa: la teva pòlissa fixa el mètode.',
+  'client.credit.calculation.information.opening_fee.guide':
+    'En retornar el crèdit abans, la part de la comissió d’obertura que passa de 150 €, que aquí són {over}, es redueix en proporció al termini (disposición adicional sexta). Com a orientació, si el vas retornar sencer serien uns {euros}.',
   'client.credit.calculation.information.cash_price':
     'En una compra finançada, el contracte ha de dir el bé i el seu preu al comptat (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6748,6 +6760,7 @@ export const ca: Translation = {
   'client.credit.info.contract_mentions': 'El que ha de dir el teu contracte',
   'client.credit.info.linked_insurance': 'L’assegurança lligada al crèdit',
   'client.credit.info.unused_premium': 'La prima no consumida',
+  'client.credit.info.opening_fee': 'La comissió d’obertura',
   'client.credit.info.cash_price': 'Si financies una compra',
   'client.credit.info.linked_credit': 'Si finança una compra concreta',
   'client.credit.info.revolving_info': 'La informació de la teva targeta',

@@ -6690,7 +6690,7 @@ export const ro: Translation = {
   'client.credit.calculation.apr.contract_lower':
     'Contractul tău indică {declared}, mai puțin decât cea care rezultă din cifrele lui ({apr}). Dacă lipsește vreun cost sau vreo asigurare din ce ai introdus, cifra se schimbă. Legea tratează acest caz în art. 21.4, care spune că efectele acestui fapt vor fi ajustate (se modularán); aici nu se calculează nicio sumă.',
   'client.credit.calculation.apr.contract_lower_rdl44':
-    'Contractul tău indică {declared}, mai puțin decât cea care rezultă din cifrele lui ({apr}). Dacă lipsește vreun cost sau vreo asigurare din ce ai introdus, cifra se schimbă. Real Decreto-ley 44/2026 obligă contractul să indice TAE (art. 31.2.g), dar nu spune ce se întâmplă dacă cea indicată este mai mică decât cea reală; aici nu se calculează nicio sumă.',
+    'Contractul tău indică {declared}, mai puțin decât cea care rezultă din cifrele lui ({apr}). Dacă lipsește vreun cost sau vreo asigurare din ce ai introdus, cifra se schimbă. Real Decreto-ley 44/2026 obligă contractul să indice DAE (TAE) (art. 31.2.g), dar nu spune ce se întâmplă dacă cea indicată este mai mică decât cea reală; aici nu se calculează nicio sumă.',
   'client.credit.calculation.apr.contract_higher':
     'Contractul tău indică {declared}, mai mult decât cea care rezultă din cifrele lui ({apr}). Poate fi din cauza unui cost sau a unei asigurări care lipsește din ce ai introdus.',
   'client.credit.calculation.apr.contract_missing':
@@ -6793,8 +6793,12 @@ export const ro: Translation = {
     'Creditorul poate percepe mai mult doar dacă dovedește că rambursarea i-a produs o pierdere mai mare decât acest plafon (art. {art_perdidas}).',
   'client.credit.calculation.early_repayment.within_cap':
     'Ți s-au perceput {charged}: nu depășește acest plafon.',
+  'client.credit.calculation.early_repayment.under_500':
+    'Dacă prin acea plată l-ai rambursat integral, legea nu permite perceperea niciunei compensații, pentru că este sub 500 € (art. 46.4.c).',
   'client.credit.calculation.dealer_discount.review_it':
     'Ce percepe dealerul pentru pierderea unei reduceri acordate pentru finanțare nu este compensația creditorului, așa că nu se compară cu plafonul din art. {art_reembolso}. Contractul trebuie să indice prețul în numerar (precio al contado) (art. {art_menciones}), iar tu poți să nu finanțezi cumpărarea și să o plătești așa cum ai convenit cu vânzătorul (art. {art_opcion}). Ce se întâmplă cu această reducere depinde de ce spune contractul tău.',
+  'client.credit.calculation.dealer_discount.shared_cap':
+    'Ce îți percepe dealerul pentru pierderea unei reduceri pentru finanțare se adună cu compensația creditorului: împreună nu pot depăși plafonul pentru rambursarea anticipată (art. 46.7). Adună ce ți-a perceput fiecare și compară cu acel plafon. Poate fi mai mult doar dacă creditorul dovedește pierderi mai mari (art. 46.3).',
   'client.credit.calculation.withdrawal.start':
     'Sunt 14 zile calendaristice din ziua în care l-ai contractat, {day}, fără a socoti acea zi.',
   'client.credit.calculation.withdrawal.start_on_terms':
@@ -6804,6 +6808,12 @@ export const ro: Translation = {
   'client.credit.calculation.withdrawal.ended': 'Termenul a expirat la {day}.',
   'client.credit.calculation.withdrawal.not_started':
     'Sunt 14 zile calendaristice de la primirea contractului și a informațiilor lui. Cum încă nu le-ai primit, termenul nu a început încă.',
+  'client.credit.calculation.withdrawal.outer_limit':
+    'În orice caz, termenul se încheie la {day}, la 12 luni și 14 zile după ce l-ai contractat (art. 44.2), cu excepția cazului în care nu ai fost informat că te puteai retrage.',
+  'client.credit.calculation.withdrawal.outer_limit_passed':
+    'Limita de 12 luni și 14 zile de când l-ai contractat a trecut la {day} (art. 44.2). Te-ai mai putea retrage doar dacă nu ai fost informat că aveai acest drept, iar aici nu se întreabă acest lucru.',
+  'client.credit.calculation.withdrawal.linked_purchase':
+    'Dacă împrumutul plătește cumpărarea unui bun, trebuie să returnezi bunul și să îl anunți pe creditor, cu dovada returnării, în cel mult 5 zile lucrătoare de la returnare; iar dacă magazinul garantează rambursarea pentru mai mult de 14 zile, acel termen este valabil și pentru retragerea din credit (art. 44.3).',
   'client.credit.calculation.withdrawal.receipt_unknown':
     'Nu știi dacă ai primit contractul și informațiile lui mai târziu, așa că se socotește din ziua în care l-ai contractat; dacă au sosit mai târziu, termenul se încheie mai târziu.',
   'client.credit.calculation.withdrawal.send_by':
@@ -6824,6 +6834,8 @@ export const ro: Translation = {
     'Dacă îl rambursezi anticipat, art. {art_prima} se ocupă de partea din primă care nu a fost consumată.',
   'client.credit.calculation.information.unused_premium.guide':
     'Orientativ, repartizând prima în mod egal pe zilele împrumutului, partea neconsumată ar fi de aproximativ {euros}. Este doar orientativ: polița ta stabilește metoda.',
+  'client.credit.calculation.information.opening_fee.guide':
+    'Când rambursezi creditul înainte de termen, partea din comisionul de acordare care depășește 150 €, adică aici {over}, se reduce proporțional cu durata (disposición adicional sexta). Orientativ, dacă l-ai rambursat integral, ar fi circa {euros}.',
   'client.credit.calculation.information.cash_price':
     'La o cumpărare finanțată, contractul trebuie să indice bunul și prețul lui în numerar (precio al contado) (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6841,6 +6853,7 @@ export const ro: Translation = {
   'client.credit.info.contract_mentions': 'Ce trebuie să cuprindă contractul tău',
   'client.credit.info.linked_insurance': 'Asigurarea legată de credit',
   'client.credit.info.unused_premium': 'Prima neconsumată',
+  'client.credit.info.opening_fee': 'Comisionul de acordare',
   'client.credit.info.cash_price': 'Dacă finanțezi o cumpărare',
   'client.credit.info.linked_credit': 'Dacă finanțează o cumpărare anume',
   'client.credit.info.revolving_info': 'Informațiile despre cardul tău',
