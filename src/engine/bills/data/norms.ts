@@ -208,6 +208,18 @@ export const BILLS_NORMS: NormTable = {
       met: false,
     },
   },
+  // Art. 17 rewrites art. 1.1 of RDL 7/2026: its social bonus discounts run until 31-01-2027. Still
+  // awaiting the Congress's validation: they stand in January only while it does.
+  rdl49_2026: {
+    id: 'rdl49_2026',
+    citation: 'Real Decreto-ley 49/2026, de 21 de diciembre',
+    url: `${ACT}BOE-A-2026-26787`,
+    inForceSince: '2026-12-23',
+    inForceUntil: null,
+    status: 'pending_validation',
+    statusSince: null,
+    statusUrl: null,
+  },
   // Transitional provision: the regulated rent of meters, «hasta que se apruebe el precio
   // definitivo».
   order_iet1491_2013: {
@@ -297,6 +309,7 @@ export const NORM_REVIEW: NormReview = {
   rdl25_2026: '2026-11-24',
   rdl25_2026_november: '2026-11-24',
   rdl25_2026_december: '2026-11-24',
+  rdl49_2026: '2026-12-24',
   order_iet1491_2013: '2026-11-24',
   rd897_2017: '2026-11-24',
   rd88_2026: '2026-11-24',
