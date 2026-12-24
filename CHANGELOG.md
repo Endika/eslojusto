@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.128.0](https://github.com/Endika/eslojusto/compare/v1.127.0...v1.128.0) (2026-12-24)
+
+
+### Features
+
+* **insurance:** apply the withdrawal rules of the 2027 law ([6064843](https://github.com/Endika/eslojusto/commit/6064843e8f246d92e201aed22ff444e4b7393f25))
+
 ## [1.127.0](https://github.com/Endika/eslojusto/compare/v1.126.0...v1.127.0) (2026-12-24)
 
 
