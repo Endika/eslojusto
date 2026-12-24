@@ -23,8 +23,8 @@ describe('the bank of credit packs', () => {
     }
   });
 
-  it('holds 24 packs and marks ten hard ones for the AI pass, the unreadable ones among them', () => {
-    expect(CREDIT_BANK).toHaveLength(24);
+  it('holds 26 packs and marks ten hard ones for the AI pass, the unreadable ones among them', () => {
+    expect(CREDIT_BANK).toHaveLength(26);
     expect(CREDIT_BANK.filter((c) => c.eval)).toHaveLength(10);
     for (const c of CREDIT_BANK.filter((x) => x.expected.extraction.outcome === 'nothing_read'))
       expect(c.eval, c.id).toBe(true);
