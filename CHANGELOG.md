@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.126.0](https://github.com/Endika/eslojusto/compare/v1.125.0...v1.126.0) (2026-12-24)
+
+
+### Features
+
+* **credit:** compare the cost of a credit with its legal cap ([3c435f7](https://github.com/Endika/eslojusto/commit/3c435f7a7d11fff516b85b09f3c2356250e84424))
+
 ## [1.125.0](https://github.com/Endika/eslojusto/compare/v1.124.0...v1.125.0) (2026-12-24)
 
 
