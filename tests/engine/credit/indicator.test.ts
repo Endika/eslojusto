@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseDate } from '../../../src/engine/date';
 import { BE1904 } from '../../../src/engine/credit/data/be1904';
+import { RATES_TO_AUGUST } from './rates-to-august';
 import { CREDIT_SOURCES } from '../../../src/engine/credit/data/sources';
 import {
   averageRateIndicator,
@@ -14,6 +15,8 @@ import type { SourceTable } from '../../../src/engine/credit/norms';
 import type { CreditProduct } from '../../../src/engine/credit/types';
 
 const DEPS: IndicatorDeps = { sources: CREDIT_SOURCES, rates: BE1904 };
+
+const TO_AUGUST: IndicatorDeps = { ...DEPS, rates: RATES_TO_AUGUST };
 
 const declared = (value: number): ComparedApr => ({ value, origin: 'declared' });
 
@@ -46,18 +49,18 @@ describe('the indicator against the Bank of Spain average rate', () => {
   });
 
   it.each([
-    [24.29, 'above', 6.03],
-    [24.6, 'above', 6.34],
-    [23.9, 'below', 5.64],
+    [24.29, 'above', 6.07],
+    [24.6, 'above', 6.38],
+    [23.9, 'below', 5.68],
   ] as const)(
     'a revolving card of August 2026 at %s %% is %s (%s points)',
     (apr, status, points) => {
-      // Revolving average of August 2026: 18,2578 %.
+      // Revolving average of August 2026: 18,2205 %.
       const i = indicate('revolving', '2026-08-20', declared(apr), null);
       expect(i).toMatchObject({
         status,
         points,
-        reference: { series: 'BE_19_4.7', month: '2026-08', value: 18.2578 },
+        reference: { series: 'BE_19_4.7', month: '2026-08', value: 18.2205 },
       });
       expect(keys(i)).toContain(`indicator.${status}`);
       expect(keys(i)).toContain('indicator.revolving_criterion');
@@ -97,7 +100,7 @@ describe('the indicator against the Bank of Spain average rate', () => {
   });
 
   it('reads the series of the month, never the month before', () => {
-    const i = indicate('revolving', '2026-09-03', declared(24.29), null);
+    const i = indicate('revolving', '2026-09-03', declared(24.29), null, TO_AUGUST);
     expect(i).toMatchObject({ status: 'not_published', reference: null, points: null });
     expect(i.calculation[0]).toEqual({
       key: 'indicator.not_published',
@@ -170,7 +173,7 @@ describe('the indicator against the Bank of Spain average rate', () => {
     for (const i of [
       indicate('personal_loan', '2019-02-15', declared(16.61)),
       indicate('revolving', '2026-08-20', declared(30), null),
-      indicate('revolving', '2026-09-03', declared(30), null),
+      indicate('revolving', '2026-09-03', declared(30), null, TO_AUGUST),
       indicate('personal_loan', '2019-02-15', null),
     ]) {
       expect(keys(i).slice(-2)).toEqual(['indicator.judge', 'indicator.channels']);
