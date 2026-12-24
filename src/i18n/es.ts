@@ -5370,6 +5370,24 @@ export const es = {
     'Como orientación, repartiendo la prima a partes iguales por los días del préstamo, la parte sin consumir sería de unos {euros}. Es orientativa: tu póliza fija el método.',
   'client.credit.calculation.information.opening_fee.guide':
     'Al devolver el crédito antes, la parte de la comisión de apertura que pasa de 150 €, que aquí son {over}, se reduce en proporción al plazo (disposición adicional sexta). Como orientación, si lo devolviste entero serían unos {euros}.',
+  'client.credit.calculation.information.cost_cap.limit':
+    'Un crédito contratado desde el {since} no puede tener una TAE de más del {cap}, contando los servicios accesorios como un seguro, mientras un reglamento no fije otro tope (art. 70.1 y disposición transitoria tercera).',
+  'client.credit.calculation.information.cost_cap.within':
+    'La que sale de tu contrato es {apr}: no pasa del tope.',
+  'client.credit.calculation.information.cost_cap.above':
+    'La que sale de tu contrato es {apr}: pasa del tope.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'Según el día en que se pague la cuota final, la que sale de tu contrato es {lowest}, que no pasa del tope, o {highest}, que sí pasa.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'Si el crédito pagó una compra en cuotas mensuales, puede costar más: el coste total puede llegar al mayor de dos importes, el que sale con la TAE máxima o el 7 % del crédito, que aquí son {allowance}. El tuyo cuesta {cost}.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'Si un crédito pasa del tope, solo tienes que devolver el capital en los plazos acordados con un interés del {rate}, la mitad del tope, salvo que el prestamista lo corrija y te devuelva lo cobrado de más antes de que presentes una queja (art. 75).',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'Los créditos de alto coste de prestamistas autorizados para darlos tienen sus propios topes (art. 72), y esta revisión no los mira.',
+  'client.credit.calculation.information.cost_cap.card':
+    'Si tu tarjeta no tiene fecha de fin o se renueva sola, el interés nominal (TIN) por lo que debes no puede pasar del {cap} desde el primer periodo de liquidación posterior al {since} (Real Decreto-ley 44/2026, disposición transitoria segunda). El que has puesto es {rate}.',
+  'client.credit.calculation.information.cost_cap.card_above':
+    'Pasa del tope. El prestamista podía cancelar la tarjeta al empezar ese periodo y mantener el interés de antes para lo que ya debías; si no comunicó la cancelación, el tope vale para tu tarjeta.',
   'client.credit.calculation.information.cash_price':
     'En una compra financiada, el contrato tiene que decir el bien y su precio al contado (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -5386,6 +5404,7 @@ export const es = {
     'La ley de crédito al consumo cambia el 25-01-2027: el Real Decreto-ley 44/2026 se aplicará a los contratos celebrados desde ese día. Aquí se aplica la Ley 16/2011.',
 
   'client.credit.info.contract_mentions': 'Lo que tiene que decir tu contrato',
+  'client.credit.info.cost_cap': 'El tope a lo que cuesta un crédito',
   'client.credit.info.linked_insurance': 'El seguro ligado al crédito',
   'client.credit.info.unused_premium': 'La prima sin consumir',
   'client.credit.info.opening_fee': 'La comisión de apertura',

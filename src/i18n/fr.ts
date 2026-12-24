@@ -6972,6 +6972,24 @@ export const fr: Translation = {
     "À titre indicatif, en répartissant la prime à parts égales sur les jours du prêt, la part non consommée serait d'environ {euros}. C'est indicatif\u00a0: votre contrat d'assurance (póliza) fixe la méthode.",
   'client.credit.calculation.information.opening_fee.guide':
     "En cas de remboursement anticipé, la part de la commission d'ouverture qui dépasse 150 €, soit ici {over}, est réduite en proportion de la durée (disposición adicional sexta). À titre indicatif, si vous l'avez remboursé en totalité, ce serait environ {euros}.",
+  'client.credit.calculation.information.cost_cap.limit':
+    "Un crédit conclu à partir du {since} ne peut pas avoir un TAEG de plus de {cap}, services accessoires compris, comme une assurance, tant qu'un règlement ne fixe pas un autre plafond (art. 70.1 et disposición transitoria tercera).",
+  'client.credit.calculation.information.cost_cap.within':
+    'Celui qui ressort de votre contrat est de {apr}\u00a0: il ne dépasse pas le plafond.',
+  'client.credit.calculation.information.cost_cap.above':
+    'Celui qui ressort de votre contrat est de {apr}\u00a0: il dépasse le plafond.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'Selon le jour où la dernière échéance est payée, celui qui ressort de votre contrat est de {lowest}, qui ne dépasse pas le plafond, ou de {highest}, qui le dépasse.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'Si le crédit a payé un achat en mensualités, il peut coûter plus\u00a0: le coût total peut atteindre le plus élevé de deux montants, celui que donne le TAEG maximal ou 7\u00a0% du crédit, soit ici {allowance}. Le vôtre coûte {cost}.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'Si un crédit dépasse le plafond, vous ne devez rembourser que le capital aux échéances convenues avec un intérêt de {rate}, la moitié du plafond, sauf si le prêteur le corrige et vous restitue le trop-perçu avant votre réclamation (art. 75).',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'Les crédits à coût élevé de prêteurs autorisés à les accorder ont leurs propres plafonds (art. 72), et cet examen ne les vérifie pas.',
+  'client.credit.calculation.information.cost_cap.card':
+    "Si votre carte n'a pas de date de fin ou se renouvelle seule, le taux nominal (TIN) sur ce que vous devez ne peut pas dépasser {cap} à compter de la première période d'arrêté postérieure au {since} (Real Decreto-ley 44/2026, disposición transitoria segunda). Celui que vous avez saisi est de {rate}.",
+  'client.credit.calculation.information.cost_cap.card_above':
+    "Il dépasse le plafond. Le prêteur pouvait résilier la carte au début de cette période et garder l'ancien taux pour ce que vous deviez déjà\u00a0; s'il n'a pas communiqué la résiliation, le plafond s'applique à votre carte.",
   'client.credit.calculation.information.cash_price':
     'Pour un achat financé, le contrat doit indiquer le bien et son prix au comptant (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6987,6 +7005,7 @@ export const fr: Translation = {
   'client.credit.calculation.information.law_change':
     "La loi sur le crédit à la consommation change le 25-01-2027\u00a0: le Real Decreto-ley 44/2026 s'appliquera aux contrats conclus à partir de ce jour. C'est la Ley 16/2011 qui est appliquée ici.",
   'client.credit.info.contract_mentions': 'Ce que doit indiquer votre contrat',
+  'client.credit.info.cost_cap': "Le plafond du coût d'un crédit",
   'client.credit.info.linked_insurance': "L'assurance liée au crédit",
   'client.credit.info.unused_premium': 'La part de prime non consommée',
   'client.credit.info.opening_fee': "La commission d'ouverture",

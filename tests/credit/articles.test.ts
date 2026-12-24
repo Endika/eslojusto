@@ -55,6 +55,14 @@ const papers = (day: string, change: Partial<CreditInput> = {}) => {
     .join('\n');
 };
 
+const MONTHLY_1200 = {
+  kind: 'regular',
+  count: 9,
+  amount: 200,
+  frequency: 'monthly',
+  firstDueOn: parseDate('2027-03-25'),
+} as const;
+
 const CASES: readonly Partial<CreditInput>[] = [
   {},
   { rateType: 'variable' },
@@ -104,6 +112,19 @@ describe('the law a contract answers to', () => {
       sources: [{ id: 'opening_fee_reduction' }],
     });
     expect(papers('2027-01-25', fee('2027-01-25'))).toContain('aquí son 461,25 €');
+  });
+
+  it('words the cap on what the credit costs from 25-02-2027', () => {
+    const all = papers('2027-02-25', {
+      principal: 1_200,
+      instalments: MONTHLY_1200,
+      insurance: null,
+      earlyRepayment: null,
+    });
+    expect(all).toContain('contratado desde el 25-02-2027 no puede tener una TAE de más del 22,00');
+    expect(all).toContain('que aquí son 84,00 €. El tuyo cuesta 600,00 €.');
+    expect(all).not.toMatch(/\{\w+\}/);
+    expect(papers('2027-02-24')).not.toContain('no puede tener una TAE');
   });
 
   it('takes the same euros over the cap under either law', () => {

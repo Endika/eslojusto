@@ -6743,6 +6743,24 @@ export const ca: Translation = {
     'Com a orientació, repartint la prima a parts iguals entre els dies del préstec, la part no consumida seria d’uns {euros}. És orientativa: la teva pòlissa fixa el mètode.',
   'client.credit.calculation.information.opening_fee.guide':
     'En retornar el crèdit abans, la part de la comissió d’obertura que passa de 150 €, que aquí són {over}, es redueix en proporció al termini (disposición adicional sexta). Com a orientació, si el vas retornar sencer serien uns {euros}.',
+  'client.credit.calculation.information.cost_cap.limit':
+    'Un crèdit contractat des del {since} no pot tenir una TAE de més del {cap}, comptant els serveis accessoris com una assegurança, mentre un reglament no fixi un altre límit (art. 70.1 i disposició transitòria tercera).',
+  'client.credit.calculation.information.cost_cap.within':
+    'La que surt del teu contracte és {apr}: no passa del límit.',
+  'client.credit.calculation.information.cost_cap.above':
+    'La que surt del teu contracte és {apr}: passa del límit.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'Segons el dia en què es pagui la quota final, la que surt del teu contracte és {lowest}, que no passa del límit, o {highest}, que sí que en passa.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'Si el crèdit va pagar una compra en quotes mensuals, pot costar més: el cost total pot arribar al més gran de dos imports, el que surt amb la TAE màxima o el 7 % del crèdit, que aquí són {allowance}. El teu costa {cost}.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'Si un crèdit passa del límit, només has de retornar el capital en els terminis acordats amb un interès del {rate}, la meitat del límit, tret que el prestador ho corregeixi i et retorni el que ha cobrat de més abans que presentis una queixa (art. 75).',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'Els crèdits d’alt cost de prestadors autoritzats per donar-los tenen els seus propis límits (art. 72), i aquesta revisió no els mira.',
+  'client.credit.calculation.information.cost_cap.card':
+    'Si la teva targeta no té data de fi o es renova sola, l’interès nominal (TIN) pel que deus no pot passar del {cap} des del primer període de liquidació posterior al {since} (Real Decreto-ley 44/2026, disposició transitòria segona). El que has posat és {rate}.',
+  'client.credit.calculation.information.cost_cap.card_above':
+    'Passa del límit. El prestador podia cancel·lar la targeta en començar aquest període i mantenir l’interès d’abans pel que ja devies; si no va comunicar la cancel·lació, el límit val per a la teva targeta.',
   'client.credit.calculation.information.cash_price':
     'En una compra finançada, el contracte ha de dir el bé i el seu preu al comptat (art. {art_menciones}).',
   'client.credit.calculation.information.linked_credit':
@@ -6758,6 +6776,7 @@ export const ca: Translation = {
   'client.credit.calculation.information.law_change':
     'La llei de crèdit al consum canvia el 25-01-2027: el Real Decreto-ley 44/2026 s’aplicarà als contractes subscrits des d’aquest dia. Aquí s’aplica la Ley 16/2011.',
   'client.credit.info.contract_mentions': 'El que ha de dir el teu contracte',
+  'client.credit.info.cost_cap': 'El límit del que costa un crèdit',
   'client.credit.info.linked_insurance': 'L’assegurança lligada al crèdit',
   'client.credit.info.unused_premium': 'La prima no consumida',
   'client.credit.info.opening_fee': 'La comissió d’obertura',

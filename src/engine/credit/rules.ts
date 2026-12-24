@@ -38,7 +38,10 @@ export type StatuteRuleId =
   | 'withdrawal_cap_12m'
   | 'opening_fee_reduction'
   | 'dealer_discount_cap'
-  | 'tae_caps';
+  | 'tae_caps'
+  | 'cost_limit'
+  | 'cost_limit_breach'
+  | 'card_rate_cap';
 
 // Rules that rest on a court's criterion rather than on a norm.
 type CriterionRuleId = 'usury_indicator_revolving' | 'usury_indicator_loan';
@@ -256,6 +259,18 @@ export const STATUTE_RULES: Readonly<Record<StatuteRuleId, StatuteRule>> = {
   // Third transitional provision: an APR of 22 % at most until the decree that develops arts. 70 to
   // 72 is in force.
   tae_caps: rdl44('tae_caps', 'disposición transitoria tercera', 'dt-3', RDL44_CAPS_SINCE, 'info'),
+  // 70.1: what a credit costs, accessory services included, stays under a maximum APR.
+  cost_limit: rdl44('cost_limit', 'art. 70.1', 'a7-2', RDL44_CAPS_SINCE, 'info'),
+  cost_limit_breach: rdl44('cost_limit_breach', 'art. 75', 'a7-7', RDL44_CAPS_SINCE, 'info'),
+  // Second transitional provision, 3: a nominal rate of 22 % at most on the open-ended or extendable
+  // contracts concluded before the decree.
+  card_rate_cap: rdl44(
+    'card_rate_cap',
+    'disposición transitoria segunda',
+    'dt-2',
+    RDL44_CAPS_SINCE,
+    'info',
+  ),
 };
 
 const criterion = (id: CriterionRuleId, source: CreditSourceId): CriterionRule => ({

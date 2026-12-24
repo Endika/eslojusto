@@ -6657,6 +6657,24 @@ export const ar: Translation = {
     'على سبيل الاسترشاد، بتوزيع قسط التأمين بالتساوي على أيام القرض، يكون الجزء غير المستهلَك نحو {euros}. وهو رقم استرشادي: وثيقة التأمين \u2068(póliza)\u2069 الخاصة بك هي التي تحدّد الطريقة.',
   'client.credit.calculation.information.opening_fee.guide':
     'عند سداد الائتمان مبكرًا، يُخفَّض الجزء من عمولة فتح القرض الذي يتجاوز 150 €، وهو هنا {over}، بما يتناسب مع المدة \u2068(disposición adicional sexta)\u2069. وعلى سبيل الاسترشاد، إذا سدّدته بالكامل فسيكون نحو {euros}.',
+  'client.credit.calculation.information.cost_cap.limit':
+    'لا يجوز أن يتجاوز معدل TAE لأي ائتمان تعاقدت عليه منذ {since} نسبة {cap}، مع احتساب الخدمات الملحقة مثل التأمين، ما لم تحدّد لائحة حدًّا آخر \u2068(art. 70.1, disposición transitoria tercera)\u2069.',
+  'client.credit.calculation.information.cost_cap.within':
+    'المعدل الناتج عن عقدك هو {apr}: وهو لا يتجاوز الحد الأقصى.',
+  'client.credit.calculation.information.cost_cap.above':
+    'المعدل الناتج عن عقدك هو {apr}: وهو يتجاوز الحد الأقصى.',
+  'client.credit.calculation.information.cost_cap.depends':
+    'بحسب يوم دفع القسط الأخير، يكون المعدل الناتج عن عقدك {lowest}، وهو لا يتجاوز الحد الأقصى، أو {highest}، وهو يتجاوزه.',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    'إذا موّل الائتمان عملية شراء بأقساط شهرية، فقد يكلّف أكثر: يمكن أن تصل التكلفة الإجمالية إلى الأكبر من مبلغين: الناتج عن الحد الأقصى لمعدل TAE أو 7 % من الائتمان، وهو هنا {allowance}. وتكلفة ائتمانك {cost}.',
+  'client.credit.calculation.information.cost_cap.breach':
+    'إذا تجاوز الائتمان الحد الأقصى، فليس عليك سوى سداد رأس المال في المواعيد المتفق عليها بفائدة {rate}، أي نصف الحد الأقصى، إلا إذا صحّح المُقرِض ذلك وأعاد إليك ما حصّله زيادة قبل أن تتقدّم بشكوى \u2068(art. 75)\u2069.',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    'للائتمانات عالية التكلفة التي يمنحها مُقرِضون مرخّص لهم بذلك حدودها القصوى الخاصة \u2068(art. 72)\u2069، ولا تشملها هذه المراجعة.',
+  'client.credit.calculation.information.cost_cap.card':
+    'إذا كانت بطاقتك بلا تاريخ انتهاء أو تتجدّد تلقائيًا، فلا يجوز أن يتجاوز معدل الفائدة الاسمي \u2068(TIN)\u2069 على ما تدين به {cap} ابتداءً من أول فترة تسوية بعد {since} \u2068(Real Decreto-ley 44/2026, disposición transitoria segunda)\u2069. والمعدل الذي أدخلته هو {rate}.',
+  'client.credit.calculation.information.cost_cap.card_above':
+    'وهو يتجاوز الحد الأقصى. كان بإمكان المُقرِض إلغاء البطاقة عند بداية تلك الفترة والإبقاء على الفائدة السابقة على ما كنت تدين به؛ وإذا لم يُبلغ بالإلغاء، فإن الحد الأقصى يسري على بطاقتك.',
   'client.credit.calculation.information.cash_price':
     'في الشراء الممَوَّل، يلزم أن يذكر العقد السلعة وسعرها نقدًا \u2068(art. {art_menciones})\u2069.',
   'client.credit.calculation.information.linked_credit':
@@ -6672,6 +6690,7 @@ export const ar: Translation = {
   'client.credit.calculation.information.law_change':
     'قانون الائتمان الاستهلاكي يتغيّر في 25-01-2027: سيُطبَّق Real Decreto-ley 44/2026 على العقود المبرَمة منذ ذلك اليوم. وهنا يُطبَّق Ley 16/2011.',
   'client.credit.info.contract_mentions': 'ما الذي يلزم أن يذكره عقدك',
+  'client.credit.info.cost_cap': 'الحد الأقصى لتكلفة الائتمان',
   'client.credit.info.linked_insurance': 'التأمين المرتبط بالائتمان',
   'client.credit.info.unused_premium': 'قسط التأمين غير المستهلَك',
   'client.credit.info.opening_fee': 'عمولة فتح القرض',

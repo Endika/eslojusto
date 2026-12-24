@@ -6335,6 +6335,24 @@ export const zh: Translation = {
     '作为参考，如果将保费按贷款天数平均分摊，尚未使用的部分约为{euros}。这只是参考：计算方法以您的保单为准。',
   'client.credit.calculation.information.opening_fee.guide':
     '提前还清贷款时，开办手续费中超过150 €的部分（这里为{over}）按期限比例减少（disposición adicional sexta）。仅供参考，如果您全部还清，约为{euros}。',
+  'client.credit.calculation.information.cost_cap.limit':
+    '自{since}起签订的贷款，计入保险等附加服务后，TAE 不得超过{cap}，直至实施条例规定其他上限为止（art. 70.1 和 disposición transitoria tercera）。',
+  'client.credit.calculation.information.cost_cap.within':
+    '根据您的合同得出的 TAE 为{apr}：未超过上限。',
+  'client.credit.calculation.information.cost_cap.above':
+    '根据您的合同得出的 TAE 为{apr}：超过上限。',
+  'client.credit.calculation.information.cost_cap.depends':
+    '根据最后一笔大额还款的日期不同，您的合同得出的 TAE 为{lowest}（未超过上限）或{highest}（超过上限）。',
+  'client.credit.calculation.information.cost_cap.small_purchase':
+    '如果这笔贷款用于按月分期购物，费用可以更高：总成本最多可达以下两者中较高者，即按最高 TAE 得出的金额，或贷款额的7%，这里为{allowance}。您的贷款成本为{cost}。',
+  'client.credit.calculation.information.cost_cap.breach':
+    '如果贷款超过上限，您只需按约定期限偿还本金，并按{rate}（上限的一半）支付利息，除非贷款人在您投诉之前更正并退还多收的款项（art. 75）。',
+  'client.credit.calculation.information.cost_cap.high_cost':
+    '由获准贷款人发放的高成本贷款有其自己的上限（art. 72），本次审查不涉及这些上限。',
+  'client.credit.calculation.information.cost_cap.card':
+    '如果您的信用卡没有到期日或自动续期，自{since}之后的第一个结算期起，您所欠款项的名义利率（TIN）不得超过{cap}（Real Decreto-ley 44/2026, disposición transitoria segunda）。您填写的利率为{rate}。',
+  'client.credit.calculation.information.cost_cap.card_above':
+    '该利率超过上限。贷款人可以在该结算期开始时取消信用卡，并对您当时已欠的款项维持原利率；如果贷款人没有通知取消，该上限适用于您的信用卡。',
   'client.credit.calculation.information.cash_price':
     '贷款购物时，合同必须写明该商品及其现金价格（art. {art_menciones}）。',
   'client.credit.calculation.information.linked_credit':
@@ -6350,6 +6368,7 @@ export const zh: Translation = {
   'client.credit.calculation.information.law_change':
     '消费信贷法将于25-01-2027变更：Real Decreto-ley 44/2026 将适用于自该日起签订的合同。这里适用 Ley 16/2011。',
   'client.credit.info.contract_mentions': '您的合同必须写明的内容',
+  'client.credit.info.cost_cap': '贷款成本的上限',
   'client.credit.info.linked_insurance': '与贷款捆绑的保险',
   'client.credit.info.unused_premium': '尚未使用的保费',
   'client.credit.info.opening_fee': '开办手续费',
