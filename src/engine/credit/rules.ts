@@ -281,7 +281,7 @@ export const ruleApplies = (id: StatuteRuleId, date: CivilDate, norms: NormTable
 // The rule that governs a contract concluded on `date`: the one named, or the one that replaced it.
 const governing = (id: StatuteRuleId, date: CivilDate, norms: NormTable): StatuteRuleId => {
   const next = STATUTE_RULES[id].supersededBy;
-  return next !== null && ruleApplies(next, date, norms) ? next : id;
+  return activeRules(date, norms).find(({ rule: r }) => r.id === next)?.rule.id ?? id;
 };
 
 // The norm and article a contract's finding rests on.
