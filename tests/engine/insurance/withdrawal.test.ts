@@ -225,7 +225,9 @@ describe('withdrawal from a policy contracted at a distance from 25-01-2027 (art
     ['2028-02-09', 'review_it', [{ key: 'withdrawal.limit_passed', vars: LIMIT }]],
   ])('without the terms, on %s it is %s', (today, status, calculation) => {
     const change = { concludedOn: DAY, policyReceived: false };
-    expect(summary(today, change)).toMatchObject([{ status, lastDay: null }]);
+    expect(summary(today, change)).toMatchObject([
+      { id: 'distance_withdrawal', status, lastDay: null },
+    ]);
     expect(phrases(today, change)).toEqual([{ calculation, sources: RULES }]);
   });
 
