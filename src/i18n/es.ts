@@ -17,7 +17,7 @@ export const es = {
   'footer.note_insurance':
     'eslojusto.es informa sobre tus derechos y no da asesoramiento. Las fechas siguen la Ley de Contrato de Seguro (Ley 50/1980) y la Ley 22/2007, de comercialización a distancia de servicios financieros.',
   'footer.note_credit':
-    'eslojusto.es informa sobre tus derechos y no da asesoramiento. Las cifras siguen la Ley 16/2011, de contratos de crédito al consumo, y los tipos medios que publica el Banco de España.',
+    'eslojusto.es informa sobre tus derechos y no da asesoramiento. Las cifras siguen la Ley 16/2011 y el Real Decreto-ley 44/2026, de contratos de crédito al consumo, y los tipos medios que publica el Banco de España.',
   'footer.note_bills':
     'eslojusto.es informa sobre tus derechos y no da asesoramiento. Las cifras siguen las tablas oficiales de 2026 de la luz, el Real Decreto 88/2026, la Ley 11/2022 y el texto refundido de consumidores.',
   'footer.note_mortgage':
@@ -1390,9 +1390,10 @@ export const es = {
     'No parece un DNI ni un NIE: revísalo. La carta se descarga igualmente.',
   'client.documents.letter.received': 'Recibí no conforme,',
   'client.documents.letter.filename': 'eslojusto-recibi-no-conforme.pdf',
-  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007',
+  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007 · Real Decreto-ley 44/2026',
   'home.mortgage_citation': 'Ley 5/2019 de crédito inmobiliario · Ley 41/2007',
-  'home.credit_citation': 'Ley 16/2011 de crédito al consumo · tipos medios del Banco de España',
+  'home.credit_citation':
+    'Ley 16/2011 y Real Decreto-ley 44/2026 de crédito al consumo · tipos medios del Banco de España',
   'home.rent_citation': 'Ley de Arrendamientos Urbanos · Ley 12/2023 · IRAV e IPC del INE',
   'home.beta': 'Beta',
 
@@ -4388,7 +4389,7 @@ export const es = {
     'Lo mismo que en el finiquito con cada una de sus hojas, del tipo de crédito al resultado: que abres cada una, cuánto tardas en tramos y si vuelves atrás. Si un dato no se acepta, el nombre del campo y qué comprobación no pasó, por ejemplo «cuándo lo contrataste», nunca lo que escribiste. Qué pregunta frecuente abres.',
   'privacy.credit.tracked_scope': 'Si tu crédito queda fuera de la revisión',
   'privacy.credit.tracked_scope_what':
-    'El motivo, de una lista cerrada: una hipoteca, un renting sin compra, un crédito para un negocio, menos de 200 € o un contrato anterior al 25-09-2011.',
+    'El motivo, de una lista cerrada: una hipoteca, un renting sin compra, un crédito para un negocio, menos de 200 €, más de 100.000 € o un contrato anterior al 25-09-2011.',
   'privacy.credit.tracked_review': 'Al revisar tu crédito',
   'privacy.credit.tracked_review_what':
     'El tipo de crédito (préstamo personal, de coche o tarjeta revolving) y el tramo de años en que lo contrataste (antes de 2011, de 2011 a 2015, de 2016 a 2020 o desde 2021). De cada partida (la TAE, la compensación por devolverlo antes, el descuento del concesionario y el desistimiento), su resultado en un código; de la comparación con el tipo medio, su franja y si se comparó la TAE que sale de las cifras o la del contrato. Si se te ofreció el pase y si ves el resultado con su detalle. Cuántas veces revisas y cuánto tardas, en tramos. Nunca un importe, un tipo de interés, una fecha ni el nombre del prestamista.',
@@ -4405,7 +4406,7 @@ export const es = {
     'La lectura de los documentos del crédito no envía ningún aviso. Al descargar, si es el informe, la carta para pedir la información del crédito o la de la compensación por devolverlo antes y, de una carta, si rellenaste ninguno, alguno o todos sus datos, nunca cuáles. Nunca nada de lo que ponen los documentos ni de lo que escribes en las cartas.',
   'legal_notice.credit': 'La revisión de la TAE y los plazos de tu crédito',
   'legal_notice.credit.does':
-    'Vuelve a calcular la TAE de un préstamo personal, una financiación de coche o una tarjeta revolving con las cifras de su contrato, como fija la Ley 16/2011; compara esa TAE con el tipo medio que publica el Banco de España para el mes del contrato; comprueba si lo cobrado por devolverlo antes pasa del tope del art. 30 y calcula el plazo para desistir. Cada resultado lleva la norma, el criterio o el dato oficial del que sale.',
+    'Vuelve a calcular la TAE de un préstamo personal, una financiación de coche o una tarjeta revolving con las cifras de su contrato, como fija la ley (la Ley 16/2011 o, en los contratos celebrados desde el 25-01-2027, el Real Decreto-ley 44/2026); compara esa TAE con el tipo medio que publica el Banco de España para el mes del contrato; comprueba si lo cobrado por devolverlo antes pasa del tope de la ley y calcula el plazo para desistir. Cada resultado lleva la norma, el criterio o el dato oficial del que sale.',
   'legal_notice.credit.does_not':
     'No valora la transparencia de las cláusulas ni califica tu tipo de interés: la comparación con el tipo medio es una referencia, con su fuente, y un juez valora además las circunstancias del caso. No calcula ningún importe por esa comparación ni enlaza a despachos. No pide nombre, DNI ni número de cuenta. Informa sobre la ley y no es asesoramiento jurídico.',
   'legal_notice.credit.beta':
@@ -4471,6 +4472,7 @@ export const es = {
   'insurance.guide.sources': 'Fuentes',
   'insurance.guide.source_lcs': 'Ley 50/1980',
   'insurance.guide.source_law22_2007': 'Ley 22/2007',
+  'insurance.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'insurance.guide.who': 'Quién está detrás',
   'insurance.guide.rules': 'Normas',
   'insurance.guide.faq': 'Preguntas frecuentes',
@@ -4486,7 +4488,7 @@ export const es = {
     'Qué consecuencia tiene un aviso que llega tarde no se dice aquí: no se ha encontrado en una fuente oficial. Y si lo único que cambia es la prima, no se afirma si eso cuenta como modificación del contrato a estos efectos.',
   'insurance.guide.withdrawal.title': 'Desistir de un seguro contratado a distancia',
   'insurance.guide.withdrawal.p1':
-    'Si contrataste el seguro por internet o por teléfono sin ver a nadie, tienes 14 días naturales para desistir, desde que lo contrataste o, si recibiste las condiciones del contrato después, desde ese día (art. 10.1 de la Ley 22/2007).',
+    'Si contrataste el seguro por internet o por teléfono sin ver a nadie, tienes 14 días naturales para desistir, desde que lo contrataste o, si recibiste las condiciones del contrato después, desde ese día (art. 10.1 de la Ley 22/2007). En los contratados desde el 25-01-2027 lo dice el art. 108 ter de la Ley General para la Defensa de los Consumidores y Usuarios, con el mismo plazo: si no te dan las condiciones, acaba a los 12 meses y 14 días, salvo que no te informaran de que podías desistir.',
   'insurance.guide.withdrawal.p2':
     'La ley deja fuera los seguros con los que cumples una obligación de asegurarte, como el seguro obligatorio del coche. Un seguro de hogar que te pide tu hipoteca también cumple una (art. 8 de la Ley 2/1981). La ley no aclara si se puede desistir solo de las coberturas voluntarias de esas pólizas: en esos casos la revisión no da una fecha.',
   'insurance.guide.proportional.title': 'Asegurar por menos o por más de lo que vale',
@@ -4510,7 +4512,7 @@ export const es = {
     'La aseguradora tiene que comunicarte cualquier modificación del contrato con al menos dos meses de antelación al final del periodo en curso (art. 22.3 de la Ley de Contrato de Seguro). Qué consecuencia tiene un aviso que llega tarde no se dice aquí: no se ha encontrado en una fuente oficial.',
   'insurance.faq.withdrawal': '¿Puedo desistir de un seguro contratado por internet?',
   'insurance.faq.withdrawal_answer':
-    'Si lo contrataste por internet o por teléfono sin ver a nadie, tienes 14 días naturales desde que lo contrataste o, si recibiste las condiciones del contrato después, desde ese día; en los seguros de vida son 30 días (art. 10.1 de la Ley 22/2007). No vale para los seguros con los que cumples una obligación de asegurarte, como el seguro obligatorio del coche.',
+    'Si lo contrataste por internet o por teléfono sin ver a nadie, tienes 14 días naturales desde que lo contrataste o, si recibiste las condiciones del contrato después, desde ese día; en los seguros de vida son 30 días (art. 10.1 de la Ley 22/2007). No vale para los seguros con los que cumples una obligación de asegurarte, como el seguro obligatorio del coche. En los contratados desde el 25-01-2027, los 14 días están en el art. 108 ter de la Ley General para la Defensa de los Consumidores y Usuarios.',
   'insurance.faq.proportional_rule': '¿Qué pasa si aseguro mi casa por menos de lo que vale?',
   'insurance.faq.proportional_rule_answer':
     'La aseguradora paga el daño en la misma proporción que hay entre la suma asegurada y lo que vale lo asegurado, salvo que la póliza lo excluya (art. 30 de la Ley de Contrato de Seguro). Por ejemplo, una vivienda que vale 200.000 € asegurada por 150.000 €: ante un daño de 20.000 €, la aseguradora paga 15.000 €.',
@@ -4846,6 +4848,7 @@ export const es = {
     'Qué es la TAE, qué tiene que decir tu contrato, cuánto tiempo tienes para desistir y qué te pueden cobrar si lo devuelves antes, con la norma de la que sale cada cosa. Y qué es el tipo medio del Banco de España con el que se compara tu interés.',
   'credit.guide.sources': 'Fuentes',
   'credit.guide.source_lcc': 'Ley 16/2011',
+  'credit.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'credit.guide.source_bde': 'Banco de España, cuadro 19.4',
   'credit.guide.who': 'Quién está detrás',
   'credit.guide.rules': 'Normas y criterios',
@@ -4894,7 +4897,11 @@ export const es = {
     'Para calcular su TAE, la ley supone que dispones de todo el límite y lo devuelves en un año, en 12 cuotas (anexo I, parte II). La orden de transparencia bancaria prevé que una tarjeta revolving informe al menos cada trimestre de lo que se debe, el tipo, la cuota y cuándo y por cuánto acabarías de pagarla (art. 33 quinquies), y que, si lo pides, te den en 5 días hábiles lo pagado y lo que se debe, con su desglose, y un cuadro de amortización (art. 33 sexies); no se ha comprobado a qué entidades y contratos anteriores llega.',
   'credit.guide.law_change.title': 'La ley cambia el 25-01-2027',
   'credit.guide.law_change.p1':
-    'El Real Decreto-ley 44/2026, de contratos de créditos al consumo, ya está publicado y convalidado. Entra en vigor el 25-01-2027 y sustituye a la Ley 16/2011 en los contratos celebrados desde ese día; a los anteriores no se les aplica, salvo en lo que dicen sus disposiciones transitorias. Desde el 25-02-2027, los contratos nuevos tienen un tope general del 22 % TAE hasta que se apruebe el reglamento, y, desde la primera liquidación posterior a esa fecha, el interés anual de las tarjetas y líneas de crédito sin fecha de fin que ya tengas no podrá pasar del 22 %, salvo que el prestamista las cancele. La revisión aplica la Ley 16/2011 a los contratos celebrados desde el 25-09-2011, cuando entró en vigor (disposición final séptima y disposición transitoria).',
+    'El Real Decreto-ley 44/2026, de contratos de créditos al consumo, ya está publicado y convalidado. Entra en vigor el 25-01-2027 y sustituye a la Ley 16/2011 en los contratos celebrados desde ese día; a los anteriores no se les aplica, salvo en lo que dicen sus disposiciones transitorias. Desde el 25-02-2027, los contratos nuevos tienen un tope general del 22 % TAE hasta que se apruebe el reglamento, y, desde la primera liquidación posterior a esa fecha, el interés anual de las tarjetas y líneas de crédito sin fecha de fin que ya tengas no podrá pasar del 22 %, salvo que el prestamista las cancele. La revisión aplica a cada contrato la ley de su fecha: la Ley 16/2011 a los celebrados del 25-09-2011, cuando entró en vigor, al 24-01-2027, y el Real Decreto-ley 44/2026 a los posteriores. Los demás apartados citan los artículos de la Ley 16/2011.',
+  'credit.guide.law_change.p2':
+    'En los contratos celebrados desde el 25-01-2027, si no te dan las condiciones, el plazo para desistir acaba a los 12 meses y 14 días, salvo que no te informaran de ese derecho (art. 44.2). No cabe compensación si devuelves el crédito entero y son menos de 500 € (art. 46.4.c), y el descuento que te quite un concesionario cuenta para el mismo tope que esa compensación (art. 46.7). La comisión de apertura, en lo que pasa de 150 €, se reduce en proporción al plazo si lo devuelves antes (disposición adicional sexta). Los créditos de menos de 200 € dejan de estar excluidos y los de más de 100.000 € quedan fuera, salvo para reformar una vivienda sin garantía sobre un inmueble (art. 4.c).',
+  'credit.guide.law_change.p3':
+    'Si un contrato pasa del tope de la TAE, solo se devuelve el capital en los plazos acordados, con un interés de la mitad del tope, salvo que el prestamista lo corrija antes de una queja (art. 75). Desde el 25-01-2027, y también en los contratos anteriores, el interés de demora no puede pasar del interés del crédito más 3 puntos, y los gastos por un impago tienen que ser los reales y estar en el contrato (art. 58).',
   'credit.guide.channels.title': 'Dónde informarte gratis',
   'credit.guide.channels.p1':
     'Solo canales oficiales y gratuitos: esta página no enlaza a despachos ni a empresas que gestionan casos.',
@@ -4917,9 +4924,9 @@ export const es = {
   'credit.faq.before_2011': '¿Y si mi contrato es anterior a 2011?',
   'credit.faq.before_2011_answer':
     'La Ley 16/2011 se aplica a los contratos celebrados desde el 25-09-2011; los anteriores los regían otras reglas, que aquí no se calculan. A una tarjeta revolving anterior sí se le compara la TAE con el tipo medio, porque el criterio del Tribunal Supremo no depende de la fecha del contrato; si es anterior a junio de 2010, con el 19,32 % que tomó el tribunal para esos contratos.',
-  'credit.faq.new_law': '¿Va a cambiar la ley de crédito al consumo?',
+  'credit.faq.new_law': '¿Cuándo cambia la ley de crédito al consumo?',
   'credit.faq.new_law_answer':
-    'Sí, el 25-01-2027. Ese día entra en vigor el Real Decreto-ley 44/2026 para los contratos celebrados desde entonces, y desde el 25-02-2027 los contratos nuevos tienen un tope general del 22 % TAE. La revisión aplica la Ley 16/2011.',
+    'El 25-01-2027. Ese día entra en vigor el Real Decreto-ley 44/2026 para los contratos celebrados desde entonces, y desde el 25-02-2027 los contratos nuevos tienen un tope general del 22 % TAE. La revisión aplica a cada contrato la ley de su fecha.',
   'credit.faq.data': '¿Qué pasa con los datos que escribo?',
   'credit.faq.data_answer':
     'Todo se calcula en tu dispositivo: lo que escribes no sale de él ni se guarda. La revisión no pide tu nombre, tu DNI ni tu número de cuenta. De tu visita solo se mide, sin cookies, por qué hojas pasas y el resultado en códigos de una lista cerrada, nunca tus cifras, tus fechas ni el nombre del prestamista.',
@@ -5415,7 +5422,7 @@ export const es = {
   'client.credit.calculation.information.late_interest.charges':
     'Los gastos por gestionar ese impago tienen que estar en el contrato, corresponder a lo que de verdad cuesta, cobrarse una sola vez por cada impago y anunciarse antes, con el plazo para ponerte al día (art. 58.1).',
   'client.credit.calculation.information.law_change':
-    'La ley de crédito al consumo cambia el 25-01-2027: el Real Decreto-ley 44/2026 se aplicará a los contratos celebrados desde ese día. Aquí se aplica la Ley 16/2011.',
+    'A los contratos celebrados desde el 25-01-2027 se les aplica el Real Decreto-ley 44/2026. El tuyo es anterior: sigue con la Ley 16/2011, salvo en lo que la nueva ley aplica también a los contratos de antes.',
 
   'client.credit.info.contract_mentions': 'Lo que tiene que decir tu contrato',
   'client.credit.info.cost_cap': 'El tope a lo que cuesta un crédito',
@@ -5435,7 +5442,8 @@ export const es = {
   'client.credit.unchecked.insurance_required': 'Si un seguro era de verdad obligatorio',
   'client.credit.unchecked.default_charges': 'Las comisiones por impago',
   'client.credit.unchecked.limit_changes': 'Los cambios de límite de una tarjeta',
-  'client.credit.unchecked.new_law': 'Lo que cambie con la nueva ley de crédito al consumo',
+  'client.credit.unchecked.novation':
+    'Lo que cambia si amplías el plazo o el importe de un contrato anterior al 25-01-2027',
 
   'client.credit.norm.in_force': 'en vigor',
   'client.credit.norm.pending_validation': 'pendiente de convalidación',

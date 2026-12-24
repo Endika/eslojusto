@@ -645,9 +645,10 @@ export const gl: Translation = {
     'A data de baixa deste contrato é anterior á de alta',
   'client.error.other_contract_ends_after_this_one':
     'A data de baixa deste contrato é posterior á do contrato que estás a revisar',
-  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007',
+  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007 · Real Decreto-ley 44/2026',
   'home.mortgage_citation': 'Ley 5/2019 de crédito inmobiliario · Ley 41/2007',
-  'home.credit_citation': 'Ley 16/2011 de crédito al consumo · tipos medios do Banco de España',
+  'home.credit_citation':
+    'Ley 16/2011 e Real Decreto-ley 44/2026 de crédito al consumo · tipos medios do Banco de España',
   'home.rent_citation': 'Ley de Arrendamientos Urbanos · Ley 12/2023 · IRAV e IPC do INE',
   'home.beta': 'Beta',
   'home.contract_citation': 'Estatuto de los Trabajadores · SMI 2026 · RD 723/2026',
@@ -1292,7 +1293,7 @@ export const gl: Translation = {
   'footer.note_insurance':
     'eslojusto.es informa sobre os teus dereitos e non dá asesoramento. As datas seguen a Ley de Contrato de Seguro (Ley 50/1980) e a Ley 22/2007, de comercialización a distancia de servizos financeiros.',
   'footer.note_credit':
-    'eslojusto.es informa sobre os teus dereitos e non dá asesoramento. As cifras seguen a Ley 16/2011, de contratos de crédito al consumo, e os tipos medios que publica o Banco de España.',
+    'eslojusto.es informa sobre os teus dereitos e non dá asesoramento. As cifras seguen a Ley 16/2011 e o Real Decreto-ley 44/2026, de contratos de crédito al consumo, e os tipos medios que publica o Banco de España.',
   'footer.note_bills':
     'eslojusto.es informa sobre os teus dereitos e non dá asesoramento. As cifras seguen as táboas oficiais de 2026 da luz, o Real Decreto 88/2026, a Ley 11/2022 e o texto refundido de consumidores.',
   'footer.note_mortgage':
@@ -1476,7 +1477,7 @@ export const gl: Translation = {
     'O mesmo que no finiquito con cada un dos seus pasos, do tipo de crédito ao resultado: que abres cada un, canto tardas, en tramos, e se volves atrás. Se un dato non se acepta, o nome do campo e que comprobación non pasou, por exemplo «cando o contrataches», nunca o que escribiches. Que pregunta frecuente abres.',
   'privacy.credit.tracked_scope': 'Se o teu crédito queda fóra da revisión',
   'privacy.credit.tracked_scope_what':
-    'O motivo, dunha lista pechada: unha hipoteca, un renting sen compra, un crédito para un negocio, menos de 200 € ou un contrato anterior ao 25-09-2011.',
+    'O motivo, dunha lista pechada: unha hipoteca, un renting sen compra, un crédito para un negocio, menos de 200 €, máis de 100.000 € ou un contrato anterior ao 25-09-2011.',
   'privacy.credit.tracked_review': 'Ao revisar o teu crédito',
   'privacy.credit.tracked_review_what':
     'O tipo de crédito (préstamo persoal, de coche ou tarxeta revolving) e o tramo de anos en que o contrataches (antes de 2011, de 2011 a 2015, de 2016 a 2020 ou desde 2021). De cada partida (a TAE, a compensación por devolvelo antes, o desconto do concesionario e a desistencia), o seu resultado nun código; da comparación co tipo medio, a súa franxa e se se comparou a TAE que sae das cifras ou a do contrato. Se se che ofreceu o pase e se ves o resultado co detalle. Cantas veces revisas e canto tardas, en tramos. Nunca un importe, un tipo de xuro, unha data nin o nome do prestamista.',
@@ -1493,7 +1494,7 @@ export const gl: Translation = {
     'A lectura dos documentos do crédito non envía ningún aviso. Ao descargar, se é o informe, a carta para pedir a información do crédito ou a da compensación por devolvelo antes e, dunha carta, se cubriches ningún, algún ou todos os seus datos, nunca cales. Nunca nada do que poñen os documentos nin do que escribes nas cartas.',
   'legal_notice.credit': 'A revisión da TAE e os prazos do teu crédito',
   'legal_notice.credit.does':
-    'Volve calcular a TAE dun préstamo persoal, un financiamento de coche ou unha tarxeta revolving coas cifras do seu contrato, como fixa a Ley 16/2011; compara esa TAE co tipo medio que publica o Banco de España para o mes do contrato; comproba se o cobrado por devolvelo antes pasa do límite do art. 30 e calcula o prazo para desistir. Cada resultado leva a norma, o criterio ou o dato oficial do que sae.',
+    'Volve calcular a TAE dun préstamo persoal, un financiamento de coche ou unha tarxeta revolving coas cifras do seu contrato, como fixa a lei (a Ley 16/2011 ou, nos contratos celebrados desde o 25-01-2027, o Real Decreto-ley 44/2026); compara esa TAE co tipo medio que publica o Banco de España para o mes do contrato; comproba se o cobrado por devolvelo antes pasa do límite da lei e calcula o prazo para desistir. Cada resultado leva a norma, o criterio ou o dato oficial do que sae.',
   'legal_notice.credit.does_not':
     'Non valora a transparencia das cláusulas nin cualifica o teu tipo de xuro: a comparación co tipo medio é unha referencia, coa súa fonte, e un xuíz valora ademais as circunstancias do caso. Non calcula ningún importe por esa comparación nin ofrece ligazóns a despachos. Non pide nome, DNI nin número de conta. Informa sobre a lei e non é asesoramento xurídico.',
   'legal_notice.credit.beta':
@@ -6182,6 +6183,7 @@ export const gl: Translation = {
     'Que é a TAE, que ten que dicir o teu contrato, canto tempo tes para desistir e que che poden cobrar se o devolves antes, coa norma da que sae cada cousa. E que é o tipo medio do Banco de España co que se compara o teu xuro.',
   'credit.guide.sources': 'Fontes',
   'credit.guide.source_lcc': 'Ley 16/2011',
+  'credit.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'credit.guide.source_bde': 'Banco de España, cadro 19.4',
   'credit.guide.who': 'Quen está detrás',
   'credit.guide.rules': 'Normas e criterios',
@@ -6230,7 +6232,11 @@ export const gl: Translation = {
     'Para calcular a súa TAE, a lei supón que dispós de todo o límite e o devolves nun ano, en 12 cotas (anexo I, parte II). A orde de transparencia bancaria prevé que unha tarxeta revolving informe polo menos cada trimestre do que se debe, o tipo, a cota e cando e por canto acabarías de pagala (art. 33 quinquies), e que, se o pides, che dean en 5 días hábiles o pagado e o que se debe, coas partes detalladas, e un cadro de amortización (art. 33 sexies); non se comprobou a que entidades e contratos anteriores chega.',
   'credit.guide.law_change.title': 'A lei cambia o 25-01-2027',
   'credit.guide.law_change.p1':
-    'O Real Decreto-ley 44/2026, de contratos de créditos ao consumo, xa está publicado e convalidado. Entra en vigor o 25-01-2027 e substitúe a Ley 16/2011 nos contratos celebrados desde ese día; aos anteriores non se lles aplica, salvo no que din as súas disposicións transitorias. Desde o 25-02-2027, os contratos novos teñen un tope xeral do 22 % TAE ata que se aprobe o regulamento, e, desde a primeira liquidación posterior a esa data, o xuro anual das tarxetas e liñas de crédito sen data de fin que xa teñas non poderá pasar do 22 %, salvo que o prestamista as cancele. A revisión aplica a Ley 16/2011 aos contratos celebrados desde o 25-09-2011, cando entrou en vigor (disposición final sétima e disposición transitoria).',
+    'O Real Decreto-ley 44/2026, de contratos de créditos ao consumo, xa está publicado e convalidado. Entra en vigor o 25-01-2027 e substitúe a Ley 16/2011 nos contratos celebrados desde ese día; aos anteriores non se lles aplica, salvo no que din as súas disposicións transitorias. Desde o 25-02-2027, os contratos novos teñen un tope xeral do 22 % TAE ata que se aprobe o regulamento, e, desde a primeira liquidación posterior a esa data, o xuro anual das tarxetas e liñas de crédito sen data de fin que xa teñas non poderá pasar do 22 %, salvo que o prestamista as cancele. A revisión aplica a cada contrato a lei da súa data: a Ley 16/2011 aos celebrados do 25-09-2011, cando entrou en vigor, ao 24-01-2027, e o Real Decreto-ley 44/2026 aos posteriores. Os demais apartados citan os artigos da Ley 16/2011.',
+  'credit.guide.law_change.p2':
+    'Nos contratos celebrados desde o 25-01-2027, se non che dan as condicións, o prazo para desistir acaba aos 12 meses e 14 días, salvo que non te informasen dese dereito (art. 44.2). Non cabe compensación se devolves o crédito enteiro e son menos de 500 € (art. 46.4.c), e o desconto que che quite un concesionario conta para o mesmo límite que esa compensación (art. 46.7). A comisión de apertura, no que pasa de 150 €, redúcese en proporción ao prazo se o devolves antes (disposición adicional sexta). Os créditos de menos de 200 € deixan de estar excluídos e os de máis de 100.000 € quedan fóra, salvo para reformar unha vivenda sen garantía sobre un inmoble (art. 4.c).',
+  'credit.guide.law_change.p3':
+    'Se un contrato pasa do límite da TAE, só se devolve o capital nos prazos acordados, cun xuro da metade do límite, salvo que o prestamista o corrixa antes dunha queixa (art. 75). Desde o 25-01-2027, e tamén nos contratos anteriores, o xuro de mora non pode pasar do xuro do crédito máis 3 puntos, e os gastos por unha falta de pagamento teñen que ser os reais e estar no contrato (art. 58).',
   'credit.guide.channels.title': 'Onde informarte de balde',
   'credit.guide.channels.p1':
     'Só canles oficiais e gratuítas: esta páxina non ofrece ligazóns a despachos nin a empresas que xestionan casos.',
@@ -6253,9 +6259,9 @@ export const gl: Translation = {
   'credit.faq.before_2011': 'E se o meu contrato é anterior a 2011?',
   'credit.faq.before_2011_answer':
     'A Ley 16/2011 aplícase aos contratos celebrados desde o 25-09-2011; os anteriores rexíanos outras regras, que aquí non se calculan. A unha tarxeta revolving anterior si se lle compara a TAE co tipo medio, porque o criterio do Tribunal Supremo non depende da data do contrato; se é anterior a xuño de 2010, co 19,32 % que tomou o tribunal para eses contratos.',
-  'credit.faq.new_law': 'Vai cambiar a lei de crédito ao consumo?',
+  'credit.faq.new_law': 'Cando cambia a lei de crédito ao consumo?',
   'credit.faq.new_law_answer':
-    'Si, o 25-01-2027. Ese día entra en vigor o Real Decreto-ley 44/2026 para os contratos celebrados desde entón, e desde o 25-02-2027 os contratos novos teñen un tope xeral do 22 % TAE. A revisión aplica a Ley 16/2011.',
+    'O 25-01-2027. Ese día entra en vigor o Real Decreto-ley 44/2026 para os contratos celebrados desde entón, e desde o 25-02-2027 os contratos novos teñen un tope xeral do 22 % TAE. A revisión aplica a cada contrato a lei da súa data.',
   'credit.faq.data': 'Que pasa cos datos que escribo?',
   'credit.faq.data_answer':
     'Todo se calcula no teu dispositivo: o que escribes non sae del nin se garda. A revisión non pide o teu nome, o teu DNI nin o teu número de conta. Da túa visita só se mide, sen cookies, por que pasos pasas e o resultado en códigos dunha lista pechada, nunca as túas cifras, as túas datas nin o nome do prestamista.',
@@ -6723,7 +6729,7 @@ export const gl: Translation = {
   'client.credit.calculation.information.late_interest.charges':
     'Os gastos por reclamarche ese pagamento teñen que estar no contrato, corresponder ao que de verdade custa, cobrarse unha soa vez por cada falta de pagamento e anunciarse antes, co prazo para poñerte ao día (art. 58.1).',
   'client.credit.calculation.information.law_change':
-    'A lei de crédito ao consumo cambia o 25-01-2027: o Real Decreto-ley 44/2026 aplicarase aos contratos celebrados desde ese día. Aquí aplícase a Ley 16/2011.',
+    'Aos contratos celebrados desde o 25-01-2027 aplícaselles o Real Decreto-ley 44/2026. O teu é anterior: segue coa Ley 16/2011, salvo no que a nova lei aplica tamén aos contratos de antes.',
   'client.credit.info.contract_mentions': 'O que ten que dicir o teu contrato',
   'client.credit.info.cost_cap': 'O límite do que custa un crédito',
   'client.credit.info.linked_insurance': 'O seguro ligado ao crédito',
@@ -6741,7 +6747,8 @@ export const gl: Translation = {
   'client.credit.unchecked.insurance_required': 'Se un seguro era de verdade obrigatorio',
   'client.credit.unchecked.default_charges': 'As comisións por impagamento',
   'client.credit.unchecked.limit_changes': 'Os cambios de límite dunha tarxeta',
-  'client.credit.unchecked.new_law': 'O que cambie coa nova lei de crédito ao consumo',
+  'client.credit.unchecked.novation':
+    'O que cambia se amplías o prazo ou o importe dun contrato anterior ao 25-01-2027',
   'client.credit.norm.in_force': 'en vigor',
   'client.credit.norm.pending_validation': 'pendente de convalidación',
   'client.credit.norm.repealed': 'derrogada o {fecha}',
@@ -7375,6 +7382,7 @@ export const gl: Translation = {
   'insurance.guide.sources': 'Fontes',
   'insurance.guide.source_lcs': 'Ley 50/1980',
   'insurance.guide.source_law22_2007': 'Ley 22/2007',
+  'insurance.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'insurance.guide.who': 'Quen está detrás',
   'insurance.guide.rules': 'Normas',
   'insurance.guide.faq': 'Preguntas frecuentes',
@@ -7390,7 +7398,7 @@ export const gl: Translation = {
     'Que consecuencia ten un aviso que chega tarde non se di aquí: non se atopou nunha fonte oficial. E se o único que cambia é a prima, non se afirma se iso conta como modificación do contrato para estes efectos.',
   'insurance.guide.withdrawal.title': 'Desistir dun seguro contratado a distancia',
   'insurance.guide.withdrawal.p1':
-    'Se contrataches o seguro por internet ou por teléfono sen ver a ninguén, tes 14 días naturais para desistir, desde que o contrataches ou, se recibiches as condicións do contrato despois, desde ese día (art. 10.1 da Ley 22/2007).',
+    'Se contrataches o seguro por internet ou por teléfono sen ver a ninguén, tes 14 días naturais para desistir, desde que o contrataches ou, se recibiches as condicións do contrato despois, desde ese día (art. 10.1 da Ley 22/2007). Nos contratados desde o 25-01-2027 dío o art. 108 ter da Ley General para la Defensa de los Consumidores y Usuarios, co mesmo prazo: se non che dan as condicións, acaba aos 12 meses e 14 días, salvo que non te informasen de que podías desistir.',
   'insurance.guide.withdrawal.p2':
     'A lei deixa fóra os seguros cos que cumpres unha obriga de asegurarte, como o seguro obrigatorio do coche. Un seguro de fogar que che pide a túa hipoteca tamén cumpre unha (art. 8 da Ley 2/1981). A lei non aclara se se pode desistir só das coberturas voluntarias desas pólizas: nesos casos a revisión non dá unha data.',
   'insurance.guide.proportional.title': 'Asegurar por menos ou por máis do que vale',
@@ -7413,7 +7421,7 @@ export const gl: Translation = {
     'A aseguradora ten que comunicarche calquera modificación do contrato con polo menos dous meses de antelación ao final do período en curso (art. 22.3 da Ley de Contrato de Seguro). Que consecuencia ten un aviso que chega tarde non se di aquí: non se atopou nunha fonte oficial.',
   'insurance.faq.withdrawal': 'Podo desistir dun seguro contratado por internet?',
   'insurance.faq.withdrawal_answer':
-    'Se o contrataches por internet ou por teléfono sen ver a ninguén, tes 14 días naturais desde que o contrataches ou, se recibiches as condicións do contrato despois, desde ese día; nos seguros de vida son 30 días (art. 10.1 da Ley 22/2007). Non vale para os seguros cos que cumpres unha obriga de asegurarte, como o seguro obrigatorio do coche.',
+    'Se o contrataches por internet ou por teléfono sen ver a ninguén, tes 14 días naturais desde que o contrataches ou, se recibiches as condicións do contrato despois, desde ese día; nos seguros de vida son 30 días (art. 10.1 da Ley 22/2007). Non vale para os seguros cos que cumpres unha obriga de asegurarte, como o seguro obrigatorio do coche. Nos contratados desde o 25-01-2027, os 14 días están no art. 108 ter da Ley General para la Defensa de los Consumidores y Usuarios.',
   'insurance.faq.proportional_rule': 'Que pasa se aseguro a miña casa por menos do que vale?',
   'insurance.faq.proportional_rule_answer':
     'A aseguradora paga o dano na mesma proporción que hai entre a suma asegurada e o que vale o asegurado, agás que a póliza o exclúa (art. 30 da Ley de Contrato de Seguro). Por exemplo, unha vivenda que vale 200.000 € asegurada por 150.000 €: ante un dano de 20.000 €, a aseguradora paga 15.000 €.',

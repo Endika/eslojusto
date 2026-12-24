@@ -89,8 +89,8 @@ const asExpected = (r: CreditReview): ExpectedCreditReview => ({
 const DEPS = { norms: CREDIT_NORMS, sources: CREDIT_SOURCES, rates: RATES_TO_AUGUST };
 
 describe('the synthetic bank of credit packs', () => {
-  it('holds 24 cases', () => {
-    expect(CASES).toHaveLength(24);
+  it('holds 26 cases', () => {
+    expect(CASES).toHaveLength(26);
   });
 
   it('answers only about mentions art. 16.2 LCC lists', () => {

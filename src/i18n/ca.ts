@@ -654,9 +654,10 @@ export const ca: Translation = {
     'La data de baixa d’aquest contracte és anterior a la d’alta',
   'client.error.other_contract_ends_after_this_one':
     'La data de baixa d’aquest contracte és posterior a la del contracte que estàs revisant',
-  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007',
+  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007 · Real Decreto-ley 44/2026',
   'home.mortgage_citation': 'Ley 5/2019 de crédito inmobiliario · Ley 41/2007',
-  'home.credit_citation': 'Ley 16/2011 de crédito al consumo · tipus mitjans del Banco de España',
+  'home.credit_citation':
+    'Ley 16/2011 i Real Decreto-ley 44/2026 de crédito al consumo · tipus mitjans del Banco de España',
   'home.rent_citation': 'Ley de Arrendamientos Urbanos · Ley 12/2023 · IRAV i IPC de l’INE',
   'home.beta': 'Beta',
   'home.contract_citation': 'Estatuto de los Trabajadores · SMI 2026 · RD 723/2026',
@@ -1308,7 +1309,7 @@ export const ca: Translation = {
   'footer.note_insurance':
     'eslojusto.es informa sobre els teus drets i no fa assessorament. Les dates segueixen la Ley de Contrato de Seguro (Ley 50/1980) i la Ley 22/2007, de comercialització a distància de serveis financers.',
   'footer.note_credit':
-    'eslojusto.es informa sobre els teus drets i no fa assessorament. Les xifres segueixen la Ley 16/2011, de contractes de crèdit al consum, i els tipus mitjans que publica el Banco de España.',
+    'eslojusto.es informa sobre els teus drets i no fa assessorament. Les xifres segueixen la Ley 16/2011 i el Real Decreto-ley 44/2026, de contractes de crèdit al consum, i els tipus mitjans que publica el Banco de España.',
   'footer.note_bills':
     'eslojusto.es informa sobre els teus drets i no fa assessorament. Les xifres segueixen les taules oficials de 2026 de la llum, el Real Decreto 88/2026, la Ley 11/2022 i el text refós de consumidors (texto refundido de consumidores).',
   'footer.note_mortgage':
@@ -1494,7 +1495,7 @@ export const ca: Translation = {
     'El mateix que a la quitança amb cadascun dels seus fulls, del tipus de crèdit al resultat: que obres cadascun, quant trigues en trams i si tornes enrere. Si una dada no s’accepta, el nom del camp i quina comprovació no ha passat, per exemple «quan el vas contractar», mai el que vas escriure. Quina pregunta freqüent obres.',
   'privacy.credit.tracked_scope': 'Si el teu crèdit queda fora de la revisió',
   'privacy.credit.tracked_scope_what':
-    'El motiu, d’una llista tancada: una hipoteca, un rènting sense compra, un crèdit per a un negoci, menys de 200 € o un contracte anterior al 25-09-2011.',
+    'El motiu, d’una llista tancada: una hipoteca, un rènting sense compra, un crèdit per a un negoci, menys de 200 €, més de 100.000 € o un contracte anterior al 25-09-2011.',
   'privacy.credit.tracked_review': 'En revisar el teu crèdit',
   'privacy.credit.tracked_review_what':
     'El tipus de crèdit (préstec personal, de cotxe o targeta revolving) i el tram d’anys en què el vas contractar (abans de 2011, de 2011 a 2015, de 2016 a 2020 o des de 2021). De cada partida (la TAE, la compensació per retornar-lo abans, el descompte del concessionari i el desistiment), el seu resultat en un codi; de la comparació amb el tipus mitjà, la seva franja i si es va comparar la TAE que surt de les xifres o la del contracte. Si se t’ha ofert el passi i si veus el resultat amb el detall. Quantes vegades revises i quant trigues, en trams. Mai un import, un tipus d’interès, una data ni el nom del prestador.',
@@ -1511,7 +1512,7 @@ export const ca: Translation = {
     'La lectura dels documents del crèdit no envia cap avís. En descarregar, si és l’informe, la carta per demanar la informació del crèdit o la de la compensació per retornar-lo abans i, d’una carta, si n’has omplert cap, algunes o totes les dades, mai quines. Mai res del que diuen els documents ni del que escrius a les cartes.',
   'legal_notice.credit': 'La revisió de la TAE i els terminis del teu crèdit',
   'legal_notice.credit.does':
-    'Torna a calcular la TAE d’un préstec personal, un finançament de cotxe o una targeta revolving amb les xifres del seu contracte, com fixa la Ley 16/2011; compara aquesta TAE amb el tipus mitjà que publica el Banco de España per al mes del contracte; comprova si el que s’ha cobrat per retornar-lo abans passa del límit de l’art. 30 i calcula el termini per desistir. Cada resultat porta la norma, el criteri o la dada oficial d’on surt.',
+    'Torna a calcular la TAE d’un préstec personal, un finançament de cotxe o una targeta revolving amb les xifres del seu contracte, com fixa la llei (la Ley 16/2011 o, en els contractes subscrits des del 25-01-2027, el Real Decreto-ley 44/2026); compara aquesta TAE amb el tipus mitjà que publica el Banco de España per al mes del contracte; comprova si el que s’ha cobrat per retornar-lo abans passa del límit de la llei i calcula el termini per desistir. Cada resultat porta la norma, el criteri o la dada oficial d’on surt.',
   'legal_notice.credit.does_not':
     'No valora la transparència de les clàusules ni qualifica el teu tipus d’interès: la comparació amb el tipus mitjà és una referència, amb la seva font, i un jutge valora a més les circumstàncies del cas. No calcula cap import per aquesta comparació ni enllaça a despatxos. No demana nom, DNI ni número de compte. Informa sobre la llei i no és assessorament jurídic.',
   'legal_notice.credit.beta':
@@ -6237,6 +6238,7 @@ export const ca: Translation = {
     'Què és la TAE, què ha de dir el teu contracte, quant de temps tens per desistir i què et poden cobrar si el retornes abans, amb la norma d’on surt cada cosa. I què és el tipus mitjà del Banco de España amb què es compara el teu interès.',
   'credit.guide.sources': 'Fonts',
   'credit.guide.source_lcc': 'Ley 16/2011',
+  'credit.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'credit.guide.source_bde': 'Banco de España, quadre 19.4',
   'credit.guide.who': 'Qui hi ha al darrere',
   'credit.guide.rules': 'Normes i criteris',
@@ -6285,7 +6287,11 @@ export const ca: Translation = {
     'Per calcular-ne la TAE, la llei suposa que disposes de tot el límit i el retornes en un any, en 12 quotes (annex I, part II). L’ordre de transparència bancària preveu que una targeta revolving informi almenys cada trimestre del que es deu, el tipus, la quota i quan i per quant acabaries de pagar-la (art. 33 quinquies), i que, si ho demanes, et donin en 5 dies hàbils el que s’ha pagat i el que es deu, amb el seu desglossament, i un quadre d’amortització (art. 33 sexies); no s’ha comprovat a quines entitats i contractes anteriors arriba.',
   'credit.guide.law_change.title': 'La llei canvia el 25-01-2027',
   'credit.guide.law_change.p1':
-    'El Real Decreto-ley 44/2026, de contractes de crèdits al consum, ja està publicat i convalidat. Entra en vigor el 25-01-2027 i substitueix la Ley 16/2011 en els contractes subscrits des d’aquest dia; als anteriors no se’ls aplica, tret del que diuen les seves disposicions transitòries. Des del 25-02-2027, els contractes nous tenen un topall general del 22 % TAE fins que s’aprovi el reglament, i, des de la primera liquidació posterior a aquesta data, l’interès anual de les targetes i línies de crèdit sense data de fi que ja tinguis no podrà passar del 22 %, tret que el prestador les cancel·li. La revisió aplica la Ley 16/2011 als contractes subscrits des del 25-09-2011, quan va entrar en vigor (disposició final setena i disposició transitòria).',
+    'El Real Decreto-ley 44/2026, de contractes de crèdits al consum, ja està publicat i convalidat. Entra en vigor el 25-01-2027 i substitueix la Ley 16/2011 en els contractes subscrits des d’aquest dia; als anteriors no se’ls aplica, tret del que diuen les seves disposicions transitòries. Des del 25-02-2027, els contractes nous tenen un topall general del 22 % TAE fins que s’aprovi el reglament, i, des de la primera liquidació posterior a aquesta data, l’interès anual de les targetes i línies de crèdit sense data de fi que ja tinguis no podrà passar del 22 %, tret que el prestador les cancel·li. La revisió aplica a cada contracte la llei de la seva data: la Ley 16/2011 als subscrits del 25-09-2011, quan va entrar en vigor, al 24-01-2027, i el Real Decreto-ley 44/2026 als posteriors. Els altres apartats citen els articles de la Ley 16/2011.',
+  'credit.guide.law_change.p2':
+    'En els contractes subscrits des del 25-01-2027, si no et donen les condicions, el termini per desistir s’acaba als 12 mesos i 14 dies, tret que no t’informessin d’aquest dret (art. 44.2). No hi ha compensació si retornes el crèdit sencer i són menys de 500 € (art. 46.4.c), i el descompte que et tregui un concessionari compta per al mateix límit que aquesta compensació (art. 46.7). La comissió d’obertura, en el que passa de 150 €, es redueix en proporció al termini si el retornes abans (disposició addicional sisena). Els crèdits de menys de 200 € deixen d’estar exclosos i els de més de 100.000 € en queden fora, tret dels que són per reformar un habitatge sense garantia sobre un immoble (art. 4.c).',
+  'credit.guide.law_change.p3':
+    'Si un contracte passa del límit de la TAE, només es retorna el capital en els terminis acordats, amb un interès de la meitat del límit, tret que el prestador ho corregeixi abans d’una queixa (art. 75). Des del 25-01-2027, i també en els contractes anteriors, l’interès de demora no pot passar de l’interès del crèdit més 3 punts, i les despeses per un impagament han de ser les reals i constar al contracte (art. 58).',
   'credit.guide.channels.title': 'On informar-te gratis',
   'credit.guide.channels.p1':
     'Només canals oficials i gratuïts: aquesta pàgina no enllaça a despatxos ni a empreses que gestionen casos.',
@@ -6308,9 +6314,9 @@ export const ca: Translation = {
   'credit.faq.before_2011': 'I si el meu contracte és anterior al 2011?',
   'credit.faq.before_2011_answer':
     'La Ley 16/2011 s’aplica als contractes subscrits des del 25-09-2011; els anteriors els regien altres regles, que aquí no es calculen. A una targeta revolving anterior sí que se li compara la TAE amb el tipus mitjà, perquè el criteri del Tribunal Supremo no depèn de la data del contracte; si és anterior al juny de 2010, amb el 19,32 % que va prendre el tribunal per a aquests contractes.',
-  'credit.faq.new_law': 'Canviarà la llei de crèdit al consum?',
+  'credit.faq.new_law': 'Quan canvia la llei de crèdit al consum?',
   'credit.faq.new_law_answer':
-    'Sí, el 25-01-2027. Aquest dia entra en vigor el Real Decreto-ley 44/2026 per als contractes subscrits des de llavors, i des del 25-02-2027 els contractes nous tenen un topall general del 22 % TAE. La revisió aplica la Ley 16/2011.',
+    'El 25-01-2027. Aquest dia entra en vigor el Real Decreto-ley 44/2026 per als contractes subscrits des de llavors, i des del 25-02-2027 els contractes nous tenen un topall general del 22 % TAE. La revisió aplica a cada contracte la llei de la seva data.',
   'credit.faq.data': 'Què passa amb les dades que escric?',
   'credit.faq.data_answer':
     'Tot es calcula al teu dispositiu: el que escrius no en surt ni es desa. La revisió no demana el teu nom, el teu DNI ni el teu número de compte. De la teva visita només es mesura, sense galetes, per quins fulls passes i el resultat en codis d’una llista tancada, mai les teves xifres, les teves dates ni el nom del prestador.',
@@ -6784,7 +6790,7 @@ export const ca: Translation = {
   'client.credit.calculation.information.late_interest.charges':
     'Les despeses per reclamar-te aquest pagament han de ser al contracte, correspondre al que costa de veritat, cobrar-se una sola vegada per cada impagament i anunciar-se abans, amb el termini per posar-te al dia (art. 58.1).',
   'client.credit.calculation.information.law_change':
-    'La llei de crèdit al consum canvia el 25-01-2027: el Real Decreto-ley 44/2026 s’aplicarà als contractes subscrits des d’aquest dia. Aquí s’aplica la Ley 16/2011.',
+    'Als contractes subscrits des del 25-01-2027 se’ls aplica el Real Decreto-ley 44/2026. El teu és anterior: continua amb la Ley 16/2011, tret del que la nova llei aplica també als contractes d’abans.',
   'client.credit.info.contract_mentions': 'El que ha de dir el teu contracte',
   'client.credit.info.cost_cap': 'El límit del que costa un crèdit',
   'client.credit.info.linked_insurance': 'L’assegurança lligada al crèdit',
@@ -6802,7 +6808,8 @@ export const ca: Translation = {
   'client.credit.unchecked.insurance_required': 'Si una assegurança era obligatòria de debò',
   'client.credit.unchecked.default_charges': 'Les comissions per impagament',
   'client.credit.unchecked.limit_changes': 'Els canvis de límit d’una targeta',
-  'client.credit.unchecked.new_law': 'El que canviï amb la nova llei de crèdit al consum',
+  'client.credit.unchecked.novation':
+    'El que canvia si amplies el termini o l’import d’un contracte anterior al 25-01-2027',
   'client.credit.norm.in_force': 'en vigor',
   'client.credit.norm.pending_validation': 'pendent de convalidació',
   'client.credit.norm.repealed': 'derogada en data {fecha}',
@@ -7447,6 +7454,7 @@ export const ca: Translation = {
   'insurance.guide.sources': 'Fonts',
   'insurance.guide.source_lcs': 'Ley 50/1980',
   'insurance.guide.source_law22_2007': 'Ley 22/2007',
+  'insurance.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'insurance.guide.who': 'Qui hi ha al darrere',
   'insurance.guide.rules': 'Normes',
   'insurance.guide.faq': 'Preguntes freqüents',
@@ -7462,7 +7470,7 @@ export const ca: Translation = {
     'Quina conseqüència té un avís que arriba tard no es diu aquí: no s’ha trobat en una font oficial. I si l’únic que canvia és la prima, no s’afirma si això compta com a modificació del contracte a aquests efectes.',
   'insurance.guide.withdrawal.title': 'Desistir d’una assegurança contractada a distància',
   'insurance.guide.withdrawal.p1':
-    'Si vas contractar l’assegurança per internet o per telèfon sense veure ningú, tens 14 dies naturals per desistir, des que la vas contractar o, si vas rebre les condicions del contracte després, des d’aquell dia (art. 10.1 de la Ley 22/2007).',
+    'Si vas contractar l’assegurança per internet o per telèfon sense veure ningú, tens 14 dies naturals per desistir, des que la vas contractar o, si vas rebre les condicions del contracte després, des d’aquell dia (art. 10.1 de la Ley 22/2007). En les contractades des del 25-01-2027 ho diu l’art. 108 ter de la Ley General para la Defensa de los Consumidores y Usuarios, amb el mateix termini: si no et donen les condicions, s’acaba als 12 mesos i 14 dies, tret que no t’informessin que podies desistir.',
   'insurance.guide.withdrawal.p2':
     'La llei deixa fora les assegurances amb què compleixes una obligació d’assegurar-te, com l’assegurança obligatòria del cotxe. Una assegurança de la llar que et demana la teva hipoteca també en compleix una (art. 8 de la Ley 2/1981). La llei no aclareix si es pot desistir només de les cobertures voluntàries d’aquestes pòlisses: en aquests casos la revisió no dona una data.',
   'insurance.guide.proportional.title': 'Assegurar per menys o per més del que val',
@@ -7485,7 +7493,7 @@ export const ca: Translation = {
     'L’asseguradora t’ha de comunicar qualsevol modificació del contracte amb almenys dos mesos d’antelació a la fi del període en curs (art. 22.3 de la Ley de Contrato de Seguro). Quina conseqüència té un avís que arriba tard no es diu aquí: no s’ha trobat en una font oficial.',
   'insurance.faq.withdrawal': 'Puc desistir d’una assegurança contractada per internet?',
   'insurance.faq.withdrawal_answer':
-    'Si la vas contractar per internet o per telèfon sense veure ningú, tens 14 dies naturals des que la vas contractar o, si vas rebre les condicions del contracte després, des d’aquell dia; en les assegurances de vida són 30 dies (art. 10.1 de la Ley 22/2007). No serveix per a les assegurances amb què compleixes una obligació d’assegurar-te, com l’assegurança obligatòria del cotxe.',
+    'Si la vas contractar per internet o per telèfon sense veure ningú, tens 14 dies naturals des que la vas contractar o, si vas rebre les condicions del contracte després, des d’aquell dia; en les assegurances de vida són 30 dies (art. 10.1 de la Ley 22/2007). No serveix per a les assegurances amb què compleixes una obligació d’assegurar-te, com l’assegurança obligatòria del cotxe. En les contractades des del 25-01-2027, els 14 dies són a l’art. 108 ter de la Ley General para la Defensa de los Consumidores y Usuarios.',
   'insurance.faq.proportional_rule': 'Què passa si asseguro casa meva per menys del que val?',
   'insurance.faq.proportional_rule_answer':
     'L’asseguradora paga el dany en la mateixa proporció que hi ha entre la suma assegurada i el que val el bé assegurat, llevat que la pòlissa ho exclogui (art. 30 de la Ley de Contrato de Seguro). Per exemple, un habitatge que val 200.000 € assegurat per 150.000 €: davant d’un dany de 20.000 €, l’asseguradora paga 15.000 €.',

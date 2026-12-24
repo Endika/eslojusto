@@ -1,0 +1,135 @@
+{
+  "id": "revolving-card-over-the-2027-cap",
+  "description": "RDL 44/2026, third transitional provision: a card with a limit of 1.000 € at 20,50 % and an annual fee of 30,00 € has an APR of 30,12 %, over the 22 % allowed from 25-02-2027. Concluded on 01-03-2027: the withdrawal period ends on 15-03-2027 (art. 44), 5 days left.",
+  "eval": false,
+  "today": "2027-03-10",
+  "pages": [
+    {
+      "template": "credit/revolving-es",
+      "data": {
+        "contractRef": "TF-2027-000301",
+        "lenderBlock": "Ficticia Tarjetas de Prueba, E. F. C., S. A., con CIF A45678904 y domicilio en Calle de la Prueba Ficticia, 1, Madrid. Inscrita en el registro de entidades del Banco de España con un número ficticio de prueba.",
+        "borrowerName": "Persona Prestataria Ficticia O",
+        "borrowerDni": "49518505N",
+        "borrowerAddress": "Calle de la Prueba Ficticia, 17, Sevilla",
+        "iban": "ES47 2100 1555 2511 1481 4815",
+        "terms": [
+          {
+            "label": "Límite de crédito",
+            "value": "1.000,00 €"
+          },
+          {
+            "label": "Tipo deudor (TIN) anual",
+            "value": "20,50 %"
+          },
+          {
+            "label": "Tasa anual equivalente (TAE)",
+            "value": "30,12 %"
+          },
+          {
+            "label": "Cuota anual",
+            "value": "30,00 €"
+          }
+        ],
+        "paymentText": "Modalidad de pago: aplazado, con una cuota mensual del 4 % del saldo dispuesto y un mínimo de 40,00 €.",
+        "charges": [
+          {
+            "concept": "Cuota anual de mantenimiento",
+            "amount": "30,00 €",
+            "howText": "Cargada en la cuenta cada año"
+          }
+        ],
+        "chargesNote": "",
+        "withdrawalText": "La persona prestataria dispone de un plazo de catorce días naturales para desistir del contrato sin indicar el motivo, comunicándolo al prestamista en papel u otro soporte duradero.",
+        "city": "Bilbao",
+        "agreedOnText": "1 de marzo de 2027"
+      },
+      "degrade": {
+        "rotate": 0.3,
+        "shadow": 0.04,
+        "blur": 0.2,
+        "dark": 0.02,
+        "crop": 0,
+        "jpegQuality": 0.82
+      }
+    }
+  ],
+  "expected": {
+    "extraction": {
+      "outcome": "ok",
+      "fields": {
+        "agreedOn": "2027-03-01",
+        "creditLimit": 1000,
+        "nominalRate": 20.5,
+        "declaredApr": 30.12,
+        "minimumPayment": 40,
+        "minimumPaymentPercent": 4,
+        "annualFee": 30,
+        "paymentMode": "percent_of_balance"
+      },
+      "lists": {}
+    },
+    "input": {
+      "product": "revolving",
+      "purpose": "personal",
+      "secured": "none",
+      "leaseWithoutPurchase": false,
+      "agreedOn": "2027-03-01",
+      "drawnOn": "2027-03-01",
+      "principal": 1000,
+      "netDisbursed": null,
+      "nominalRate": 20.5,
+      "rateType": "fixed",
+      "declaredApr": 30.12,
+      "declaredTotalPayable": null,
+      "confirmedApr": false,
+      "instalments": null,
+      "balloon": null,
+      "charges": [],
+      "insurance": null,
+      "card": {
+        "limit": 1000,
+        "nominalRate": 20.5,
+        "annualFee": 30,
+        "minimumPayment": 40,
+        "balance": 0
+      },
+      "earlyRepayment": null,
+      "infoReceivedOn": null,
+      "infoReceived": true,
+      "mentions": {}
+    },
+    "review": {
+      "scope": {
+        "inScope": true,
+        "indicatorOnly": false
+      },
+      "items": [
+        {
+          "id": "apr",
+          "status": "matches",
+          "apr": 30.12
+        },
+        {
+          "id": "withdrawal",
+          "status": "open",
+          "lastDay": "2027-03-15",
+          "daysLeft": 5
+        }
+      ],
+      "indicator": {
+        "status": "not_published",
+        "apr": 30.12,
+        "aprOrigin": "declared",
+        "reference": null,
+        "points": null
+      },
+      "information": ["cost_cap", "contract_mentions", "revolving_info", "late_interest"],
+      "overCharged": {
+        "counted": 0,
+        "upTo": 0
+      },
+      "offerPass": false
+    }
+  }
+}

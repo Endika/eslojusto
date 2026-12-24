@@ -678,10 +678,10 @@ export const fr: Translation = {
     "La date de sortie de ce contrat est antérieure à sa date d'entrée",
   'client.error.other_contract_ends_after_this_one':
     'La date de sortie de ce contrat est postérieure à celle du contrat que vous vérifiez',
-  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007',
+  'home.insurance_citation': 'Ley de Contrato de Seguro · Ley 22/2007 · Real Decreto-ley 44/2026',
   'home.mortgage_citation': 'Ley 5/2019 sur le crédit immobilier · Ley 41/2007',
   'home.credit_citation':
-    'Ley 16/2011 sur le crédit à la consommation · taux moyens du Banco de España',
+    'Ley 16/2011 et Real Decreto-ley 44/2026 sur le crédit à la consommation · taux moyens du Banco de España',
   'home.rent_citation': "Ley de Arrendamientos Urbanos · Ley 12/2023 · IRAV et IPC de l'INE",
   'home.beta': 'Bêta',
   'home.contract_citation': 'Estatuto de los Trabajadores · SMI 2026 · RD 723/2026',
@@ -1380,7 +1380,7 @@ export const fr: Translation = {
   'footer.note_insurance':
     "eslojusto.es informe sur vos droits et ne fournit pas de conseil. Les dates suivent la Ley de Contrato de Seguro (Ley 50/1980, loi sur le contrat d'assurance) et la Ley 22/2007, sur la commercialisation à distance de services financiers.",
   'footer.note_credit':
-    'eslojusto.es informe sur vos droits et ne fournit pas de conseil. Les chiffres suivent la Ley 16/2011, sur les contrats de crédit à la consommation, et les taux moyens publiés par le Banco de España.',
+    'eslojusto.es informe sur vos droits et ne fournit pas de conseil. Les chiffres suivent la Ley 16/2011 et le Real Decreto-ley 44/2026, sur les contrats de crédit à la consommation, et les taux moyens publiés par le Banco de España.',
   'footer.note_bills':
     "eslojusto.es informe sur vos droits et ne fournit pas de conseil. Les chiffres suivent les barèmes officiels de l'électricité de 2026, le Real Decreto 88/2026, la Ley 11/2022 et le texte consolidé de protection des consommateurs (texto refundido de consumidores).",
   'footer.note_mortgage':
@@ -1568,7 +1568,7 @@ export const fr: Translation = {
     "La même chose que pour le solde de tout compte, avec chacune de ses fiches, du type de crédit au résultat\u00a0: que vous ouvrez chacune d'elles, le temps que vous y passez, par tranches, et si vous revenez en arrière. Si une donnée n'est pas acceptée, le nom du champ et la vérification qui a échoué, par exemple «\u00a0date de souscription\u00a0», jamais ce que vous avez saisi. Quelle question fréquente vous ouvrez.",
   'privacy.credit.tracked_scope': 'Si votre crédit sort du champ de la vérification',
   'privacy.credit.tracked_scope_what':
-    'Le motif, choisi dans une liste fermée\u00a0: un prêt immobilier, une location longue durée sans achat (renting), un crédit professionnel, moins de 200 € ou un contrat antérieur au 25-09-2011.',
+    'Le motif, choisi dans une liste fermée\u00a0: un prêt immobilier, une location longue durée sans achat (renting), un crédit professionnel, moins de 200 €, plus de 100 000 € ou un contrat antérieur au 25-09-2011.',
   'privacy.credit.tracked_review': 'Lors de la vérification de votre crédit',
   'privacy.credit.tracked_review_what':
     "Le type de crédit (prêt personnel, crédit auto ou carte renouvelable (revolving)) et la période de souscription (avant 2011, de 2011 à 2015, de 2016 à 2020 ou depuis 2021). Pour chaque poste (le TAEG, l'indemnité de remboursement anticipé, la remise du concessionnaire et la rétractation), son résultat sous forme de code\u00a0; pour la comparaison avec le taux moyen, sa fourchette et si l'on a comparé le TAEG calculé à partir des chiffres ou celui du contrat. Si le pass vous a été proposé et si vous voyez le résultat avec le détail. Combien de fois vous faites la vérification et le temps passé, par tranches. Jamais un montant, un taux d'intérêt, une date ni le nom du prêteur.",
@@ -1585,7 +1585,7 @@ export const fr: Translation = {
     "La lecture des documents du crédit n'envoie aucun signal. Au téléchargement, s'il s'agit du rapport, de la lettre pour demander l'information sur le crédit ou de celle sur l'indemnité de remboursement anticipé et, pour une lettre, combien de ses données vous avez remplies (aucune, certaines ou toutes), jamais lesquelles. Jamais rien de ce que contiennent les documents ni de ce que vous écrivez dans les lettres.",
   'legal_notice.credit': 'La vérification du TAEG (TAE) et des délais de votre crédit',
   'legal_notice.credit.does':
-    "Elle recalcule le TAEG d'un prêt personnel, d'un financement automobile ou d'une carte renouvelable (revolving) à partir des chiffres de son contrat, comme le prévoit la Ley 16/2011\u00a0; elle compare ce TAEG avec le taux moyen publié par le Banco de España pour le mois du contrat\u00a0; elle contrôle si ce qui a été facturé pour un remboursement anticipé dépasse le plafond de l'art. 30 et calcule le délai de rétractation. Chaque résultat indique le texte de loi, la jurisprudence ou la donnée officielle dont il provient.",
+    "Elle recalcule le TAEG d'un prêt personnel, d'un financement automobile ou d'une carte renouvelable (revolving) à partir des chiffres de son contrat, comme le prévoit la loi (la Ley 16/2011 ou, pour les contrats conclus à partir du 25-01-2027, le Real Decreto-ley 44/2026)\u00a0; elle compare ce TAEG avec le taux moyen publié par le Banco de España pour le mois du contrat\u00a0; elle contrôle si ce qui a été facturé pour un remboursement anticipé dépasse le plafond légal et calcule le délai de rétractation. Chaque résultat indique le texte de loi, la jurisprudence ou la donnée officielle dont il provient.",
   'legal_notice.credit.does_not':
     "Elle n'apprécie pas la transparence des clauses et ne qualifie pas votre taux d'intérêt\u00a0: la comparaison avec le taux moyen est une référence, avec sa source, et un juge apprécie en outre les circonstances de l'affaire. Elle ne calcule aucun montant à partir de cette comparaison et ne renvoie vers aucun cabinet. Elle ne demande ni nom, ni DNI, ni numéro de compte. Elle informe sur la loi et ne constitue pas un conseil juridique.",
   'legal_notice.credit.beta':
@@ -6452,6 +6452,7 @@ export const fr: Translation = {
     "Ce qu'est le TAEG, ce que doit indiquer votre contrat, de combien de temps vous disposez pour vous rétracter et ce que l'on peut vous facturer si vous remboursez par anticipation, avec le texte de loi dont provient chaque point. Et ce qu'est le taux moyen du Banco de España auquel votre taux est comparé.",
   'credit.guide.sources': 'Sources',
   'credit.guide.source_lcc': 'Ley 16/2011',
+  'credit.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'credit.guide.source_bde': 'Banco de España, tableau 19.4',
   'credit.guide.who': 'Qui est derrière ce site',
   'credit.guide.rules': 'Textes de loi et jurisprudence',
@@ -6500,7 +6501,11 @@ export const fr: Translation = {
     "Pour calculer son TAEG, la loi suppose que vous utilisez toute la limite de crédit et la remboursez en un an, en 12 échéances (annexe I, partie II). L'arrêté sur la transparence bancaire (orden de transparencia bancaria) prévoit qu'une carte renouvelable informe au moins chaque trimestre de ce qui est dû, du taux, de l'échéance et de la date et du montant auxquels vous finiriez de la rembourser (art. 33 quinquies), et que, sur demande, on vous communique en 5 jours ouvrables (hábiles) ce qui a été payé et ce qui est dû, avec le détail, ainsi qu'un tableau d'amortissement (art. 33 sexies)\u00a0; on n'a pas vérifié à quels établissements et à quels contrats antérieurs cela s'étend.",
   'credit.guide.law_change.title': 'La loi change le 25-01-2027',
   'credit.guide.law_change.p1':
-    "Le Real Decreto-ley 44/2026, sur les contrats de crédit à la consommation, est publié et validé par le Congrès. Il entre en vigueur le 25-01-2027 et remplace la Ley 16/2011 pour les contrats conclus à partir de ce jour\u00a0; il ne s'applique pas aux contrats antérieurs, sauf dans ce que prévoient ses dispositions transitoires. À partir du 25-02-2027, les nouveaux contrats ont un plafond général de 22 % TAE jusqu'à l'adoption du règlement, et, dès la première période de décompte suivant cette date, l'intérêt annuel des cartes et lignes de crédit sans date de fin que vous avez déjà ne pourra pas dépasser 22 %, sauf si le prêteur les résilie. La vérification applique la Ley 16/2011 aux contrats conclus depuis le 25-09-2011, date de son entrée en vigueur (disposition finale septième et disposition transitoire).",
+    "Le Real Decreto-ley 44/2026, sur les contrats de crédit à la consommation, est publié et validé par le Congrès. Il entre en vigueur le 25-01-2027 et remplace la Ley 16/2011 pour les contrats conclus à partir de ce jour\u00a0; il ne s'applique pas aux contrats antérieurs, sauf dans ce que prévoient ses dispositions transitoires. À partir du 25-02-2027, les nouveaux contrats ont un plafond général de 22 % TAE jusqu'à l'adoption du règlement, et, dès la première période de décompte suivant cette date, l'intérêt annuel des cartes et lignes de crédit sans date de fin que vous avez déjà ne pourra pas dépasser 22 %, sauf si le prêteur les résilie. La vérification applique à chaque contrat la loi de sa date\u00a0: la Ley 16/2011 à ceux conclus du 25-09-2011, date de son entrée en vigueur, au 24-01-2027, et le Real Decreto-ley 44/2026 aux suivants. Les autres sections citent les articles de la Ley 16/2011.",
+  'credit.guide.law_change.p2':
+    "Pour les contrats conclus à partir du 25-01-2027, si l'on ne vous remet pas les conditions, le délai de rétractation prend fin au bout de 12 mois et 14 jours, sauf si l'on ne vous a pas informé de ce droit (art. 44.2). Aucune indemnité n'est due si vous remboursez tout le crédit et qu'il s'agit de moins de 500 € (art. 46.4.c), et la remise qu'un concessionnaire vous retire compte dans le même plafond que cette indemnité (art. 46.7). La part de la commission d'ouverture au-delà de 150 € est réduite en proportion de la durée en cas de remboursement anticipé (disposición adicional sexta). Les crédits de moins de 200 € ne sont plus exclus et ceux de plus de 100 000 € le sont, sauf pour rénover un logement sans garantie immobilière (art. 4.c).",
+  'credit.guide.law_change.p3':
+    "Si un contrat dépasse le plafond du TAEG, seul le capital est remboursé aux échéances convenues, avec un intérêt de la moitié du plafond, sauf si le prêteur le corrige avant une réclamation (art. 75). À partir du 25-01-2027, et aussi pour les contrats antérieurs, les intérêts de retard ne peuvent pas dépasser le taux du crédit plus 3 points, et les frais d'impayé doivent être les frais réels et figurer au contrat (art. 58).",
   'credit.guide.channels.title': 'Où vous informer gratuitement',
   'credit.guide.channels.p1':
     'Uniquement des canaux officiels et gratuits\u00a0: cette page ne renvoie ni à des cabinets ni à des entreprises qui gèrent des dossiers.',
@@ -6525,9 +6530,9 @@ export const fr: Translation = {
   'credit.faq.before_2011': 'Et si mon contrat est antérieur à 2011\u00a0?',
   'credit.faq.before_2011_answer':
     "La Ley 16/2011 s'applique aux contrats conclus depuis le 25-09-2011\u00a0; les contrats antérieurs relevaient d'autres règles, qui ne sont pas calculées ici. Pour une carte renouvelable antérieure, le TAEG est tout de même comparé au taux moyen, car le critère de la Cour suprême ne dépend pas de la date du contrat\u00a0; si elle est antérieure à juin 2010, avec les 19,32 % retenus par la Cour pour ces contrats.",
-  'credit.faq.new_law': 'La loi sur le crédit à la consommation va-t-elle changer\u00a0?',
+  'credit.faq.new_law': 'Quand la loi sur le crédit à la consommation change-t-elle\u00a0?',
   'credit.faq.new_law_answer':
-    'Oui, le 25-01-2027. Ce jour-là, le Real Decreto-ley 44/2026 entre en vigueur pour les contrats conclus à partir de cette date, et à partir du 25-02-2027 les nouveaux contrats ont un plafond général de 22 % TAE. La vérification applique la Ley 16/2011.',
+    'Le 25-01-2027. Ce jour-là, le Real Decreto-ley 44/2026 entre en vigueur pour les contrats conclus à partir de cette date, et à partir du 25-02-2027 les nouveaux contrats ont un plafond général de 22 % TAE. La vérification applique à chaque contrat la loi de sa date.',
   'credit.faq.data': 'Que deviennent les données que je saisis\u00a0?',
   'credit.faq.data_answer':
     "Tout est calculé sur votre appareil\u00a0: ce que vous saisissez n'en sort pas et n'est pas conservé. La vérification ne demande ni votre nom, ni votre DNI, ni votre numéro de compte. De votre visite, seuls sont mesurés, sans cookies, les fiches par lesquelles vous passez et le résultat sous forme de codes d'une liste fermée, jamais vos chiffres, vos dates ni le nom du prêteur.",
@@ -7013,7 +7018,7 @@ export const fr: Translation = {
   'client.credit.calculation.information.late_interest.charges':
     "Les frais de réclamation de ce paiement doivent figurer au contrat, correspondre au coût réel, n'être facturés qu'une fois par impayé et être annoncés à l'avance, avec le délai pour régulariser (art. 58.1).",
   'client.credit.calculation.information.law_change':
-    "La loi sur le crédit à la consommation change le 25-01-2027\u00a0: le Real Decreto-ley 44/2026 s'appliquera aux contrats conclus à partir de ce jour. C'est la Ley 16/2011 qui est appliquée ici.",
+    "Le Real Decreto-ley 44/2026 s'applique aux contrats conclus à partir du 25-01-2027. Le vôtre est antérieur\u00a0: il reste soumis à la Ley 16/2011, sauf pour ce que la nouvelle loi applique aussi aux contrats d'avant.",
   'client.credit.info.contract_mentions': 'Ce que doit indiquer votre contrat',
   'client.credit.info.cost_cap': "Le plafond du coût d'un crédit",
   'client.credit.info.linked_insurance': "L'assurance liée au crédit",
@@ -7031,8 +7036,8 @@ export const fr: Translation = {
   'client.credit.unchecked.insurance_required': 'Si une assurance était réellement obligatoire',
   'client.credit.unchecked.default_charges': "Les commissions en cas d'impayé",
   'client.credit.unchecked.limit_changes': "Les modifications de la limite de crédit d'une carte",
-  'client.credit.unchecked.new_law':
-    'Ce que changera la nouvelle loi sur le crédit à la consommation',
+  'client.credit.unchecked.novation':
+    "Ce qui change si vous prolongez la durée ou augmentez le montant d'un contrat antérieur au 25-01-2027",
   'client.credit.norm.in_force': 'en vigueur',
   'client.credit.norm.pending_validation':
     'en attente de validation par le Congrès (convalidación)',
@@ -7694,6 +7699,7 @@ export const fr: Translation = {
   'insurance.guide.sources': 'Sources',
   'insurance.guide.source_lcs': 'Ley 50/1980',
   'insurance.guide.source_law22_2007': 'Ley 22/2007',
+  'insurance.guide.source_rdl44': 'Real Decreto-ley 44/2026',
   'insurance.guide.who': 'Qui est derrière ce site',
   'insurance.guide.rules': 'Textes de loi',
   'insurance.guide.faq': 'Questions fréquentes',
@@ -7709,7 +7715,7 @@ export const fr: Translation = {
     "Les conséquences d'un avis arrivé en retard ne sont pas indiquées ici\u00a0: elles n'ont pas été trouvées dans une source officielle. Et si seule la prime change, on ne se prononce pas sur le fait que cela compte ou non comme une modification du contrat à cet égard.",
   'insurance.guide.withdrawal.title': "Se rétracter d'une assurance souscrite à distance",
   'insurance.guide.withdrawal.p1':
-    "Si vous avez souscrit l'assurance par internet ou par téléphone sans rencontrer personne, vous disposez de 14 jours calendaires pour vous rétracter, à compter de la souscription ou, si vous avez reçu les conditions du contrat plus tard, à compter de ce jour-là (art. 10.1 de la Ley 22/2007).",
+    "Si vous avez souscrit l'assurance par internet ou par téléphone sans rencontrer personne, vous disposez de 14 jours calendaires pour vous rétracter, à compter de la souscription ou, si vous avez reçu les conditions du contrat plus tard, à compter de ce jour-là (art. 10.1 de la Ley 22/2007). Pour celles souscrites à partir du 25-01-2027, c'est l'art. 108 ter de la Ley General para la Defensa de los Consumidores y Usuarios qui le prévoit, avec le même délai\u00a0: si l'on ne vous remet pas les conditions, il prend fin au bout de 12 mois et 14 jours, sauf si l'on ne vous a pas informé que vous pouviez vous rétracter.",
   'insurance.guide.withdrawal.p2':
     "La loi exclut les assurances par lesquelles vous remplissez une obligation de vous assurer, comme l'assurance automobile obligatoire. Une assurance habitation exigée par votre prêt immobilier en remplit une aussi (art. 8 de la Ley 2/1981). La loi ne précise pas s'il est possible de se rétracter uniquement des garanties facultatives de ces contrats\u00a0: dans ces cas, la vérification ne donne pas de date.",
   'insurance.guide.proportional.title': 'Assurer pour moins ou pour plus que la valeur',
@@ -7734,7 +7740,7 @@ export const fr: Translation = {
     "L'assureur doit vous notifier toute modification du contrat au moins deux mois avant la fin de la période en cours (art. 22.3 de la Ley de Contrato de Seguro). Les conséquences d'un avis arrivé en retard ne sont pas indiquées ici\u00a0: elles n'ont pas été trouvées dans une source officielle.",
   'insurance.faq.withdrawal': "Puis-je me rétracter d'une assurance souscrite par internet\u00a0?",
   'insurance.faq.withdrawal_answer':
-    "Si vous l'avez souscrite par internet ou par téléphone sans rencontrer personne, vous disposez de 14 jours calendaires à compter de la souscription ou, si vous avez reçu les conditions du contrat plus tard, à compter de ce jour-là\u00a0; pour les assurances vie, le délai est de 30 jours (art. 10.1 de la Ley 22/2007). Cela ne vaut pas pour les assurances par lesquelles vous remplissez une obligation de vous assurer, comme l'assurance automobile obligatoire.",
+    "Si vous l'avez souscrite par internet ou par téléphone sans rencontrer personne, vous disposez de 14 jours calendaires à compter de la souscription ou, si vous avez reçu les conditions du contrat plus tard, à compter de ce jour-là\u00a0; pour les assurances vie, le délai est de 30 jours (art. 10.1 de la Ley 22/2007). Cela ne vaut pas pour les assurances par lesquelles vous remplissez une obligation de vous assurer, comme l'assurance automobile obligatoire. Pour celles souscrites à partir du 25-01-2027, les 14 jours figurent à l'art. 108 ter de la Ley General para la Defensa de los Consumidores y Usuarios.",
   'insurance.faq.proportional_rule':
     "Que se passe-t-il si j'assure mon logement pour moins que sa valeur\u00a0?",
   'insurance.faq.proportional_rule_answer':
