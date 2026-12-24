@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.121.1](https://github.com/Endika/eslojusto/compare/v1.121.0...v1.121.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** override css-select to 7 to clear the domutils advisories ([902ce65](https://github.com/Endika/eslojusto/commit/902ce6562ee7ba96b4fb8aa7aae9aed7e7ef9e4d))
+
 ## [1.121.0](https://github.com/Endika/eslojusto/compare/v1.120.0...v1.121.0) (2026-12-18)
 
 

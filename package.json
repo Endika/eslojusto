@@ -1,7 +1,7 @@
 {
   "name": "eslojusto",
   "type": "module",
-  "version": "1.121.0",
+  "version": "1.121.1",
   "license": "AGPL-3.0-or-later",
   "engines": {
     "node": ">=22.12.0"
