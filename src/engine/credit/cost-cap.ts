@@ -3,7 +3,7 @@ import { round2 } from '../money';
 import { creditPhrase, type CreditCalculation, type CreditPhrase } from './calculation';
 import type { NormTable } from './norms';
 import { contractLaw, ruleApplies, STATUTE_RULES, type StatuteRuleId } from './rules';
-import { aprFlows, type AprFlows, type BalloonReading } from './tae';
+import { aprFlows, nominalRateOf, type AprFlows, type BalloonReading } from './tae';
 import { BALLOON_READINGS, oneDecimal, solve } from './tae-check';
 import type { CreditInput } from './types';
 
@@ -88,7 +88,7 @@ function contractCap(input: CreditInput): CostCap {
 // A card concluded before the decree: its nominal rate is capped from the first settlement period
 // after the caps start, unless the lender cancels the card.
 function cardCap(input: CreditInput): CostCap {
-  const rate = input.card?.nominalRate ?? input.nominalRate;
+  const rate = nominalRateOf(input);
   return {
     calculation: [
       creditPhrase('information.cost_cap.card', {

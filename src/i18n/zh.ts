@@ -6323,8 +6323,12 @@ export const zh: Translation = {
     '法律列出了合同必须写明的内容，例如利率、TAE、总金额或撤回权（art. {art_menciones}）。',
   'client.credit.calculation.information.contract_mentions.missing':
     '您表示您的合同缺少其中某一项。',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    '循环信用卡的合同还必须提醒：每次结算时您偿还一部分本金，还款额可能变动，还款额越低，还清所需时间越长，支付的利息越多（art. 31.3）。',
   'client.credit.calculation.information.contract_mentions.consequences':
     '缺少其中某一项时会怎样，由 art. {art_faltas} 规定。',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    '如果缺少 TAE，利息减为法定利息（art. 74.2）。如果缺少其他信息，可根据给您造成的损害降低利息，最多降至一半，或在法定利息更高时降至法定利息（art. 74.3）。',
   'client.credit.calculation.information.linked_insurance.apr':
     '当保险是获得贷款的必要条件时，保费计入 TAE。',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -6365,6 +6369,12 @@ export const zh: Translation = {
     '欠款为{balance}，每月还款{payment}且不再消费，您需要{months}才能还清，共支付{interest}的利息。',
   'client.credit.calculation.information.card_payoff.never':
     '欠款为{balance}，每月的利息约为{interest}：每期还款{payment}的话，欠款不会减少。',
+  'client.credit.calculation.information.card_adaptation':
+    '如果您的信用卡没有到期日或自动续期，其合同必须自25-01-2027起三个月内按新法律调整。贷款人会把变更内容寄给您：如果三个月内您没有反对并继续使用信用卡，即视为接受。如果您不接受，信用卡将被取消，您按原条件偿还所欠款项，不产生额外费用（Real Decreto-ley 44/2026, disposición transitoria segunda）。',
+  'client.credit.calculation.information.late_interest.rate':
+    '如果您逾期付款，逾期利息（interés de demora）不得超过您贷款的利率加3个百分点：您的利率为{rate}，上限即为{max}。逾期利息只对已到期未付的金额收取，不计入本金（Real Decreto-ley 44/2026, art. 58.5）。',
+  'client.credit.calculation.information.late_interest.charges':
+    '催收该笔款项的费用必须在合同中载明，与实际成本相符，每次逾期只能收取一次，并须事先告知，同时说明您补缴的期限（art. 58.1）。',
   'client.credit.calculation.information.law_change':
     '消费信贷法将于25-01-2027变更：Real Decreto-ley 44/2026 将适用于自该日起签订的合同。这里适用 Ley 16/2011。',
   'client.credit.info.contract_mentions': '您的合同必须写明的内容',
@@ -6376,6 +6386,8 @@ export const zh: Translation = {
   'client.credit.info.linked_credit': '如果贷款用于某一特定购买',
   'client.credit.info.revolving_info': '您信用卡的信息',
   'client.credit.info.card_payoff': '还清信用卡需要多长时间',
+  'client.credit.info.card_adaptation': '您的信用卡与新法律',
+  'client.credit.info.late_interest': '如果您逾期付款',
   'client.credit.info.law_change': '法律将于25-01-2027变更',
   'client.credit.unchecked.clause_transparency': '您合同中的条款是否清楚、是否有效',
   'client.credit.unchecked.insurance_required': '某项保险是否确实是必要条件',

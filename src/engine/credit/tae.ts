@@ -157,10 +157,14 @@ const sameCost = (a: Cost | null, b: Cost): boolean =>
 const REVOLVING_INSTALMENTS = 12;
 const PERCENT_A_MONTH = 1_200;
 
+// The nominal rate a credit is charged at: the card's own, for a card.
+export const nominalRateOf = (input: CreditInput): number =>
+  input.card?.nominalRate ?? input.nominalRate;
+
 function revolvingFlows(input: CreditInput, options: FlowOptions): AprFlows {
   const start = input.drawnOn;
   const limit = input.card?.limit ?? input.principal;
-  const monthly = (input.card?.nominalRate ?? input.nominalRate) / PERCENT_A_MONTH;
+  const monthly = nominalRateOf(input) / PERCENT_A_MONTH;
   const flows: CashFlow[] = [{ on: start, years: 0, amount: limit }];
   const upfront = [
     input.card?.annualFee ?? 0,

@@ -6834,8 +6834,12 @@ export const uk: Translation = {
     'Закон перелічує, що має бути зазначено в договорі, наприклад процентна ставка, TAE, загальна сума або право на відмову від договору (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Ви вказали, що у вашому договорі бракує якоїсь із цих відомостей.',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    'Договір револьверної картки має також попереджати, що за кожним розрахунком ви повертаєте частину основної суми, що платіж може змінюватися і що з меншими платежами ви сплачуєте довше й більше відсотків (art. 31.3).',
   'client.credit.calculation.information.contract_mentions.consequences':
     'Що відбувається, якщо якоїсь із них бракує, визначає art. {art_faltas}.',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    'Якщо бракує TAE, відсотки зводяться до законної ставки (art. 74.2). Якщо бракує інших даних, вони можуть зменшитися залежно від завданої вам шкоди, щонайбільше до половини або до законної ставки, якщо вона вища (art. 74.3).',
   'client.credit.calculation.information.linked_insurance.apr':
     'Страховий внесок входить до TAE, якщо страхування обов’язкове для отримання кредиту.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -6876,6 +6880,12 @@ export const uk: Translation = {
     'Якщо заборгованість становить {balance} і ви сплачуєте {payment} щомісяця без нових покупок, ви погасили б її за {months} і сплатили б {interest} у вигляді відсотків.',
   'client.credit.calculation.information.card_payoff.never':
     'Якщо заборгованість становить {balance}, відсотки за місяць становлять приблизно {interest}: при платежі {payment} борг не зменшується.',
+  'client.credit.calculation.information.card_adaptation':
+    'Якщо ваша картка не має кінцевої дати або поновлюється автоматично, її договір має бути приведено у відповідність до нового закону протягом трьох місяців від 25-01-2027. Кредитор надсилає вам зміни: якщо минає три місяці без ваших заперечень і ви й далі користуєтеся карткою, вони вважаються прийнятими. Якщо ви їх не приймаєте, картку закривають, а борг ви повертаєте на попередніх умовах без додаткових витрат (Real Decreto-ley 44/2026, disposición transitoria segunda).',
+  'client.credit.calculation.information.late_interest.rate':
+    'Якщо ви прострочите платіж, відсотки за прострочення (interés de demora) не можуть перевищувати ставку вашого кредиту плюс 3 пункти: за вашої ставки {rate} це {max}. Їх нараховують лише на прострочену й несплачену суму та не додають до основної суми (Real Decreto-ley 44/2026, art. 58.5).',
+  'client.credit.calculation.information.late_interest.charges':
+    'Витрати на стягнення цього платежу мають бути передбачені договором, відповідати реальній вартості, стягуватися лише раз за кожну несплату та бути повідомлені заздалегідь, зі строком для погашення (art. 58.1).',
   'client.credit.calculation.information.law_change':
     'Закон про споживчий кредит змінюється 25-01-2027: Real Decreto-ley 44/2026 застосовуватиметься до договорів, укладених з цього дня. Тут застосовується Ley 16/2011.',
   'client.credit.info.contract_mentions': 'Що має бути зазначено у вашому договорі',
@@ -6887,6 +6897,8 @@ export const uk: Translation = {
   'client.credit.info.linked_credit': 'Якщо кредит фінансує конкретну купівлю',
   'client.credit.info.revolving_info': 'Інформація про вашу картку',
   'client.credit.info.card_payoff': 'Скільки часу знадобилося б, щоб погасити картку',
+  'client.credit.info.card_adaptation': 'Ваша картка і новий закон',
+  'client.credit.info.late_interest': 'Якщо ви прострочите платіж',
   'client.credit.info.law_change': 'Закон змінюється 25-01-2027',
   'client.credit.unchecked.clause_transparency': 'Чи умови вашого договору зрозумілі й дійсні',
   'client.credit.unchecked.insurance_required': 'Чи страхування справді було обов’язковим',

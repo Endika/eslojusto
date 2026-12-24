@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { parseDate, type CivilDate } from '../../../src/engine/date';
 import { CREDIT_NORMS } from '../../../src/engine/credit/data/norms';
-import { informationBlocks } from '../../../src/engine/credit/information';
+import { indicatorOnlyBlocks, informationBlocks } from '../../../src/engine/credit/information';
 import type { CreditInput } from '../../../src/engine/credit/types';
 import { loan, repayment, TODAY } from './input';
 
@@ -8,11 +9,90 @@ const blocks = (change: Partial<CreditInput> = {}) =>
   informationBlocks(loan(change), TODAY, CREDIT_NORMS);
 const ids = (change: Partial<CreditInput> = {}) => blocks(change).map((b) => b.id);
 
+const TODAY_2027 = parseDate('2027-06-01');
+const DECREE_DAY = parseDate('2027-01-25');
+const DAY_BEFORE = parseDate('2027-01-24');
+const inForce = (change: Partial<CreditInput> = {}, today: CivilDate = TODAY_2027) =>
+  informationBlocks(loan(change), today, CREDIT_NORMS);
+
 const card = {
   product: 'revolving' as const,
   instalments: null,
   card: { limit: 3_000, nominalRate: 24, annualFee: 0, minimumPayment: 60, balance: 3_000 },
 };
+
+describe('the blocks of RDL 44/2026', () => {
+  const find = (id: string, change: Partial<CreditInput>, today?: CivilDate) => {
+    const b = inForce(change, today).find((x) => x.id === id);
+    return b && [b.calculation, b.sources.map((s) => s.id)];
+  };
+
+  it.each([
+    ['personal_loan', DAY_BEFORE, ['consequences'], ['tae_missing', 'tae_inexact']],
+    [
+      'personal_loan',
+      DECREE_DAY,
+      ['consequences_rdl44'],
+      ['tae_missing_rdl44', 'missing_mentions'],
+    ],
+    ['revolving', DAY_BEFORE, ['consequences'], ['tae_missing', 'tae_inexact']],
+    [
+      'revolving',
+      DECREE_DAY,
+      ['revolving', 'consequences_rdl44'],
+      ['revolving_warnings', 'tae_missing_rdl44', 'missing_mentions'],
+    ],
+  ] as const)('what the contract of a %s of %s must state', (product, agreedOn, keys, rules) => {
+    const mentions = agreedOn === DECREE_DAY ? 'contract_mentions_rdl44' : 'contract_mentions';
+    expect(find('contract_mentions', { ...(product === 'revolving' && card), agreedOn })).toEqual([
+      ['', ...keys.map((k) => `.${k}`)].map((k) => ({ key: `information.contract_mentions${k}` })),
+      [mentions, ...rules],
+    ]);
+  });
+
+  it('caps the late interest at three points over the rate, on contracts of any date', () => {
+    const expected = (rate: number, max: number) => [
+      [
+        {
+          key: 'information.late_interest.rate',
+          vars: { rate: { percent: rate }, max: { percent: max } },
+        },
+        { key: 'information.late_interest.charges' },
+      ],
+      ['late_interest'],
+    ];
+    expect(find('late_interest', { nominalRate: 6.95 })).toEqual(expected(6.95, 9.95));
+    expect(find('late_interest', { agreedOn: DECREE_DAY })).toEqual(expected(12, 15));
+    expect(find('late_interest', card)).toEqual(expected(24, 27));
+    expect(find('late_interest', {}, DECREE_DAY)).toEqual(expected(12, 15));
+    expect(find('late_interest', {}, DAY_BEFORE)).toBeUndefined();
+  });
+
+  it.each([
+    ['a card from before the decree', { ...card, agreedOn: DAY_BEFORE }, TODAY_2027, true],
+    ['the day the decree starts', card, DECREE_DAY, true],
+    ['the day before', card, DAY_BEFORE, false],
+    ['a card of the decree', { ...card, agreedOn: DECREE_DAY }, TODAY_2027, false],
+    ['a loan', {}, TODAY_2027, false],
+  ])('tells how a card adapts: %s', (_, change, today, told) => {
+    expect(find('card_adaptation', change, today)).toEqual(
+      told ? [[{ key: 'information.card_adaptation' }], ['card_adaptation']] : undefined,
+    );
+  });
+
+  it('gives a card from before the 2011 law what reaches every earlier contract', () => {
+    const before = loan({ ...card, agreedOn: parseDate('2005-05-10') });
+    const idsOn = (today: CivilDate) =>
+      indicatorOnlyBlocks(before, today, CREDIT_NORMS).map((b) => b.id);
+    expect(idsOn(DAY_BEFORE)).toEqual(['card_payoff']);
+    expect(idsOn(TODAY_2027)).toEqual([
+      'cost_cap',
+      'card_payoff',
+      'card_adaptation',
+      'late_interest',
+    ]);
+  });
+});
 
 describe('information blocks', () => {
   it('always list the mentions of art. 16.2 and the change of law to come', () => {

@@ -6810,8 +6810,12 @@ export const eu: Translation = {
     'Legeak zerrendatzen du kontratuak zer esan behar duen, hala nola interes-tasa, TAEa, zenbateko osoa edo atzera egiteko eskubidea (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Adierazi duzu zure kontratuari horietakoren bat falta zaiola.',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    'Revolving txartel batenak ohartarazi behar du, gainera, likidazio bakoitzean kapitalaren zati bat itzultzen duzula, kuota alda daitekeela eta kuota txikiagoekin gehiago behar duzula ordaintzeko eta interes gehiago ordaintzen dituzula (art. 31.3).',
   'client.credit.calculation.information.contract_mentions.consequences':
     'Horietakoren bat falta bada zer gertatzen den, art. {art_faltas}ean jasotzen da.',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    'TAEa falta bada, interesak legezko interesera murrizten dira (art. 74.2). Beste datu bat falta bada, eragiten dizun kaltearen arabera jaits daitezke, gehienez erdira edo legezko interesera, hori handiagoa bada (art. 74.3).',
   'client.credit.calculation.information.linked_insurance.apr':
     'Aseguru baten prima TAEan sartzen da, asegurua kreditua lortzeko derrigorrezkoa denean.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -6852,6 +6856,12 @@ export const eu: Translation = {
     'Zorra {balance} izanik eta hilean {payment} ordainduta, erosketa berririk gabe, {months} beharko zenituzke hura ordaintzeko, eta interesetan {interest} ordainduko zenituzke.',
   'client.credit.calculation.information.card_payoff.never':
     'Zorra {balance} izanik, hileko interesak {interest} ingurukoak dira: {payment} kuotarekin, zorra ez da jaisten.',
+  'client.credit.calculation.information.card_adaptation':
+    'Zure txartelak amaiera-datarik ez badu edo berez berritzen bada, haren kontratua lege berrira egokitu behar da hiru hilabetean, 25-01-2027tik aurrera. Mailegu-emaileak aldaketak bidaltzen dizkizu: hiru hilabete igarotzen badira zu aurka agertu gabe eta txartela erabiltzen jarraitzen baduzu, onartutzat jotzen dira. Onartzen ez badituzu, txartela bertan behera geratzen da eta zor duzuna lehengo baldintzekin itzultzen duzu, kostu gehigarririk gabe (Real Decreto-ley 44/2026, disposición transitoria segunda).',
+  'client.credit.calculation.information.late_interest.rate':
+    'Ordainketa batean atzeratzen bazara, berandutze-interesak ezin du gainditu zure kredituaren interesa gehi 3 puntu: zure interesa {rate} izanik, muga {max} da. Epemugaz kanpo eta ordaindu gabe dagoenaren gainean bakarrik kobratzen da, eta ez zaio kapitalari gehitzen (Real Decreto-ley 44/2026, art. 58.5).',
+  'client.credit.calculation.information.late_interest.charges':
+    'Ordainketa hori erreklamatzeko gastuek kontratuan egon behar dute, benetan kostatzen denarekin bat etorri, ez-ordaintze bakoitzeko behin bakarrik kobratu eta aldez aurretik jakinarazi, egunean jartzeko epearekin (art. 58.1).',
   'client.credit.calculation.information.law_change':
     'Kontsumo-kredituaren legea 25-01-2027an aldatuko da: Real Decreto-ley 44/2026 egun horretatik aurrera egindako kontratuei aplikatuko zaie. Hemen Ley 16/2011 legea aplikatzen da.',
   'client.credit.info.contract_mentions': 'Zure kontratuak esan behar duena',
@@ -6863,6 +6873,8 @@ export const eu: Translation = {
   'client.credit.info.linked_credit': 'Erosketa zehatz bat finantzatzen badu',
   'client.credit.info.revolving_info': 'Zure txartelaren informazioa',
   'client.credit.info.card_payoff': 'Txartela ordaintzeko behar zenukeen denbora',
+  'client.credit.info.card_adaptation': 'Zure txartela eta lege berria',
+  'client.credit.info.late_interest': 'Ordainketa batean atzeratzen bazara',
   'client.credit.info.law_change': 'Legea 25-01-2027an aldatuko da',
   'client.credit.unchecked.clause_transparency':
     'Zure kontratuko klausulak argiak eta baliozkoak diren ala ez',

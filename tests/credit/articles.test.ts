@@ -66,6 +66,7 @@ const MONTHLY_1200 = {
 const CASES: readonly Partial<CreditInput>[] = [
   {},
   { rateType: 'variable' },
+  { declaredApr: 5 },
   { declaredApr: null, product: 'car_loan' },
   {
     earlyRepayment: repayment({
@@ -94,7 +95,17 @@ describe('the law a contract answers to', () => {
     expect(all).not.toMatch(/\{\w+\}/);
     for (const cited of ['46.2', '46.3', '46.4.a', '46.5', '46.6', '44.1', '44.4', '44.5'])
       expect(all).toContain(`art. ${cited}`);
-    for (const cited of ['31.2', '31.2.e', '31.2.j', '31.2.g', '74', '74.2', '43.4'])
+    for (const cited of [
+      '31.2',
+      '31.2.e',
+      '31.2.j',
+      '31.2.g',
+      '74.2',
+      '74.3',
+      '43.4',
+      '58.1',
+      '58.5',
+    ])
       expect(all).toContain(`art. ${cited}`);
     for (const cited of ['2.g', '39.1', '39.3']) expect(all).toContain(`art. ${cited}`);
     expect(completed('2027-01-25').review.information.map((b) => b.id)).not.toContain('law_change');

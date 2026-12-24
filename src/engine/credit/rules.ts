@@ -41,7 +41,11 @@ export type StatuteRuleId =
   | 'tae_caps'
   | 'cost_limit'
   | 'cost_limit_breach'
-  | 'card_rate_cap';
+  | 'card_rate_cap'
+  | 'missing_mentions'
+  | 'revolving_warnings'
+  | 'card_adaptation'
+  | 'late_interest';
 
 // Rules that rest on a court's criterion rather than on a norm.
 type CriterionRuleId = 'usury_indicator_revolving' | 'usury_indicator_loan';
@@ -245,6 +249,22 @@ export const STATUTE_RULES: Readonly<Record<StatuteRuleId, StatuteRule>> = {
   // 44.2: withdrawal ends 12 months and 14 days on when the terms never arrived, unless the
   // consumer was not told of the right itself.
   withdrawal_cap_12m: rdl44('withdrawal_cap_12m', 'art. 44.2', 'a4-6', RDL44_SINCE, 'date'),
+  // 74.3: any other data the contract leaves out may lower the interest, by half at most.
+  missing_mentions: rdl44('missing_mentions', 'art. 74.3', 'a7-6', RDL44_SINCE, 'info'),
+  // 31.3: what the contract of a revolving credit has to warn of.
+  revolving_warnings: rdl44('revolving_warnings', 'art. 31.3', 'a3-3', RDL44_SINCE, 'info'),
+  // Second transitional provision, 2, 4 and 5: the open-ended or extendable contracts concluded before
+  // the decree adapt to it within three months.
+  card_adaptation: rdl44(
+    'card_adaptation',
+    'disposición transitoria segunda',
+    'dt-2',
+    RDL44_SINCE,
+    'info',
+  ),
+  // 58: the default charges and interest of any contract, those from before the decree included (first
+  // transitional provision, 1).
+  late_interest: rdl44('late_interest', 'art. 58', 'a5-10', RDL44_SINCE, 'info'),
   // What the dealer takes back for a lost discount and the lender's compensation share one cap.
   dealer_discount_cap: rdl44('dealer_discount_cap', 'art. 46.7', 'a4-8', RDL44_SINCE, 'info'),
   // Sixth additional provision: an early repayment lowers the opening fee over 150 € in proportion

@@ -6960,8 +6960,12 @@ export const fr: Translation = {
     "La loi énumère ce que doit indiquer le contrat, comme le taux d'intérêt, le TAEG, le montant total ou le droit de rétractation (art. {art_menciones}).",
   'client.credit.calculation.information.contract_mentions.missing':
     "Vous avez indiqué qu'il manque l'une de ces mentions dans votre contrat.",
+  'client.credit.calculation.information.contract_mentions.revolving':
+    "Celui d'une carte revolving doit aussi avertir que vous remboursez une partie du capital à chaque arrêté, que l'échéance peut varier et qu'avec des échéances plus basses vous mettez plus de temps à payer et payez plus d'intérêts (art. 31.3).",
   'client.credit.calculation.information.contract_mentions.consequences':
     "Ce qui se passe s'il en manque une est prévu à l'art. {art_faltas}.",
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    "S'il manque le TAEG, les intérêts sont ramenés à l'intérêt légal (art. 74.2). S'il manque une autre donnée, ils peuvent baisser selon le préjudice subi, au plus de moitié ou à l'intérêt légal s'il est plus élevé (art. 74.3).",
   'client.credit.calculation.information.linked_insurance.apr':
     "La prime d'une assurance entre dans le TAEG lorsque l'assurance est obligatoire pour obtenir le crédit.",
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -7002,6 +7006,12 @@ export const fr: Translation = {
     "Avec une dette de {balance} et en payant {payment} par mois sans nouveaux achats, il vous faudrait {months} pour la rembourser et vous paieriez {interest} d'intérêts.",
   'client.credit.calculation.information.card_payoff.never':
     "Avec une dette de {balance}, les intérêts du mois sont d'environ {interest}\u00a0: avec une échéance de {payment}, la dette ne baisse pas.",
+  'client.credit.calculation.information.card_adaptation':
+    "Si votre carte n'a pas de date de fin ou se renouvelle seule, son contrat doit être adapté à la nouvelle loi dans les trois mois à compter du 25-01-2027. Le prêteur vous envoie les modifications\u00a0: si trois mois passent sans opposition de votre part et que vous continuez à utiliser la carte, elles sont considérées comme acceptées. Si vous ne les acceptez pas, la carte est résiliée et vous remboursez ce que vous devez aux conditions antérieures, sans coût supplémentaire (Real Decreto-ley 44/2026, disposición transitoria segunda).",
+  'client.credit.calculation.information.late_interest.rate':
+    "En cas de retard de paiement, les intérêts de retard (interés de demora) ne peuvent pas dépasser le taux de votre crédit plus 3 points\u00a0: avec votre taux de {rate}, {max}. Ils ne portent que sur les sommes échues et impayées et ne s'ajoutent pas au capital (Real Decreto-ley 44/2026, art. 58.5).",
+  'client.credit.calculation.information.late_interest.charges':
+    "Les frais de réclamation de ce paiement doivent figurer au contrat, correspondre au coût réel, n'être facturés qu'une fois par impayé et être annoncés à l'avance, avec le délai pour régulariser (art. 58.1).",
   'client.credit.calculation.information.law_change':
     "La loi sur le crédit à la consommation change le 25-01-2027\u00a0: le Real Decreto-ley 44/2026 s'appliquera aux contrats conclus à partir de ce jour. C'est la Ley 16/2011 qui est appliquée ici.",
   'client.credit.info.contract_mentions': 'Ce que doit indiquer votre contrat',
@@ -7013,6 +7023,8 @@ export const fr: Translation = {
   'client.credit.info.linked_credit': "S'il finance un achat précis",
   'client.credit.info.revolving_info': "L'information sur votre carte",
   'client.credit.info.card_payoff': 'Combien de temps il vous faudrait pour rembourser la carte',
+  'client.credit.info.card_adaptation': 'Votre carte et la nouvelle loi',
+  'client.credit.info.late_interest': 'En cas de retard de paiement',
   'client.credit.info.law_change': 'La loi change le 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Si les clauses de votre contrat sont claires et valables',

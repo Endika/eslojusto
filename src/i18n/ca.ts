@@ -6731,8 +6731,12 @@ export const ca: Translation = {
     'La llei enumera el que ha de dir el contracte, com el tipus d’interès, la TAE, l’import total o el dret a desistir (art. {art_menciones}).',
   'client.credit.calculation.information.contract_mentions.missing':
     'Has indicat que al teu contracte li’n falta alguna.',
+  'client.credit.calculation.information.contract_mentions.revolving':
+    'El d’una targeta revolving ha d’avisar també que en cada liquidació retornes una part del capital, que la quota pot variar i que amb quotes més baixes tardes més a pagar i pagues més interessos (art. 31.3).',
   'client.credit.calculation.information.contract_mentions.consequences':
     'El que passa si en falta alguna ho diu l’art. {art_faltas}.',
+  'client.credit.calculation.information.contract_mentions.consequences_rdl44':
+    'Si falta la TAE, els interessos es queden en l’interès legal (art. 74.2). Si falta una altra dada, poden baixar segons el perjudici que et causi, com a màxim a la meitat o a l’interès legal si és més alt (art. 74.3).',
   'client.credit.calculation.information.linked_insurance.apr':
     'La prima d’una assegurança entra en la TAE quan l’assegurança és obligatòria per obtenir el crèdit.',
   'client.credit.calculation.information.linked_insurance.withdrawal':
@@ -6773,6 +6777,12 @@ export const ca: Translation = {
     'Si deus {balance} i pagues {payment} al mes sense noves compres, trigaries {months} a pagar-ho i pagaries {interest} en interessos.',
   'client.credit.calculation.information.card_payoff.never':
     'Si deus {balance}, els interessos del mes són uns {interest}: si pagues {payment} al mes, el deute no baixa.',
+  'client.credit.calculation.information.card_adaptation':
+    'Si la teva targeta no té data de fi o es renova sola, el seu contracte s’ha d’adaptar a la nova llei en tres mesos des del 25-01-2027. El prestador t’envia els canvis: si passen tres mesos sense que t’hi oposis i continues fent servir la targeta, compten com a acceptats. Si no els acceptes, la targeta es cancel·la i retornes el que deus amb les condicions d’abans, sense cost afegit (Real Decreto-ley 44/2026, disposició transitòria segona).',
+  'client.credit.calculation.information.late_interest.rate':
+    'Si t’endarrereixes en un pagament, l’interès de demora no pot passar de l’interès del teu crèdit més 3 punts: amb el teu {rate}, el {max}. Només es cobra sobre el que ha vençut i no s’ha pagat, i no se suma al capital (Real Decreto-ley 44/2026, art. 58.5).',
+  'client.credit.calculation.information.late_interest.charges':
+    'Les despeses per reclamar-te aquest pagament han de ser al contracte, correspondre al que costa de veritat, cobrar-se una sola vegada per cada impagament i anunciar-se abans, amb el termini per posar-te al dia (art. 58.1).',
   'client.credit.calculation.information.law_change':
     'La llei de crèdit al consum canvia el 25-01-2027: el Real Decreto-ley 44/2026 s’aplicarà als contractes subscrits des d’aquest dia. Aquí s’aplica la Ley 16/2011.',
   'client.credit.info.contract_mentions': 'El que ha de dir el teu contracte',
@@ -6784,6 +6794,8 @@ export const ca: Translation = {
   'client.credit.info.linked_credit': 'Si finança una compra concreta',
   'client.credit.info.revolving_info': 'La informació de la teva targeta',
   'client.credit.info.card_payoff': 'Quant trigaries a pagar la targeta',
+  'client.credit.info.card_adaptation': 'La teva targeta i la nova llei',
+  'client.credit.info.late_interest': 'Si t’endarrereixes en un pagament',
   'client.credit.info.law_change': 'La llei canvia el 25-01-2027',
   'client.credit.unchecked.clause_transparency':
     'Si les clàusules del teu contracte són clares i vàlides',
