@@ -7558,6 +7558,10 @@ export const ar: Translation = {
   'client.insurance.calculation.withdrawal.ended': 'انتهت المهلة في {day}.',
   'client.insurance.calculation.withdrawal.not_started':
     'هي 14 يومًا تقويميًا من تاريخ استلامك شروط العقد. وبما أنك لم تستلمها بعد، لم تبدأ المهلة بعد.',
+  'client.insurance.calculation.withdrawal.limit':
+    'وفي كل الأحوال، تنتهي في {day}، بعد 12 شهرًا و14 يومًا من التعاقد، إلا إذا لم يُخبروك بأن بإمكانك العدول.',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    'انقضى الحد الأقصى البالغ 12 شهرًا و14 يومًا من التعاقد في {day}. ولا يمكنك العدول بعد ذلك إلا إذا لم يُخبروك بأن لك هذا الحق، وهذا لا يُسأل عنه هنا.',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     'يستثني القانون من حق العدول التأمينات التي تفي بها بالتزام بالتأمين، مثل التأمين الإلزامي للسيارة.',
   'client.insurance.calculation.withdrawal.voluntary_unverified':

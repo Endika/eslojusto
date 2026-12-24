@@ -33,6 +33,8 @@ export type InsurancePhraseKey =
   | 'withdrawal.days_left'
   | 'withdrawal.ended'
   | 'withdrawal.not_started'
+  | 'withdrawal.limit'
+  | 'withdrawal.limit_passed'
   | 'withdrawal.compulsory_excluded'
   | 'withdrawal.voluntary_unverified'
   | 'withdrawal.mortgage_duty'

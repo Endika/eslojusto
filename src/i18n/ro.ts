@@ -7777,6 +7777,10 @@ export const ro: Translation = {
   'client.insurance.calculation.withdrawal.ended': 'Termenul a expirat la {day}.',
   'client.insurance.calculation.withdrawal.not_started':
     'Sunt 14 zile calendaristice de la primirea condițiilor contractului. Pentru că nu le-ai primit încă, termenul nu a început încă.',
+  'client.insurance.calculation.withdrawal.limit':
+    'În orice caz, se încheie la {day}, la 12 luni și 14 zile după ce ai contractat-o, cu excepția cazului în care nu ai fost informat că te puteai retrage.',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    'Limita de 12 luni și 14 zile de când ai contractat-o a trecut la {day}. Te-ai mai putea retrage doar dacă nu ai fost informat că aveai acest drept, iar aici nu se întreabă acest lucru.',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     'Legea exclude de la dreptul de retragere asigurările prin care îndeplinești o obligație de a te asigura, cum ar fi asigurarea obligatorie a mașinii.',
   'client.insurance.calculation.withdrawal.voluntary_unverified':

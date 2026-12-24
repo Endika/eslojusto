@@ -7205,6 +7205,10 @@ export const zh: Translation = {
   'client.insurance.calculation.withdrawal.ended': '期限已于{day}届满。',
   'client.insurance.calculation.withdrawal.not_started':
     '期限为自您收到合同条款起14个自然日。由于您尚未收到，期限尚未开始。',
+  'client.insurance.calculation.withdrawal.limit':
+    '无论如何，该期限于{day}结束，即签订合同后12个月零14天，除非没有人告知您可以撤回。',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    '自签订合同起12个月零14天的最长期限已于{day}届满。只有在没有人告知您享有该权利的情况下，您才仍可撤回，而这里不询问这一点。',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     '法律将用于履行投保义务的保险排除在撤回权之外，例如汽车强制保险。',
   'client.insurance.calculation.withdrawal.voluntary_unverified':

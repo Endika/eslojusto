@@ -7794,6 +7794,10 @@ export const uk: Translation = {
   'client.insurance.calculation.withdrawal.ended': 'Строк закінчився {day}.',
   'client.insurance.calculation.withdrawal.not_started':
     'Це 14 календарних днів від дня, коли ви отримуєте умови договору. Оскільки ви їх ще не отримали, строк ще не почався.',
+  'client.insurance.calculation.withdrawal.limit':
+    'У будь-якому разі він закінчується {day}, через 12 місяців і 14 днів після укладення договору, якщо тільки вам не забули повідомити, що ви можете відмовитися.',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    'Граничний строк у 12 місяців і 14 днів від укладення договору минув {day}. Відмовитися ще можна лише тоді, якщо вам не повідомили про це право, а тут про це не запитується.',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     'Закон не поширює право на відмову від договору на страхування, яким ви виконуєте обов’язок застрахуватися, як-от обов’язкове автострахування.',
   'client.insurance.calculation.withdrawal.voluntary_unverified':

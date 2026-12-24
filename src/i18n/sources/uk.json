@@ -5497,6 +5497,8 @@
   "client.insurance.calculation.withdrawal.days_left_today": "9943c9bb4d14",
   "client.insurance.calculation.withdrawal.ended": "885b4dbb9d28",
   "client.insurance.calculation.withdrawal.not_started": "cd14034cca4c",
+  "client.insurance.calculation.withdrawal.limit": "82d32064693b",
+  "client.insurance.calculation.withdrawal.limit_passed": "76d66f67947a",
   "client.insurance.calculation.withdrawal.compulsory_excluded": "e1b029f987ab",
   "client.insurance.calculation.withdrawal.voluntary_unverified": "ecde970ae8ab",
   "client.insurance.calculation.withdrawal.mortgage_duty": "54da22c978d4",

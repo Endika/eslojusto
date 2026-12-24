@@ -4711,6 +4711,10 @@ export const es = {
   'client.insurance.calculation.withdrawal.ended': 'El plazo terminó el {day}.',
   'client.insurance.calculation.withdrawal.not_started':
     'Son 14 días naturales desde que recibes las condiciones del contrato. Como aún no las has recibido, el plazo aún no ha empezado.',
+  'client.insurance.calculation.withdrawal.limit':
+    'En cualquier caso, acaba el {day}, 12 meses y 14 días después de contratarla, salvo que no te informaran de que podías desistir.',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    'El límite de 12 meses y 14 días desde que la contrataste pasó el {day}. Solo podrías desistir aún si no te informaron de que tenías ese derecho, y eso no se pregunta aquí.',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     'La ley deja fuera del desistimiento los seguros con los que cumples una obligación de asegurarte, como el seguro obligatorio del coche.',
   'client.insurance.calculation.withdrawal.voluntary_unverified':

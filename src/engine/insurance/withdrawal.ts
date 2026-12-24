@@ -1,35 +1,64 @@
-import { addDays, compareDates, max, type CivilDate } from '../date';
+import { compareDates, max, type CivilDate } from '../date';
+import { withdrawalEnd, withdrawalLimit } from '../law/withdrawal';
 import { insurancePhrase, type InsurancePhrase } from './calculation';
 import { day, deadlineState, finding } from './deadline';
 import type { NormTable } from './norms';
-import { ruleApplies } from './rules';
+import { governing, ruleApplies, type InsuranceRuleId } from './rules';
 import type { Finding, InsuranceInput } from './types';
 
-// Art. 10.1 Ley 22/2007: fourteen calendar days, the first day left out (Código Civil, art. 5.1).
-const WITHDRAWAL_DAYS = 14;
+// The withdrawal and its exclusion, in the law the policy answers to.
+interface Rules {
+  readonly withdrawal: InsuranceRuleId;
+  readonly excluded: InsuranceRuleId;
+}
+
+// Where the period of a policy stands while its terms have not arrived, or arrived after the period
+// had ended for lack of them. Whether the person was told of the right is not asked, so a limit
+// gone by closes nothing.
+function withoutTerms(limit: CivilDate | null, today: CivilDate, norms: NormTable, rules: Rules) {
+  const waiting = insurancePhrase('withdrawal.not_started');
+  if (limit === null)
+    return finding('distance_withdrawal', 'not_started', [waiting], [rules.withdrawal], norms);
+  const cited = [rules.withdrawal, 'distance_withdrawal_limit'] as const;
+  const on = { day: day(limit) };
+  return compareDates(today, limit) > 0
+    ? finding(
+        'distance_withdrawal',
+        'review_it',
+        [insurancePhrase('withdrawal.limit_passed', on)],
+        cited,
+        norms,
+      )
+    : finding(
+        'distance_withdrawal',
+        'not_started',
+        [waiting, insurancePhrase('withdrawal.limit', on)],
+        cited,
+        norms,
+      );
+}
 
 // The withdrawal period of a home policy, or of a motor policy's voluntary covers, concluded at a
-// distance. It runs from the conclusion or, if later, from the day the contract terms and the
-// information of art. 7.1 arrive (art. 10.1), which the policy brings.
+// distance. It runs from the conclusion or, if later, from the day the contract terms and their
+// information arrive (arts. 10.1 Ley 22/2007 and 108 ter.1 TRLGDCU), which the policy brings.
 function withdrawalWindow(
   input: InsuranceInput,
   concludedOn: CivilDate,
   today: CivilDate,
   norms: NormTable,
+  rules: Rules,
 ): Finding {
-  if (input.policyReceived === false)
-    return finding(
-      'distance_withdrawal',
-      'not_started',
-      [insurancePhrase('withdrawal.not_started')],
-      ['distance_withdrawal'],
-      norms,
-    );
+  const received = input.policyReceivedOn;
+  const limit = ruleApplies('distance_withdrawal_limit', concludedOn, norms)
+    ? withdrawalLimit(concludedOn)
+    : null;
+  const arrivedLate = limit !== null && received !== null && compareDates(received, limit) > 0;
+  if (input.policyReceived === false || arrivedLate)
+    return withoutTerms(limit, today, norms, rules);
   // The later of the conclusion and the receipt of the terms; without a day of receipt, the
   // conclusion, which gives the earlier end.
-  const received = input.policyReceivedOn;
   const start = received === null ? concludedOn : max(concludedOn, received);
-  const lastDay = addDays(start, WITHDRAWAL_DAYS);
+  const lastDay = withdrawalEnd(start);
   const state = deadlineState(lastDay, today, {
     open: 'withdrawal.days_left',
     ended: 'withdrawal.ended',
@@ -46,7 +75,7 @@ function withdrawalWindow(
       ...state.calculation,
       ...(received === null ? [insurancePhrase('withdrawal.receipt_unknown')] : []),
     ],
-    ['distance_withdrawal'],
+    [rules.withdrawal],
     norms,
     { lastDay, today },
   );
@@ -61,13 +90,19 @@ export function distanceWithdrawal(
   norms: NormTable,
 ): readonly Finding[] {
   const id = 'distance_withdrawal';
+  // A policy with no day of conclusion is read under the law of today.
+  const law = input.concludedOn ?? today;
+  const rules: Rules = {
+    withdrawal: governing('distance_withdrawal', law, norms),
+    excluded: governing('distance_withdrawal_excluded', law, norms),
+  };
   if (input.distance === false)
     return [
       finding(
         id,
         'not_applicable',
         [insurancePhrase('withdrawal.not_distance')],
-        ['distance_withdrawal'],
+        [rules.withdrawal],
         norms,
       ),
     ];
@@ -77,51 +112,46 @@ export function distanceWithdrawal(
         id,
         'review_it',
         [insurancePhrase('withdrawal.channel_unknown')],
-        ['distance_withdrawal'],
+        [rules.withdrawal],
         norms,
       ),
     ];
   const concludedOn = input.concludedOn;
   if (concludedOn === null)
     return [
-      finding(
-        id,
-        'not_entered',
-        [insurancePhrase('item.not_entered')],
-        ['distance_withdrawal'],
-        norms,
-      ),
+      finding(id, 'not_entered', [insurancePhrase('item.not_entered')], [rules.withdrawal], norms),
     ];
-  if (!ruleApplies('distance_withdrawal', concludedOn, norms))
+  if (!ruleApplies(rules.withdrawal, concludedOn, norms))
     return [
       finding(
         id,
         'not_applicable',
         [insurancePhrase('withdrawal.before_law')],
-        ['distance_withdrawal'],
+        [rules.withdrawal],
         norms,
       ),
     ];
   // A mortgage requires insuring the home against damage (art. 8 Ley 2/1981), so the policy meets a
-  // duty to insure and may be excluded (art. 10.2.b.4.º); whether the whole policy or only that cover
-  // is not settled, so it is left to review, with no date.
+  // duty to insure and may be excluded (arts. 10.2.b.4.º Ley 22/2007 and 108 ter.2.b.4.º TRLGDCU);
+  // whether the whole policy or only that cover is not settled, so it is left to review, with no
+  // date.
   if (input.line === 'home' && input.mortgageRequired !== false)
     return [
       finding(
         id,
         'review_it',
         [insurancePhrase('withdrawal.mortgage_duty')],
-        ['distance_withdrawal', 'distance_withdrawal_excluded'],
+        [rules.withdrawal, rules.excluded],
         norms,
       ),
     ];
-  if (input.line !== 'car') return [withdrawalWindow(input, concludedOn, today, norms)];
+  if (input.line !== 'car') return [withdrawalWindow(input, concludedOn, today, norms, rules)];
 
   const compulsory = finding(
     'distance_withdrawal_compulsory',
     'not_applicable',
     [insurancePhrase('withdrawal.compulsory_excluded')],
-    ['distance_withdrawal_excluded'],
+    [rules.excluded],
     norms,
   );
   if (input.carCover === 'compulsory_only') return [compulsory];
@@ -131,7 +161,7 @@ export function distanceWithdrawal(
       'distance_withdrawal_voluntary',
       'review_it',
       [insurancePhrase('withdrawal.voluntary_unverified')],
-      ['distance_withdrawal', 'distance_withdrawal_excluded'],
+      [rules.withdrawal, rules.excluded],
       norms,
     ),
   ];

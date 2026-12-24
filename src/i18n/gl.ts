@@ -7602,6 +7602,10 @@ export const gl: Translation = {
   'client.insurance.calculation.withdrawal.ended': 'O prazo rematou o {day}.',
   'client.insurance.calculation.withdrawal.not_started':
     'Son 14 días naturais desde que recibes as condicións do contrato. Como aínda non as recibiches, o prazo aínda non empezou.',
+  'client.insurance.calculation.withdrawal.limit':
+    'En calquera caso, acaba o {day}, 12 meses e 14 días despois de contratala, salvo que non te informasen de que podías desistir.',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    'O límite de 12 meses e 14 días desde que a contrataches pasou o {day}. Só poderías desistir aínda se non te informaron de que tiñas ese dereito, e iso non se pregunta aquí.',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     'A lei deixa fóra da desistencia os seguros cos que cumpres unha obriga de asegurarte, como o seguro obrigatorio do coche.',
   'client.insurance.calculation.withdrawal.voluntary_unverified':

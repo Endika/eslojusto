@@ -32,7 +32,8 @@ export interface InsuranceInput {
   readonly distance: boolean | null;
   readonly concludedOn: CivilDate | null;
   // False while the policy has not been received; a null day counts from the conclusion. For the
-  // withdrawal period it stands for the receipt of the contract terms (art. 10.1 Ley 22/2007).
+  // withdrawal period it stands for the receipt of the contract terms (arts. 10.1 Ley 22/2007
+  // and 108 ter.1 TRLGDCU).
   readonly policyReceived: boolean | null;
   readonly policyReceivedOn: CivilDate | null;
 }

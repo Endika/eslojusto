@@ -7680,6 +7680,10 @@ export const ca: Translation = {
   'client.insurance.calculation.withdrawal.ended': 'El termini va acabar el dia {day}.',
   'client.insurance.calculation.withdrawal.not_started':
     'Són 14 dies naturals des que reps les condicions del contracte. Com que encara no les has rebut, el termini encara no ha començat.',
+  'client.insurance.calculation.withdrawal.limit':
+    'En qualsevol cas, s’acaba el {day}, 12 mesos i 14 dies després de contractar-la, tret que no t’informessin que podies desistir.',
+  'client.insurance.calculation.withdrawal.limit_passed':
+    'El límit de 12 mesos i 14 dies des que la vas contractar va passar el {day}. Només podries desistir encara si no et van informar que tenies aquest dret, i això aquí no es pregunta.',
   'client.insurance.calculation.withdrawal.compulsory_excluded':
     'La llei deixa fora del desistiment les assegurances amb què compleixes una obligació d’assegurar-te, com l’assegurança obligatòria del cotxe.',
   'client.insurance.calculation.withdrawal.voluntary_unverified':
