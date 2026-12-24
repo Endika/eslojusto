@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { parseDate } from '../../../src/engine/date';
+import { addMonthsClamped, parseDate } from '../../../src/engine/date';
 import { CREDIT_NORMS } from '../../../src/engine/credit/data/norms';
 import type { CreditFinding, CreditItem } from '../../../src/engine/credit/finding';
 import { checkApr, oneDecimal, roundTo } from '../../../src/engine/credit/tae-check';
-import type { CreditInput } from '../../../src/engine/credit/types';
+import type { CreditInput, Instalments } from '../../../src/engine/credit/types';
 import { loan } from './input';
+
+type RegularPlan = Extract<Instalments, { readonly kind: 'regular' }>;
 
 const only = (item: CreditItem): CreditFinding => {
   if (item.kind !== 'single') throw new Error('expected a single reading');
@@ -58,6 +60,29 @@ describe('item 1: the APR against the one the contract states', () => {
     ]);
     expect(articles(f)).toEqual(['a32', 'a21']);
     expect(f.sources.map((s) => s.citation)).toContainEqual(expect.stringContaining('art. 21.4'));
+  });
+
+  it.each([
+    ['2027-01-24', 'apr.contract_lower', ['tae_formula', 'tae_inexact']],
+    ['2027-01-25', 'apr.contract_lower_rdl44', ['tae_formula', 'tae_inexact_rdl44']],
+  ])('words a lower stated APR by the law of a contract of %s', (day, key, rules) => {
+    const on = parseDate(day);
+    const dated = (change: Partial<CreditInput>) =>
+      check({
+        agreedOn: on,
+        drawnOn: on,
+        instalments: {
+          ...(loan().instalments as RegularPlan),
+          firstDueOn: addMonthsClamped(on, 1),
+        },
+        ...change,
+      });
+    const lower = dated({});
+    expect(lower.status).toBe('contract_lower');
+    expect(keys(lower)[1]).toBe(key);
+    expect(lower.sources.map((s) => s.id)).toEqual(rules);
+    expect(keys(dated({ declaredApr: 16.6 }))[1]).toBe('apr.matches');
+    expect(keys(dated({ declaredApr: null }))[1]).toBe('apr.contract_missing');
   });
 
   it('matches when both read the same to one decimal', () => {
