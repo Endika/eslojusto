@@ -23,7 +23,7 @@ import {
   type Official,
   type RowCitation,
 } from './period';
-import type { BillsRuleId } from './rules';
+import { accessRules, type BillsRuleId } from './rules';
 import type { BillsTables, PowerEnergyPrices } from './tables';
 import type { ElectricityBillInput, EnergyPeriod, PowerPeriod } from './types';
 
@@ -31,8 +31,6 @@ export interface TollsDeps {
   readonly norms: NormTable;
   readonly tables: Pick<BillsTables, 'tolls' | 'charges'>;
 }
-
-const RULES: readonly BillsRuleId[] = ['tolls', 'charges'];
 
 export const periodOf = (input: ElectricityBillInput): BillingPeriod => billingPeriod(input);
 
@@ -68,12 +66,13 @@ function againstOfficial(
   billed: number | null,
   official: Official,
   calculation: (expected: number) => readonly BillsPhrase[],
+  rules: readonly BillsRuleId[],
   norms: NormTable,
 ): BillItem {
-  if (official.kind === 'missing') return pendingOfficial(id, official.day, RULES, norms);
+  if (official.kind === 'missing') return pendingOfficial(id, official.day, rules, norms);
   if (billed === null)
     return single(
-      billFinding(id, 'not_on_bill', [billsPhrase('tolls.not_on_bill')], RULES, norms, {
+      billFinding(id, 'not_on_bill', [billsPhrase('tolls.not_on_bill')], rules, norms, {
         rows: official.rows,
       }),
     );
@@ -83,8 +82,8 @@ function againstOfficial(
       billsPhrase('arithmetic.billed', { euros: { euros: billed } }),
     ];
     const { matches, difference } = compare(billed, expected, LINE_TOLERANCE);
-    if (matches) return billFinding(id, 'matches', phrases, RULES, norms);
-    return billFinding(id, 'differs_from_official', phrases, RULES, norms, {
+    if (matches) return billFinding(id, 'matches', phrases, rules, norms);
+    return billFinding(id, 'differs_from_official', phrases, rules, norms, {
       amount: Math.abs(difference),
       direction: directionOf(difference),
     });
@@ -121,13 +120,14 @@ function accessEnergy(
   return { kind: 'ok', byBase: [range, range], rows, deciding: [...deciding] };
 }
 
-// What the bill says its tolls and charges come to, against the 2026 tolls of the CNMC and the
+// What the bill says its tolls and charges come to, against the tolls of the CNMC and the
 // charges of the ministry for the 2.0TD tariff.
 export function checkTollsAndCharges(
   input: ElectricityBillInput,
   deps: TollsDeps,
 ): readonly BillItem[] {
   const { norms } = deps;
+  const rules = accessRules(periodOf(input));
   const freeMarket: readonly BillsPhrase[] =
     input.market === 'free' ? [billsPhrase('tolls.free_market_price')] : [];
 
@@ -143,6 +143,7 @@ export function checkTollsAndCharges(
       }),
       ...freeMarket,
     ],
+    rules,
     norms,
   );
 
@@ -160,7 +161,7 @@ export function checkTollsAndCharges(
                   : 'tolls.energy_one_price',
               ),
             ],
-            RULES,
+            rules,
             norms,
           ),
         )
@@ -172,6 +173,7 @@ export function checkTollsAndCharges(
             billsPhrase('tolls.energy', { euros: { euros: round2(expected) } }),
             ...freeMarket,
           ],
+          rules,
           norms,
         );
   return [power, energy];

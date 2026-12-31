@@ -91,4 +91,5 @@ export const VAT: Table<VatRate> = [
     ['rdl25_2026'],
     `${RDL25}#a1-11`,
   ),
+  general('2027-01-01', '2027-12-31'),
 ];

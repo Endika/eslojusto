@@ -38,6 +38,23 @@ export const BILLS_NORMS: NormTable = {
     inForceSince: '2026-01-01',
     ...inForce,
   },
+  // Published on 29-12-2026: the tolls take effect the next day; its prices apply from 01-01-2027.
+  cnmc_tolls_2027: {
+    id: 'cnmc_tolls_2027',
+    citation:
+      'Resolución de 23 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia (peajes de transporte y distribución de electricidad para 2027)',
+    url: `${TXT}BOE-A-2026-27471`,
+    inForceSince: '2026-12-30',
+    ...inForce,
+  },
+  order_ted1395_2026: {
+    id: 'order_ted1395_2026',
+    citation:
+      'Orden TED/1395/2026, de 23 de diciembre, por la que se establecen los precios de los cargos del sistema eléctrico',
+    url: `${TXT}BOE-A-2026-27419`,
+    inForceSince: '2027-01-01',
+    ...inForce,
+  },
   // The social bonus funding, with effects from the day after publication (25-06-2026).
   order_ted634_2026: {
     id: 'order_ted634_2026',
@@ -296,8 +313,10 @@ export const BILLS_NORMS: NormTable = {
 export const NORM_REVIEW: NormReview = {
   cnmc_tolls_2026: '2026-11-24',
   order_ted1524_2025: '2026-11-24',
-  order_ted634_2026: '2026-11-24',
-  order_etu1948_2016: '2026-11-24',
+  cnmc_tolls_2027: '2026-12-31',
+  order_ted1395_2026: '2026-12-31',
+  order_ted634_2026: '2026-12-31',
+  order_etu1948_2016: '2026-12-31',
   law38_1992: '2026-11-24',
   law37_1992: '2026-11-24',
   rdl7_2026: '2026-11-24',

@@ -1218,7 +1218,7 @@ export const zh: Translation = {
   'footer.note_credit':
     'eslojusto.es 介绍您的权利，不提供咨询。数字依据关于消费信贷合同的 Ley 16/2011 和 Real Decreto-ley 44/2026，以及西班牙银行（Banco de España）公布的平均利率。',
   'footer.note_bills':
-    'eslojusto.es 介绍您的权利，不提供咨询。数字依据2026年官方电价表、Real Decreto 88/2026、Ley 11/2022 以及消费者保护法综合文本（texto refundido）。',
+    'eslojusto.es 介绍您的权利，不提供咨询。数字依据官方电价表、Real Decreto 88/2026、Ley 11/2022 以及消费者保护法综合文本（texto refundido）。',
   'footer.note_mortgage':
     'eslojusto.es 介绍您的权利，不提供咨询。数字依据关于房地产信贷合同的 Ley 5/2019、Ley 41/2007 以及书面法律文件税（actos jurídicos documentados）法；取决于法官判断的内容始终单独列出。',
   'footer.note_benefit':
@@ -3909,12 +3909,12 @@ export const zh: Translation = {
   'bills.guide.ref.lgtel_dt1': 'Ley 11/2022, disposición transitoria primera',
   'bills.guide.electricity.title': '法规对您的电费账单有哪些规定',
   'bills.guide.electricity.lead':
-    '2.0TD 费率的账单包含哪些内容，它的时段、过网费（peaje）和附加费（cargos）、PVPC、2026年的税费及其时间表、电表、社会电费补贴（bono social）和签约功率，以及 Real Decreto 88/2026 对通知、解约和开票的规定，每一项都注明所依据的法规。',
+    '2.0TD 费率的账单包含哪些内容，它的时段、过网费（peaje）和附加费（cargos）、PVPC、税费及其时间表、电表、社会电费补贴（bono social）和签约功率，以及 Real Decreto 88/2026 对通知、解约和开票的规定，每一项都注明所依据的法规。',
   'bills.guide.bill.title': '2.0TD 账单包含哪些内容',
   'bills.guide.bill.p1':
     '2.0TD 接入费率适用于接入电压不超过1 kV 的电网、签约功率不超过15 kW 的供电点，例如家庭住宅（Circular 3/2020 de la CNMC, art. 6）。这种账单收取：您签约的功率，按账单期间的天数计；您使用的电能，按各时段的 kWh 计；社会电费补贴的分摊费用；电力税；电表租金（如果您是租用的）；以及 IVA。IVA 以上述全部费用为基数计算，包括电力税（Ley 37/1992, art. 78.Dos.4.º）。',
   'bills.guide.bill.p2':
-    '功率价格和电能价格中包含由 CNMC 每年确定的输电和配电过网费，以及由主管部委（Ministerio）确定的系统附加费：它们是受监管的价格，无论哪家电力零售商（comercializadora）都一样。账单必须列出计算这些费用所用的变量（Real Decreto 88/2026, art. 44.1）。如果您的账单单独列出了这些费用，核查会将其与2026年的数值对照。',
+    '功率价格和电能价格中包含由 CNMC 每年确定的输电和配电过网费，以及由主管部委（Ministerio）确定的系统附加费：它们是受监管的价格，无论哪家电力零售商（comercializadora）都一样。账单必须列出计算这些费用所用的变量（Real Decreto 88/2026, art. 44.1）。如果您的账单单独列出了这些费用，核查会将其与各年度的数值对照。',
   'bills.guide.periods.title': '时段：高峰、平段和低谷',
   'bills.guide.periods.p1':
     '电能分三个时段计费。在西班牙半岛、巴利阿里群岛和加那利群岛，周一至周五的工作日，高峰（punta，P1）为10点至14点和18点至22点；平段（llano，P2）为8点至10点、14点至18点和22点至24点；低谷（valle，P3）为0点至8点。周六、周日、一月6日以及日期固定且不可调换的全国性节假日全天均为低谷（Circular 3/2020 de la CNMC, art. 7.3）。',
@@ -3927,7 +3927,7 @@ export const zh: Translation = {
     '在 PVPC 的功率费用中，核查会加上 Orden ETU/1948/2016 规定的每 kW 每年3,113 €的零售利润（margen de comercialización），这是2016年的数值，一直未更新：如果您的账单使用的是其他数值，核查会标注出来供您核查，但不给出金额。核查不按小时重新计算 PVPC 的电能费用：这需要您每小时的用电量。',
   'bills.guide.pvpc.p3':
     '在自由市场中，价格是您与电力零售商约定的价格。核查不检查是否按该价格向您收费，因为这需要您的合同，也不比较各种套餐：CNMC 提供官方比价工具。',
-  'bills.guide.taxes.title': '2026年的税费',
+  'bills.guide.taxes.title': '2026年和2027年的税费',
   'bills.guide.taxes.p1':
     '电力税和 IVA 按账单可收取之日（exigible）的税率计算，而不是按用电期间的税率（Ley 38/1992, art. 95；Ley 37/1992, arts. 75 y 90.Dos）。一般情况下，电力税为5,11269632 %，家庭用户每 MWh 不低于1 €（Ley 38/1992, art. 99）；IVA 为21 %（Ley 37/1992, art. 90）。',
   'bills.guide.taxes.p2':
@@ -3935,7 +3935,7 @@ export const zh: Translation = {
   'bills.guide.taxes.p3':
     'Real Decreto-ley 18/2026 规定，如果六月和七月的电力 IPC 上涨超过15 %，八月和九月将适用同样的减税。西班牙税务局于01-09-2026确认，电力税不适用该减税；IVA 的条件相同，因此核查在这两个月适用5,11269632 %和21 %，与七月和十月相同。',
   'bills.guide.taxes.p4':
-    'Real Decreto-ley 25/2026 规定：如果九月的电力 IPC 比2025年九月上涨超过15 %，十一月这些合同的电力税为0,5 %、IVA 为10 %；十二月则以十月的 IPC 为准（arts. 18 a 21）。西班牙众议院（Congreso）已于16-10-2026确认该法令。INE 于14-10-2026公布，九月的电力 IPC 上涨了11,4 %，并于13-11-2026公布十月上涨了11,1 %：均未超过15 %，因此核查在十一月和十二月适用5,11269632 %和21 %。',
+    'Real Decreto-ley 25/2026 规定：如果九月的电力 IPC 比2025年九月上涨超过15 %，十一月这些合同的电力税为0,5 %、IVA 为10 %；十二月则以十月的 IPC 为准（arts. 18 a 21）。西班牙众议院（Congreso）已于16-10-2026确认该法令。INE 于14-10-2026公布，九月的电力 IPC 上涨了11,4 %，并于13-11-2026公布十月上涨了11,1 %：均未超过15 %，因此核查在十一月和十二月适用5,11269632 %和21 %。截至31-12-2026，尚未公布2027年的任何减税措施：核查适用5,11269632 %和21 %。',
   'bills.guide.meter.title': '电表租金',
   'bills.guide.meter.p1':
     '如果您向配电公司租用电表，受监管的价格为：单相电表每月0,81 €，三相电表每月1,36 €，«hasta que se apruebe el precio definitivo»（在最终价格获批之前）（Orden IET/1491/2013, disposición transitoria única）。在 PVPC 中，账单必须单独列出该价格，并注明规定该价格的法规（Real Decreto 216/2014, art. 5.6）。',
@@ -3945,7 +3945,7 @@ export const zh: Translation = {
   'bills.guide.social_bonus.p1':
     '社会电费补贴是参考零售商在 PVPC 基础上给予的折扣（Real Decreto 897/2017, art. 6）。截至 31-01-2027，弱势消费者的折扣为42,5 %，严重弱势消费者为57,5 %（Real Decreto-ley 7/2026, art. 1，由 Real Decreto-ley 49/2026, art. 17 延长）；如果没有该法规，则分别为35 %和50 %（art. 6.3）。在电能方面，折扣只适用于附件一（anexo I）根据您的家庭单位规定的每张账单 kWh 上限以内；超出上限的部分按 PVPC 支付。',
   'bills.guide.social_bonus.p2':
-    '社会电费补贴的分摊费用是另一项：它是 PVPC 的一个费用项，按账单天数比例收取（Real Decreto 216/2014, art. 8.4），数值由主管部委的部令（orden）确定。2026年，部令规定的数值为：25-06-2026之前每个供电点6,979247欧元（«euros/CUPS»）（Orden TED/1524/2025），26-06-2026起为9,011295欧元（Orden TED/634/2026）。部令没有说明这是年度金额：核查将其视为年度金额并按天分摊，这是一种解读。Orden TED/634/2026自公布次日即26-06-2026起生效，并规定按电力行业结算日历自2026年第7次结算起适用，没有给出账单日期：以26-06-2026为分界也是核查的一种解读。',
+    '社会电费补贴的分摊费用是另一项：它是 PVPC 的一个费用项，按账单天数比例收取（Real Decreto 216/2014, art. 8.4），数值由主管部委的部令（orden）确定。2026年，部令规定的数值为：25-06-2026之前每个供电点6,979247欧元（«euros/CUPS»）（Orden TED/1524/2025），26-06-2026起为9,011295欧元（Orden TED/634/2026）。部令没有说明这是年度金额：核查将其视为年度金额并按天分摊，这是一种解读。Orden TED/634/2026自公布次日即26-06-2026起生效，并规定按电力行业结算日历自2026年第7次结算起适用，没有给出账单日期：以26-06-2026为分界也是核查的一种解读。其数值适用至2027年的部令出台为止；截至31-12-2026，该部令尚未公布。',
   'bills.guide.power.title': '签约功率',
   'bills.guide.power.p1':
     '即使没有用满，签约功率也要付费。如果您的账单列出了过去12个月各时段您使用过的最大功率，核查会原样显示给您，不会告诉您签约多大功率。',
@@ -3992,7 +3992,7 @@ export const zh: Translation = {
     '如果您向配电公司租用电表，受监管的价格为：单相电表每月0,81 €，三相电表每月1,36 €（Orden IET/1491/2013, disposición transitoria única）。如果电表归您所有，就没有租金。核查将该价格换算为您账单的天数，计算公式为月价 × 12 / 365 × 天数，并允许一分钱的误差。',
   'bills.faq.electricity.vat': '我的账单适用多少 IVA？',
   'bills.faq.electricity.vat_answer':
-    '21 %（Ley 37/1992, art. 90），并且按账单可收取之日的税率计算，而不是按用电期间的税率（arts. 75 y 90.Dos）。22-03-2026至31-05-2026期间，签约功率不超过10 kW 的合同以及作为严重弱势消费者享受社会电费补贴的用户，IVA 为10 %（Real Decreto-ley 7/2026, art. 42，并由 Real Decreto-ley 10/2026 作出澄清）。2026年十一月和十二月仍为21 %：九月的电力 IPC 上涨了11,4 %，十月上涨了11,1 %，均低于 Real Decreto-ley 25/2026 要求的15 %（arts. 18 y 19）。',
+    '21 %（Ley 37/1992, art. 90），并且按账单可收取之日的税率计算，而不是按用电期间的税率（arts. 75 y 90.Dos）。22-03-2026至31-05-2026期间，签约功率不超过10 kW 的合同以及作为严重弱势消费者享受社会电费补贴的用户，IVA 为10 %（Real Decreto-ley 7/2026, art. 42，并由 Real Decreto-ley 10/2026 作出澄清）。2026年十一月和十二月仍为21 %：九月的电力 IPC 上涨了11,4 %，十月上涨了11,1 %，均低于 Real Decreto-ley 25/2026 要求的15 %（arts. 18 y 19）。截至31-12-2026，尚未公布2027年的任何减税措施。',
   'bills.faq.electricity.pvpc': '什么是 PVPC？',
   'bills.faq.electricity.pvpc_answer':
     '小用户自愿价格（precio voluntario para el pequeño consumidor）：受监管的电价，只有参考零售商提供。各时段签约功率均不超过10 kW 的个人和微型企业可以选择（Real Decreto 216/2014, art. 5.3）。其电能价格每小时都不同。核查会用过网费、附加费和固定利润来检查其功率费用，但不按小时重新计算电能费用：这需要您每小时的用电量。',
@@ -4883,9 +4883,8 @@ export const zh: Translation = {
   'client.bills.calculation.official.pending':
     '官方数值取决于一项尚未确定的法规：在结果明确之前，这一项的任何金额都不计入。',
   'client.bills.calculation.tolls.power':
-    '2026年高峰{p1}、低谷{p2}的功率部分过网费和附加费，按您账单的天数计算：{euros}。',
-  'client.bills.calculation.tolls.energy':
-    '2026年按各时段 kWh 计算的电能部分过网费和附加费：{euros}。',
+    '高峰{p1}、低谷{p2}的功率部分过网费和附加费，按您账单的天数计算：{euros}。',
+  'client.bills.calculation.tolls.energy': '按各时段 kWh 计算的电能部分过网费和附加费：{euros}。',
   'client.bills.calculation.tolls.not_on_bill':
     '您的账单没有单独列出这些费用。能源政策和矿业总局（Dirección General de Política Energética y Minas）2021年四月28日的决议（Resolución）要求账单列出这些费用。',
   'client.bills.calculation.tolls.energy_price_change':
@@ -4911,7 +4910,7 @@ export const zh: Translation = {
   'client.bills.calculation.pvpc.margin_not_updated':
     '包含 Orden ETU/1948/2016 规定的每 kW 每年3,113 €的零售利润（margen de comercialización）：这是2016年的数值，一直未更新。',
   'client.bills.calculation.pvpc.margin_differs':
-    '如果您的电力零售商使用其他利润数值，差额就来自这里；由于没有2026年的法规对其作出规定，不给出金额。',
+    '如果您的电力零售商使用其他利润数值，差额就来自这里；由于没有后续法规对其作出规定，不给出金额。',
   'client.bills.calculation.funding.days':
     '社会电费补贴分摊费用，按您账单的天数和每天的数值计算：{euros}。',
   'client.bills.calculation.funding.not_on_bill': '您的账单上没有社会电费补贴分摊费用。',
@@ -4929,7 +4928,7 @@ export const zh: Translation = {
   'client.bills.calculation.tax.wrong_rate':
     '您的账单适用的是{percent}，而这不是其扣款日期或付款截止日期的税率。',
   'client.bills.calculation.tax.wrong_rate_unprinted':
-    '税额是按2026年的另一税率计算的，而不是按您账单扣款日期或付款截止日期的税率。',
+    '税额是按另一日期的税率计算的，而不是按您账单扣款日期或付款截止日期的税率。',
   'client.bills.calculation.tax.different_base':
     '按该日期的税率，差额来自税基：税额与您填写的各项不符。',
   'client.bills.calculation.tax.parts_either':

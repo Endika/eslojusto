@@ -1311,7 +1311,7 @@ export const ca: Translation = {
   'footer.note_credit':
     'eslojusto.es informa sobre els teus drets i no fa assessorament. Les xifres segueixen la Ley 16/2011 i el Real Decreto-ley 44/2026, de contractes de crèdit al consum, i els tipus mitjans que publica el Banco de España.',
   'footer.note_bills':
-    'eslojusto.es informa sobre els teus drets i no fa assessorament. Les xifres segueixen les taules oficials de 2026 de la llum, el Real Decreto 88/2026, la Ley 11/2022 i el text refós de consumidors (texto refundido de consumidores).',
+    'eslojusto.es informa sobre els teus drets i no fa assessorament. Les xifres segueixen les taules oficials de la llum, el Real Decreto 88/2026, la Ley 11/2022 i el text refós de consumidors (texto refundido de consumidores).',
   'footer.note_mortgage':
     'eslojusto.es informa sobre els teus drets i no fa assessorament. Les xifres segueixen la Ley 5/2019, de contractes de crèdit immobiliari, la Ley 41/2007 i la llei de l’impost d’actes jurídics documentats; el que depèn d’un jutge va sempre a part.',
   'footer.note_benefit':
@@ -4157,12 +4157,12 @@ export const ca: Translation = {
   'bills.guide.ref.lgtel_dt1': 'Ley 11/2022, disposición transitoria primera',
   'bills.guide.electricity.title': 'Què diu la norma de la teva factura de la llum',
   'bills.guide.electricity.lead':
-    'Què porta una factura de la tarifa 2.0TD, els seus períodes, els peatges i càrrecs, el PVPC, els impostos de 2026 amb el seu calendari, el comptador, el bo social i la potència, i què diu el Real Decreto 88/2026 dels avisos, la baixa i la facturació, amb la norma d’on surt cada cosa.',
+    'Què porta una factura de la tarifa 2.0TD, els seus períodes, els peatges i càrrecs, el PVPC, els impostos amb el seu calendari, el comptador, el bo social i la potència, i què diu el Real Decreto 88/2026 dels avisos, la baixa i la facturació, amb la norma d’on surt cada cosa.',
   'bills.guide.bill.title': 'Què porta una factura 2.0TD',
   'bills.guide.bill.p1':
     'La tarifa d’accés 2.0TD és la dels subministraments de fins a 15 kW de potència contractada en xarxes de fins a 1 kV, com els de les cases (Circular 3/2020 de la CNMC, art. 6). La seva factura cobra la potència que contractes, pels dies del període; l’energia que fas servir, en kWh per període; el finançament del bo social; l’impost elèctric; el lloguer del comptador, si el lloges, i l’IVA, que es calcula sobre tot l’anterior, impost elèctric inclòs (Ley 37/1992, art. 78.Dos.4.º).',
   'bills.guide.bill.p2':
-    'Dins dels preus de la potència i de l’energia hi ha els peatges de transport i distribució, que fixa cada any la CNMC, i els càrrecs del sistema, que fixa el Ministeri: són preus regulats, iguals amb qualsevol comercialitzadora. La factura ha de reflectir les variables amb què es calculen (Real Decreto 88/2026, art. 44.1). Si la teva factura els desglossa, la revisió els compara amb els valors de 2026.',
+    'Dins dels preus de la potència i de l’energia hi ha els peatges de transport i distribució, que fixa cada any la CNMC, i els càrrecs del sistema, que fixa el Ministeri: són preus regulats, iguals amb qualsevol comercialitzadora. La factura ha de reflectir les variables amb què es calculen (Real Decreto 88/2026, art. 44.1). Si la teva factura els desglossa, la revisió els compara amb els valors de cada any.',
   'bills.guide.periods.title': 'Els períodes: punta, pla i vall',
   'bills.guide.periods.p1':
     'L’energia es cobra en tres períodes. De dilluns a divendres feiners, a la Península, les Balears i les Canàries, la punta (P1) va de 10 a 14 h i de 18 a 22 h; el pla (P2), de 8 a 10 h, de 14 a 18 h i de 22 a 24 h, i la vall (P3), de 0 a 8 h. Els dissabtes, els diumenges, el 6 de gener i els festius nacionals de data fixa que no es poden substituir són vall tot el dia (Circular 3/2020 de la CNMC, art. 7.3).',
@@ -4175,7 +4175,7 @@ export const ca: Translation = {
     'En la potència del PVPC, la revisió suma el marge de comercialització de 3,113 €/kW i any de l’Orden ETU/1948/2016, un valor de 2016 sense actualitzar: si la teva factura en fa servir un altre, l’assenyala per revisar, sense posar-hi xifra. No recalcula l’energia del PVPC hora a hora: per a això cal el teu consum de cada hora.',
   'bills.guide.pvpc.p3':
     'Al mercat lliure, el preu és el que pactes amb la teva comercialitzadora. La revisió no comprova si et cobren aquest preu, perquè cal el teu contracte, ni compara ofertes: la CNMC té un comparador oficial.',
-  'bills.guide.taxes.title': 'Els impostos de 2026',
+  'bills.guide.taxes.title': 'Els impostos de 2026 i 2027',
   'bills.guide.taxes.p1':
     'L’impost elèctric i l’IVA són els del dia en què la factura és exigible, no els dels dies de consum (Ley 38/1992, art. 95, i Ley 37/1992, arts. 75 i 90.Dos). Per regla general, l’impost elèctric és el 5,11269632 %, sense baixar d’1 € per MWh en una casa (Ley 38/1992, art. 99), i l’IVA, el 21 % (Ley 37/1992, art. 90).',
   'bills.guide.taxes.p2':
@@ -4183,7 +4183,7 @@ export const ca: Translation = {
   'bills.guide.taxes.p3':
     'El Real Decreto-ley 18/2026 va preveure les mateixes rebaixes a l’agost i al setembre si l’IPC de l’electricitat de juny i de juliol pujava més d’un 15 %. L’Agencia Tributaria va confirmar el dia 01-09-2026 que no s’apliquen a l’impost elèctric; la condició de l’IVA és la mateixa, i la revisió aplica el 5,11269632 % i el 21 % en aquests mesos, com al juliol i a l’octubre.',
   'bills.guide.taxes.p4':
-    'El Real Decreto-ley 25/2026 posa l’impost elèctric al 0,5 % i l’IVA al 10 % per a aquests mateixos contractes al novembre si l’IPC de l’electricitat de setembre puja més d’un 15 % sobre el de setembre de 2025, i al desembre amb l’IPC d’octubre (arts. 18 a 21). El Congrés el va convalidar el 16-10-2026. L’INE va publicar el 14-10-2026 que el de setembre va pujar un 11,4 %, i el 13-11-2026 que el d’octubre va pujar un 11,1 %: cap no passa del 15 %, així que al novembre i al desembre la revisió aplica el 5,11269632 % i el 21 %.',
+    'El Real Decreto-ley 25/2026 posa l’impost elèctric al 0,5 % i l’IVA al 10 % per a aquests mateixos contractes al novembre si l’IPC de l’electricitat de setembre puja més d’un 15 % sobre el de setembre de 2025, i al desembre amb l’IPC d’octubre (arts. 18 a 21). El Congrés el va convalidar el 16-10-2026. L’INE va publicar el 14-10-2026 que el de setembre va pujar un 11,4 %, i el 13-11-2026 que el d’octubre va pujar un 11,1 %: cap no passa del 15 %, així que al novembre i al desembre la revisió aplica el 5,11269632 % i el 21 %. A 31-12-2026 no hi ha cap rebaixa publicada per al 2027: la revisió aplica el 5,11269632 % i el 21 %.',
   'bills.guide.meter.title': 'El lloguer del comptador',
   'bills.guide.meter.p1':
     'Si lloges el comptador a la distribuïdora, el seu preu regulat és de 0,81 € al mes si és monofàsic i d’1,36 € al mes si és trifàsic, «hasta que se apruebe el precio definitivo» (Orden IET/1491/2013, disposició transitòria única). En el PVPC, la factura ha de donar aquest preu a part, amb la norma que el fixa (Real Decreto 216/2014, art. 5.6).',
@@ -4193,7 +4193,7 @@ export const ca: Translation = {
   'bills.guide.social_bonus.p1':
     'El bo social és un descompte sobre el PVPC que aplica la comercialitzadora de referència (Real Decreto 897/2017, art. 6). Fins al 31-01-2027 és del 42,5 % per al consumidor vulnerable i del 57,5 % per al vulnerable sever (Real Decreto-ley 7/2026, art. 1, prorrogat pel Real Decreto-ley 49/2026, art. 17); sense aquesta norma serien el 35 % i el 50 % (art. 6.3). En l’energia, el descompte arriba fins a un límit de kWh per factura que fixa l’annex I segons la teva unitat familiar; el que passa d’aquest límit es paga a PVPC.',
   'bills.guide.social_bonus.p2':
-    'El finançament del bo social és una altra línia: un terme del PVPC que es cobra en proporció als dies de la factura (Real Decreto 216/2014, art. 8.4) amb el valor que fixa una ordre del Ministeri. El 2026, les ordres fixen 6,979247 euros per subministrament («euros/CUPS») fins al 25-06-2026 (Orden TED/1524/2025) i 9,011295 euros des del 26-06-2026 (Orden TED/634/2026). No diuen que sigui anual: la revisió ho pren com un import anual i el reparteix per dies, i això és una interpretació. L’Orden TED/634/2026 té efectes des de l’endemà de la publicació, el 26-06-2026, i diu que s’aplica des de la liquidació 7 del 2026 del calendari de liquidacions del sector elèctric, sense donar una data de factura: prendre el 26-06-2026 com a tall també és una lectura de la revisió.',
+    'El finançament del bo social és una altra línia: un terme del PVPC que es cobra en proporció als dies de la factura (Real Decreto 216/2014, art. 8.4) amb el valor que fixa una ordre del Ministeri. El 2026, les ordres fixen 6,979247 euros per subministrament («euros/CUPS») fins al 25-06-2026 (Orden TED/1524/2025) i 9,011295 euros des del 26-06-2026 (Orden TED/634/2026). No diuen que sigui anual: la revisió ho pren com un import anual i el reparteix per dies, i això és una interpretació. L’Orden TED/634/2026 té efectes des de l’endemà de la publicació, el 26-06-2026, i diu que s’aplica des de la liquidació 7 del 2026 del calendari de liquidacions del sector elèctric, sense donar una data de factura: prendre el 26-06-2026 com a tall també és una lectura de la revisió. Els seus valors s’apliquen fins que hi hagi una ordre per al 2027, que a 31-12-2026 no està publicada.',
   'bills.guide.power.title': 'La potència',
   'bills.guide.power.p1':
     'La potència contractada es paga encara que no es faci servir sencera. Si la teva factura porta la potència màxima que vas fer servir els últims 12 mesos en cada període, la revisió te la mostra tal qual, sense dir-te quina potència contractar.',
@@ -4240,7 +4240,7 @@ export const ca: Translation = {
     'Si lloges el comptador a la distribuïdora, el seu preu regulat és de 0,81 € al mes si és monofàsic i d’1,36 € al mes si és trifàsic (Orden IET/1491/2013, disposició transitòria única). Si el comptador és teu, no hi ha lloguer. La revisió passa aquest preu als dies de la teva factura, com a preu al mes × 12 / 365 × dies, i accepta un cèntim de diferència.',
   'bills.faq.electricity.vat': 'Quin IVA porta la meva factura?',
   'bills.faq.electricity.vat_answer':
-    'El 21 % (Ley 37/1992, art. 90), i és el del dia en què la factura és exigible, no el dels dies de consum (arts. 75 i 90.Dos). Del 22-03-2026 al 31-05-2026 va ser del 10 % per als contractes de 10 kW o menys i per a qui té el bo social com a vulnerable sever (Real Decreto-ley 7/2026, art. 42, amb l’aclariment del Real Decreto-ley 10/2026). El novembre i el desembre de 2026 continua en el 21 %: l’IPC de l’electricitat de setembre va pujar un 11,4 % i el d’octubre un 11,1 %, per sota del 15 % que demana el Real Decreto-ley 25/2026 (arts. 18 i 19).',
+    'El 21 % (Ley 37/1992, art. 90), i és el del dia en què la factura és exigible, no el dels dies de consum (arts. 75 i 90.Dos). Del 22-03-2026 al 31-05-2026 va ser del 10 % per als contractes de 10 kW o menys i per a qui té el bo social com a vulnerable sever (Real Decreto-ley 7/2026, art. 42, amb l’aclariment del Real Decreto-ley 10/2026). El novembre i el desembre de 2026 continua en el 21 %: l’IPC de l’electricitat de setembre va pujar un 11,4 % i el d’octubre un 11,1 %, per sota del 15 % que demana el Real Decreto-ley 25/2026 (arts. 18 i 19). A 31-12-2026 no hi ha cap rebaixa publicada per al 2027.',
   'bills.faq.electricity.pvpc': 'Què és el PVPC?',
   'bills.faq.electricity.pvpc_answer':
     'El preu voluntari per al petit consumidor (precio voluntario para el pequeño consumidor): el preu regulat de la llum, que només ofereixen les comercialitzadores de referència. S’hi poden acollir persones i microempreses amb 10 kW o menys de potència contractada en cada període (Real Decreto 216/2014, art. 5.3). La seva energia té un preu diferent cada hora. La revisió comprova el seu terme de potència amb els peatges, els càrrecs i el marge fix, però no recalcula l’energia hora a hora: per a això cal el teu consum de cada hora.',
@@ -5185,9 +5185,9 @@ export const ca: Translation = {
   'client.bills.calculation.official.pending':
     'El valor oficial depèn d’una norma que encara no està decidida: no se suma res d’aquesta línia fins que se sàpiga.',
   'client.bills.calculation.tolls.power':
-    'Peatges i càrrecs de potència de 2026 per {p1} en punta i {p2} en vall, pels dies de la teva factura: {euros}.',
+    'Peatges i càrrecs de potència per {p1} en punta i {p2} en vall, pels dies de la teva factura: {euros}.',
   'client.bills.calculation.tolls.energy':
-    'Peatges i càrrecs d’energia de 2026 pels kWh de cada període: {euros}.',
+    'Peatges i càrrecs d’energia pels kWh de cada període: {euros}.',
   'client.bills.calculation.tolls.not_on_bill':
     'La teva factura no els desglossa. La Resolución de 28 de abril de 2021 de la Dirección General de Política Energética y Minas demana que la factura els mostri.',
   'client.bills.calculation.tolls.energy_price_change':
@@ -5215,7 +5215,7 @@ export const ca: Translation = {
   'client.bills.calculation.pvpc.margin_not_updated':
     'Inclou el marge de comercialització de 3,113 €/kW i any de l’Orden ETU/1948/2016: és un valor de 2016 sense actualitzar.',
   'client.bills.calculation.pvpc.margin_differs':
-    'Si la teva comercialitzadora fa servir un altre marge, la diferència surt d’aquí; sense una norma de 2026 que el fixi, no s’hi posa xifra.',
+    'Si la teva comercialitzadora fa servir un altre marge, la diferència surt d’aquí; sense una norma posterior que el fixi, no s’hi posa xifra.',
   'client.bills.calculation.funding.days':
     'Finançament del bo social pels dies de la teva factura, amb el valor de cada dia: {euros}.',
   'client.bills.calculation.funding.not_on_bill':
@@ -5235,7 +5235,7 @@ export const ca: Translation = {
   'client.bills.calculation.tax.wrong_rate':
     'La teva factura aplica un {percent}, que no és el tipus de la seva data de càrrec o límit de pagament.',
   'client.bills.calculation.tax.wrong_rate_unprinted':
-    'La quota surt amb un altre tipus de 2026, no amb el de la data de càrrec o límit de pagament de la teva factura.',
+    'La quota surt amb un tipus d’una altra data, no amb el de la data de càrrec o límit de pagament de la teva factura.',
   'client.bills.calculation.tax.different_base':
     'Amb el tipus d’aquella data, la diferència surt de la base: la quota no correspon a les línies que has introduït.',
   'client.bills.calculation.tax.parts_either':

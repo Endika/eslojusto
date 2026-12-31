@@ -87,11 +87,11 @@ describe('the electricity tax of a bill due in November 2026', () => {
 });
 
 describe('a day with no rate loaded', () => {
-  it('in 2027 is pending an official figure, never the rate of December', () => {
-    const f = only(check(juneBill({ dueOn: parseDate('2027-01-08') })));
+  it('is pending an official figure, never the last rate loaded', () => {
+    const f = only(check(juneBill({ dueOn: parseDate('2099-01-08') })));
     expect(f).toMatchObject({ status: 'pending_official_data', amount: null });
     expect(f.calculation).toEqual([
-      { key: 'official.missing', vars: { day: { date: '2027-01-08' } } },
+      { key: 'official.missing', vars: { day: { date: '2099-01-08' } } },
     ]);
   });
 });
@@ -137,7 +137,7 @@ describe('the words of the electricity tax', () => {
   });
 
   it('names the tax in a day it has no rate for', () => {
-    expect(only(check(juneBill({ dueOn: parseDate('2027-01-08') }))).id).toBe('electricity_tax');
+    expect(only(check(juneBill({ dueOn: parseDate('2099-01-08') }))).id).toBe('electricity_tax');
   });
 
   it('says the minimum only where it is what the tax comes to, even when it is the same', () => {

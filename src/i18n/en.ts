@@ -1332,7 +1332,7 @@ export const en: Translation = {
   'footer.note_credit':
     'eslojusto.es gives information about your rights and does not give advice. The figures follow Ley 16/2011 and Real Decreto-ley 44/2026, on consumer credit agreements, and the average rates published by the Banco de España.',
   'footer.note_bills':
-    'eslojusto.es gives information about your rights and does not give advice. The figures follow the official 2026 electricity tables, Real Decreto 88/2026, Ley 11/2022 and the consolidated consumer protection law (texto refundido de consumidores).',
+    'eslojusto.es gives information about your rights and does not give advice. The figures follow the official electricity tables, Real Decreto 88/2026, Ley 11/2022 and the consolidated consumer protection law (texto refundido de consumidores).',
   'footer.note_mortgage':
     'eslojusto.es gives information about your rights and does not give advice. The figures follow Ley 5/2019, on real estate credit agreements, Ley 41/2007 and the law on stamp duty (impuesto de actos jurídicos documentados); anything that depends on a judge is always shown separately.',
   'footer.note_benefit':
@@ -4202,12 +4202,12 @@ export const en: Translation = {
   'bills.guide.ref.lgtel_dt1': 'Ley 11/2022, first transitional provision',
   'bills.guide.electricity.title': 'What the regulations say about your electricity bill',
   'bills.guide.electricity.lead':
-    'What a bill on the 2.0TD tariff contains, its periods, the access charges and levies (peajes y cargos), the PVPC, the 2026 taxes with their timetable, the meter, the bono social and the contracted power, and what Real Decreto 88/2026 says about notices, leaving the contract and billing, with the regulation each point comes from.',
+    'What a bill on the 2.0TD tariff contains, its periods, the access charges and levies (peajes y cargos), the PVPC, the taxes with their timetable, the meter, the bono social and the contracted power, and what Real Decreto 88/2026 says about notices, leaving the contract and billing, with the regulation each point comes from.',
   'bills.guide.bill.title': 'What a 2.0TD bill contains',
   'bills.guide.bill.p1':
     'The 2.0TD access tariff is the one for supplies of up to 15 kW of contracted power on networks of up to 1 kV, such as those of homes (Circular 3/2020 de la CNMC, art. 6). Its bill charges the power you contract, for the days of the period; the energy you use, in kWh per period; the funding of the bono social (social bonus); the electricity tax; the meter rental, if you rent the meter; and VAT (IVA), which is calculated on all of the above, electricity tax included (Ley 37/1992, art. 78.Dos.4.º).',
   'bills.guide.bill.p2':
-    'The prices for power and energy include the transmission and distribution access charges (peajes), set each year by the CNMC, and the system levies (cargos), set by the Ministry: they are regulated prices, the same with any electricity supplier. The bill has to show the variables used to calculate them (Real Decreto 88/2026, art. 44.1). If your bill breaks them down, the review compares them with the 2026 values.',
+    'The prices for power and energy include the transmission and distribution access charges (peajes), set each year by the CNMC, and the system levies (cargos), set by the Ministry: they are regulated prices, the same with any electricity supplier. The bill has to show the variables used to calculate them (Real Decreto 88/2026, art. 44.1). If your bill breaks them down, the review compares them with the values of each year.',
   'bills.guide.periods.title': 'The periods: peak, standard and off-peak',
   'bills.guide.periods.p1':
     'Energy is charged in three periods. Monday to Friday on working days, in the Peninsula, the Balearic Islands (Baleares) and the Canary Islands (Canarias), peak (punta, P1) runs from 10 to 14 h and from 18 to 22 h; standard (llano, P2), from 8 to 10 h, from 14 to 18 h and from 22 to 24 h; and off-peak (valle, P3), from 0 to 8 h. Saturdays, Sundays, 6 January and fixed-date national public holidays that cannot be replaced are off-peak all day (Circular 3/2020 de la CNMC, art. 7.3).',
@@ -4220,7 +4220,7 @@ export const en: Translation = {
     'For PVPC power, the review adds the retail margin of 3,113 €/kW a year from Orden ETU/1948/2016, a 2016 value that has not been updated: if your bill uses a different one, it flags it for review, without putting a figure on it. It does not recalculate PVPC energy hour by hour: that would need your consumption for each hour.',
   'bills.guide.pvpc.p3':
     'On the free market, the price is the one you agree with your electricity supplier. The review does not check whether you are charged that price, because that would need your contract, and it does not compare offers: the CNMC has an official comparison tool.',
-  'bills.guide.taxes.title': 'The 2026 taxes',
+  'bills.guide.taxes.title': 'The 2026 and 2027 taxes',
   'bills.guide.taxes.p1':
     'The electricity tax (impuesto especial sobre la electricidad) and VAT are those in force on the day the bill becomes payable, not those of the days of consumption (Ley 38/1992, art. 95, and Ley 37/1992, arts. 75 and 90.Dos). As a general rule, the electricity tax is 5,11269632 %, with a minimum of 1 € per MWh for a home (Ley 38/1992, art. 99), and VAT is 21 % (Ley 37/1992, art. 90).',
   'bills.guide.taxes.p2':
@@ -4228,7 +4228,7 @@ export const en: Translation = {
   'bills.guide.taxes.p3':
     'Real Decreto-ley 18/2026 provided for the same reductions in August and September if the electricity IPC for June and July rose more than 15 %. The Agencia Tributaria confirmed on 01-09-2026 that they do not apply to the electricity tax; the condition for VAT is the same, and the review applies 5,11269632 % and 21 % in those months, as in July and October.',
   'bills.guide.taxes.p4':
-    "Real Decreto-ley 25/2026 sets the electricity tax at 0,5 % and VAT at 10 % for those same contracts in November if the electricity IPC for September rises more than 15 % on September 2025, and in December with the October IPC (arts. 18 to 21). The Congress validated it on 16-10-2026. The INE published on 14-10-2026 that September's rose 11,4 %, and on 13-11-2026 that October's rose 11,1 %: neither exceeds 15 %, so for November and December the review applies 5,11269632 % and 21 %.",
+    "Real Decreto-ley 25/2026 sets the electricity tax at 0,5 % and VAT at 10 % for those same contracts in November if the electricity IPC for September rises more than 15 % on September 2025, and in December with the October IPC (arts. 18 to 21). The Congress validated it on 16-10-2026. The INE published on 14-10-2026 that September's rose 11,4 %, and on 13-11-2026 that October's rose 11,1 %: neither exceeds 15 %, so for November and December the review applies 5,11269632 % and 21 %. As of 31-12-2026, no reduction has been published for 2027: the review applies 5,11269632 % and 21 %.",
   'bills.guide.meter.title': 'The meter rental',
   'bills.guide.meter.p1':
     'If you rent the meter from the distribution company (distribuidora), its regulated price is 0,81 € a month for a single-phase meter and 1,36 € a month for a three-phase one, «hasta que se apruebe el precio definitivo» (“until the final price is approved”) (Orden IET/1491/2013, sole transitional provision). On the PVPC, the bill has to show that price separately, with the regulation that sets it (Real Decreto 216/2014, art. 5.6).',
@@ -4238,7 +4238,7 @@ export const en: Translation = {
   'bills.guide.social_bonus.p1':
     'The bono social (social bonus) is a discount on the PVPC applied by the reference supplier (Real Decreto 897/2017, art. 6). Until 31-01-2027 it is 42,5 % for vulnerable consumers and 57,5 % for severely vulnerable consumers (Real Decreto-ley 7/2026, art. 1, extended by Real Decreto-ley 49/2026, art. 17); without that law it would be 35 % and 50 % (art. 6.3). On energy, the discount applies up to a limit of kWh per bill set in annex I according to your household (unidad familiar); anything above that limit is paid at the PVPC.',
   'bills.guide.social_bonus.p2':
-    "The funding of the bono social is a separate line: a PVPC component charged in proportion to the days of the bill (Real Decreto 216/2014, art. 8.4) at the value set by a Ministry order. In 2026, the orders set 6,979247 euros per supply («euros/CUPS») up to 25-06-2026 (Orden TED/1524/2025) and 9,011295 euros from 26-06-2026 (Orden TED/634/2026). They do not say it is per year: the review takes it as an annual amount and spreads it over the days, and that is an interpretation. Orden TED/634/2026 takes effect the day after its publication, 26-06-2026, and says it applies from settlement 7 of 2026 in the electricity sector's settlement calendar, without giving a bill date: taking 26-06-2026 as the cut-off is also the review's reading.",
+    "The funding of the bono social is a separate line: a PVPC component charged in proportion to the days of the bill (Real Decreto 216/2014, art. 8.4) at the value set by a Ministry order. In 2026, the orders set 6,979247 euros per supply («euros/CUPS») up to 25-06-2026 (Orden TED/1524/2025) and 9,011295 euros from 26-06-2026 (Orden TED/634/2026). They do not say it is per year: the review takes it as an annual amount and spreads it over the days, and that is an interpretation. Orden TED/634/2026 takes effect the day after its publication, 26-06-2026, and says it applies from settlement 7 of 2026 in the electricity sector's settlement calendar, without giving a bill date: taking 26-06-2026 as the cut-off is also the review's reading. Its values apply until there is an order for 2027, which had not been published as of 31-12-2026.",
   'bills.guide.power.title': 'Contracted power',
   'bills.guide.power.p1':
     'Contracted power is paid even if you do not use all of it. If your bill shows the maximum power you used in the last 12 months in each period, the review shows it to you as it is, without telling you what power to contract.',
@@ -4286,7 +4286,7 @@ export const en: Translation = {
     'If you rent the meter from the distribution company, its regulated price is 0,81 € a month for a single-phase meter and 1,36 € a month for a three-phase one (Orden IET/1491/2013, sole transitional provision). If you own the meter, there is no rental. The review converts that price to the days of your bill, as monthly price × 12 / 365 × days, and accepts a difference of one cent.',
   'bills.faq.electricity.vat': 'What VAT does my bill carry?',
   'bills.faq.electricity.vat_answer':
-    '21 % (Ley 37/1992, art. 90), and it is the rate in force on the day the bill becomes payable, not that of the days of consumption (arts. 75 and 90.Dos). From 22-03-2026 to 31-05-2026 it was 10 % for contracts of 10 kW or less and for people with the bono social as severely vulnerable consumers (Real Decreto-ley 7/2026, art. 42, with the clarification in Real Decreto-ley 10/2026). In November and December 2026 it stays at 21 %: the electricity IPC rose 11,4 % in September and 11,1 % in October, below the 15 % required by Real Decreto-ley 25/2026 (arts. 18 and 19).',
+    '21 % (Ley 37/1992, art. 90), and it is the rate in force on the day the bill becomes payable, not that of the days of consumption (arts. 75 and 90.Dos). From 22-03-2026 to 31-05-2026 it was 10 % for contracts of 10 kW or less and for people with the bono social as severely vulnerable consumers (Real Decreto-ley 7/2026, art. 42, with the clarification in Real Decreto-ley 10/2026). In November and December 2026 it stays at 21 %: the electricity IPC rose 11,4 % in September and 11,1 % in October, below the 15 % required by Real Decreto-ley 25/2026 (arts. 18 and 19). As of 31-12-2026, no reduction has been published for 2027.',
   'bills.faq.electricity.pvpc': 'What is the PVPC?',
   'bills.faq.electricity.pvpc_answer':
     'The voluntary price for small consumers (precio voluntario para el pequeño consumidor): the regulated electricity tariff, offered only by reference suppliers. Individuals and micro-enterprises with 10 kW or less of contracted power in each period can take it up (Real Decreto 216/2014, art. 5.3). Its energy has a different price each hour. The review checks its power component with the access charges, the levies and the fixed margin, but does not recalculate energy hour by hour: that would need your consumption for each hour.',
@@ -5227,9 +5227,9 @@ export const en: Translation = {
   'client.bills.calculation.official.pending':
     'The official value depends on a law that has not been decided yet: nothing on this line is added until it is known.',
   'client.bills.calculation.tolls.power':
-    '2026 power access charges and levies for {p1} at peak and {p2} off-peak, for the days of your bill: {euros}.',
+    'Power access charges and levies for {p1} at peak and {p2} off-peak, for the days of your bill: {euros}.',
   'client.bills.calculation.tolls.energy':
-    '2026 energy access charges and levies for the kWh of each period: {euros}.',
+    'Energy access charges and levies for the kWh of each period: {euros}.',
   'client.bills.calculation.tolls.not_on_bill':
     'Your bill does not break them down. The Resolution of 28 April 2021 of the Dirección General de Política Energética y Minas (the energy policy directorate) requires the bill to show them.',
   'client.bills.calculation.tolls.energy_price_change':
@@ -5257,7 +5257,7 @@ export const en: Translation = {
   'client.bills.calculation.pvpc.margin_not_updated':
     'It includes the retail margin of 3,113 €/kW a year from Orden ETU/1948/2016: it is a 2016 value that has not been updated.',
   'client.bills.calculation.pvpc.margin_differs':
-    'If your electricity supplier uses a different margin, the difference comes from there; without a 2026 regulation that sets it, no figure is put on it.',
+    'If your electricity supplier uses a different margin, the difference comes from there; without a later regulation that sets it, no figure is put on it.',
   'client.bills.calculation.funding.days':
     'Bono social funding for the days of your bill, with the value for each day: {euros}.',
   'client.bills.calculation.funding.not_on_bill':
@@ -5276,7 +5276,7 @@ export const en: Translation = {
   'client.bills.calculation.tax.wrong_rate':
     'Your bill applies {percent}, which is not the rate for its charge date or payment deadline.',
   'client.bills.calculation.tax.wrong_rate_unprinted':
-    "The tax amount comes from another 2026 rate, not the one for your bill's charge date or payment deadline.",
+    "The tax amount comes from the rate of another date, not the one for your bill's charge date or payment deadline.",
   'client.bills.calculation.tax.different_base':
     'With the rate for that date, the difference comes from the base: the tax amount does not match the lines you entered.',
   'client.bills.calculation.tax.parts_either':

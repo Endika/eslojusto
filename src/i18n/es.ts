@@ -19,7 +19,7 @@ export const es = {
   'footer.note_credit':
     'eslojusto.es informa sobre tus derechos y no da asesoramiento. Las cifras siguen la Ley 16/2011 y el Real Decreto-ley 44/2026, de contratos de crédito al consumo, y los tipos medios que publica el Banco de España.',
   'footer.note_bills':
-    'eslojusto.es informa sobre tus derechos y no da asesoramiento. Las cifras siguen las tablas oficiales de 2026 de la luz, el Real Decreto 88/2026, la Ley 11/2022 y el texto refundido de consumidores.',
+    'eslojusto.es informa sobre tus derechos y no da asesoramiento. Las cifras siguen las tablas oficiales de la luz, el Real Decreto 88/2026, la Ley 11/2022 y el texto refundido de consumidores.',
   'footer.note_mortgage':
     'eslojusto.es informa sobre tus derechos y no da asesoramiento. Las cifras siguen la Ley 5/2019, de contratos de crédito inmobiliario, la Ley 41/2007 y la ley del impuesto de actos jurídicos documentados; lo que depende de un juez va siempre aparte.',
   'footer.note_benefit':
@@ -6562,12 +6562,12 @@ export const es = {
   'bills.guide.ref.lgtel_dt1': 'Ley 11/2022, disposición transitoria primera',
   'bills.guide.electricity.title': 'Qué dice la norma de tu factura de la luz',
   'bills.guide.electricity.lead':
-    'Qué trae una factura de la tarifa 2.0TD, sus periodos, los peajes y cargos, el PVPC, los impuestos de 2026 con su calendario, el contador, el bono social y la potencia, y qué dice el Real Decreto 88/2026 de los avisos, la baja y la facturación, con la norma de la que sale cada cosa.',
+    'Qué trae una factura de la tarifa 2.0TD, sus periodos, los peajes y cargos, el PVPC, los impuestos con su calendario, el contador, el bono social y la potencia, y qué dice el Real Decreto 88/2026 de los avisos, la baja y la facturación, con la norma de la que sale cada cosa.',
   'bills.guide.bill.title': 'Qué trae una factura 2.0TD',
   'bills.guide.bill.p1':
     'La tarifa de acceso 2.0TD es la de los suministros de hasta 15 kW de potencia contratada en redes de hasta 1 kV, como los de las casas (Circular 3/2020 de la CNMC, art. 6). Su factura cobra la potencia que contratas, por los días del periodo; la energía que usas, en kWh por periodo; la financiación del bono social; el impuesto eléctrico; el alquiler del contador, si lo alquilas, y el IVA, que se calcula sobre todo lo anterior, impuesto eléctrico incluido (Ley 37/1992, art. 78.Dos.4.º).',
   'bills.guide.bill.p2':
-    'Dentro de los precios de la potencia y de la energía van los peajes de transporte y distribución, que fija cada año la CNMC, y los cargos del sistema, que fija el Ministerio: son precios regulados, iguales con cualquier comercializadora. La factura tiene que reflejar las variables con las que se calculan (Real Decreto 88/2026, art. 44.1). Si tu factura los desglosa, la revisión los compara con los valores de 2026.',
+    'Dentro de los precios de la potencia y de la energía van los peajes de transporte y distribución, que fija cada año la CNMC, y los cargos del sistema, que fija el Ministerio: son precios regulados, iguales con cualquier comercializadora. La factura tiene que reflejar las variables con las que se calculan (Real Decreto 88/2026, art. 44.1). Si tu factura los desglosa, la revisión los compara con los valores de cada año.',
   'bills.guide.periods.title': 'Los periodos: punta, llano y valle',
   'bills.guide.periods.p1':
     'La energía se cobra en tres periodos. De lunes a viernes laborables, en la Península, Baleares y Canarias, la punta (P1) va de 10 a 14 h y de 18 a 22 h; el llano (P2), de 8 a 10 h, de 14 a 18 h y de 22 a 24 h, y el valle (P3), de 0 a 8 h. Los sábados, los domingos, el 6 de enero y los festivos nacionales de fecha fija que no se pueden sustituir son valle todo el día (Circular 3/2020 de la CNMC, art. 7.3).',
@@ -6580,7 +6580,7 @@ export const es = {
     'En la potencia del PVPC, la revisión suma el margen de comercialización de 3,113 €/kW y año de la Orden ETU/1948/2016, un valor de 2016 sin actualizar: si tu factura usa otro, lo señala para revisar, sin ponerle cifra. No recalcula la energía del PVPC hora a hora: para eso hace falta tu consumo de cada hora.',
   'bills.guide.pvpc.p3':
     'En el mercado libre, el precio es el que pactas con tu comercializadora. La revisión no comprueba si te cobran ese precio, porque hace falta tu contrato, ni compara ofertas: la CNMC tiene un comparador oficial.',
-  'bills.guide.taxes.title': 'Los impuestos de 2026',
+  'bills.guide.taxes.title': 'Los impuestos de 2026 y 2027',
   'bills.guide.taxes.p1':
     'El impuesto eléctrico y el IVA son los del día en que la factura es exigible, no los de los días de consumo (Ley 38/1992, art. 95, y Ley 37/1992, arts. 75 y 90.Dos). Por regla general, el impuesto eléctrico es el 5,11269632 %, sin bajar de 1 € por MWh en una casa (Ley 38/1992, art. 99), y el IVA, el 21 % (Ley 37/1992, art. 90).',
   'bills.guide.taxes.p2':
@@ -6588,7 +6588,7 @@ export const es = {
   'bills.guide.taxes.p3':
     'El Real Decreto-ley 18/2026 previó las mismas rebajas en agosto y en septiembre si el IPC de la electricidad de junio y de julio subía más de un 15 %. La Agencia Tributaria confirmó el 01-09-2026 que no se aplican al impuesto eléctrico; la condición del IVA es la misma, y la revisión aplica el 5,11269632 % y el 21 % en esos meses, como en julio y en octubre.',
   'bills.guide.taxes.p4':
-    'El Real Decreto-ley 25/2026 pone el impuesto eléctrico al 0,5 % y el IVA al 10 % para esos mismos contratos en noviembre si el IPC de la electricidad de septiembre sube más de un 15 % sobre el de septiembre de 2025, y en diciembre con el IPC de octubre (arts. 18 a 21). El Congreso lo convalidó el 16-10-2026. El INE publicó el 14-10-2026 que el de septiembre subió un 11,4 %, y el 13-11-2026 que el de octubre subió un 11,1 %: ninguno pasa del 15 %, así que en noviembre y en diciembre la revisión aplica el 5,11269632 % y el 21 %.',
+    'El Real Decreto-ley 25/2026 pone el impuesto eléctrico al 0,5 % y el IVA al 10 % para esos mismos contratos en noviembre si el IPC de la electricidad de septiembre sube más de un 15 % sobre el de septiembre de 2025, y en diciembre con el IPC de octubre (arts. 18 a 21). El Congreso lo convalidó el 16-10-2026. El INE publicó el 14-10-2026 que el de septiembre subió un 11,4 %, y el 13-11-2026 que el de octubre subió un 11,1 %: ninguno pasa del 15 %, así que en noviembre y en diciembre la revisión aplica el 5,11269632 % y el 21 %. A 31-12-2026 no hay ninguna rebaja publicada para 2027: la revisión aplica el 5,11269632 % y el 21 %.',
   'bills.guide.meter.title': 'El alquiler del contador',
   'bills.guide.meter.p1':
     'Si alquilas el contador a la distribuidora, su precio regulado es de 0,81 € al mes si es monofásico y de 1,36 € al mes si es trifásico, «hasta que se apruebe el precio definitivo» (Orden IET/1491/2013, disposición transitoria única). En el PVPC, la factura tiene que dar ese precio aparte, con la norma que lo fija (Real Decreto 216/2014, art. 5.6).',
@@ -6598,7 +6598,7 @@ export const es = {
   'bills.guide.social_bonus.p1':
     'El bono social es un descuento sobre el PVPC que aplica la comercializadora de referencia (Real Decreto 897/2017, art. 6). Hasta el 31-01-2027 es del 42,5 % para el consumidor vulnerable y del 57,5 % para el vulnerable severo (Real Decreto-ley 7/2026, art. 1, prorrogado por el Real Decreto-ley 49/2026, art. 17); sin esa norma serían el 35 % y el 50 % (art. 6.3). En la energía, el descuento llega hasta un límite de kWh por factura que fija el anexo I según tu unidad familiar; lo que pasa de ese límite se paga a PVPC.',
   'bills.guide.social_bonus.p2':
-    'La financiación del bono social es otra línea: un término del PVPC que se cobra en proporción a los días de la factura (Real Decreto 216/2014, art. 8.4) con el valor que fija una orden del Ministerio. En 2026, las órdenes fijan 6,979247 euros por suministro («euros/CUPS») hasta el 25-06-2026 (Orden TED/1524/2025) y 9,011295 euros desde el 26-06-2026 (Orden TED/634/2026). No dicen que sea al año: la revisión lo toma como un importe anual y lo reparte por días, y eso es una interpretación. La Orden TED/634/2026 surte efectos desde el día siguiente a su publicación, el 26-06-2026, y dice que se aplica «desde la liquidación 7 de 2026» del calendario de liquidaciones del sector eléctrico, sin dar una fecha de factura: tomar el 26-06-2026 como corte también es una lectura de la revisión.',
+    'La financiación del bono social es otra línea: un término del PVPC que se cobra en proporción a los días de la factura (Real Decreto 216/2014, art. 8.4) con el valor que fija una orden del Ministerio. En 2026, las órdenes fijan 6,979247 euros por suministro («euros/CUPS») hasta el 25-06-2026 (Orden TED/1524/2025) y 9,011295 euros desde el 26-06-2026 (Orden TED/634/2026). No dicen que sea al año: la revisión lo toma como un importe anual y lo reparte por días, y eso es una interpretación. La Orden TED/634/2026 surte efectos desde el día siguiente a su publicación, el 26-06-2026, y dice que se aplica «desde la liquidación 7 de 2026» del calendario de liquidaciones del sector eléctrico, sin dar una fecha de factura: tomar el 26-06-2026 como corte también es una lectura de la revisión. Sus valores se aplican hasta que haya una orden para 2027, que a 31-12-2026 no está publicada.',
   'bills.guide.power.title': 'La potencia',
   'bills.guide.power.p1':
     'La potencia contratada se paga aunque no se use entera. Si tu factura trae la potencia máxima que usaste en los últimos 12 meses en cada periodo, la revisión te la enseña tal cual, sin decirte qué potencia contratar.',
@@ -6645,7 +6645,7 @@ export const es = {
     'Si alquilas el contador a la distribuidora, su precio regulado es de 0,81 € al mes si es monofásico y de 1,36 € al mes si es trifásico (Orden IET/1491/2013, disposición transitoria única). Si el contador es tuyo, no hay alquiler. La revisión pasa ese precio a los días de tu factura, como precio al mes × 12 / 365 × días, y acepta un céntimo de diferencia.',
   'bills.faq.electricity.vat': '¿Qué IVA lleva mi factura?',
   'bills.faq.electricity.vat_answer':
-    'El 21 % (Ley 37/1992, art. 90), y es el del día en que la factura es exigible, no el de los días de consumo (arts. 75 y 90.Dos). Del 22-03-2026 al 31-05-2026 fue del 10 % para los contratos de 10 kW o menos y para quien tiene el bono social como vulnerable severo (Real Decreto-ley 7/2026, art. 42, con la aclaración del Real Decreto-ley 10/2026). En noviembre y diciembre de 2026 sigue en el 21 %: el IPC de la electricidad de septiembre subió un 11,4 % y el de octubre un 11,1 %, por debajo del 15 % que pide el Real Decreto-ley 25/2026 (arts. 18 y 19).',
+    'El 21 % (Ley 37/1992, art. 90), y es el del día en que la factura es exigible, no el de los días de consumo (arts. 75 y 90.Dos). Del 22-03-2026 al 31-05-2026 fue del 10 % para los contratos de 10 kW o menos y para quien tiene el bono social como vulnerable severo (Real Decreto-ley 7/2026, art. 42, con la aclaración del Real Decreto-ley 10/2026). En noviembre y diciembre de 2026 sigue en el 21 %: el IPC de la electricidad de septiembre subió un 11,4 % y el de octubre un 11,1 %, por debajo del 15 % que pide el Real Decreto-ley 25/2026 (arts. 18 y 19). A 31-12-2026 no hay ninguna rebaja publicada para 2027.',
   'bills.faq.electricity.pvpc': '¿Qué es el PVPC?',
   'bills.faq.electricity.pvpc_answer':
     'El precio voluntario para el pequeño consumidor: el precio regulado de la luz, que solo ofrecen las comercializadoras de referencia. Pueden acogerse a él personas y microempresas con 10 kW o menos de potencia contratada en cada periodo (Real Decreto 216/2014, art. 5.3). Su energía tiene un precio distinto cada hora. La revisión comprueba su término de potencia con los peajes, los cargos y el margen fijo, pero no recalcula la energía hora a hora: para eso hace falta tu consumo de cada hora.',
@@ -7591,9 +7591,9 @@ export const es = {
   'client.bills.calculation.official.pending':
     'El valor oficial depende de una norma que aún no está decidida: nada de esta línea se suma hasta que se sepa.',
   'client.bills.calculation.tolls.power':
-    'Peajes y cargos de potencia de 2026 por {p1} en punta y {p2} en valle, por los días de tu factura: {euros}.',
+    'Peajes y cargos de potencia por {p1} en punta y {p2} en valle, por los días de tu factura: {euros}.',
   'client.bills.calculation.tolls.energy':
-    'Peajes y cargos de energía de 2026 por los kWh de cada periodo: {euros}.',
+    'Peajes y cargos de energía por los kWh de cada periodo: {euros}.',
   'client.bills.calculation.tolls.not_on_bill':
     'Tu factura no los desglosa. La Resolución de 28 de abril de 2021 de la Dirección General de Política Energética y Minas pide que la factura los muestre.',
   'client.bills.calculation.tolls.energy_price_change':
@@ -7621,7 +7621,7 @@ export const es = {
   'client.bills.calculation.pvpc.margin_not_updated':
     'Incluye el margen de comercialización de 3,113 €/kW y año de la Orden ETU/1948/2016: es un valor de 2016 sin actualizar.',
   'client.bills.calculation.pvpc.margin_differs':
-    'Si tu comercializadora usa otro margen, la diferencia sale de ahí; sin una norma de 2026 que lo fije, no se le pone cifra.',
+    'Si tu comercializadora usa otro margen, la diferencia sale de ahí; sin una norma posterior que lo fije, no se le pone cifra.',
   'client.bills.calculation.funding.days':
     'Financiación del bono social por los días de tu factura, con el valor de cada día: {euros}.',
   'client.bills.calculation.funding.not_on_bill':
@@ -7640,7 +7640,7 @@ export const es = {
   'client.bills.calculation.tax.wrong_rate':
     'Tu factura aplica el {percent}, que no es el tipo de su fecha de cargo o límite de pago.',
   'client.bills.calculation.tax.wrong_rate_unprinted':
-    'La cuota sale con otro tipo de 2026, no con el de la fecha de cargo o límite de pago de tu factura.',
+    'La cuota sale con un tipo de otra fecha, no con el de la fecha de cargo o límite de pago de tu factura.',
   'client.bills.calculation.tax.different_base':
     'Con el tipo de esa fecha, la diferencia sale de la base: la cuota no corresponde a las líneas que has metido.',
   'client.bills.calculation.tax.parts_either':

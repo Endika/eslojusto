@@ -100,13 +100,13 @@ describe('comparing a renewal with the PVPC', () => {
     ).toEqual({ kind: 'no_data' });
   });
 
-  it('names the missing tables for a 2027 renewal, not the PVPC prices', () => {
+  it('names the missing tables for a renewal in a year not loaded, not the PVPC prices', () => {
     expect(
       compareWithPvpc(
-        letter({ renewalDate: '2027-02-01' }),
+        letter({ renewalDate: '2099-02-01' }),
         officialDeps(flat('2026-10-01', '2026-10-14', 150)),
       ),
-    ).toEqual({ kind: 'missing_table', day: '2027-02-01' });
+    ).toEqual({ kind: 'missing_table', day: '2099-02-01' });
   });
 
   it('names the norms when the tables of the renewal day are still open', () => {
@@ -134,11 +134,11 @@ describe('comparing a renewal with the PVPC', () => {
   });
 
   it('compares in a year whose toll holidays are not loaded', () => {
-    const pvpc = flat('2027-01-01', '2027-01-14', 150);
+    const pvpc = flat('2099-01-01', '2099-01-14', 150);
     expect(compareWithPvpc(letter(), officialDeps(pvpc))).toMatchObject({
       kind: 'ok',
-      from: '2027-01-01',
-      to: '2027-01-14',
+      from: '2099-01-01',
+      to: '2099-01-14',
       annual: 809.9,
     });
   });
@@ -293,7 +293,7 @@ describe('taxes of a renewal', () => {
   });
 
   it('is missing for a day with no rates', () => {
-    expect(renewalTaxes(letter({ renewalDate: '2027-01-15' }), 1071.15, deps)).toEqual({
+    expect(renewalTaxes(letter({ renewalDate: '2099-01-15' }), 1071.15, deps)).toEqual({
       kind: 'missing',
     });
   });

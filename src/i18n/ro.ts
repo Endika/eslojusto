@@ -1347,7 +1347,7 @@ export const ro: Translation = {
   'footer.note_credit':
     'eslojusto.es informează despre drepturile tale și nu oferă consultanță. Cifrele urmează Ley 16/2011 și Real Decreto-ley 44/2026, privind contractele de credit de consum, și ratele medii ale dobânzii publicate de Banca Spaniei (Banco de España).',
   'footer.note_bills':
-    'eslojusto.es informează despre drepturile tale și nu oferă consultanță. Cifrele urmează tabelele oficiale din 2026 pentru electricitate, Real Decreto 88/2026, Ley 11/2022 și textul consolidat al legii consumatorilor (texto refundido).',
+    'eslojusto.es informează despre drepturile tale și nu oferă consultanță. Cifrele urmează tabelele oficiale pentru electricitate, Real Decreto 88/2026, Ley 11/2022 și textul consolidat al legii consumatorilor (texto refundido).',
   'footer.note_mortgage':
     'eslojusto.es informează despre drepturile tale și nu oferă consultanță. Cifrele urmează Ley 5/2019, privind contractele de credit imobiliar, Ley 41/2007 și legea impozitului pe actele juridice documentate (impuesto de actos jurídicos documentados); ce depinde de un judecător este prezentat mereu separat.',
   'footer.note_benefit':
@@ -4231,12 +4231,12 @@ export const ro: Translation = {
   'bills.guide.ref.lgtel_dt1': 'Ley 11/2022, disposición transitoria primera',
   'bills.guide.electricity.title': 'Ce spune norma despre factura ta la electricitate',
   'bills.guide.electricity.lead':
-    'Ce cuprinde o factură cu tariful 2.0TD, intervalele ei orare, tarifele de acces și taxele (peajes y cargos), PVPC (tariful reglementat), impozitele din 2026 cu calendarul lor, contorul, bonul social (bono social) și puterea contractată, și ce spune Real Decreto 88/2026 despre notificări, reziliere și facturare, cu norma din care provine fiecare lucru.',
+    'Ce cuprinde o factură cu tariful 2.0TD, intervalele ei orare, tarifele de acces și taxele (peajes y cargos), PVPC (tariful reglementat), impozitele cu calendarul lor, contorul, bonul social (bono social) și puterea contractată, și ce spune Real Decreto 88/2026 despre notificări, reziliere și facturare, cu norma din care provine fiecare lucru.',
   'bills.guide.bill.title': 'Ce cuprinde o factură 2.0TD',
   'bills.guide.bill.p1':
     'Tariful de acces 2.0TD este cel pentru punctele de consum de până la 15 kW putere contractată, în rețele de până la 1 kV, cum sunt cele ale locuințelor (Circular 3/2020 de la CNMC, art. 6). Factura ta percepe puterea pe care o contractezi, pentru zilele din perioadă; energia pe care o consumi, în kWh pe interval orar; finanțarea bonului social; impozitul pe electricitate (impuesto eléctrico); chiria contorului, dacă îl închiriezi, și TVA (IVA), care se calculează asupra tuturor celor de mai sus, inclusiv asupra impozitului pe electricitate (Ley 37/1992, art. 78.Dos.4.º).',
   'bills.guide.bill.p2':
-    'În prețurile puterii și ale energiei intră tarifele de transport și distribuție (peajes), pe care le stabilește în fiecare an CNMC, și taxele sistemului (cargos), pe care le stabilește Ministerul: sunt prețuri reglementate, aceleași la orice furnizor (comercializadora). Factura trebuie să arate variabilele cu care se calculează (Real Decreto 88/2026, art. 44.1). Dacă factura ta le detaliază, verificarea le compară cu valorile din 2026.',
+    'În prețurile puterii și ale energiei intră tarifele de transport și distribuție (peajes), pe care le stabilește în fiecare an CNMC, și taxele sistemului (cargos), pe care le stabilește Ministerul: sunt prețuri reglementate, aceleași la orice furnizor (comercializadora). Factura trebuie să arate variabilele cu care se calculează (Real Decreto 88/2026, art. 44.1). Dacă factura ta le detaliază, verificarea le compară cu valorile din fiecare an.',
   'bills.guide.periods.title': 'Intervalele orare: vârf, intermediar și gol',
   'bills.guide.periods.p1':
     'Energia se facturează pe trei intervale orare. De luni până vineri, în zilele lucrătoare, în Spania peninsulară, în Insulele Baleare (Baleares) și în Insulele Canare (Canarias), intervalul de vârf (punta, P1) este de la 10 la 14 h și de la 18 la 22 h; cel intermediar (llano, P2), de la 8 la 10 h, de la 14 la 18 h și de la 22 la 24 h, iar cel de gol (valle, P3), de la 0 la 8 h. Sâmbetele, duminicile, 6 ianuarie și sărbătorile legale naționale cu dată fixă care nu pot fi înlocuite sunt interval de gol toată ziua (Circular 3/2020 de la CNMC, art. 7.3).',
@@ -4249,7 +4249,7 @@ export const ro: Translation = {
     'La puterea din PVPC, verificarea adaugă marja de comercializare de 3,113 €/kW pe an din Orden ETU/1948/2016, o valoare din 2016 neactualizată: dacă factura ta folosește alta, o semnalează ca fiind de verificat, fără să-i atribuie o cifră. Nu recalculează energia din PVPC oră cu oră: pentru asta ar fi nevoie de consumul tău din fiecare oră.',
   'bills.guide.pvpc.p3':
     'Pe piața liberă, prețul este cel pe care îl convii cu furnizorul tău. Verificarea nu controlează dacă ți se percepe acel preț, pentru că ar fi nevoie de contractul tău, și nici nu compară oferte: CNMC are un comparator oficial.',
-  'bills.guide.taxes.title': 'Impozitele din 2026',
+  'bills.guide.taxes.title': 'Impozitele din 2026 și 2027',
   'bills.guide.taxes.p1':
     'Impozitul pe electricitate și TVA sunt cele din ziua în care factura devine exigibilă, nu cele din zilele de consum (Ley 38/1992, art. 95, și Ley 37/1992, art. 75 și 90.Dos). Ca regulă generală, impozitul pe electricitate este de 5,11269632 %, dar nu mai puțin de 1 € pe MWh pentru o locuință (Ley 38/1992, art. 99), iar TVA este de 21 % (Ley 37/1992, art. 90).',
   'bills.guide.taxes.p2':
@@ -4257,7 +4257,7 @@ export const ro: Translation = {
   'bills.guide.taxes.p3':
     'Real Decreto-ley 18/2026 a prevăzut aceleași reduceri în august și în septembrie dacă IPC al electricității din iunie și din iulie creștea cu mai mult de 15 %. Agencia Tributaria a confirmat la 01-09-2026 că nu se aplică impozitului pe electricitate; condiția pentru TVA este aceeași, iar verificarea aplică 5,11269632 % și 21 % în acele luni, ca în iulie și în octombrie.',
   'bills.guide.taxes.p4':
-    'Real Decreto-ley 25/2026 stabilește impozitul pe electricitate la 0,5 % și TVA la 10 % pentru aceleași contracte în noiembrie, dacă IPC al electricității din septembrie crește cu mai mult de 15 % față de cel din septembrie 2025, și în decembrie, cu IPC din octombrie (art. 18-21). Congresul l-a validat la 16-10-2026. INE a publicat la 14-10-2026 că cel din septembrie a crescut cu 11,4 %, iar la 13-11-2026 că cel din octombrie a crescut cu 11,1 %: niciunul nu depășește 15 %, așa că în noiembrie și în decembrie verificarea aplică 5,11269632 % și 21 %.',
+    'Real Decreto-ley 25/2026 stabilește impozitul pe electricitate la 0,5 % și TVA la 10 % pentru aceleași contracte în noiembrie, dacă IPC al electricității din septembrie crește cu mai mult de 15 % față de cel din septembrie 2025, și în decembrie, cu IPC din octombrie (art. 18-21). Congresul l-a validat la 16-10-2026. INE a publicat la 14-10-2026 că cel din septembrie a crescut cu 11,4 %, iar la 13-11-2026 că cel din octombrie a crescut cu 11,1 %: niciunul nu depășește 15 %, așa că în noiembrie și în decembrie verificarea aplică 5,11269632 % și 21 %. La 31-12-2026 nu este publicată nicio reducere pentru 2027: verificarea aplică 5,11269632 % și 21 %.',
   'bills.guide.meter.title': 'Chiria contorului',
   'bills.guide.meter.p1':
     'Dacă închiriezi contorul de la distribuitor (distribuidora), prețul lui reglementat este de 0,81 € pe lună dacă este monofazat și de 1,36 € pe lună dacă este trifazat, «hasta que se apruebe el precio definitivo» (până la aprobarea prețului definitiv) (Orden IET/1491/2013, disposición transitoria única). Cu PVPC, factura trebuie să arate acest preț separat, cu norma care îl stabilește (Real Decreto 216/2014, art. 5.6).',
@@ -4267,7 +4267,7 @@ export const ro: Translation = {
   'bills.guide.social_bonus.p1':
     'Bonul social (bono social) este o reducere la PVPC pe care o aplică furnizorul de referință (Real Decreto 897/2017, art. 6). Până la 31-01-2027 este de 42,5 % pentru consumatorul vulnerabil și de 57,5 % pentru consumatorul vulnerabil sever (Real Decreto-ley 7/2026, art. 1, prelungit prin Real Decreto-ley 49/2026, art. 17); fără această normă ar fi de 35 % și de 50 % (art. 6.3). La energie, reducerea se aplică până la o limită de kWh pe factură, stabilită în anexa I în funcție de gospodăria ta (unidad familiar); ce depășește această limită se plătește la PVPC.',
   'bills.guide.social_bonus.p2':
-    'Finanțarea bonului social este o altă linie: o componentă a PVPC care se percepe proporțional cu zilele din factură (Real Decreto 216/2014, art. 8.4), la valoarea stabilită printr-un ordin al Ministerului. În 2026, ordinele stabilesc 6,979247 euro pe punct de consum («euros/CUPS») până la 25-06-2026 (Orden TED/1524/2025) și 9,011295 euro de la 26-06-2026 (Orden TED/634/2026). Nu spun că suma este anuală: verificarea o consideră o sumă anuală și o împarte pe zile, iar aceasta este o interpretare. Orden TED/634/2026 produce efecte din ziua următoare publicării, 26-06-2026, și spune că se aplică de la lichidarea 7 din 2026, conform calendarului de lichidări al sectorului electric, fără să dea o dată a facturii: a lua 26-06-2026 ca dată de trecere este tot o interpretare a verificării.',
+    'Finanțarea bonului social este o altă linie: o componentă a PVPC care se percepe proporțional cu zilele din factură (Real Decreto 216/2014, art. 8.4), la valoarea stabilită printr-un ordin al Ministerului. În 2026, ordinele stabilesc 6,979247 euro pe punct de consum («euros/CUPS») până la 25-06-2026 (Orden TED/1524/2025) și 9,011295 euro de la 26-06-2026 (Orden TED/634/2026). Nu spun că suma este anuală: verificarea o consideră o sumă anuală și o împarte pe zile, iar aceasta este o interpretare. Orden TED/634/2026 produce efecte din ziua următoare publicării, 26-06-2026, și spune că se aplică de la lichidarea 7 din 2026, conform calendarului de lichidări al sectorului electric, fără să dea o dată a facturii: a lua 26-06-2026 ca dată de trecere este tot o interpretare a verificării. Valorile sale se aplică până când va exista un ordin pentru 2027, care la 31-12-2026 nu este publicat.',
   'bills.guide.power.title': 'Puterea contractată',
   'bills.guide.power.p1':
     'Puterea contractată se plătește chiar dacă nu o folosești în întregime. Dacă factura ta arată puterea maximă pe care ai folosit-o în ultimele 12 luni pe fiecare interval, verificarea ți-o arată exact așa, fără să-ți spună ce putere să contractezi.',
@@ -4314,7 +4314,7 @@ export const ro: Translation = {
     'Dacă închiriezi contorul de la distribuitor (distribuidora), prețul lui reglementat este de 0,81 € pe lună dacă este monofazat și de 1,36 € pe lună dacă este trifazat (Orden IET/1491/2013, disposición transitoria única). Dacă contorul este al tău, nu există chirie. Verificarea raportează acest preț la zilele din factura ta, ca preț pe lună × 12 / 365 × zile, și acceptă o diferență de un cent.',
   'bills.faq.electricity.vat': 'Ce TVA are factura mea?',
   'bills.faq.electricity.vat_answer':
-    '21 % (Ley 37/1992, art. 90), și este cel din ziua în care factura devine exigibilă, nu cel din zilele de consum (art. 75 și 90.Dos). De la 22-03-2026 până la 31-05-2026 a fost de 10 % pentru contractele de cel mult 10 kW și pentru cei care au bonul social în categoria vulnerabil sever (Real Decreto-ley 7/2026, art. 42, cu precizarea din Real Decreto-ley 10/2026). În noiembrie și decembrie 2026 rămâne la 21 %: IPC al electricității a crescut cu 11,4 % în septembrie și cu 11,1 % în octombrie, sub pragul de 15 % cerut de Real Decreto-ley 25/2026 (art. 18 și 19).',
+    '21 % (Ley 37/1992, art. 90), și este cel din ziua în care factura devine exigibilă, nu cel din zilele de consum (art. 75 și 90.Dos). De la 22-03-2026 până la 31-05-2026 a fost de 10 % pentru contractele de cel mult 10 kW și pentru cei care au bonul social în categoria vulnerabil sever (Real Decreto-ley 7/2026, art. 42, cu precizarea din Real Decreto-ley 10/2026). În noiembrie și decembrie 2026 rămâne la 21 %: IPC al electricității a crescut cu 11,4 % în septembrie și cu 11,1 % în octombrie, sub pragul de 15 % cerut de Real Decreto-ley 25/2026 (art. 18 și 19). La 31-12-2026 nu este publicată nicio reducere pentru 2027.',
   'bills.faq.electricity.pvpc': 'Ce este PVPC?',
   'bills.faq.electricity.pvpc_answer':
     'Prețul voluntar pentru micul consumator (precio voluntario para el pequeño consumidor): prețul reglementat al electricității, pe care îl oferă doar furnizorii de referință (comercializadoras de referencia). Pot beneficia de el persoanele fizice și microîntreprinderile cu cel mult 10 kW putere contractată pe fiecare interval (Real Decreto 216/2014, art. 5.3). Energia lui are un preț diferit în fiecare oră. Verificarea controlează componenta de putere cu tarifele de acces, taxele și marja fixă, dar nu recalculează energia oră cu oră: pentru asta ar fi nevoie de consumul tău din fiecare oră.',
@@ -5266,9 +5266,9 @@ export const ro: Translation = {
   'client.bills.calculation.official.pending':
     'Valoarea oficială depinde de o normă care nu este încă decisă: nimic din această linie nu se adună până nu se știe.',
   'client.bills.calculation.tolls.power':
-    'Tarifele de acces și taxele pentru putere din 2026 pentru {p1} în intervalul de vârf și {p2} în intervalul de gol, pentru zilele din factura ta: {euros}.',
+    'Tarifele de acces și taxele pentru putere pentru {p1} în intervalul de vârf și {p2} în intervalul de gol, pentru zilele din factura ta: {euros}.',
   'client.bills.calculation.tolls.energy':
-    'Tarifele de acces și taxele pentru energie din 2026 pentru kWh din fiecare interval: {euros}.',
+    'Tarifele de acces și taxele pentru energie pentru kWh din fiecare interval: {euros}.',
   'client.bills.calculation.tolls.not_on_bill':
     'Factura ta nu le detaliază. Rezoluția (Resolución) din 28 aprilie 2021 a Dirección General de Política Energética y Minas (direcția generală de politică energetică și mine) cere ca factura să le arate.',
   'client.bills.calculation.tolls.energy_price_change':
@@ -5296,7 +5296,7 @@ export const ro: Translation = {
   'client.bills.calculation.pvpc.margin_not_updated':
     'Include marja de comercializare de 3,113 €/kW pe an din Orden ETU/1948/2016: este o valoare din 2016 neactualizată.',
   'client.bills.calculation.pvpc.margin_differs':
-    'Dacă furnizorul tău folosește altă marjă, diferența vine de acolo; fără o normă din 2026 care să o stabilească, nu i se atribuie o cifră.',
+    'Dacă furnizorul tău folosește altă marjă, diferența vine de acolo; fără o normă ulterioară care să o stabilească, nu i se atribuie o cifră.',
   'client.bills.calculation.funding.days':
     'Finanțarea bonului social pentru zilele din factura ta, cu valoarea fiecărei zile: {euros}.',
   'client.bills.calculation.funding.not_on_bill': 'Factura ta nu arată finanțarea bonului social.',
@@ -5314,7 +5314,7 @@ export const ro: Translation = {
   'client.bills.calculation.tax.wrong_rate':
     'Factura ta aplică {percent}, care nu este cota de la data debitării sau de la termenul ei de plată.',
   'client.bills.calculation.tax.wrong_rate_unprinted':
-    'Suma impozitului rezultă dintr-o altă cotă din 2026, nu din cea de la data debitării sau de la termenul de plată al facturii tale.',
+    'Suma impozitului rezultă din cota de la o altă dată, nu din cea de la data debitării sau de la termenul de plată al facturii tale.',
   'client.bills.calculation.tax.different_base':
     'Cu cota de la acea dată, diferența vine din bază: suma impozitului nu corespunde liniilor pe care le-ai introdus.',
   'client.bills.calculation.tax.parts_either':
