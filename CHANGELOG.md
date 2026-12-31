@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.130.1](https://github.com/Endika/eslojusto/compare/v1.130.0...v1.130.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([9445679](https://github.com/Endika/eslojusto/commit/94456795e821cd760462207e219f9edd1c4cffd5))
+
 ## [1.130.0](https://github.com/Endika/eslojusto/compare/v1.129.1...v1.130.0) (2026-12-31)
 
 
