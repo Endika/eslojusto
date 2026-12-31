@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.129.1](https://github.com/Endika/eslojusto/compare/v1.129.0...v1.129.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **rental:** load the INE's December 2026 CPI flash ([041eac0](https://github.com/Endika/eslojusto/commit/041eac090720e54d3c6b9c0aa562592d4b2a7d6a))
+
 ## [1.129.0](https://github.com/Endika/eslojusto/compare/v1.128.0...v1.129.0) (2026-12-24)
 
 
