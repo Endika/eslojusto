@@ -114,6 +114,18 @@ describe('tolls and charges of the 2.0TD tariff', () => {
       '2027-01-14',
       ['tolls_until_2026', 'tolls', 'charges_until_2026', 'charges'],
     ],
+    [
+      'with 01-01-2027 as its only day of that year',
+      '2026-12-01',
+      '2027-01-01',
+      ['tolls_until_2026', 'tolls', 'charges_until_2026', 'charges'],
+    ],
+    [
+      'with 31-12-2026 as its only day of that year',
+      '2026-12-30',
+      '2027-01-31',
+      ['tolls_until_2026', 'tolls', 'charges_until_2026', 'charges'],
+    ],
   ])('cite the prices of its own year for a bill %s', (_, from, to, rules) => {
     const { power } = check(
       juneBill({ readingFrom: parseDate(from), readingTo: parseDate(to), billedDays: null }),
