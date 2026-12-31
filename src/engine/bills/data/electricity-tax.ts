@@ -77,4 +77,5 @@ export const ELECTRICITY_TAX: Table<ElectricityTaxRate> = [
     'rdl25_2026',
     `${RDL25}#a2-3`,
   ),
+  general('2027-01-01', '2027-12-31'),
 ];

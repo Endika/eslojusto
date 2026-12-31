@@ -64,7 +64,10 @@ describe('tolls and charges of the 2.0TD tariff', () => {
     const { power, energy } = check(juneBill({ tollsAndCharges: { power: null, energy: 8.3 } }));
     expect(only(power)).toMatchObject({ status: 'not_on_bill', amount: null });
     expect(only(power).calculation).toEqual([say('tolls.not_on_bill')]);
-    expect(only(power).sources.map((r) => r.id)).toEqual(['tolls', 'charges']);
+    expect(only(power).sources.map((r) => r.id)).toEqual([
+      'tolls_until_2026',
+      'charges_until_2026',
+    ]);
     expect(only(power).rows).toHaveLength(2);
     expect(only(energy).status).toBe('matches');
     expect(only(check(juneBill({ tollsAndCharges: null })).energy).status).toBe('not_on_bill');
@@ -82,12 +85,40 @@ describe('tolls and charges of the 2.0TD tariff', () => {
   it('give no figure for a day of a year whose tables are not loaded', () => {
     const { power, energy } = check(
       juneBill({ readingFrom: parseDate('2026-12-15'), readingTo: parseDate('2027-01-14') }),
+      {
+        norms: BILLS_NORMS,
+        tables: {
+          tolls: BILLS_TABLES.tolls.slice(0, 1),
+          charges: BILLS_TABLES.charges.slice(0, 1),
+        },
+      },
     );
     expect(only(power)).toMatchObject({ status: 'pending_official_data', amount: null });
     expect(only(power).calculation).toEqual([
       { key: 'official.missing', vars: { day: { date: '2027-01-01' } } },
     ]);
     expect(only(energy).status).toBe('pending_official_data');
+  });
+
+  it.each([
+    [
+      'ending on 31-12-2026',
+      '2026-12-01',
+      '2026-12-31',
+      ['tolls_until_2026', 'charges_until_2026'],
+    ],
+    ['starting on 01-01-2027', '2026-12-31', '2027-01-31', ['tolls', 'charges']],
+    [
+      'across both years',
+      '2026-12-15',
+      '2027-01-14',
+      ['tolls_until_2026', 'tolls', 'charges_until_2026', 'charges'],
+    ],
+  ])('cite the prices of its own year for a bill %s', (_, from, to, rules) => {
+    const { power } = check(
+      juneBill({ readingFrom: parseDate(from), readingTo: parseDate(to), billedDays: null }),
+    );
+    expect(only(power).sources.map((s) => s.id)).toEqual(rules);
   });
 
   it('leave the energy term unchecked when its price changes within the period', () => {

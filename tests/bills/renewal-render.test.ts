@@ -138,10 +138,10 @@ describe('the recalculation', () => {
     );
   });
 
-  it('names the missing tables of a 2027 renewal, not the PVPC prices', () => {
-    const pvpc = text(card(shown(naturgy({ renewalDate: '2027-01-15' })), 'Frente al PVPC'));
+  it('names the missing tables of a renewal in a year not loaded, not the PVPC prices', () => {
+    const pvpc = text(card(shown(naturgy({ renewalDate: '2099-01-15' })), 'Frente al PVPC'));
     expect(pvpc).toBe(
-      'Frente al PVPCNo tenemos los peajes, los cargos o el margen del PVPC del 15-01-2027, así que no se compara con el PVPC.',
+      'Frente al PVPCNo tenemos los peajes, los cargos o el margen del PVPC del 15-01-2099, así que no se compara con el PVPC.',
     );
   });
 
@@ -240,10 +240,10 @@ describe('the regulated part', () => {
 
   it('does not separate it when the renewal day has no tables', () => {
     const split = card(
-      shown(naturgy({ renewalDate: '2027-01-15' })),
+      shown(naturgy({ renewalDate: '2099-01-15' })),
       'Qué parte de los precios es regulada',
     );
-    expect(text(split)).toContain('No tenemos los peajes y cargos del 15-01-2027');
+    expect(text(split)).toContain('No tenemos los peajes y cargos del 15-01-2099');
   });
 
   it('does not separate it while the norm that sets it is open, and names the norm', () => {
@@ -302,7 +302,7 @@ describe('every state', () => {
     ['no consumption', naturgy({ annualKwh: null })],
     ['PVPC below', naturgy(), deps(official(300))],
     ['no PVPC', naturgy(), deps(null)],
-    ['no tables', naturgy({ renewalDate: '2027-01-15' })],
+    ['no tables', naturgy({ renewalDate: '2099-01-15' })],
     ['settled taxes', naturgy({ letterDate: '2026-05-30', renewalDate: '2026-07-10' })],
   ];
   it.each(states)('%s never advises', (_name, input, own) => {

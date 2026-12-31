@@ -1343,7 +1343,7 @@ export const eu: Translation = {
   'footer.note_credit':
     'eslojusto.es-ek zure eskubideei buruzko informazioa ematen du, eta ez du aholkularitzarik ematen. Zifrak hauetan oinarritzen dira: Ley 16/2011 eta Real Decreto-ley 44/2026, kontsumo-kredituko kontratuei buruzkoak, eta Banco de España erakundeak argitaratzen dituen batez besteko tasak.',
   'footer.note_bills':
-    'eslojusto.es-ek zure eskubideei buruzko informazioa ematen du, eta ez du aholkularitzarik ematen. Zifrak hauetan oinarritzen dira: argiaren 2026ko taula ofizialak, Real Decreto 88/2026, Ley 11/2022 eta kontsumitzaileen testu bategina (texto refundido de consumidores).',
+    'eslojusto.es-ek zure eskubideei buruzko informazioa ematen du, eta ez du aholkularitzarik ematen. Zifrak hauetan oinarritzen dira: argiaren taula ofizialak, Real Decreto 88/2026, Ley 11/2022 eta kontsumitzaileen testu bategina (texto refundido de consumidores).',
   'footer.note_mortgage':
     'eslojusto.es-ek zure eskubideei buruzko informazioa ematen du, eta ez du aholkularitzarik ematen. Zifrak hauetan oinarritzen dira: Ley 5/2019, higiezinen kreditu-kontratuei buruzkoa, Ley 41/2007 eta egintza juridiko dokumentatuen gaineko zergaren legea; epaile baten araberakoa dena beti aparte doa.',
   'footer.note_benefit':
@@ -4222,12 +4222,12 @@ export const eu: Translation = {
   'bills.guide.ref.lgtel_dt1': 'Ley 11/2022, disposición transitoria primera',
   'bills.guide.electricity.title': 'Zer dio arauak zure argiaren fakturari buruz',
   'bills.guide.electricity.lead':
-    'Zer dakarren 2.0TD tarifako faktura batek, haren aldiak, bidesariak eta karguak, PVPC, 2026ko zergak eta haien egutegia, kontagailua, gizarte-bonua eta potentzia, eta zer dioen Real Decreto 88/2026 arauak abisuei, bajari eta fakturazioari buruz, gauza bakoitza zein arautatik ateratzen den adierazita.',
+    'Zer dakarren 2.0TD tarifako faktura batek, haren aldiak, bidesariak eta karguak, PVPC, zergak eta haien egutegia, kontagailua, gizarte-bonua eta potentzia, eta zer dioen Real Decreto 88/2026 arauak abisuei, bajari eta fakturazioari buruz, gauza bakoitza zein arautatik ateratzen den adierazita.',
   'bills.guide.bill.title': 'Zer dakar 2.0TD faktura batek',
   'bills.guide.bill.p1':
     '2.0TD sarbide-tarifa 15 kW arteko potentzia kontratatua duten eta 1 kV arteko sareetan dauden hornidurena da, etxeetakoak bezala (Circular 3/2020 de la CNMC, art. 6). Haren fakturak hauek kobratzen ditu: kontratatzen duzun potentzia, aldiko egunen arabera; erabiltzen duzun energia, kWh-tan, aldi bakoitzeko; gizarte-bonuaren finantzaketa; elektrizitatearen gaineko zerga; kontagailuaren alokairua, alokatuta badaukazu; eta IVA, aurreko guztiaren gainean kalkulatzen dena, elektrizitatearen gaineko zerga barne (Ley 37/1992, art. 78.Dos.4.º).',
   'bills.guide.bill.p2':
-    'Potentziaren eta energiaren prezioen barruan daude garraio- eta banaketa-bidesariak, CNMCk urtero finkatzen dituenak, eta sistemaren karguak, Ministerioak finkatzen dituenak: prezio arautuak dira, berdinak edozein merkaturatzailerekin. Fakturak horiek kalkulatzeko erabiltzen diren aldagaiak islatu behar ditu (Real Decreto 88/2026, art. 44.1). Zure fakturak xehatuta ematen baditu, berrikuspenak 2026ko balioekin alderatzen ditu.',
+    'Potentziaren eta energiaren prezioen barruan daude garraio- eta banaketa-bidesariak, CNMCk urtero finkatzen dituenak, eta sistemaren karguak, Ministerioak finkatzen dituenak: prezio arautuak dira, berdinak edozein merkaturatzailerekin. Fakturak horiek kalkulatzeko erabiltzen diren aldagaiak islatu behar ditu (Real Decreto 88/2026, art. 44.1). Zure fakturak xehatuta ematen baditu, berrikuspenak urte bakoitzeko balioekin alderatzen ditu.',
   'bills.guide.periods.title': 'Aldiak: punta, laua eta harana',
   'bills.guide.periods.p1':
     'Energia hiru alditan kobratzen da. Astelehenetik ostiralera, lanegunetan, Penintsulan, Balearretan eta Kanarietan, punta (P1) 10etatik 14etara eta 18etatik 22etara da; laua (P2), 8etatik 10etara, 14etatik 18etara eta 22etatik 24etara; eta harana (P3), 0etatik 8etara. Larunbatak, igandeak, urtarrilaren 6a eta ordezkatu ezin diren data finkoko jai nazionalak harana dira egun osoan (Circular 3/2020 de la CNMC, art. 7.3).',
@@ -4240,7 +4240,7 @@ export const eu: Translation = {
     'PVPCaren potentzian, berrikuspenak Orden ETU/1948/2016 aginduko merkaturatze-marjina gehitzen du, 3,113 € kW eta urte bakoitzeko, 2016ko balio bat, eguneratu gabea: zure fakturak beste bat erabiltzen badu, berrikusteko seinalatzen du, zifrarik gabe. Ez du PVPCaren energia orduz ordu berriro kalkulatzen: horretarako, ordu bakoitzeko zure kontsumoa behar da.',
   'bills.guide.pvpc.p3':
     'Merkatu librean, prezioa zure merkaturatzailearekin ituntzen duzuna da. Berrikuspenak ez du egiaztatzen prezio hori kobratzen dizuten, zure kontratua behar delako, ezta eskaintzak alderatzen ere: CNMCk alderatzaile ofizial bat du.',
-  'bills.guide.taxes.title': '2026ko zergak',
+  'bills.guide.taxes.title': '2026ko eta 2027ko zergak',
   'bills.guide.taxes.p1':
     'Elektrizitatearen gaineko zerga eta IVA faktura galdagarria den egunekoak dira, ez kontsumo-egunetakoak (Ley 38/1992, art. 95, eta Ley 37/1992, arts. 75 eta 90.Dos). Oro har, elektrizitatearen gaineko zerga 5,11269632 % da, etxe batean MWh bakoitzeko 1 € baino gutxiago izan gabe (Ley 38/1992, art. 99), eta IVA, 21 % (Ley 37/1992, art. 90).',
   'bills.guide.taxes.p2':
@@ -4248,7 +4248,7 @@ export const eu: Translation = {
   'bills.guide.taxes.p3':
     'Real Decreto-ley 18/2026 arauak beherapen berak aurreikusi zituen abuztuan eta irailean, ekaineko eta uztaileko elektrizitatearen IPC 15 % baino gehiago igotzen bazen. Agencia Tributariak 01-09-2026an baieztatu zuen ez zaizkiola elektrizitatearen gaineko zergari aplikatzen; IVAren baldintza bera da, eta berrikuspenak 5,11269632 % eta 21 % aplikatzen ditu hilabete horietan, uztailean eta urrian bezala.',
   'bills.guide.taxes.p4':
-    'Real Decreto-ley 25/2026 arauak elektrizitatearen gaineko zerga 0,5 %-ean eta IVA 10 %-ean jartzen ditu kontratu horietarako bertarako azaroan, iraileko elektrizitatearen IPC 2025eko irailekoaren gainetik 15 % baino gehiago igotzen bada, eta abenduan, urriko IPCarekin (arts. 18tik 21era). Kongresuak 16-10-2026an baliozkotu zuen. INEk 14-10-2026an argitaratu zuen irailekoa 11,4 % igo zela, eta 13-11-2026an urrikoa 11,1 % igo zela: bietako batek ere ez du 15 % gainditzen; beraz, azaroan eta abenduan berrikuspenak 5,11269632 % eta 21 % aplikatzen ditu.',
+    'Real Decreto-ley 25/2026 arauak elektrizitatearen gaineko zerga 0,5 %-ean eta IVA 10 %-ean jartzen ditu kontratu horietarako bertarako azaroan, iraileko elektrizitatearen IPC 2025eko irailekoaren gainetik 15 % baino gehiago igotzen bada, eta abenduan, urriko IPCarekin (arts. 18tik 21era). Kongresuak 16-10-2026an baliozkotu zuen. INEk 14-10-2026an argitaratu zuen irailekoa 11,4 % igo zela, eta 13-11-2026an urrikoa 11,1 % igo zela: bietako batek ere ez du 15 % gainditzen; beraz, azaroan eta abenduan berrikuspenak 5,11269632 % eta 21 % aplikatzen ditu. 31-12-2026an ez dago 2027rako murrizketarik argitaratuta: berrikuspenak 5,11269632 % eta 21 % aplikatzen ditu.',
   'bills.guide.meter.title': 'Kontagailuaren alokairua',
   'bills.guide.meter.p1':
     'Kontagailua banatzaileari alokatzen badiozu, haren prezio arautua 0,81 € da hilean, monofasikoa bada, eta 1,36 € hilean, trifasikoa bada, «hasta que se apruebe el precio definitivo» (behin betiko prezioa onartu arte) (Orden IET/1491/2013, disposición transitoria única). PVPCan, fakturak prezio hori bereizita eman behar du, hura finkatzen duen arauarekin batera (Real Decreto 216/2014, art. 5.6).',
@@ -4258,7 +4258,7 @@ export const eu: Translation = {
   'bills.guide.social_bonus.p1':
     'Gizarte-bonua erreferentziako merkaturatzaileak PVPCaren gainean aplikatzen duen deskontu bat da (Real Decreto 897/2017, art. 6). 31-01-2027 arte, 42,5 %-ekoa da kontsumitzaile kalteberarentzat eta 57,5 %-ekoa kaltebera larriarentzat (Real Decreto-ley 7/2026, art. 1; luzapena: Real Decreto-ley 49/2026, art. 17); arau hori gabe, 35 % eta 50 % lirateke (art. 6.3). Energian, deskontua faktura bakoitzeko kWh-muga bateraino iristen da, I. eranskinak zure familia-unitatearen arabera finkatzen duena; muga horretatik gorakoa PVPCan ordaintzen da.',
   'bills.guide.social_bonus.p2':
-    'Gizarte-bonuaren finantzaketa beste lerro bat da: PVPCaren termino bat, fakturaren egunen proportzioan kobratzen dena (Real Decreto 216/2014, art. 8.4), Ministerioaren agindu batek finkatzen duen balioarekin. 2026an, aginduek 6,979247 euro finkatzen dituzte hornidura bakoitzeko («euros/CUPS») 25-06-2026 arte (Orden TED/1524/2025) eta 9,011295 euro 26-06-2026tik aurrera (Orden TED/634/2026). Ez dute esaten urtekoa denik: berrikuspenak urteko zenbateko gisa hartzen du eta egunka banatzen du, eta hori interpretazio bat da. Orden TED/634/2026 argitaratu eta hurrengo egunetik dago indarrean, 26-06-2026tik, eta sektore elektrikoaren likidazio-egutegiko 2026ko 7. likidaziotik aurrera aplikatzen dela dio, fakturaren datarik eman gabe: 26-06-2026 muga gisa hartzea ere berrikuspenaren irakurketa bat da.',
+    'Gizarte-bonuaren finantzaketa beste lerro bat da: PVPCaren termino bat, fakturaren egunen proportzioan kobratzen dena (Real Decreto 216/2014, art. 8.4), Ministerioaren agindu batek finkatzen duen balioarekin. 2026an, aginduek 6,979247 euro finkatzen dituzte hornidura bakoitzeko («euros/CUPS») 25-06-2026 arte (Orden TED/1524/2025) eta 9,011295 euro 26-06-2026tik aurrera (Orden TED/634/2026). Ez dute esaten urtekoa denik: berrikuspenak urteko zenbateko gisa hartzen du eta egunka banatzen du, eta hori interpretazio bat da. Orden TED/634/2026 argitaratu eta hurrengo egunetik dago indarrean, 26-06-2026tik, eta sektore elektrikoaren likidazio-egutegiko 2026ko 7. likidaziotik aurrera aplikatzen dela dio, fakturaren datarik eman gabe: 26-06-2026 muga gisa hartzea ere berrikuspenaren irakurketa bat da. Haren balioak 2027rako agindu bat egon arte aplikatzen dira; 31-12-2026an ez dago argitaratuta.',
   'bills.guide.power.title': 'Potentzia',
   'bills.guide.power.p1':
     'Kontratatutako potentzia ordaindu egiten da, osorik erabili ez arren. Zure fakturak azken 12 hilabeteetan aldi bakoitzean erabili zenuen potentzia maximoa badakar, berrikuspenak dagoen bezala erakusten dizu, zer potentzia kontratatu esan gabe.',
@@ -4305,7 +4305,7 @@ export const eu: Translation = {
     'Kontagailua banatzaileari alokatzen badiozu, haren prezio arautua 0,81 € da hilean, monofasikoa bada, eta 1,36 € hilean, trifasikoa bada (Orden IET/1491/2013, disposición transitoria única). Kontagailua zurea bada, ez dago alokairurik. Berrikuspenak prezio hori zure fakturaren egunetara egokitzen du, hileko prezioa × 12 / 365 × egunak eginez, eta zentimo bateko aldea onartzen du.',
   'bills.faq.electricity.vat': 'Zer IVA darama nire fakturak?',
   'bills.faq.electricity.vat_answer':
-    '21 % (Ley 37/1992, art. 90), eta faktura galdagarria den egunekoa da, ez kontsumo-egunetakoa (arts. 75 eta 90.Dos). 22-03-2026tik 31-05-2026ra, 10 % izan zen 10 kW edo gutxiagoko kontratuetarako eta gizarte-bonua kaltebera larri gisa dutenentzat (Real Decreto-ley 7/2026, art. 42, Real Decreto-ley 10/2026 arauaren argibidearekin). 2026ko azaroan eta abenduan 21 %-ean jarraitzen du: elektrizitatearen IPC 11,4 % igo zen irailean eta 11,1 % urrian, Real Decreto-ley 25/2026 arauak eskatzen duen 15 %-aren azpitik (arts. 18 eta 19).',
+    '21 % (Ley 37/1992, art. 90), eta faktura galdagarria den egunekoa da, ez kontsumo-egunetakoa (arts. 75 eta 90.Dos). 22-03-2026tik 31-05-2026ra, 10 % izan zen 10 kW edo gutxiagoko kontratuetarako eta gizarte-bonua kaltebera larri gisa dutenentzat (Real Decreto-ley 7/2026, art. 42, Real Decreto-ley 10/2026 arauaren argibidearekin). 2026ko azaroan eta abenduan 21 %-ean jarraitzen du: elektrizitatearen IPC 11,4 % igo zen irailean eta 11,1 % urrian, Real Decreto-ley 25/2026 arauak eskatzen duen 15 %-aren azpitik (arts. 18 eta 19). 31-12-2026an ez dago 2027rako murrizketarik argitaratuta.',
   'bills.faq.electricity.pvpc': 'Zer da PVPC?',
   'bills.faq.electricity.pvpc_answer':
     'Kontsumitzaile txikiarentzako borondatezko prezioa (precio voluntario para el pequeño consumidor): argiaren prezio arautua, erreferentziako merkaturatzaileek bakarrik eskaintzen dutena. Aldi bakoitzean 10 kW edo gutxiagoko potentzia kontratatua duten pertsonek eta mikroenpresek har dezakete (Real Decreto 216/2014, art. 5.3). Haren energiak prezio desberdina du ordu bakoitzean. Berrikuspenak haren potentzia-terminoa egiaztatzen du bidesariekin, karguekin eta marjina finkoarekin, baina ez du energia orduz ordu berriro kalkulatzen: horretarako, ordu bakoitzeko zure kontsumoa behar da.',
@@ -5253,9 +5253,9 @@ export const eu: Translation = {
   'client.bills.calculation.official.pending':
     'Balio ofiziala oraindik erabaki gabe dagoen arau baten araberakoa da: lerro honetako ezer ez da batzen jakin arte.',
   'client.bills.calculation.tolls.power':
-    '2026ko potentziaren bidesariak eta karguak, puntan {p1} eta haranean {p2}, zure fakturaren egunetarako: {euros}.',
+    'Potentziaren bidesariak eta karguak, puntan {p1} eta haranean {p2}, zure fakturaren egunetarako: {euros}.',
   'client.bills.calculation.tolls.energy':
-    '2026ko energiaren bidesariak eta karguak, aldi bakoitzeko kWh-engatik: {euros}.',
+    'Energiaren bidesariak eta karguak, aldi bakoitzeko kWh-engatik: {euros}.',
   'client.bills.calculation.tolls.not_on_bill':
     'Zure fakturak ez ditu xehatzen. Dirección General de Política Energética y Minas zuzendaritzaren 2021eko apirilaren 28ko Ebazpenak (Resolución) eskatzen du fakturak erakusteko.',
   'client.bills.calculation.tolls.energy_price_change':
@@ -5283,7 +5283,7 @@ export const eu: Translation = {
   'client.bills.calculation.pvpc.margin_not_updated':
     'Orden ETU/1948/2016 aginduko merkaturatze-marjina barne hartzen du, 3,113 €/kW urteko: 2016ko balio bat da, eguneratu gabea.',
   'client.bills.calculation.pvpc.margin_differs':
-    'Zure merkaturatzaileak beste marjina bat erabiltzen badu, aldea hortik dator; marjina hori finkatzen duen 2026ko araurik gabe, ez zaio zifrarik jartzen.',
+    'Zure merkaturatzaileak beste marjina bat erabiltzen badu, aldea hortik dator; marjina hori finkatzen duen geroagoko araurik gabe, ez zaio zifrarik jartzen.',
   'client.bills.calculation.funding.days':
     'Gizarte-bonuaren finantzaketa zure fakturaren egunetarako, egun bakoitzeko balioarekin: {euros}.',
   'client.bills.calculation.funding.not_on_bill':
@@ -5303,7 +5303,7 @@ export const eu: Translation = {
   'client.bills.calculation.tax.wrong_rate':
     'Zure fakturak {percent} aplikatzen du, eta hori ez da haren kargu-datako edo ordaintzeko azken eguneko tasa.',
   'client.bills.calculation.tax.wrong_rate_unprinted':
-    'Kuota 2026ko beste tasa batekin ateratzen da, ez zure fakturaren kargu-datako edo ordaintzeko azken eguneko tasarekin.',
+    'Kuota beste data bateko tasarekin ateratzen da, ez zure fakturaren kargu-datako edo ordaintzeko azken eguneko tasarekin.',
   'client.bills.calculation.tax.different_base':
     'Data horretako tasarekin, aldea oinarritik dator: kuota ez dator bat sartu dituzun lerroekin.',
   'client.bills.calculation.tax.parts_either':

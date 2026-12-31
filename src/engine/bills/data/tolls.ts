@@ -14,4 +14,14 @@ export const TOLLS: Table<PowerEnergyPrices> = [
     norm: 'cnmc_tolls_2026',
     url: BILLS_NORMS.cnmc_tolls_2026.url,
   },
+  {
+    from: '2027-01-01',
+    until: '2027-12-31',
+    value: {
+      power: { p1: 23.054645, p2: 0.431288 },
+      energy: { p1: 0.030961, p2: 0.015197, p3: 0.000071 },
+    },
+    norm: 'cnmc_tolls_2027',
+    url: BILLS_NORMS.cnmc_tolls_2027.url,
+  },
 ];

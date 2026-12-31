@@ -81,10 +81,13 @@ describe('the bills due list', () => {
     });
     expect(items.filter((i) => i.kind === 'table_ends')).toEqual([
       { kind: 'table_ends', table: 'charges', lastDay: lastDay.charges },
-      ...(['tolls', 'pvpcMargin', 'socialBonusFunding', 'electricityTax', 'vat'] as const).map(
-        (table) => ({ kind: 'table_ends', table, lastDay: '2026-12-31' }),
-      ),
+      { kind: 'table_ends', table: 'tolls', lastDay: lastDay.tolls },
       { kind: 'table_ends', table: 'socialBonusDiscount', lastDay: '2027-01-31' },
+      ...(['pvpcMargin', 'electricityTax', 'vat'] as const).map((table) => ({
+        kind: 'table_ends',
+        table,
+        lastDay: '2027-12-31',
+      })),
     ]);
   });
 
@@ -137,9 +140,9 @@ describe('the bills due list', () => {
       expect.objectContaining({ kind: 'validation_pending', norm: 'rdl25_2026' }),
     );
     expect(items.some((i) => i.kind === 'holidays_missing')).toBe(false);
-    expect(billsDue(parseDate('2027-01-04'), deps)).toContainEqual({
+    expect(billsDue(parseDate('2099-01-04'), deps)).toContainEqual({
       kind: 'holidays_missing',
-      year: 2027,
+      year: 2099,
     });
   });
 
@@ -188,13 +191,13 @@ describe('the tables a bill needs', () => {
   });
 
   it('are all missing on the first day of a year not loaded', () => {
-    expect(uncoveredOn('2027-01-01', deps)).toEqual([
+    expect(uncoveredOn('2099-01-01', deps)).toEqual([
       'tolls',
       'charges',
       'pvpcMargin',
-      'socialBonusFunding',
       'electricityTax',
       'vat',
+      'socialBonusDiscount',
       'holidays',
     ]);
   });

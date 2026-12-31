@@ -171,9 +171,9 @@ describe('the matching bills against the model bill, line by line', () => {
     if (row === undefined || more.length > 0) throw new Error('expected a single row');
     return row.value;
   };
-  const tolls = only(TOLLS);
-  const charges = only(CHARGES);
-  const margin = only(PVPC_MARGIN);
+  const tolls = only(TOLLS.filter((r) => r.from === '2026-01-01'));
+  const charges = only(CHARGES.filter((r) => r.from === '2026-01-01'));
+  const margin = only(PVPC_MARGIN.filter((r) => r.from === '2026-01-01'));
   const meter = only(METER_RENT);
   // The row of a day: a reduction whose condition the data gives as not met gives way to the
   // general rate it would have replaced.

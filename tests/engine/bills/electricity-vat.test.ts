@@ -192,8 +192,8 @@ describe('VAT of a bill due in November 2026', () => {
 });
 
 describe('VAT on a day with no rate loaded', () => {
-  it('is pending an official figure in 2027', () => {
-    expect(only(check(juneBill({ dueOn: parseDate('2027-01-08') }))).status).toBe(
+  it('is pending an official figure', () => {
+    expect(only(check(juneBill({ dueOn: parseDate('2099-01-08') }))).status).toBe(
       'pending_official_data',
     );
   });
@@ -385,7 +385,7 @@ describe('the words of the VAT', () => {
     const none = only(check(juneBill({ vat: null })));
     expect(none).toMatchObject({ id: 'vat', line: null });
     expect(none.calculation).toEqual([say('vat.not_on_bill')]);
-    expect(only(check(juneBill({ dueOn: parseDate('2027-01-08') }))).id).toBe('vat');
+    expect(only(check(juneBill({ dueOn: parseDate('2099-01-08') }))).id).toBe('vat');
   });
 
   it('tells a bill charged at the other rate of a reduced row when it prints none', () => {

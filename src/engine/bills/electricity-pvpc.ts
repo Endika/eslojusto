@@ -15,7 +15,7 @@ import {
 } from './finding';
 import type { NormTable } from './norms';
 import { addOfficial, proratedOver, type OfficialFigure } from './period';
-import type { BillsRuleId } from './rules';
+import { accessRules, type BillsRuleId } from './rules';
 import type { BillsTables } from './tables';
 import type { ElectricityBillInput, PowerPeriod } from './types';
 
@@ -61,13 +61,13 @@ export function checkPvpcEligibility(input: ElectricityBillInput, norms: NormTab
   return finding('matches', billsPhrase('pvpc.eligible'));
 }
 
-// P1 carries the fixed retail margin, a 2016 figure no 2026 norm confirms: a bill that matches it
+// P1 carries the fixed retail margin, a 2016 figure no later norm confirms: a bill that matches it
 // matches, one that does not is sent to review with no figure.
 function powerP1(input: ElectricityBillInput, deps: PvpcDeps): BillItem | null {
   const billed = billedPower(input, 'p1');
   if (billed === null) return null;
   const { norms, tables } = deps;
-  const rules: readonly BillsRuleId[] = ['tolls', 'charges', 'pvpc_margin'];
+  const rules: readonly BillsRuleId[] = [...accessRules(periodOf(input)), 'pvpc_margin'];
   const official = addOfficial(
     accessPower(input, ['p1'], deps),
     proratedOver(tables.pvpcMargin, periodOf(input), norms, (m) => input.contractedPower.p1 * m),
@@ -124,7 +124,7 @@ function regulated(
 function powerP2(input: ElectricityBillInput, deps: PvpcDeps): BillItem | null {
   const billed = billedPower(input, 'p2');
   if (billed === null) return null;
-  const rules: readonly BillsRuleId[] = ['tolls', 'charges'];
+  const rules = accessRules(periodOf(input));
   const official = accessPower(input, ['p2'], deps);
   if (official.kind === 'missing')
     return pendingOfficial('pvpc_power_p2', official.day, rules, deps.norms);

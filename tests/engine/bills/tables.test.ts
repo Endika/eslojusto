@@ -57,6 +57,8 @@ const WORLDS: readonly NormTable[] = [false, true].flatMap((november) =>
 
 const days2026 = Array.from({ length: 365 }, (_, i) => toIso(addDays(parseDate('2026-01-01'), i)));
 
+const days2027 = Array.from({ length: 365 }, (_, i) => toIso(addDays(parseDate('2027-01-01'), i)));
+
 const valueOf = <V>(lookup: Lookup<V>): V => {
   if (lookup.kind !== 'ok') throw new Error(`Expected one value, got ${lookup.kind}`);
   return lookup.row.value;
@@ -238,6 +240,26 @@ describe('the 2026 figures', () => {
   });
 });
 
+describe('the 2027 figures', () => {
+  const on = <V>(table: Table<V>, day: string) => valueOf(valueOn(table, day, BILLS_NORMS));
+
+  it('add tolls and charges up to the access prices of the 2.0TD tariff', () => {
+    const tolls = on(BILLS_TABLES.tolls, '2027-01-01');
+    const charges = on(BILLS_TABLES.charges, '2027-01-01');
+    expect(round6(tolls.power.p1 + charges.power.p1)).toBe(27.24942);
+    expect(round6(tolls.power.p2 + charges.power.p2)).toBe(0.701063);
+    expect(round6(tolls.energy.p1 + charges.energy.p1)).toBe(0.092542);
+    expect(round6(tolls.energy.p2 + charges.energy.p2)).toBe(0.027513);
+    expect(round6(tolls.energy.p3 + charges.energy.p3)).toBe(0.00315);
+  });
+
+  it('keep the social bonus funding of 2026 and the general tax rates', () => {
+    expect(on(BILLS_TABLES.socialBonusFunding, '2027-01-01')).toBe(9.011295);
+    expect(on(BILLS_TABLES.electricityTax, '2027-01-01').percent).toBe(5.11269632);
+    expect(on(BILLS_TABLES.vat, '2027-01-01')).toEqual({ kind: 'general', percent: 21 });
+  });
+});
+
 describe('the tax rates of 2026, by the day the bill falls due', () => {
   const tax = (day: string, norms: NormTable = BILLS_NORMS) =>
     valueOn(BILLS_TABLES.electricityTax, day, norms);
@@ -331,9 +353,9 @@ describe('the tax rates of 2026, by the day the bill falls due', () => {
     });
   });
 
-  it('have no value in 2027 until its rates are loaded', () => {
-    expect(vat('2027-01-10')).toEqual({ kind: 'missing' });
-    expect(tax('2027-01-10')).toEqual({ kind: 'missing' });
+  it('have no value in a year whose rates are not loaded', () => {
+    expect(vat('2099-01-10')).toEqual({ kind: 'missing' });
+    expect(tax('2099-01-10')).toEqual({ kind: 'missing' });
   });
 
   it('leave a month without its rate empty instead of reusing the one before', () => {
@@ -363,6 +385,16 @@ describe('the bills tables', () => {
     },
   );
 
+  // The discount of the social bonus is only extended to 31-01-2027.
+  it.each(TABLE_NAMES.filter((name) => name !== 'socialBonusDiscount'))(
+    '%s gives one value a day in 2027',
+    (name) => {
+      const table: Table<unknown> = BILLS_TABLES[name];
+      for (const day of days2027)
+        expect(valueOn(table, day, BILLS_NORMS).kind, `${name} on ${day}`).toBe('ok');
+    },
+  );
+
   it.each(TABLE_NAMES)('%s rows are dated and link under the norm they rest on', (name) => {
     const table: Table<unknown> = BILLS_TABLES[name];
     for (const row of table) {
@@ -389,6 +421,8 @@ describe('the bills norm table', () => {
   it.each([
     ['cnmc_tolls_2026', 'BOE-A-2025-26348', '2025-12-23'],
     ['order_ted1524_2025', 'BOE-A-2025-26705', '2026-01-01'],
+    ['cnmc_tolls_2027', 'BOE-A-2026-27471', '2026-12-30'],
+    ['order_ted1395_2026', 'BOE-A-2026-27419', '2027-01-01'],
     ['order_ted634_2026', 'BOE-A-2026-13759', '2026-06-26'],
     ['order_etu1948_2016', 'BOE-A-2016-12274', '2016-12-25'],
     ['rdl7_2026', 'BOE-A-2026-6544', '2026-03-22'],

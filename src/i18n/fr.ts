@@ -1382,7 +1382,7 @@ export const fr: Translation = {
   'footer.note_credit':
     'eslojusto.es informe sur vos droits et ne fournit pas de conseil. Les chiffres suivent la Ley 16/2011 et le Real Decreto-ley 44/2026, sur les contrats de crédit à la consommation, et les taux moyens publiés par le Banco de España.',
   'footer.note_bills':
-    "eslojusto.es informe sur vos droits et ne fournit pas de conseil. Les chiffres suivent les barèmes officiels de l'électricité de 2026, le Real Decreto 88/2026, la Ley 11/2022 et le texte consolidé de protection des consommateurs (texto refundido de consumidores).",
+    "eslojusto.es informe sur vos droits et ne fournit pas de conseil. Les chiffres suivent les barèmes officiels de l'électricité, le Real Decreto 88/2026, la Ley 11/2022 et le texte consolidé de protection des consommateurs (texto refundido de consumidores).",
   'footer.note_mortgage':
     "eslojusto.es informe sur vos droits et ne fournit pas de conseil. Les chiffres suivent la Ley 5/2019, sur les contrats de crédit immobilier, la Ley 41/2007 et la loi sur l'impôt sur les actes juridiques documentés (impuesto de actos jurídicos documentados)\u00a0; ce qui dépend d'un juge est toujours présenté à part.",
   'footer.note_benefit':
@@ -4320,12 +4320,12 @@ export const fr: Translation = {
   'bills.guide.ref.lgtel_dt1': 'Ley 11/2022, disposición transitoria primera',
   'bills.guide.electricity.title': "Ce que dit la réglementation sur votre facture d'électricité",
   'bills.guide.electricity.lead':
-    "Ce que contient une facture au tarif 2.0TD, ses périodes, les péages d'accès et les charges, le PVPC, les impôts de 2026 et leur calendrier, le compteur, le tarif social et la puissance, et ce que dit le Real Decreto 88/2026 sur les avis, la résiliation et la facturation, avec le texte dont découle chaque point.",
+    "Ce que contient une facture au tarif 2.0TD, ses périodes, les péages d'accès et les charges, le PVPC, les impôts et leur calendrier, le compteur, le tarif social et la puissance, et ce que dit le Real Decreto 88/2026 sur les avis, la résiliation et la facturation, avec le texte dont découle chaque point.",
   'bills.guide.bill.title': 'Ce que contient une facture 2.0TD',
   'bills.guide.bill.p1':
     "Le tarif d'accès 2.0TD est celui des points de livraison jusqu'à 15 kW de puissance souscrite sur des réseaux jusqu'à 1 kV, comme ceux des logements (Circular 3/2020 de la CNMC, art. 6). Sa facture comprend la puissance que vous souscrivez, pour les jours de la période\u00a0; l'énergie que vous consommez, en kWh par période\u00a0; le financement du tarif social (bono social)\u00a0; la taxe sur l'électricité (impuesto eléctrico)\u00a0; la location du compteur, si vous le louez, et la TVA (IVA), qui se calcule sur tout ce qui précède, taxe sur l'électricité comprise (Ley 37/1992, art. 78.Dos.4.º).",
   'bills.guide.bill.p2':
-    "Les prix de la puissance et de l'énergie incluent les péages de transport et de distribution, que la CNMC fixe chaque année, et les charges du système, que fixe le Ministère\u00a0: ce sont des prix réglementés, identiques chez tous les fournisseurs. La facture doit indiquer les variables qui servent à les calculer (Real Decreto 88/2026, art. 44.1). Si votre facture les détaille, la vérification les compare avec les valeurs de 2026.",
+    "Les prix de la puissance et de l'énergie incluent les péages de transport et de distribution, que la CNMC fixe chaque année, et les charges du système, que fixe le Ministère\u00a0: ce sont des prix réglementés, identiques chez tous les fournisseurs. La facture doit indiquer les variables qui servent à les calculer (Real Decreto 88/2026, art. 44.1). Si votre facture les détaille, la vérification les compare avec les valeurs de chaque année.",
   'bills.guide.periods.title': 'Les périodes\u00a0: pointe, plein et creux',
   'bills.guide.periods.p1':
     "L'énergie est facturée sur trois périodes. Du lundi au vendredi ouvrés, dans la Péninsule, aux Baléares (Baleares) et aux Canaries (Canarias), la pointe (punta, P1) va de 10 à 14 h et de 18 à 22 h\u00a0; le plein (llano, P2), de 8 à 10 h, de 14 à 18 h et de 22 à 24 h, et le creux (valle, P3), de 0 à 8 h. Les samedis, les dimanches, le 6 janvier et les jours fériés nationaux à date fixe qui ne peuvent pas être remplacés sont en creux toute la journée (Circular 3/2020 de la CNMC, art. 7.3).",
@@ -4338,7 +4338,7 @@ export const fr: Translation = {
     "Pour la puissance du PVPC, la vérification ajoute la marge de commercialisation de 3,113 €/kW par an de l'Orden ETU/1948/2016, une valeur de 2016 jamais actualisée\u00a0: si votre facture en utilise une autre, elle le signale pour vérification, sans y mettre de chiffre. Elle ne recalcule pas l'énergie du PVPC heure par heure\u00a0: il faudrait pour cela votre consommation de chaque heure.",
   'bills.guide.pvpc.p3':
     "Sur le marché libre, le prix est celui que vous convenez avec votre fournisseur. La vérification ne contrôle pas si l'on vous facture ce prix, car il faudrait votre contrat, et ne compare pas les offres\u00a0: la CNMC propose un comparateur officiel.",
-  'bills.guide.taxes.title': 'Les impôts de 2026',
+  'bills.guide.taxes.title': 'Les impôts de 2026 et 2027',
   'bills.guide.taxes.p1':
     "La taxe sur l'électricité et la TVA sont celles du jour où la facture est exigible, et non celles des jours de consommation (Ley 38/1992, art. 95, et Ley 37/1992, arts. 75 et 90.Dos). En règle générale, la taxe sur l'électricité est de 5,11269632 %, sans descendre en dessous de 1 € par MWh pour un logement (Ley 38/1992, art. 99), et la TVA, de 21 % (Ley 37/1992, art. 90).",
   'bills.guide.taxes.p2':
@@ -4346,7 +4346,7 @@ export const fr: Translation = {
   'bills.guide.taxes.p3':
     "Le Real Decreto-ley 18/2026 a prévu les mêmes baisses en août et en septembre si l'IPC de l'électricité de juin et de juillet augmentait de plus de 15 %. L'Agencia Tributaria a confirmé le 01-09-2026 qu'elles ne s'appliquent pas à la taxe sur l'électricité\u00a0; la condition de la TVA est la même, et la vérification applique 5,11269632 % et 21 % pendant ces mois, comme en juillet et en octobre.",
   'bills.guide.taxes.p4':
-    "Le Real Decreto-ley 25/2026 fixe la taxe sur l'électricité à 0,5 % et la TVA à 10 % pour ces mêmes contrats en novembre si l'IPC de l'électricité de septembre augmente de plus de 15 % par rapport à celui de septembre 2025, et en décembre selon l'IPC d'octobre (arts. 18 à 21). Le Congrès l'a validé le 16-10-2026. L'INE a publié le 14-10-2026 que celui de septembre a augmenté de 11,4 %, et le 13-11-2026 que celui d'octobre a augmenté de 11,1 %\u00a0: aucun ne dépasse 15 %, donc en novembre et en décembre la vérification applique 5,11269632 % et 21 %.",
+    "Le Real Decreto-ley 25/2026 fixe la taxe sur l'électricité à 0,5 % et la TVA à 10 % pour ces mêmes contrats en novembre si l'IPC de l'électricité de septembre augmente de plus de 15 % par rapport à celui de septembre 2025, et en décembre selon l'IPC d'octobre (arts. 18 à 21). Le Congrès l'a validé le 16-10-2026. L'INE a publié le 14-10-2026 que celui de septembre a augmenté de 11,4 %, et le 13-11-2026 que celui d'octobre a augmenté de 11,1 %\u00a0: aucun ne dépasse 15 %, donc en novembre et en décembre la vérification applique 5,11269632 % et 21 %. Au 31-12-2026, aucune réduction n'est publiée pour 2027\u00a0: la vérification applique 5,11269632 % et 21 %.",
   'bills.guide.meter.title': 'La location du compteur',
   'bills.guide.meter.p1':
     "Si vous louez le compteur au gestionnaire de réseau (distribuidora), son prix réglementé est de 0,81 € par mois s'il est monophasé et de 1,36 € par mois s'il est triphasé, «hasta que se apruebe el precio definitivo» (jusqu'à l'approbation du prix définitif) (Orden IET/1491/2013, disposition transitoire unique). Avec le PVPC, la facture doit indiquer ce prix à part, avec le texte qui le fixe (Real Decreto 216/2014, art. 5.6).",
@@ -4356,7 +4356,7 @@ export const fr: Translation = {
   'bills.guide.social_bonus.p1':
     "Le tarif social (bono social) est une réduction sur le PVPC appliquée par le fournisseur de référence (Real Decreto 897/2017, art. 6). Jusqu'au 31-01-2027, elle est de 42,5 % pour le consommateur vulnérable et de 57,5 % pour le consommateur vulnérable sévère (Real Decreto-ley 7/2026, art. 1, prolongé par le Real Decreto-ley 49/2026, art. 17)\u00a0; sans ce texte, elle serait de 35 % et de 50 % (art. 6.3). Sur l'énergie, la réduction s'applique jusqu'à une limite de kWh par facture que fixe l'annexe I selon votre foyer (unidad familiar)\u00a0; ce qui dépasse cette limite est payé au PVPC.",
   'bills.guide.social_bonus.p2':
-    "Le financement du tarif social est une autre ligne\u00a0: un terme du PVPC facturé au prorata des jours de la facture (Real Decreto 216/2014, art. 8.4), avec la valeur que fixe un arrêté du Ministère (orden). En 2026, les arrêtés fixent 6,979247 euros par point de livraison («euros/CUPS») jusqu'au 25-06-2026 (Orden TED/1524/2025) et 9,011295 euros à partir du 26-06-2026 (Orden TED/634/2026). Ils ne précisent pas qu'il s'agit d'un montant annuel\u00a0: la vérification le considère comme tel et le répartit par jours, ce qui est une interprétation. L'Orden TED/634/2026 prend effet le lendemain de sa publication, le 26-06-2026, et indique qu'elle s'applique à partir de la liquidation 7 de 2026 du calendrier des liquidations du secteur électrique, sans donner de date de facture\u00a0: retenir le 26-06-2026 comme date de bascule est aussi une lecture de la vérification.",
+    "Le financement du tarif social est une autre ligne\u00a0: un terme du PVPC facturé au prorata des jours de la facture (Real Decreto 216/2014, art. 8.4), avec la valeur que fixe un arrêté du Ministère (orden). En 2026, les arrêtés fixent 6,979247 euros par point de livraison («euros/CUPS») jusqu'au 25-06-2026 (Orden TED/1524/2025) et 9,011295 euros à partir du 26-06-2026 (Orden TED/634/2026). Ils ne précisent pas qu'il s'agit d'un montant annuel\u00a0: la vérification le considère comme tel et le répartit par jours, ce qui est une interprétation. L'Orden TED/634/2026 prend effet le lendemain de sa publication, le 26-06-2026, et indique qu'elle s'applique à partir de la liquidation 7 de 2026 du calendrier des liquidations du secteur électrique, sans donner de date de facture\u00a0: retenir le 26-06-2026 comme date de bascule est aussi une lecture de la vérification. Ses valeurs s'appliquent jusqu'à ce qu'il y ait un arrêté pour 2027, qui n'est pas publié au 31-12-2026.",
   'bills.guide.power.title': 'La puissance',
   'bills.guide.power.p1':
     "La puissance souscrite est payée même si elle n'est pas entièrement utilisée. Si votre facture indique la puissance maximale que vous avez utilisée sur les 12 derniers mois pour chaque période, la vérification vous la montre telle quelle, sans vous dire quelle puissance souscrire.",
@@ -4404,7 +4404,7 @@ export const fr: Translation = {
     "Si vous louez le compteur au gestionnaire de réseau (distribuidora), son prix réglementé est de 0,81 € par mois s'il est monophasé et de 1,36 € par mois s'il est triphasé (Orden IET/1491/2013, disposition transitoire unique). Si le compteur vous appartient, il n'y a pas de location. La vérification ramène ce prix aux jours de votre facture, selon prix mensuel × 12 / 365 × jours, et accepte un centime d'écart.",
   'bills.faq.electricity.vat': "Quelle TVA s'applique à ma facture\u00a0?",
   'bills.faq.electricity.vat_answer':
-    "21 % (Ley 37/1992, art. 90), et c'est celle du jour où la facture est exigible, non celle des jours de consommation (arts. 75 et 90.Dos). Du 22-03-2026 au 31-05-2026, elle a été de 10 % pour les contrats de 10 kW ou moins et pour les personnes bénéficiant du tarif social en tant que consommateur vulnérable sévère (Real Decreto-ley 7/2026, art. 42, avec la précision du Real Decreto-ley 10/2026). En novembre et en décembre 2026, elle reste à 21 %\u00a0: l'IPC de l'électricité a augmenté de 11,4 % en septembre et de 11,1 % en octobre, en dessous des 15 % qu'exige le Real Decreto-ley 25/2026 (arts. 18 et 19).",
+    "21 % (Ley 37/1992, art. 90), et c'est celle du jour où la facture est exigible, non celle des jours de consommation (arts. 75 et 90.Dos). Du 22-03-2026 au 31-05-2026, elle a été de 10 % pour les contrats de 10 kW ou moins et pour les personnes bénéficiant du tarif social en tant que consommateur vulnérable sévère (Real Decreto-ley 7/2026, art. 42, avec la précision du Real Decreto-ley 10/2026). En novembre et en décembre 2026, elle reste à 21 %\u00a0: l'IPC de l'électricité a augmenté de 11,4 % en septembre et de 11,1 % en octobre, en dessous des 15 % qu'exige le Real Decreto-ley 25/2026 (arts. 18 et 19). Au 31-12-2026, aucune réduction n'est publiée pour 2027.",
   'bills.faq.electricity.pvpc': "Qu'est-ce que le PVPC\u00a0?",
   'bills.faq.electricity.pvpc_answer':
     "Le prix volontaire pour le petit consommateur (precio voluntario para el pequeño consumidor)\u00a0: le prix réglementé de l'électricité, que seuls proposent les fournisseurs de référence. Peuvent en bénéficier les particuliers et les microentreprises dont la puissance souscrite est de 10 kW ou moins sur chaque période (Real Decreto 216/2014, art. 5.3). Son énergie a un prix différent chaque heure. La vérification contrôle son terme de puissance avec les péages, les charges et la marge fixe, mais ne recalcule pas l'énergie heure par heure\u00a0: il faudrait pour cela votre consommation de chaque heure.",
@@ -5372,9 +5372,9 @@ export const fr: Translation = {
   'client.bills.calculation.official.pending':
     "La valeur officielle dépend d'un texte qui n'est pas encore tranché\u00a0: rien de cette ligne n'est additionné tant qu'on ne le sait pas.",
   'client.bills.calculation.tolls.power':
-    "Péages d'accès et charges de puissance de 2026 pour {p1} en pointe et {p2} en creux, sur les jours de votre facture\u00a0: {euros}.",
+    "Péages d'accès et charges de puissance pour {p1} en pointe et {p2} en creux, sur les jours de votre facture\u00a0: {euros}.",
   'client.bills.calculation.tolls.energy':
-    "Péages d'accès et charges d'énergie de 2026 pour les kWh de chaque période\u00a0: {euros}.",
+    "Péages d'accès et charges d'énergie pour les kWh de chaque période\u00a0: {euros}.",
   'client.bills.calculation.tolls.not_on_bill':
     'Votre facture ne les détaille pas. La Resolución de 28 de abril de 2021 de la Dirección General de Política Energética y Minas exige que la facture les indique.',
   'client.bills.calculation.tolls.energy_price_change':
@@ -5402,7 +5402,7 @@ export const fr: Translation = {
   'client.bills.calculation.pvpc.margin_not_updated':
     "Inclut la marge de commercialisation de 3,113 €/kW par an de l'Orden ETU/1948/2016\u00a0: c'est une valeur de 2016 jamais actualisée.",
   'client.bills.calculation.pvpc.margin_differs':
-    "Si votre fournisseur applique une autre marge, la différence vient de là\u00a0; faute d'un texte de 2026 qui la fixe, aucun chiffre n'est donné.",
+    "Si votre fournisseur applique une autre marge, la différence vient de là\u00a0; faute d'un texte postérieur qui la fixe, aucun chiffre n'est donné.",
   'client.bills.calculation.funding.days':
     'Financement du tarif social sur les jours de votre facture, avec la valeur de chaque jour\u00a0: {euros}.',
   'client.bills.calculation.funding.not_on_bill':
@@ -5422,7 +5422,7 @@ export const fr: Translation = {
   'client.bills.calculation.tax.wrong_rate':
     "Votre facture applique {percent}, qui n'est pas le taux de sa date de prélèvement ou date limite de paiement.",
   'client.bills.calculation.tax.wrong_rate_unprinted':
-    "Le montant de l'impôt correspond à un autre taux de 2026, et non à celui de la date de prélèvement ou date limite de paiement de votre facture.",
+    "Le montant de l'impôt correspond au taux d'une autre date, et non à celui de la date de prélèvement ou date limite de paiement de votre facture.",
   'client.bills.calculation.tax.different_base':
     "Avec le taux de cette date, la différence vient de la base\u00a0: le montant de l'impôt ne correspond pas aux lignes que vous avez saisies.",
   'client.bills.calculation.tax.parts_either':

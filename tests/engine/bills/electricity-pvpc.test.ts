@@ -131,12 +131,19 @@ describe('the words and rules of the PVPC terms', () => {
       billed(11.65),
       say('pvpc.margin_not_updated'),
     ]);
-    expect(rulesOf(f['pvpc_power_p1'] as never)).toEqual(['tolls', 'charges', 'pvpc_margin']);
+    expect(rulesOf(f['pvpc_power_p1'] as never)).toEqual([
+      'tolls_until_2026',
+      'charges_until_2026',
+      'pvpc_margin',
+    ]);
     expect(f['pvpc_power_p2']?.calculation).toEqual([
       say('pvpc.power_p2', { kw: { kw: 4.6 }, euros: { euros: 0.27 } }),
       billed(0.27),
     ]);
-    expect(rulesOf(f['pvpc_power_p2'] as never)).toEqual(['tolls', 'charges']);
+    expect(rulesOf(f['pvpc_power_p2'] as never)).toEqual([
+      'tolls_until_2026',
+      'charges_until_2026',
+    ]);
     expect(f['social_bonus_funding']?.calculation).toEqual([
       say('funding.days', { euros: { euros: 0.6 } }),
       billed(0.6),
@@ -161,11 +168,11 @@ describe('the words and rules of the PVPC terms', () => {
         .map((f) => [f.id, f.calculation, rulesOf(f)]);
     const missing = [say('official.missing', { day: { date: '2026-06-01' } })];
     expect(pending('tolls')).toEqual([
-      ['pvpc_power_p1', missing, ['tolls', 'charges', 'pvpc_margin']],
-      ['pvpc_power_p2', missing, ['tolls', 'charges']],
+      ['pvpc_power_p1', missing, ['tolls_until_2026', 'charges_until_2026', 'pvpc_margin']],
+      ['pvpc_power_p2', missing, ['tolls_until_2026', 'charges_until_2026']],
     ]);
     expect(pending('pvpcMargin')).toEqual([
-      ['pvpc_power_p1', missing, ['tolls', 'charges', 'pvpc_margin']],
+      ['pvpc_power_p1', missing, ['tolls_until_2026', 'charges_until_2026', 'pvpc_margin']],
     ]);
     expect(pending('socialBonusFunding')).toEqual([
       [

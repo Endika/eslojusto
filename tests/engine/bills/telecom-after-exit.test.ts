@@ -76,26 +76,26 @@ describe('charges after the exit', () => {
   });
 
   it('cannot be checked over a year with no holidays loaded', () => {
-    expect(check('2026-12-30', [line('2027-01-01', '2027-01-31', 30)])).toEqual([
+    expect(check('2098-12-30', [line('2099-01-01', '2099-01-31', 30)])).toEqual([
       { status: 'not_checkable', line: null, amount: null, counted: 0 },
     ]);
     const [item] = checkChargesAfterExit(
       telecom({
-        exitRequestedOn: parseDate('2026-12-30'),
-        lines: [line('2027-01-01', '2027-01-31', 30)],
+        exitRequestedOn: parseDate('2098-12-30'),
+        lines: [line('2099-01-01', '2099-01-31', 30)],
       }),
       deps,
     );
     expect(only(item as BillItem)).toMatchObject({ id: 'charge_after_exit' });
     expect(only(item as BillItem).calculation).toEqual([
-      say('after_exit.calendar_missing', { year: { integer: 2027 } }),
+      say('after_exit.calendar_missing', { year: { integer: 2098 } }),
     ]);
   });
 
   it.each([['lines with no charge', 0]])(
     'says nothing, even with no holidays loaded, of a bill with only %s',
     (_, amount) => {
-      expect(check('2026-12-30', [line('2027-01-01', '2027-01-31', amount)])).toEqual([]);
+      expect(check('2098-12-30', [line('2099-01-01', '2099-01-31', amount)])).toEqual([]);
     },
   );
 });

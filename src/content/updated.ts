@@ -32,10 +32,10 @@ export const LAST_UPDATED: Readonly<Record<string, string>> = {
   '/seguros/': '2026-12-24',
   '/financiacion/': '2026-12-24',
   '/hipoteca/': '2026-11-18',
-  '/facturas/': '2026-12-24',
-  '/facturas/luz/': '2026-12-24',
+  '/facturas/': '2026-12-31',
+  '/facturas/luz/': '2026-12-31',
   '/facturas/permanencia/': '2026-11-04',
-  '/facturas/renovacion/': '2026-11-18',
+  '/facturas/renovacion/': '2026-12-31',
 };
 
 // A page in another language changes when its Spanish one does: `/eu/paro/` reads `/paro/`.

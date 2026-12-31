@@ -45,7 +45,7 @@ const ELECTRICITY: readonly Block[] = [
     id: 'bill',
     anchor: 'g-factura',
     paragraphs: ['bills.guide.bill.p1', 'bills.guide.bill.p2'],
-    rules: ['tolls', 'charges'],
+    rules: ['tolls_until_2026', 'charges_until_2026', 'tolls', 'charges'],
     refs: [{ label: 'bills.guide.ref.rd88_44', url: `${RD88}#a4-6` }],
   },
   {
@@ -175,7 +175,7 @@ const RENEWAL: readonly Block[] = [
     id: 'renewal_regulated',
     anchor: 'g-regulado',
     paragraphs: ['bills.guide.renewal_regulated.p1', 'bills.guide.renewal_regulated.p2'],
-    rules: ['tolls', 'charges'],
+    rules: ['tolls_until_2026', 'charges_until_2026', 'tolls', 'charges'],
   },
   {
     id: 'renewal_pvpc',

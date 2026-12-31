@@ -8,6 +8,8 @@ export { normStanding, type NormStanding, type NormStatus } from '../law/norms';
 export type BillsNormId =
   | 'cnmc_tolls_2026'
   | 'order_ted1524_2025'
+  | 'cnmc_tolls_2027'
+  | 'order_ted1395_2026'
   | 'order_ted634_2026'
   | 'order_etu1948_2016'
   | 'law38_1992'

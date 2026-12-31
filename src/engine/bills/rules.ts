@@ -1,4 +1,4 @@
-import type { CivilDate } from '../date';
+import { addDays, toIso, type CivilDate } from '../date';
 import {
   activeRules as lawActiveRules,
   ruleSource as lawRuleSource,
@@ -9,10 +9,13 @@ import {
 } from '../law/rules';
 import type { NormSource } from '../law/sources';
 import type { BillsNormId, BillsSourceId, NormStatus, NormTable } from './norms';
+import type { BillingPeriod } from './period';
 
 export type BillsRuleId =
   | 'billing'
+  | 'tolls_until_2026'
   | 'tolls'
+  | 'charges_until_2026'
   | 'charges'
   | 'pvpc_eligibility'
   | 'pvpc_margin'
@@ -37,6 +40,13 @@ export type BillsRuleId =
   | 'change_notice'
   | 'renewal_exit';
 
+const ACCESS_RULES: readonly BillsRuleId[] = [
+  'tolls_until_2026',
+  'tolls',
+  'charges_until_2026',
+  'charges',
+];
+
 type BillsRule = LawRule<BillsRuleId, BillsNormId> & RuleBase<BillsSourceId>;
 
 const rule = (
@@ -60,8 +70,10 @@ const rule = (
 });
 
 // Where each table row's link already points.
-const TOLLS_URL = 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26348';
-const CHARGES_URL = 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26705';
+const TOLLS_2026_URL = 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26348';
+const TOLLS_URL = 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27471';
+const CHARGES_2026_URL = 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26705';
+const CHARGES_URL = 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27419';
 const FUNDING_URL = 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13759';
 const MARGIN_URL = 'https://www.boe.es/buscar/act.php?id=BOE-A-2016-12274#ai-2';
 const METER_URL = 'https://www.boe.es/buscar/act.php?id=BOE-A-2013-8561#dt';
@@ -97,23 +109,43 @@ export const RULES: Readonly<Record<BillsRuleId, BillsRule>> = {
     wordingSince: '2026-06-12',
   },
   // The 2026 tolls of the 2.0TD tariff.
-  tolls: rule(
-    'tolls',
+  tolls_until_2026: rule(
+    'tolls_until_2026',
     'cnmc_tolls_2026',
     'Resolución de la CNMC de 18 de diciembre de 2025, peajes 2.0TD',
-    TOLLS_URL,
+    TOLLS_2026_URL,
     '2026-01-01',
     '2026-12-31',
     'amount',
   ),
+  // The 2027 tolls of the 2.0TD tariff.
+  tolls: rule(
+    'tolls',
+    'cnmc_tolls_2027',
+    'Resolución de la CNMC de 23 de diciembre de 2026, peajes 2.0TD',
+    TOLLS_URL,
+    '2027-01-01',
+    '2027-12-31',
+    'amount',
+  ),
   // The 2026 charges of consumer segment 1.
-  charges: rule(
-    'charges',
+  charges_until_2026: rule(
+    'charges_until_2026',
     'order_ted1524_2025',
     'Orden TED/1524/2025, cargos del segmento 1',
-    CHARGES_URL,
+    CHARGES_2026_URL,
     '2026-01-01',
     '2026-12-31',
+    'amount',
+  ),
+  // The 2027 charges of consumer segment 1.
+  charges: rule(
+    'charges',
+    'order_ted1395_2026',
+    'Orden TED/1395/2026, cargos del segmento 1',
+    CHARGES_URL,
+    '2027-01-01',
+    '2027-12-31',
     'amount',
   ),
   // Art. 5.3: the PVPC is for power up to 10 kW and holders who are natural persons or micro
@@ -130,21 +162,21 @@ export const RULES: Readonly<Record<BillsRuleId, BillsRule>> = {
     ),
     wordingSince: '2023-06-15',
   },
-  // The fixed PVPC retail margin, a 2016 figure no 2026 norm confirms: never an amount.
+  // The fixed PVPC retail margin, a 2016 figure no later norm confirms: never an amount.
   pvpc_margin: rule(
     'pvpc_margin',
     'order_etu1948_2016',
     'Orden ETU/1948/2016, anexo II',
     MARGIN_URL,
     '2026-01-01',
-    '2026-12-31',
+    '2027-12-31',
     'info',
   ),
   social_bonus_funding_until_june: rule(
     'social_bonus_funding_until_june',
     'order_ted1524_2025',
     'Orden TED/1524/2025, financiación del bono social',
-    CHARGES_URL,
+    CHARGES_2026_URL,
     '2026-01-01',
     '2026-06-25',
     'amount',
@@ -155,7 +187,7 @@ export const RULES: Readonly<Record<BillsRuleId, BillsRule>> = {
     'Orden TED/634/2026, financiación del bono social',
     FUNDING_URL,
     '2026-06-26',
-    '2026-12-31',
+    null,
     'amount',
   ),
   // Transitional provision: the regulated monthly rent of a meter.
@@ -191,14 +223,15 @@ export const RULES: Readonly<Record<BillsRuleId, BillsRule>> = {
     null,
     'amount',
   ),
-  // Art. 1: the social bonus discounts of 2026 on the PVPC of a reference retailer.
+  // Art. 1: the social bonus discounts on the PVPC of a reference retailer, which art. 17 of
+  // RDL 49/2026 takes to 31-01-2027.
   social_bonus_discount: rule(
     'social_bonus_discount',
     'rdl7_2026',
     'Real Decreto-ley 7/2026, art. 1',
     SOCIAL_BONUS_URL,
     '2026-03-22',
-    '2026-12-31',
+    '2027-01-31',
     'amount',
   ),
   // Annex I: the kWh a year with the discount.
@@ -365,6 +398,17 @@ export const RULES: Readonly<Record<BillsRuleId, BillsRule>> = {
     wordingSince: '2026-06-12',
   },
 };
+
+// The tolls and charges in force on some day of a billing period: a bill cites its own year's.
+export function accessRules(period: BillingPeriod): readonly BillsRuleId[] {
+  const first = toIso(addDays(period.from, 1));
+  const last = toIso(period.to);
+  return ACCESS_RULES.filter((id) => {
+    const { from, until } = RULES[id];
+    // Stryker disable next-line ConditionalExpression: comparing a day with null is always false, so the null check only narrows the type
+    return from <= last && !(until !== null && until < first);
+  });
+}
 
 export function ruleSource(id: BillsRuleId, norms: NormTable): NormSource<NormStatus> {
   return lawRuleSource(RULES, id, norms);

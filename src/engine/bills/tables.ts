@@ -5,7 +5,7 @@ export type { HolidayCalendar } from '../law/calendar';
 
 // What the sources leave open about a row: an amount resting on it is never shown as certain.
 export type RowDoubt =
-  // The fixed PVPC retail margin of Orden ETU/1948/2016, not confirmed by any 2026 norm.
+  // The fixed PVPC retail margin of Orden ETU/1948/2016, not confirmed by any later norm.
   'ccf_not_updated_since_2016';
 
 // One value of a table over the days it covers. A table holds no value for a day no row covers:
