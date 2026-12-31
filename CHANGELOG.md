@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.130.0](https://github.com/Endika/eslojusto/compare/v1.129.1...v1.130.0) (2026-12-31)
+
+
+### Features
+
+* **bills:** load the 2027 electricity tolls, charges, taxes and holidays ([f93275d](https://github.com/Endika/eslojusto/commit/f93275d7a3e0ead0bb29e5560144e08729c51138))
+
 ## [1.129.1](https://github.com/Endika/eslojusto/compare/v1.129.0...v1.129.1) (2026-12-31)
 
 
